@@ -115,6 +115,7 @@
                 <li><a href="#qso-services">Сервисы выгрузки QSO</a></li>
                 <li><a href="#qrz-integration">Интеграция с <span translate="no">QRZ</span></a>
                 </li>
+                <li><a href="#qrz-names">Имена из <span translate="no">QRZ</span></a></li>
                 <li><a href="#lotw-integration">Интеграция с <span translate="no">LoTW</span></a></li>
                 <li><a href="#wavelog"><span translate="no">Wavelog</span></a></li>
                 <li><a href="#cloudlog"><span translate="no">Cloudlog</span></a></li>
@@ -154,8 +155,13 @@
                 <li><a href="#olivia-mode"><span translate="no">Olivia</span>, <span translate="no">MFSK16</span> и <span translate="no">DominoEX</span></a></li>
                 <li><a href="#thor-mode"><span translate="no">THOR</span>, <span translate="no">Contestia</span> и <span translate="no">MT63</span></a></li>
                 <li><a href="#hell-mode"><span translate="no">Hellschreiber</span> (<span translate="no">Feld Hell</span>)</a></li>
+                <li><a href="#mode-scamp"><span translate="no">SCAMP</span> (экспериментально)</a></li>
                 <li><a href="#mode-packet"><span translate="no">Packet (APRS)</span></a></li>
+                <li><a href="#mode-fsk-arq"><span translate="no">FSK ARQ</span> (совместим с <span translate="no">PACTOR-I</span>)</a></li>
+                <li><a href="#mode-amtor"><span translate="no">AMTOR</span></a></li>
+                <li><a href="#mode-qrss"><span translate="no">QRSS</span>, <span translate="no">DFCW</span>, <span translate="no">FSK-CW</span>, медленный <span translate="no">Hell</span> и <span translate="no">PI4</span> (медленные маяки)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (изображения)</a></li>
+                <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (цифровые изображения)</a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (изображения на водопаде)</a></li>
                 <li><a href="#satellites">Спутники и компас на карте</a></li>
                 <li><a href="#bcast-receive">Радиовещание: <span translate="no">FM</span> + <span translate="no">RDS</span> и <span translate="no">AM</span></a></li>
@@ -275,11 +281,13 @@
                 <li><strong>Elecraft K2 (требуется модуль KIO2)</strong></li>
                 <li><strong>Xiegu X6100</strong></li>
                 <li><strong>Xiegu X6200</strong></li>
-                <li><strong>Xiegu G7250</strong> (эксп.)</li>
+                <li><strong>Xiegu G7250</strong> (экспериментально): по USB или по Bluetooth (его выбирает Bluetooth-имя XG-BT-G7250); на передачу переключается командой PTT по <span translate="no">CAT</span>. Для звука по USB включите на радиостанции DIG-ON.</li>
                 <li><strong>Kenwood серий TS-480 / TS-590 / TS-2000</strong></li>
                 <li><strong>FX-4CR</strong></li>
+                <li><strong>FX-4CR (F5BUD V2 firmware)</strong></li>
                 <li><strong>QuantumSDR</strong></li>
                 <li><strong>(tr)uSDX / uSDX+ / usdr</strong></li>
+                <li><strong>(tr)uSDX (audio over USB)</strong> (экспериментально): та же радиостанция, когда её звук должен идти внутри её USB-кабеля. У (tr)uSDX нет звуковой карты USB: выберите эту строку вручную в <strong>Настройки &gt; Устройство</strong> (<code>AUTO</code> оставляет обычную строку), и qFT8 откроет кабель на 115200 бод, 8N1 (радиостанции нужна прошивка 2.00t или новее), попросит радиостанцию передавать принимаемый звук внутри канала <span translate="no">CAT</span> и будет декодировать его; FT8, FT4, LQ и другие режимы со слотами передают свой звук тем же путём, между командами <span translate="no">CAT</span> радиостанции на включение передачи и на возврат к приёму, и только пока у вас <span translate="no">TX ON</span>. Звук 8-битный (около 46 дБ динамического диапазона), этого с запасом хватает для цифровых режимов. Голос, CW, RTTY и SSTV через него пока не передаются. На настоящей радиостанции ещё не проверено.</li>
                 <li><span dir="ltr" translate="no"><strong>SDR: RTL-SDR (network)</strong>, <strong>SDR: KiwiSDR (network)</strong>, <strong>SDR: Hermes-Lite 2 / OpenHPSDR (network)</strong>, <strong>SDR: Airspy / RTL-SDR server (network, port 5555)</strong>, <strong>SDR: remote SDR host (network: SDRplay, LimeSDR, Pluto ...)</strong>, <strong>SDR: OpenHPSDR protocol 2 (network: ANAN, Saturn, Orion ...)</strong>, <strong>SDR: TCI IQ stream (network)</strong>, <strong>SDR: multicast RTP receiver (network, port 5006)</strong>, <strong>SDR: web receiver, audio channel (network)</strong>, <strong>SDR: wideband web receiver (network)</strong>, <strong>SDR: SDR++ server (network)</strong>, <strong>SDR: Airspy HF+ (USB)</strong>, <strong>SDR: Airspy R2 / Mini (USB)</strong>, <strong>SDR: HackRF (USB, receive only)</strong>, <strong>SDR: ADALM-Pluto (USB network, receive only)</strong>, <strong>SDR: sound-card I/Q (SoftRock, FUNcube ...)</strong></span>: Только приём: SDR никогда не передаёт.</li>
             </ul>
 
@@ -1004,6 +1012,41 @@
                 Подробности, спецификации и инструменты — на <a href="https://lq8.org" target="_blank">https://lq8.org</a>, портале режимов LQ.
             </p>
 
+            <h3 id="mode-lq4"><span translate="no">LQ4</span></h3>
+            <p>
+                <span translate="no">LQ4</span> — более быстрый собрат <span translate="no">LQ8</span> в семействе <span translate="no">LQ</span>, разработанном <em>Луисом Кесадой (HB9IPH)</em>. В qFT8 он экспериментальный:
+            </p>
+            <ul>
+                <li><em>Вдвое быстрее</em>: слоты по 7,5 секунды с 4-тональным кадром, так что QSO из четырёх сообщений занимает около 30 секунд.</li>
+                <li><em>Чувствительность</em>: декодирует сигналы до примерно -17,5 дБ SNR в полосе 2500 Гц (<span translate="no">LQ8</span>: -21 дБ).</li>
+                <li><em>То же QSO, что в <span translate="no">LQ8</span></em>: четыре сообщения (<code>CQ</code>, <code>CALL</code> с локатором и рапортом, <code>REPORT+73</code>, <code>73</code>); <span translate="no">AUTO</span>, многократные ответы и ограничения передачи работают как в <span translate="no">LQ8</span>. Обе станции должны использовать один и тот же режим.</li>
+                <li><em>Журнал и споты</em>: записывается в журнал и выгружается как <span translate="no">LQ8</span> (вид связи DATA с подвидом LQ4 или MFSK для сервисов, принимающих только официальные виды связи); споты в <span translate="no">PSKReporter</span> несут название режима LQ4. На карте активности <span translate="no">LQ</span> qFT8 он не объявляется (только <span translate="no">LQ8</span>).</li>
+                <li><em>Настройки</em>: собственные «Время начала декодирования» и «Время начала передачи» в разделе Настройки &gt; Цифровые режимы &gt; <span translate="no">LQ</span>. На каждом диапазоне те же частоты, что и у <span translate="no">LQ8</span>. Находится в конце раздела «Слабый сигнал» селектора режимов и показывается, когда отмечен флажок «Эксп.».</li>
+            </ul>
+
+            <h3 id="mode-lq2"><span translate="no">LQ2</span></h3>
+            <p>
+                <span translate="no">LQ2</span> — кадр <span translate="no">LQ4</span> на удвоенной скорости, самый быстрый в семействе <span translate="no">LQ</span>. В qFT8 он экспериментальный:
+            </p>
+            <ul>
+                <li><em>Быстрый</em>: слоты по 3,75 секунды, так что QSO из четырёх сообщений занимает около 15 секунд.</li>
+                <li><em>Чувствительность</em>: декодирует сигналы до примерно -14 дБ SNR в полосе 2500 Гц — для хороших трасс, где скорость важнее дальности.</li>
+                <li><em>То же QSO, что в <span translate="no">LQ8</span></em>: четыре сообщения (<code>CQ</code>, <code>CALL</code> с локатором и рапортом, <code>REPORT+73</code>, <code>73</code>); <span translate="no">AUTO</span>, многократные ответы и ограничения передачи работают как в <span translate="no">LQ8</span>. Обе станции должны использовать один и тот же режим.</li>
+                <li><em>Журнал и споты</em>: записывается в журнал и выгружается как <span translate="no">LQ8</span> (вид связи DATA с подвидом LQ2 или MFSK для сервисов, принимающих только официальные виды связи); споты в <span translate="no">PSKReporter</span> несут название режима LQ2. На карте активности <span translate="no">LQ</span> qFT8 он не объявляется (только <span translate="no">LQ8</span>).</li>
+                <li><em>Настройки</em>: собственные «Время начала декодирования» и «Время начала передачи» в разделе Настройки &gt; Цифровые режимы &gt; <span translate="no">LQ</span>. На каждом диапазоне те же частоты, что и у <span translate="no">LQ8</span>. Находится в конце раздела «Слабый сигнал» селектора режимов и показывается, когда отмечен флажок «Эксп.».</li>
+            </ul>
+
+            <h3 id="mode-lq16"><span translate="no">LQ16</span></h3>
+            <p>
+                <span translate="no">LQ16</span> — кадр <span translate="no">LQ8</span> на половинной скорости, самый чувствительный в семействе <span translate="no">LQ</span>. В qFT8 он экспериментальный:
+            </p>
+            <ul>
+                <li><em>Самый чувствительный</em>: слоты по 30 секунд, декодирование до примерно -24 дБ SNR в полосе 2500 Гц (<span translate="no">LQ8</span>: -21 дБ) — для самых слабых трасс. QSO из четырёх сообщений занимает около 2 минут.</li>
+                <li><em>То же QSO, что в <span translate="no">LQ8</span></em>: четыре сообщения (<code>CQ</code>, <code>CALL</code> с локатором и рапортом, <code>REPORT+73</code>, <code>73</code>); <span translate="no">AUTO</span>, многократные ответы и ограничения передачи работают как в <span translate="no">LQ8</span>. Обе станции должны использовать один и тот же режим.</li>
+                <li><em>Журнал и споты</em>: записывается в журнал и выгружается как <span translate="no">LQ8</span> (вид связи DATA с подвидом LQ16 или MFSK для сервисов, принимающих только официальные виды связи); споты в <span translate="no">PSKReporter</span> несут название режима LQ16. На карте активности <span translate="no">LQ</span> qFT8 он не объявляется (только <span translate="no">LQ8</span>).</li>
+                <li><em>Настройки</em>: собственные «Время начала декодирования» и «Время начала передачи» в разделе Настройки &gt; Цифровые режимы &gt; <span translate="no">LQ</span>. На каждом диапазоне те же частоты, что и у <span translate="no">LQ8</span>. Находится в конце раздела «Слабый сигнал» селектора режимов и показывается, когда отмечен флажок «Эксп.».</li>
+            </ul>
+
             <h3 id="mode-q65">Q65</h3>
             <p>
                 <span translate="no">Q65</span> — вид связи для QSO слабыми сигналами на трудных трассах: ионосферное и тропосферное рассеяние на 6 м и 2 м, а также отражение от Луны (EME) от 2 м и выше. В qFT8 он экспериментальный:
@@ -1067,6 +1110,50 @@
             </ul>
             <p>
                 Параметры описаны в разделе <a href="#jt4-settings">Настройки &gt; <span translate="no">JT4</span></a>.
+            </p>
+
+            <h3 id="mode-qra64"><span translate="no">QRA64</span></h3>
+            <p>
+                <span translate="no">QRA64</span> — минутный режим QSO слабыми сигналами для 6 м, 2 м и <span translate="no">EME</span> на СВЧ. В qFT8 он экспериментальный:
+            </p>
+            <ul>
+                <li>Минутные слоты, как в <span translate="no">JT65</span>: передача начинается через одну секунду после начала чётной или нечётной минуты <span translate="no">UTC</span> и длится около 48 с.</li>
+                <li>Сообщения: те же 72-битные сообщения, что в <span translate="no">JT65</span>, <span translate="no">JT9</span> и <span translate="no">JT4</span>, и тот же ход QSO, что в <span translate="no">FT8</span> (<span translate="no">AUTO</span>, список станций, журнал).</li>
+                <li>Подрежимы от A до E: 64 тона с разносом 1,736 Гц в A и в 2, 4, 8 или 16 раз шире в B–E (около 1780 Гц в E) — для доплеровского размытия на высоких диапазонах. A используется на 6 м и 2 м, более широкие — на диапазонах СВЧ. Выбирается рядом с режимом на нижней панели или в настройках; обе станции должны использовать один и тот же.</li>
+                <li>Приёмник также пробует то, что уже знает: <span translate="no">CQ</span> всегда как первое слово, ваш собственный позывной и ваш позывной вместе с позывным станции, с которой вы работаете; найденный так декод помечается как слабый.</li>
+            </ul>
+            <p>
+                Параметры описаны в разделе <a href="#qra64-settings">Настройки &gt; <span translate="no">QRA64</span></a>.
+            </p>
+
+            <h3 id="mode-meteor"><span translate="no">METEOR</span>: метеорное рассеяние</h3>
+            <p>
+                Строка <span translate="no">METEOR</span> (экспериментально) селектора режимов содержит режимы метеорного рассеяния:
+                след метеора отражает сигнал 6 м или 2 м на время от доли секунды до нескольких секунд (<em>пинг</em>), поэтому
+                каждая станция передаёт своё сообщение снова и снова весь период, а другая читает каждый пинг. Выберите
+                подрежим рядом с режимом на нижней панели:
+            </p>
+            <ul>
+                <li><strong>441</strong>: <span translate="no">FSK441</span>, обычный режим метеорного рассеяния на 2 м и 6 м: четыре тона (от 882 до 2205 Гц), 147 знаков в секунду.</li>
+                <li><strong>315</strong>: <span translate="no">FSK315</span>, то же на 315 бод (от 945 до 1890 Гц), используется на 10 м.</li>
+                <li><strong>ISC-A</strong>, <strong>ISC-B</strong>: <span translate="no">ISCAT-A</span> и <span translate="no">ISCAT-B</span>, 42 тона с синхропоследовательностью, для слабых пингов и ионосферного рассеяния на 6 м; приёмник суммирует все пинги периода.</li>
+                <li><strong>JT6M</strong>: <span translate="no">JT6M</span>, 44 тона (каждый третий — тон синхронизации), режим для 6 м; приёмник тоже суммирует пинги.</li>
+                <li><strong>HS1k</strong> .. <strong>HS6k</strong>: скоростной <span translate="no">CW</span> (<span translate="no">HSCW</span>) на 1000, 2000, 4000 или 6000 знаков в минуту, тон 1000 Гц, периоды по одной минуте.</li>
+            </ul>
+            <p>
+                Периоды длятся 30 секунд (скоростной <span translate="no">CW</span> — одну минуту): вы передаёте в чётных или нечётных,
+                с 0,2 с от начала периода до 0,8 с до его конца. Каждый прочитанный пинг — строка в списке декодов, где
+                на месте <span translate="no">DT</span> других режимов стоит момент внутри периода. QSO идёт по опубликованной
+                процедуре метеорного рассеяния: <code>CQ K1ABC</code>, <code>K1ABC W9XYZ</code> (позывные),
+                <code>W9XYZ K1ABC 26</code> (позывные и рапорт), <code>K1ABC W9XYZ R26</code>, <code>RRR</code> и
+                <code>73</code>. Рапорт состоит из двух цифр: длительность вспышки (2 = до 5 с) и сила (от 6 = слабый до
+                9 = сильный); qFT8 передаёт от 26 до 29 по силе сигнала и показывает принятый рапорт в списке станций как значение в дБ,
+                поэтому <span translate="no">AUTO</span> и журнал работают как в <span translate="no">FT8</span>. Приёмник
+                также читает четыре сокращённых сообщения (<code>R26</code>, <code>R27</code>, <code>RRR</code>, <code>73</code> в виде
+                одного непрерывного тона) режимов <span translate="no">FSK441</span> и <span translate="no">FSK315</span>.
+            </p>
+            <p>
+                Параметры описаны в разделе <a href="#meteor-settings">Настройки &gt; <span translate="no">METEOR</span></a>.
             </p>
 
             <a class="back-to-toc" href="#top">↑ Вернуться к оглавлению</a>
@@ -1417,15 +1504,21 @@
 
             <h3 id="ui-band-select">Выбор диапазона</h3>
             <p>
-                The band button of the bottom bar opens the band selector: the bands one per row, each with the frequencies of the current mode (for
-                example FT8 on 20 m: 14.074 Standard and 14.090 DXpedition; on 6 m: 50.313 and 50.323 Alternate). Tap a frequency to go there; the one
-                you pick is remembered for each mode and band. A band in red has no frequency in this mode (60 m in FT4, for example) and cannot be picked.
-                Below the bands are your custom bands A to E (an empty one opens the settings to fill it), a box for any frequency (in
-                <span translate="no">FT8</span> and the other band modes it becomes that band's frequency; in <span translate="no">SSB, CW, RTTY</span> and
-                <span translate="no">SSTV</span> it tunes the radio), a gear to the band settings and the check box <strong>Держать радио на выбранной частоте</strong>:
-                on, a radio turned by hand is put back on the frequency you chose; off, qFT8 follows the radio. It closes when you tap outside it. In
-                marine <span translate="no">VHF</span>, airband, the broadcast radio and the signals receivers the button only shows the receiver's frequency (for
-                example 156.8) and does not open the list; pick an amateur mode to change band. In the web remote each band of the list shows the same frequency buttons.
+                Кнопка диапазона на нижней панели открывает выбор диапазона: диапазоны по одному в строке, у каждого — частоты текущего режима (например,
+                FT8 на 20 м: 14.074 Стандартная и 14.090 DX-экспедиция; на 6 м: 50.313 и 50.323 Альтернативная). Нажмите на частоту, чтобы перейти на неё;
+                выбранная частота запоминается для каждого режима и диапазона. Каждый режим показывает частоты, на которых встречаются его станции («места встреч»):
+                клавиатурные режимы панели RTTY (<span translate="no">PSK, Olivia, Hell, JTTY</span> ...) показывают свои, а
+                <span translate="no">FreeDV</span> — свои вызывные частоты (20 м <span translate="no">14.236</span> и <span translate="no">14.240</span>,
+                40 м <span translate="no">7.177</span> и <span translate="no">7.197</span>, ...; 80 м и 60 м в зависимости от региона). Диапазон, выделенный красным, не имеет частоты в этом режиме (например, 60 м в FT4) и не может быть выбран.
+                Там, где ваша страна разрешает CB в используемом вами виде излучения (см. <a href="#tx-legal">Передача и закон</a>), между 12 м и 10 м находится строка
+                <strong>11m / CB</strong> с каналами CB, например <span translate="no">27.245</span> (канал CB 25, данные),
+                <span translate="no">27.385 LSB</span> (канал 38, вызов SSB) и <span translate="no">27.185</span> (канал 19); на 11 м в заголовке выбора стоит (11m).
+                Под диапазонами находятся ваши собственные диапазоны от A до E (пустой открывает настройки, чтобы его заполнить), поле для любой частоты (в
+                <span translate="no">FT8</span> и других диапазонных режимах она становится частотой этого диапазона; в <span translate="no">SSB, CW, RTTY</span> и
+                <span translate="no">SSTV</span> она настраивает радиостанцию), шестерёнка для настроек диапазонов и флажок <strong>Держать радио на выбранной частоте</strong>:
+                если он включён, радиостанция, перестроенная вручную, возвращается на выбранную вами частоту; если выключен, qFT8 следует за радиостанцией. Окно закрывается, когда вы нажимаете за его пределами.
+                В морском <span translate="no">VHF</span>, авиадиапазоне, радиовещании и приёмниках сигналов кнопка только показывает частоту приёмника (например,
+                156.8) и не открывает список; чтобы сменить диапазон, выберите любительский режим. В веб-пульте каждый диапазон списка показывает те же кнопки частот.
             </p>
             <h3 id="ui-log-tab">Вкладка «Журнал QSO»</h3>
             <p>На вкладке «Журнал QSO» показаны проведённые связи.</p>
@@ -1559,7 +1652,7 @@
             <ul>
                 <li><strong><span translate="no">Позывной</span></strong>: ваш радиолюбительский позывной (без него передача невозможна). Должен соответствовать вашей лицензии.</li>
                 <li><strong><span translate="no">Модификатор CQ</span></strong>: необязательный текст, добавляемый к вашим вызовам <span translate="no">CQ</span> (например, «<span translate="no">SOTA</span>»).</li>
-                <li><strong>Местоположение</strong> и <strong>Время</strong>: ваш QTH-локатор и поправка часов, у каждого кнопка <strong>СИНХР.</strong>; шестерёнка рядом открывает <strong>ВРЕМЯ И МЕСТОПОЛОЖЕНИЕ</strong> (<a href="#settings-pages">ниже</a>).</li>
+                <li><strong>Локатор</strong> и <strong>Время</strong>: ваш QTH-локатор и поправка часов, у каждого кнопка <strong>СИНХР.</strong>; шестерёнка рядом открывает <strong>ВРЕМЯ И МЕСТОПОЛОЖЕНИЕ</strong> (<a href="#settings-pages">ниже</a>).</li>
                 <li><strong>Трансивер</strong> / <strong>Антенна</strong>: трансивер и антенна, с которыми вы работаете. Каждое записанное QSO сохраняет их (ADIF <code>MY_RIG</code> / <code>MY_ANTENNA</code>), а <span translate="no">PSKReporter</span> получает их вместе с вашими спотами. Если поле «Трансивер» пусто, используется название подключённого трансивера.</li>
                 <li><strong>SWL id</strong> (при включённых функциях SWL): ваш идентификатор слушателя, записываемый в журнал SWL; пусто означает «SWL».</li>
                 <li><strong>НАСТРОЙКИ ПРИЛОЖЕНИЯ</strong>: страница, на которой по порядку: Приложение (режим медленного устройства / низкого заряда и, на компьютере, подтверждение перед закрытием), Функции (Функции Ham, Функции SWL и Награды; на телефоне ещё Подключение радио, Журнал и Карта мира), Пользовательский интерфейс (ориентация, цветовые палитры, что показывают списки, масштаб интерфейса и шрифта, <strong>Спектрограмма</strong> и <strong>Карта мира</strong>), Ручная запись и Работать свёрнутым / при выключенном экране.</li>
@@ -1674,7 +1767,7 @@
 
             <h4 id="settings-time-location">ВРЕМЯ И МЕСТОПОЛОЖЕНИЕ</h4>
             <ul>
-                <li><strong>Смещение времени (мс)</strong>: насколько исправлены ваши часы. <strong>СИНХР. NTP</strong>
+                <li><strong>Сдвиг времени (мс)</strong>: насколько исправлены ваши часы. <strong>СИНХР. NTP</strong>
                     задаёт его из интернета, <strong>СИНХР. GPS</strong> — по GPS, а
                     <strong>Автосинхронизация времени</strong> поддерживает его сама (при запуске qFT8 и каждые 30 минут, из интернета, а если его нет, то по GPS). Без интернета и GPS
                     <strong>Аварийная синхронизация по сообщениям</strong> слушает диапазон и подстраивает часы по времени декодируемых сообщений.</li>
@@ -2497,6 +2590,39 @@
             </ul>
 
             <a class="back-to-toc" href="#top">↑ Вернуться к оглавлению</a>
+        </section>
+
+        <section id="qrz-names">
+            <h2>Имена из <span translate="no">QRZ</span></h2>
+            <p>
+                qFT8 может находить на <span translate="no">QRZ.com</span> имя оператора каждого нового <span translate="no">QSO</span> и сохранять его в вашем журнале. Для этого используется ваш вход в <span translate="no">QRZ</span> (имя пользователя и пароль), а не API-ключ журнала из раздела <a href="#qrz-integration">Интеграция с <span translate="no">QRZ</span></a>.
+            </p>
+            <h3>Настройка</h3>
+            <ul>
+                <li>В разделе <strong>Настройки</strong>, <strong>Источники данных</strong> заполните поля <strong>Имя пользователя QRZ</strong> и <strong>Пароль QRZ</strong> и нажмите <strong>ПРОВЕРИТЬ</strong>. Кнопка становится зелёной, когда <span translate="no">QRZ</span> принимает вход, и красной, когда отклоняет его; строка рядом показывает, есть ли у аккаунта подписка <span translate="no">QRZ XML</span> (до какой даты) или это бесплатный аккаунт.</li>
+                <li>Затем отметьте <strong>Получать имена из QRZ</strong>. Флажок можно отметить только после успешного нажатия <span translate="no">ПРОВЕРИТЬ</span>. После смены имени пользователя или пароля нужно снова нажать <span translate="no">ПРОВЕРИТЬ</span>.</li>
+                <li>Пароль хранится так же, как пароли других сервисов: он никогда не появляется на экране или в собственных файлах журнала qFT8, а экспорт настроек включает его, только если вы отметите параметр включения паролей.</li>
+            </ul>
+            <h3>Что это делает</h3>
+            <ul>
+                <li>Каждое <span translate="no">QSO</span>, записанное, пока флажок отмечен (вручную или в <span translate="no">AUTO</span>), получает имя в фоне, по одному запросу за раз, сразу после записи. Имя, уже полученное для того же позывного, используется повторно без нового запроса к <span translate="no">QRZ</span>; портативный позывной вроде <span translate="no">EA8/DL1ABC</span> проверяется ещё раз как домашний позывной.</li>
+                <li>Если у <span translate="no">QRZ</span> нет имени для позывного, <span translate="no">QSO</span> помечается как недоступное и само больше не запрашивается.</li>
+                <li>Без сети qFT8 повторяет попытку позже (через 5 минут, 15 минут, 1 час, 4 часа, затем раз в день).</li>
+                <li>Бесплатный аккаунт <span translate="no">QRZ</span> позволяет около 100 запросов в день. Когда они исчерпаны, qFT8 показывает короткое уведомление (не чаще раза в день), а ещё ожидающие имена получаются на следующий день.</li>
+                <li>Старые и импортированные <span translate="no">QSO</span>: при отмеченном <strong>Загружать столько имён ежедневно</strong> (по умолчанию отмечено, со значением 50) qFT8 раз в день также ищет имена самых новых <span translate="no">QSO</span>, у которых ещё нет имени, до выбранного числа (от 10 до 1000). Бесплатная учётная запись <span translate="no">QRZ</span> принимает так не более 20 в день, поэтому новые <span translate="no">QSO</span> сохраняют остаток из 100.</li>
+                <li>С подпиской <span translate="no">QRZ XML</span> строка <strong>QSO без имени</strong> подсчитывает их, а <strong>ЗАГРУЗИТЬ СЛЕДУЮЩИЕ 50</strong> сразу ищет имена самых новых 50 из них.</li>
+                <li>qFT8 никогда не торопит <span translate="no">QRZ</span>: он спрашивает по одному имени, а ежедневные запросы и запросы <strong>ЗАГРУЗИТЬ СЛЕДУЮЩИЕ 50</strong> после каждого ответа ждут не менее 10 секунд. Только что записанное <span translate="no">QSO</span> идёт первым.</li>
+                <li>Имя, которое вы ввели сами или которое прочитано из файла <span translate="no">ADIF</span>, никогда не заменяется результатом запроса.</li>
+            </ul>
+            <h3>В журнале</h3>
+            <ul>
+                <li><a href="#qso-editor">Редактор <span translate="no">QSO</span></a> показывает <strong>Имя</strong> сразу под позывным. Нажмите на него: <strong>ИЗМЕНИТЬ</strong> позволяет ввести имя; <strong>ПОЛУЧИТЬ ИЗ QRZ</strong> сразу находит его. Если имя пришло из <span translate="no">QRZ</span>, нажатие сразу открывает текстовое поле. Пустая строка «Имя» показывает «ожидание <span translate="no">QRZ</span>» или «нет в <span translate="no">QRZ</span>».</li>
+                <li>Журнал QSO может показывать столбцы <strong>DXCC</strong>, <strong>Имя</strong>, <strong>POTA реф.</strong> и <strong>SOTA реф.</strong> в любом сочетании; показанные делят свободную ширину. Выберите их в <strong>Настройки</strong>, <strong>Приложение</strong> (Показывать поля на панелях станций и журнала <span translate="no">QSO</span>) или в меню <span translate="no">QSO</span> / <span translate="no">SWL</span> журнала, под <strong>Файлы журнала</strong>: это одна и та же настройка.</li>
+                <li>Если выбрать <strong>ПОЛУЧИТЬ ИЗ QRZ</strong> или столбец <strong>Имя</strong> до настройки имён из QRZ, qFT8 предложит <strong>НАСТРОИТЬ</strong>, что сразу открывает <strong>Источники данных</strong>, даже когда расширенные настройки скрыты.</li>
+                <li>Имя записывается как <span translate="no">ADIF NAME</span> в каждый экспорт и во всё, что qFT8 отправляет в сервисы журналов и программам ведения журнала в вашей сети; имя, полученное после выгрузки <span translate="no">QSO</span>, не вызывает повторной выгрузки этого <span translate="no">QSO</span>.</li>
+            </ul>
+
+            <a href="#top" class="back-to-toc">&uarr; Вернуться к оглавлению</a>
         </section>
 
         <section id="lotw-integration">
@@ -3383,6 +3509,10 @@
                 Выберите <strong><span translate="no">WSPR</span></strong> в выборе режима на нижней панели. Вкладка «Станции» превращается в панель <span translate="no">WSPR</span> (в веб-пульте вкладка называется <strong>Режим <span translate="no">WSPR</span></strong>), спектрограмма медленно прокручивается в такт двухминутным интервалам, а часть спектрограммы вне 1400&ndash;1600 Гц затемнена: все сигналы <span translate="no">WSPR</span> диапазона находятся в этих 200 Гц.
             </p>
 
+            <p id="wspr-15">
+                <strong><span translate="no">WSPR-15</span></strong> (экспериментально) — тот же маяк, в котором каждый тон в восемь раз длиннее и в восемь раз ближе к соседнему: передача длится 884,7 секунды (почти 15 минут) и начинается через одну секунду после начала четверти часа, четыре тона разнесены на 0,18 Гц, и он принимает сигналы примерно на 9 дБ слабее, чем <span translate="no">WSPR</span>. Используется на диапазонах 2200 м и 630 м, в 25 Гц от 1600 до 1625 Гц выше частоты настройки <span translate="no">WSPR</span>. В <span translate="no">WSPR</span> на нижней панели рядом с режимом есть выбор: <strong>120</strong> (<span translate="no">WSPR-2</span>, двухминутный <span translate="no">WSPR</span>) или <strong>900</strong> (<span translate="no">WSPR-15</span>); всё на панели — интервалы, строка состояния и маяк — следует ему, а споты уходят в <span translate="no">WSPRnet</span> как <span translate="no">WSPR-15</span>. Одна передача держит радиостанцию на передаче почти 15 минут: <a href="#tx-limit">Предел непрерывной передачи</a> радиостанции должен быть <strong>Без ограничения</strong>. Его тоны слишком близки для радиостанций, которые сами формируют тоны по <span translate="no">CAT</span>, поэтому он всегда передаётся как звук.
+            </p>
+
             <h3 id="wspr-pane">Панель <span translate="no">WSPR</span></h3>
             <div class="phone-mockup">
                 <img src="../../phonecamera.jpg" alt="Камера qFT8" class="camera" width="132" height="1080">
@@ -3402,6 +3532,28 @@
             <p>
                 Поле сообщения на нижней панели показывает сообщение, которое передаёт ваш маяк: ваш позывной, первые четыре знака вашего локатора и мощность из пункта 3, например <code>HB9IPH JN47 37</code>.
             </p>
+
+            <h3 id="wspr-balloons">Телеметрия шаров в списке</h3>
+            <p>
+                Многие пикошары несут небольшой трекер <span translate="no">WSPR</span>. qFT8 читает их телеметрию из самих
+                спотов и показывает её в столбце страны этой строки (сам спот попадает в список и отправляется в
+                <span translate="no">WSPRnet</span> точно так, как был услышан). Ничего настраивать не нужно.
+            </p>
+            <ul>
+                <li><strong><span translate="no">U4B</span></strong>: телеметрическое сообщение трекера типа <span translate="no">U4B</span>
+                    (его позывной начинается с <code>0</code>, <code>1</code> или <code>Q</code> и имеет цифру третьим знаком, например
+                    <code>QP6UVC JI83 33</code>). Строка показывает собственный позывной трекера и его шестизначный локатор (когда его
+                    собственное сообщение было услышано в предыдущем интервале на той же частоте), высоту, скорость в узлах,
+                    температуру и напряжение батареи, например
+                    <code>U4B N0CALL JI83rq 12720 m 4 kn -2 °C 4.60 V</code>. Без собственного сообщения трекера строка начинается
+                    с <code>U4B ..rq</code>: в телеметрии есть только два последних знака локатора. <code>?</code>
+                    после локатора означает, что трекер сообщил об отсутствии координат <span translate="no">GPS</span>.</li>
+                <li><strong><span translate="no">U4B+ #n</span></strong>: расширенное телеметрическое сообщение типа <em>n</em>. Его
+                    содержимое определяет каждый трекер, поэтому qFT8 называет его, но не декодирует.</li>
+                <li><strong>≈ <em>высота</em></strong>: станция, которая передаёт свой четырёхзначный локатор, а через несколько минут —
+                    шестизначный с другой мощностью: такие трекеры кодируют высоту в мощности
+                    (300 м на дБм), поэтому строка шестизначного сообщения показывает, например, <code>≈9900 m</code>.</li>
+            </ul>
 
             <h3 id="wspr-flow">Приём и работа маяком</h3>
             <ol>
@@ -3796,20 +3948,36 @@
                 Сообщения редактируются в разделе <strong>Настройки &gt; <span translate="no">CW</span> &gt; Памяти</strong> (<strong><span translate="no">ДОБАВИТЬ ЯЧЕЙКУ</span></strong> или нажмите на память, чтобы изменить её). В сообщении можно использовать особые слова двух видов:
             </p>
             <ul>
-                <li><strong>Макросы в квадратных скобках</strong> заменяются при передаче сообщения: <code>[MYCALL]</code> — ваш позывной, <code>[TARGET]</code> — позывной из поля «Цель», <code>[RST]</code> — передаваемый рапорт, <code>[NAME]</code> — ваше имя, <code>[QTH]</code> — ваше местоположение, <code>[EXCH]</code> — ваш контрольный номер для соревнований и <code>[MYPOTA]</code> — парк или вершина вашей открытой <a href="#activation">активации</a>. В редакторе для каждого из них есть кнопка, и сообщение показано именно так, как оно будет передано.</li>
-                <li><strong>Служебные знаки в угловых скобках</strong> передаются как один знак, без пауз: <code>&lt;BK&gt;</code>, <code>&lt;SK&gt;</code>, <code>&lt;KN&gt;</code>, <code>&lt;AR&gt;</code>.</li>
-                <p>
-                <strong>Повтор</strong>: the button with two arrows in a loop, at the right end of each memory, sends that
-                memory again and again, for a CQ or a beacon-like call. A tap on it asks for the pause between two sends:
-                3, 5, 10, 15, 30, 60, 90, 120, 180, 240 or 300 seconds, counted from the end of the message (<strong>Выкл</strong>
-                stops it). <strong>Число передач</strong> at the top of that list sets how many times it is sent in all:
-                endless (the first choice), or 1, 2, 3, 5 or 10 times, after which the loop ends by itself. While
-                it loops the button is green and counts down the pause. It works only while <span translate="no">TX</span>
-                is <span translate="no">ON</span>; any touch of the paddles or the key (that touch is not sent), another
-                memory, a typed message, <span translate="no">STOP</span>, <span translate="no">TX OFF</span> or a station
-                answering you ends it. Every send counts against your radio's transmission limit, like any message.
-            </p>
+                <li><strong>Макросы в квадратных скобках</strong> заменяются при передаче сообщения:
+                    <code>[MYCALL]</code> — ваш позывной, <code>[TARGET]</code> — позывной из поля «Цель»,
+                    <code>[RST]</code> — передаваемый рапорт, <code>[NAME]</code> — ваше имя, <code>[QTH]</code> — ваше
+                    местоположение, <code>[EXCH]</code> — ваш контрольный номер для соревнований и <code>[MYPOTA]</code> — парк или вершина
+                    вашей открытой <a href="#activation">активации</a>. В редакторе для каждого из них есть кнопка, и
+                    сообщение показано именно так, как оно будет передано.</li>
+                <li><strong>Служебные знаки в угловых скобках</strong> передаются как один знак, без пауз:
+                    <code>&lt;BK&gt;</code>, <code>&lt;SK&gt;</code>, <code>&lt;KN&gt;</code>, <code>&lt;AR&gt;</code>,
+                    <code>&lt;BT&gt;</code>, <code>&lt;AS&gt;</code>, <code>&lt;SN&gt;</code> (понял),
+                    <code>&lt;KA&gt;</code>, <code>&lt;CL&gt;</code>, <code>&lt;HH&gt;</code>, <code>&lt;SOS&gt;</code> и
+                    другие стандартные. Два названия одного и того же знака (<code>&lt;SN&gt;</code> и <code>&lt;VE&gt;</code>,
+                    <code>&lt;SK&gt;</code> и <code>&lt;VA&gt;</code>, <code>&lt;KA&gt;</code> и <code>&lt;CT&gt;</code>,
+                    <code>&lt;DO&gt;</code> и <code>&lt;NJ&gt;</code>) передают одно и то же; декодер показывает первое
+                    название, если в настройках CW (ниже) не выбрано иное.</li>
             </ul>
+            <p>
+                <strong>Повтор</strong>: кнопка с двумя стрелками по кругу, на правом конце каждой памяти, передаёт эту
+                память снова и снова, для CQ или вызова наподобие маяка. Нажатие на неё спрашивает паузу между двумя передачами:
+                3, 5, 10, 15, 30, 60, 90, 120, 180, 240 или 300 секунд, считая от конца сообщения (<strong>Выкл</strong>
+                останавливает повтор); <strong>Точная пауза...</strong> в конце списка принимает любое целое число секунд от 1 до
+                86400 (24 часа), набранное как на трансивере, и эта пауза с тех пор остаётся в списке. Ограничения передачи по-прежнему
+                действуют: повтор, пауза которого слишком коротка для скользящего окна передачи радиостанции, ждёт окна (кнопка
+                отсчитывает более длинную паузу), прежде чем передать снова. <strong>Число передач</strong> вверху этого списка задаёт, сколько раз всего она передаётся:
+                бесконечно (первый вариант), или 1, 2, 3, 5 или 10 раз, или <strong>Точное число...</strong> (любое число от
+                1 до 999, с тех пор остающееся в списке), после чего повтор заканчивается сам. Пока
+                идёт повтор, кнопка зелёная и отсчитывает паузу. Работает только при <span translate="no">TX</span>
+                <span translate="no">ON</span>; любое касание манипулятора или ключа (это касание не передаётся), другая
+                память, набранное сообщение, <span translate="no">STOP</span>, <span translate="no">TX OFF</span> или
+                ответившая вам станция завершают его. Каждая передача учитывается в лимите передачи вашей радиостанции, как любое сообщение.
+            </p>
             <p>
                 Рапорт, имя, местоположение и контрольный номер вводятся один раз, на той же странице настроек. Готовое сообщение, которому нужно одно из этих значений, остаётся затемнённым, пока вы его не заполните, а нажатие на него переводит туда, где это делается. Пока открыта активация <span translate="no">POTA</span> или <span translate="no">SOTA</span>, первой памятью предлагается сообщение <code>CQ POTA</code>.
             </p>
@@ -3820,6 +3988,20 @@
             </p>
             <p>
                 В разделе <strong>Настройки &gt; <span translate="no">CW</span></strong> есть также <strong>Тоны</strong> (как звучит ваш самоконтроль: тон, громкость, мягкие или жёсткие фронты, тон или щелчки клопфера), <strong>Декодирование и отображение</strong> (<strong>Автодекодирование</strong>, <strong>Мультидекодер</strong> для текста каждого сигнала на водопаде, горизонтальная спектрограмма, фильтр при входе в режим), <strong>Самоконтроль (динамик)</strong> и <strong>Служебные знаки и знаки препинания</strong>.
+            </p>
+
+            <p id="cw-alphabet">
+                <strong>Служебные знаки и знаки препинания</strong> начинается с <strong>Азбука Морзе</strong>: латиница (международный
+                код) или национальная азбука Морзе, <span translate="no">Кириллица</span> (русская, при передаче — с
+                украинскими буквами), греческая, иврит, арабская, японская (<span translate="no">Wabun</span>) или
+                корейская. С национальным алфавитом декодер показывает буквы этой письменности, а то, что вы набираете или
+                храните в памяти этой письменностью, передаётся её собственными кодами (русская <span translate="no">В</span> как
+                <span translate="no">.--</span>, а не как V). Позывные, рапорты, цифры, <span translate="no">CQ</span>,
+                <span translate="no">DE</span>, <span translate="no">K</span> и Q-коды остаются латинскими. Японский текст
+                передаётся между <span translate="no">&lt;DO&gt;</span> и <span translate="no">&lt;SN&gt;</span>, которые добавляются
+                сами, и читается только между ними; звонкие каны передаются как кана и её дакутэн. Корейский
+                передаётся и показывается своими буквами (чамо), по одной на код. С национальным алфавитом каждый сигнал читает
+                классический декодер, так как нейронный декодер знает только латинские буквы.
             </p>
 
             <h3 id="cw-sidetone">Самоконтроль</h3>
@@ -3850,8 +4032,74 @@
                 <li>никогда не записывает QSO, которое не удалось завершить.</li>
             </ul>
             <p>
-                Пока AUTO включён, манипулятор отключён, а строка сообщает <strong><span translate="no">Отключите AUTO, чтобы передавать вручную</span></strong>. Кнопка <strong><span translate="no">СТОП</span></strong> тоже выключает AUTO. Если он вам не нужен совсем, выключите <strong>Показывать автоматический режим</strong> в разделе <strong>Настройки &gt; <span translate="no">CW</span></strong>, и кнопка будет скрыта.
+                <strong>Когда AUTO включён, панель выглядит как список станций <span translate="no">FT8</span>.</strong>
+                Спектрограмма, кнопки вверху и столбец справа (<span translate="no">WPM</span>,
+                <span translate="no">FARNSWORTH</span>, <span translate="no">FILTER</span>, <span translate="no">NR</span>,
+                <span translate="no">SIDETONE</span>) остаются как есть; памяти, строка набора и манипулятор уступают
+                место списку станций <span translate="no">CW</span>, которые слышит qFT8, с той же строкой, что и в
+                <span translate="no">FT8</span>: позывной, страна, локатор, если он был передан, <span translate="no">CW</span>,
+                диапазон, что делает станция (<span translate="no">CQ</span>, <span translate="no">CALL</span>, когда она зовёт
+                вас, <span translate="no">BUSY</span>, когда она работает с кем-то другим, <span translate="no">GONE</span>, когда её
+                не слышно две минуты), её уровень, её скорость в <span translate="no">WPM</span>, расстояние и
+                её последняя передача. Над списком те же три выпадающих списка, что и в <span translate="no">FT8</span>, выбирают, что делает
+                AUTO: <strong>Вызов CQ</strong> (по умолчанию) зовёт <span translate="no">CQ</span>
+                на вашей частоте и отвечает тем, кто зовёт вас; любой другой выбор (<strong>Любой</strong>,
+                <strong>Ближние</strong>, <strong>Дальние</strong>, <strong><span translate="no">DXCC</span></strong> ...) заставляет
+                AUTO самостоятельно отвечать лучшей станции из списка, зовущей <span translate="no">CQ</span>, в этом порядке,
+                по одному разу на позывной (или как укажут два других выпадающих списка). <strong><span translate="no">CALL</span></strong> в
+                строке ставит обе полосы на эту станцию, и AUTO сразу работает с ней (отвечает на её
+                <span translate="no">CQ</span>, отвечает ей, если она звала вас, или зовёт её).
+                <strong>ОЧИСТИТЬ</strong> очищает список, <strong>+</strong> добавляет станцию
+                вручную и зовёт её, а <strong><span translate="no">CQ</span></strong> возвращает к
+                <span translate="no">Call CQ</span>. Выключите AUTO, и панель станет точно такой, как прежде.
             </p>
+            <p>
+                <strong>СТОП</strong> останавливает текущую передачу и также выключает AUTO. Если
+                AUTO вам не нужен совсем, выключите <strong>Показывать автоматический режим</strong> в разделе <strong>Настройки &gt;
+                <span translate="no">CW</span></strong>, и кнопка будет скрыта.
+            </p>
+            <p>
+                <strong>Повторное включение AUTO не начинает всё с нуля.</strong> Он смотрит, что происходило за последние
+                три минуты на этом диапазоне, и продолжает с этого места:
+            </p>
+            <ul>
+                <li>AUTO был в QSO, когда его выключили (кнопкой AUTO, <span translate="no">STOP</span> или позывным,
+                    набранным в <strong>Цель</strong>): он продолжает это QSO с тем, что ещё должен передать (рапорт,
+                    ответ или 73). Позывной, который вы исправили в <strong>Цель</strong>, — тот, который он передаёт и
+                    записывает в журнал;</li>
+                <li>станция звала вас, а AUTO не смог прочитать её позывной: наберите позывной в
+                    <strong>Цель</strong> и включите AUTO. Он ответит этой станции вашим рапортом, вместо того чтобы
+                    снова звать <span translate="no">CQ</span>;</li>
+                <li><strong>прямой вызов</strong>: выберите станцию (или наберите её позывной) как <strong>Цель</strong>
+                    и включите AUTO. AUTO отвечает на её <span translate="no">CQ</span>, если она зовёт, иначе
+                    зовёт её сам и проводит QSO до записи в журнал. После этого QSO AUTO только слушает (он по-прежнему отвечает станции, которая
+                    зовёт вас, но сам <span translate="no">CQ</span> не даёт), если только AUTO не звал
+                    <span translate="no">CQ</span> непосредственно перед этим: тогда он возвращается к вызову <span translate="no">CQ</span>.</li>
+            </ul>
+            <p>
+                Короткая заметка сообщает, что подхватил AUTO: <strong><span translate="no">AUTO отвечает K1ABC</span></strong>,
+                <strong><span translate="no">AUTO зовёт K1ABC</span></strong> или
+                <strong><span translate="no">AUTO продолжает QSO с K1ABC</span></strong>. Если ничего не происходит, он
+                начинает как всегда: слушает, затем зовёт <span translate="no">CQ</span>. Станцию, уже записанную в журнал
+                сегодня, он не зовёт снова, цель, запомненная с прошлого сеанса, не учитывается, а выход из
+                <span translate="no">CW</span> или смена диапазона забывают всё остальное. Всё это по-прежнему только при
+                <span translate="no">TX</span> <span translate="no">ON</span>; первая передача ждёт, пока
+                частота не освободится.
+            </p>
+            <p><strong>Что продвигает QSO.</strong> AUTO нужны позывные и рапорты, и ничего больше (имя и
+                QTH берутся, когда приходят, но никогда не требуются):</p>
+            <ul>
+                <li>после вашего <span translate="no">CQ</span> станция, передающая свой позывной («K1ABC K» или дважды), считается
+                    отвечающей, как обычно в <span translate="no">CW</span>, как только это явно позывной, а не то, во что
+                    декодируется шум; AUTO передаёт ей ваш рапорт;</li>
+                <li>после вашего рапорта её рапорт (с её позывным или без, «R 579 579 TU», как в соревнованиях) вызывает
+                    73 от AUTO, и QSO записывается в журнал;</li>
+                <li>когда AUTO ответил на <span translate="no">CQ</span>: на принятый рапорт он отвечает вашим
+                    (с R), а R, TU, 73 или следующий <span translate="no">CQ</span> этой станции завершают QSO;</li>
+                <li>передача, в которой ничего нет, — одиночное <span translate="no">K</span>, <span translate="no">KN</span>
+                    или <span translate="no">BK</span>, «E E» или «TT» — не ответ: AUTO продолжает ждать и повторяет свою
+                    передачу, если станция молчит.</li>
+            </ul>
 
             <h3 id="cw-auto-rit"><span translate="no">AUTO RIT</span>: следование за станцией, которая вас зовёт</h3>
             <p>
@@ -3925,14 +4173,14 @@
                 <li><strong><span translate="no">Цель</span></strong> и <strong><span translate="no">Номер</span></strong>: позывной станции, с которой вы работаете, и контрольный номер для соревнований. Они подставляются в ваши сообщения на место <code>[TARGET]</code> и <code>[EXCH]</code>. Нажмите на одно из них, чтобы ввести его; нажмите на позывной в строке декодера (пункт 7), чтобы взять его целью.</li>
                 <li><strong><span translate="no">BAUD</span></strong>: скорость: 45,45 (обычная), 50, 75, 100, 110, 150, 200 или 300. Каждое нажатие переключает на следующую.</li>
                 <li><strong><span translate="no">SHIFT</span></strong>: разнос между двумя тонами: 170 Гц (обычный), 200, 425 или 850 Гц. Фильтр следует за сдвигом.</li>
-                <li>Узкие сдвиги: после 850 Гц <span translate="no">SHIFT</span> предлагает также 85 и 23 Гц (также в Настройки &gt; <span translate="no">RTTY</span>). Узкий сдвиг принимается только под полосой приёма: задайте сдвиг другой станции; остальные сигналы диапазона ищутся на обычных сдвигах.</li>
+                <li>Узкие сдвиги: после 850 Гц <span translate="no">SHIFT</span> предлагает также 85 и 23 Гц, затем 450 Гц (сдвиг, который используют некоторые пресс- и коммерческие станции; также в Настройки &gt; <span translate="no">RTTY</span>). Узкий сдвиг и 450 Гц копируются только под полосой приёма: установите его таким же, как у другой станции; остальные сигналы диапазона ищутся с обычными сдвигами. <strong>Автоопределитель режима</strong> называет также сигнал на узком сдвиге или на 450 Гц, с его скоростью и сдвигом (например <span translate="no">RTTY 45.45/85</span> или <span translate="no">RTTY 50/450</span>).</li>
                 <li><strong><span translate="no">REV</span></strong>: меняет два тона местами, для станции, которая передаёт их наоборот. Пока она включена, она янтарная.</li>
                 <li><strong><span translate="no">FILTER</span></strong> и <strong><span translate="no">NR</span></strong>: фильтр приёма и шумоподавление.</li>
                 <li><strong>Ячейки памяти</strong>: Готовые сообщения с теми же макросами, что и в <span translate="no">CW</span>. Нажатие отправляет одно из них. Сообщение с пустым полем приглушено: нажмите на него, чтобы увидеть, чего не хватает. <strong><span translate="no">Клавиатура</span></strong> (и <strong><span translate="no">Голос</span></strong> на телефоне и iPhone) находятся в конце списка.</li>
                 <li><strong>Строка декодера</strong>: текст станции под полосой приёма — зелёным; то, что передаёте вы, — красным. Нажмите на неё (где угодно, кроме позывного), чтобы увидеть весь разговор на этой частоте на месте спектрограммы; нажмите на маленькую спектрограмму, которая заменяет строку, чтобы вернуться.</li>
                 <li><strong>Полоса приёма и её подпись</strong>: подпись показывает позывной, скорость и разнос станции под полосой. Касание рядом с сигналом ставит полосу на его середину.</li>
                 <li><strong>Станция с другими настройками</strong>: Когда станция под полосой использует другую скорость, другой сдвиг или другой порядок тонов, чем вы, её метка становится янтарной, а кнопки <span translate="no">BAUD</span>, <span translate="no">SHIFT</span> или <span translate="no">REV</span>, которые отличаются, становятся янтарными и показывают <code>взять</code> со значением этой станции. Нажмите на метку или на одну из этих кнопок, и qFT8 возьмёт все значения этой станции, чтобы вы могли ей ответить.</li>
-                <li><strong>Другие сигналы</strong>: Их текст пишется вдоль их собственных следов. Только станция под полосой приёма показывает, чем она отличается от ваших настроек.</li>
+                <li><strong>Прочие сигналы</strong>: Их текст пишется вдоль их собственных следов. Только станция под полосой приёма показывает, чем она отличается от ваших настроек.</li>
                 <li><strong>Частота</strong>: в <span translate="no">RTTY</span> в заголовке показана частота mark (частота нажатия); именно её называют операторы, и именно она записывается в журнал.</li>
             </ol>
 
@@ -3989,6 +4237,7 @@
 
             <h3 id="rtty-settings">Настройки &gt; <span translate="no">RTTY</span></h3>
             <ul>
+                <li id="rtty-code"><strong>Код</strong>: кодировка символов. <span translate="no">ITA2</span> (обычный 5-битный код), <span translate="no">MTK-2</span> (5-битный код с третьей страницей кириллических букв: русский текст передаётся и читается как написан, а его латинская часть по-прежнему читается на станции <span translate="no">ITA2</span>), <span translate="no">ASCII 7</span> и <span translate="no">ASCII 8</span> (7 или 8 бит на символ: все символы, в том числе строчные; <span translate="no">ASCII 8</span> также латинские буквы с диакритикой). Обе станции должны использовать один и тот же код. Метка приёма показывает, какой код используется, если это не <span translate="no">ITA2</span>, а QSO в <span translate="no">ASCII</span> записывается как <span translate="no">RTTY</span> с подрежимом ADIF <span translate="no">ASCI</span>. Код копируется под полосой приёма; остальные сигналы диапазона читаются в <span translate="no">ITA2</span>.</li>
                 <li><strong>Модем</strong>: скорость, разнос, <strong>Реверс</strong>, <strong>Таблица цифр</strong> (<span translate="no">Международная (ITA2)</span> или <span translate="no">США</span>: они различаются пятью знаками, и обе станции должны использовать одну и ту же) и <strong>возврат к буквам после пробела</strong> при приёме и при передаче (после пробела текст возвращается к буквам, поэтому потерянный регистр портит не больше одного слова). Станции, передающие группы цифр, например метеостанции, не повторяют переключение регистра после каждого пробела: пока включён <strong>Возврат к буквам после пробела при приёме</strong>, их цифровые группы печатаются буквами, поэтому выключите его, чтобы их прочитать.</li>
                 <li><strong>Передача</strong>: новая строка в начале и в конце каждой передачи, символы заполнения, пока передавать нечего, и автоматическая новая строка после заданного числа знаков.</li>
                 <li><strong>Декодирование и отображение</strong>, <strong>Самоконтроль (динамик)</strong>, <strong>Ячейки памяти</strong> с их значениями (рапорт, имя, местоположение, контрольный номер) и <strong><span translate="no">СБРОСИТЬ НАСТРОЙКИ</span></strong>.</li>
@@ -4134,6 +4383,28 @@
                 <li>Источники: <span translate="no">J. Taylor K1JT</span>: &ldquo;<span translate="no">JT4 protocol description</span>&rdquo; (2007); <span translate="no">J. Layland, W. Lushbaugh</span>: &ldquo;<span translate="no">A Flexible High-Speed Sequential Decoder for Deep Space Channels</span>&rdquo;, <span translate="no">IEEE Trans. Comm. Tech.</span> (1971).</li>
             </ul>
 
+            <h3 id="qra64-settings">Настройки &gt; <span translate="no">QRA64</span></h3>
+            <p>
+                <span translate="no">QRA64</span> (строка <span translate="no">QRA64</span> (экспериментальный) в выборе режима) — минутный режим QSO с 64 тонами и Q-ичным кодом с повторением и накоплением (repeat-accumulate); чувствительность примерно -26 дБ (в 2500 Гц) в <span translate="no">QRA64A</span>. QSO записываются в журнал как <span translate="no">MODE=QRA64</span> с подвидом (<span translate="no">QRA64A</span> — <span translate="no">QRA64E</span>), а споты уходят в <span translate="no">PSKReporter</span> как <span translate="no">QRA64</span>. Частоты (настройка в USB): 6 м <span translate="no">50.276</span>, 2 м <span translate="no">144.120</span>, 70 см <span translate="no">432.065</span>, 23 см <span translate="no">1296.065</span>, 13 см <span translate="no">2304.065</span> МГц; любая другая частота — с диапазоном «Другой».
+            </p>
+            <ul>
+                <li>Подвид (A): от A до E, как в нижней панели.</li>
+                <li>Декодировать только возле частоты приёма (выкл.): выкл. — декодируется весь диапазон; вкл. — только вокруг частоты приёма.</li>
+                <li>Допуск приёма: ширина в Гц вокруг частоты приёма (по умолчанию 100).</li>
+                <li>Источники: <span translate="no">N. Palermo IV3NWV</span>: &ldquo;<span translate="no">Q-ary Repeat-Accumulate Codes for Weak Signals Communications</span>&rdquo; (2016).</li>
+            </ul>
+
+            <h3 id="meteor-settings">Настройки &gt; <span translate="no">METEOR</span></h3>
+            <p>
+                <span translate="no">METEOR</span> (строка <span translate="no">METEOR</span> (экспериментальный) в выборе режима) содержит режимы метеорного рассеяния, описанные в разделе <a href="#mode-meteor"><span translate="no">METEOR</span>: метеорное рассеяние</a>. QSO записываются в журнал как <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> с <span translate="no">SUBMODE=ISCAT-A</span> или <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> с <span translate="no">SUBMODE=FSK315</span>, а скоростной <span translate="no">CW</span> — как <span translate="no">MODE=CW</span>; споты уходят в <span translate="no">PSKReporter</span> под собственным названием режима. Частоты (настройка в USB): 10 м <span translate="no">28.140</span>, 6 м <span translate="no">50.270</span>, 2 м <span translate="no">144.370</span> в Районе 1 и <span translate="no">144.140</span> в Районах 2 и 3 МГц; любая другая частота — с диапазоном «Другой».
+            </p>
+            <ul>
+                <li>Подвид (FSK441): подвиды из выбора на нижней панели.</li>
+                <li>Декодировать только возле частоты приёма (выкл.): выкл. — поиск на 400 Гц в обе стороны от тонов режимов (погрешность шкалы); вкл. — только в пределах допуска приёма.</li>
+                <li>Допуск приёма: ширина поиска в Гц в каждую сторону (по умолчанию 200).</li>
+                <li>Источники: <span translate="no">J. Taylor K1JT</span>, &ldquo;New software for VHF meteor-scatter communication&rdquo;, <span translate="no">QST</span>, декабрь 2001, и опубликованные спецификации протоколов <span translate="no">FSK441</span>, <span translate="no">JTMS</span>, <span translate="no">ISCAT</span> и <span translate="no">JT6M</span>; <span translate="no">A. Talbot G4JNT</span>, &ldquo;The <span translate="no">ISCAT</span> encoding process&rdquo;; <span translate="no">W8WN</span>, правила работы <span translate="no">HSCW</span> / <span translate="no">FSK441</span> в Районе 2.</li>
+            </ul>
+
             <a class="back-to-toc" href="#top">↑ Вернуться к оглавлению</a>
         </section>
 
@@ -4144,11 +4415,38 @@
                 Выберите <strong>PSK</strong> в выборе режима и <span translate="no">PSK31</span> или <span translate="no">PSK63</span> рядом с режимом на нижней панели: открывается тот же экран с модемом <span translate="no">PSK</span>, а кнопка режима показывает название режима. <span translate="no">PSK31</span> — классический режим «от клавиатуры к клавиатуре»: одна несущая, фаза которой переворачивается, чтобы нести текст, шириной около 50 Гц, 31,25 бод; <span translate="no">PSK63</span> — то же на двойной скорости и двойной ширине. Каждый сигнал <span translate="no">PSK</span> в полосе пропускания декодируется и записывается вдоль своего следа, а тот, что под полосой приёма, всегда отслеживается. У каждого режима своя частота на каждом диапазоне (на 20 м 14,070 МГц).
             </p>
             <ul>
-                <li>На экране нет кнопок <span translate="no">BAUD</span>, <span translate="no">SHIFT</span> и <span translate="no">REV</span> в <span translate="no">PSK</span>.</li>
-                <li>Текст сохраняет регистр. Ячейка памяти уходит одной передачей; текст, набранный на клавиатуре, уходит по одной строке, когда вы нажимаете Enter.</li>
-                <li>Журнал: журнал ручной записи открывается с <span translate="no">PSK31</span> или <span translate="no">PSK63</span> (в файлах <span translate="no">ADIF</span> записывается как вид связи <span translate="no">PSK</span> с этим подвидом) на частоте вашей передаваемой несущей.</li>
-                <li>Более быстрые и устойчивые варианты в том же выборе: <span translate="no">PSK125</span> и <span translate="no">PSK250</span> (в 4 и 8 раз быстрее, во столько же раз шире), <span translate="no">QPSK31</span> и <span translate="no">QPSK63</span> (четыре фазы с коррекцией ошибок: текст переживает шум и замирания, которые портят <span translate="no">PSK31</span>; обе станции должны использовать один и тот же). Они записываются под своими названиями.</li>
-                <li>Используются настройки Настройки &gt; <span translate="no">RTTY</span> (декодирование, монитор, ячейки памяти). <span translate="no">PSK</span> — новинка и может ещё измениться.</li>
+                <li>На экране нет кнопок <span translate="no">BAUD</span>, <span translate="no">SHIFT</span> и
+                    <span translate="no">REV</span> в <span translate="no">PSK</span>.</li>
+                <li>Текст сохраняет регистр. Ячейка памяти уходит одной передачей; текст, набранный на
+                    клавиатуре, уходит по одной строке, когда вы нажимаете Enter.</li>
+                <li>Журнал: журнал ручной записи открывается с <span translate="no">PSK31</span> или
+                    <span translate="no">PSK63</span> (в файлах <span translate="no">ADIF</span> записывается как вид связи
+                    <span translate="no">PSK</span> с этим подвидом) на частоте вашей передаваемой несущей.</li>
+                <li>Более быстрые и устойчивые варианты в том же выборе: <span translate="no">PSK125</span> и
+                    <span translate="no">PSK250</span> (в 4 и 8 раз быстрее, во столько же раз шире), <span translate="no">QPSK31</span> и
+                    <span translate="no">QPSK63</span> (четыре фазы с коррекцией ошибок: текст переживает шум и
+                    замирания, которые портят <span translate="no">PSK31</span>; обе станции должны использовать один и тот же). Они
+                    записываются под своими названиями.</li>
+                <li id="pskx-modes">Другие подвиды, в конце того же выбора: <span translate="no">PSK-R</span>
+                    (<span translate="no">PSK125R</span>, <span translate="no">PSK250R</span>, <span translate="no">PSK500R</span>,
+                    <span translate="no">PSK1000R</span>: <span translate="no">PSK</span> с коррекцией ошибок, используется для
+                    обмена сообщениями), от <span translate="no">8PSK125</span> до <span translate="no">8PSK1000</span> (восемь
+                    фаз: быстрые, для хороших условий), они же с коррекцией ошибок (<span translate="no">8PSK125F</span>,
+                    <span translate="no">8PSK250F</span>, <span translate="no">8PSK500F</span>, <span translate="no">8PSK1000F</span>,
+                    <span translate="no">8PSK1200F</span>, <span translate="no">8PSK125FL</span>, <span translate="no">8PSK250FL</span>:
+                    они принимают сигнал на 3–7 дБ слабее; каждая передача начинается с преамбулы длиной одна-две секунды, а текст
+                    появляется с задержкой до двух секунд после передачи), кодированные режимы <span translate="no">OFDM</span> (<span translate="no">OFDM500F</span>: четыре несущие, шириной 434 Гц; <span translate="no">OFDM750F</span>: три несущие, шириной 625 Гц; оба с коррекцией ошибок и длинным перемежителем, переживающим замирания и всплески шума: текст появляется через 6–8 секунд после отправки, а каждая передача заканчивается 7–9 секундами паузы), <span translate="no">PSK1000</span>, <span translate="no">QPSK500</span>,
+                    <span translate="no">PSK63F</span> и многочастотные режимы (несколько несущих рядом:
+                    от <span translate="no">PSK125C12</span> до <span translate="no">PSK1000C2</span>, а с коррекцией ошибок
+                    от <span translate="no">PSK63RC4</span> до <span translate="no">PSK1000RC2</span>). Закрытый выбор показывает
+                    короткое название (<span translate="no">125R</span>, <span translate="no">8P500</span>, <span translate="no">8P1K2F</span>, <span translate="no">63R10</span>).
+                    Ни один не шире 2,8 кГц. Они принимают только сигнал под полосой приёма (поставьте полосу на его центр);
+                    те, что шире 600 Гц, начинают на широкой частоте данных диапазона (на 20 м 14,105 МГц). В журнал они записываются
+                    как <span translate="no">PSK</span> со своим названием в качестве подвида там, где <span translate="no">ADIF</span>
+                    его определяет (у четырёх одночастотных скоростей <span translate="no">PSK-R</span> и у простых многочастотных
+                    режимов его нет: просто <span translate="no">PSK</span>).</li>
+                <li>Используются настройки Настройки &gt; <span translate="no">RTTY</span> (декодирование, монитор,
+                    ячейки памяти). <span translate="no">PSK</span> — новинка и может ещё измениться.</li>
             </ul>
 
             <a class="back-to-toc" href="#top">↑ Вернуться к оглавлению</a>
@@ -4203,34 +4501,54 @@
                 Ещё три клавиатурных режима находятся на вкладке HAM выбора режима, по одной кнопке на семейство, с вариантом, который выбирается рядом с режимом на нижней панели, каждый помечен (экспериментальный): <strong><span translate="no">THOR 4</span></strong>, <strong><span translate="no">THOR 5</span></strong>, <strong><span translate="no">THOR 8</span></strong>, <strong><span translate="no">THOR 11</span></strong>, <strong><span translate="no">THOR 16</span></strong>, <strong><span translate="no">THOR 22</span></strong>; <strong><span translate="no">CONTESTIA 4/125</span></strong>, <strong><span translate="no">CONTESTIA 4/250</span></strong>, <strong><span translate="no">CONTESTIA 8/250</span></strong>, <strong><span translate="no">CONTESTIA 8/500</span></strong>, <strong><span translate="no">CONTESTIA 16/500</span></strong>, <strong><span translate="no">CONTESTIA 16/1000</span></strong>, <strong><span translate="no">CONTESTIA 32/1000</span></strong>; <strong><span translate="no">MT63 500S</span></strong>, <strong><span translate="no">MT63 2000S</span></strong>, <strong><span translate="no">MT63 1000L</span></strong>, <strong><span translate="no">MT63 2000L</span></strong>, <strong><span translate="no">MT63 500L</span></strong> и <strong><span translate="no">MT63 1000S</span></strong>. Они работают точно как <span translate="no">Olivia</span> (см. выше): экран <span translate="no">RTTY</span> с этим модемом, сигнал под полосой приёма декодируется, память отправляется как одна передача, набранный текст по строке.
             </p>
             <ul>
-                <li><span translate="no">THOR</span>: тоны <span translate="no">DominoEX</span> (нечувствительны к настройке и дрейфу) с коррекцией ошибок <span translate="no">MFSK16</span>; при том же номере скорости немного медленнее <span translate="no">DominoEX</span>, но намного устойчивее.</li>
-                <li><span translate="no">Contestia</span> (тонов / ширина в Гц): более быстрый родственник <span translate="no">Olivia</span>, только заглавные буквы, популярен в соревнованиях; буквы, цифры и обычная пунктуация (остальные символы передаются как ?).</li>
-                <li>Другие варианты: <strong><span translate="no">THOR MICRO</span></strong> (2 символа в секунду, шириной 36 Гц, очень медленный: вызов занимает больше минуты, больше, чем по умолчанию позволяет предел непрерывной передачи), <strong><span translate="no">THOR 25X4</span></strong>, <strong><span translate="no">THOR 50X1</span></strong>, <strong><span translate="no">THOR 50X2</span></strong> и <strong><span translate="no">THOR 100</span></strong> (быстрые, шириной от 900 до 1800 Гц, с более сильной коррекцией ошибок); <strong><span translate="no">CONTESTIA 4/500</span></strong>, <strong><span translate="no">CONTESTIA 8/1000</span></strong> и <strong><span translate="no">CONTESTIA 64/1000</span></strong>. В файлах <span translate="no">ADIF</span> <span translate="no">THOR MICRO</span> записывается как <span translate="no">THOR-M</span>.</li>
-                <li><span translate="no">MT63</span> (ширина в Гц, L = длинное перемежение, S = короткое): 64 несущие одновременно, шириной 500, 1000 или 2000 Гц, примерно от 5 до 20 символов в секунду; устойчив к замираниям и импульсным помехам, используется в аварийных сетях. Полоса приёма — середина сигнала. Длинное перемежение устойчивее, короткое начинает выводить текст раньше.</li>
-                <li>Частоты: на 20 м <span translate="no">THOR</span> 14,077, <span translate="no">Contestia</span> 14,1095 и <span translate="no">MT63</span> 14,105 МГц; на остальных <span translate="no">THOR</span> использует частоты <span translate="no">DominoEX</span>, <span translate="no">Contestia</span> — частоты <span translate="no">Olivia</span>, а <span translate="no">MT63</span> — широкие цифровые участки (например, 7,050 МГц). Частота, которую вы задали сами, имеет приоритет.</li>
-                <li>Журнал: журнал ручной записи открывается с названием вида связи (например, <span translate="no">THOR 16</span>); в файлах <span translate="no">ADIF</span> <span translate="no">THOR</span> записывается как вид связи <span translate="no">THOR</span> с его подвидом (<span translate="no">THOR16</span> ...), <span translate="no">Contestia</span> — как вид связи <span translate="no">CONTESTI</span>, а <span translate="no">MT63</span> — как вид связи <span translate="no">MT63</span> (в <span translate="no">ADIF</span> для этих двух подвидов нет).</li>
-                                <li><span translate="no">Throb</span> и <span translate="no">ThrobX</span> (строки <span translate="no">THROB 1</span>,
+                <li><span translate="no">THOR</span>: тоны <span translate="no">DominoEX</span> (нечувствительны к настройке и дрейфу) с коррекцией ошибок <span translate="no">MFSK16</span>;
+                    при том же номере скорости немного медленнее <span translate="no">DominoEX</span>, но намного устойчивее.</li>
+                <li><span translate="no">Contestia</span> (тонов / ширина в Гц): более быстрый родственник <span translate="no">Olivia</span>, только заглавные буквы, популярен в соревнованиях;
+                    буквы, цифры и обычная пунктуация (остальные символы передаются как ?).</li>
+                <li>Другие варианты: <strong><span translate="no">THOR MICRO</span></strong> (2 символа в секунду, шириной 36 Гц, очень медленный: вызов
+                    занимает больше минуты, больше, чем по умолчанию позволяет предел непрерывной передачи),
+                    <strong><span translate="no">THOR 25X4</span></strong>, <strong><span translate="no">THOR 50X1</span></strong>,
+                    <strong><span translate="no">THOR 50X2</span></strong> и <strong><span translate="no">THOR 100</span></strong>
+                    (быстрые, шириной от 900 до 1800 Гц, с более сильной коррекцией ошибок); <strong><span translate="no">CONTESTIA 4/500</span></strong>,
+                    <strong><span translate="no">CONTESTIA 8/1000</span></strong> и <strong><span translate="no">CONTESTIA 64/1000</span></strong>;
+                    <strong><span translate="no">THOR 32</span></strong>, <strong><span translate="no">THOR 44</span></strong> и
+                    <strong><span translate="no">THOR 56</span></strong> (более быстрые скорости с одинарным разносом, шириной от 560 до 1000 Гц).
+                    Есть и остальная сетка <span translate="no">Olivia</span> и <span translate="no">Contestia</span>:
+                    <span translate="no">OLIVIA 4/1000, 4/2000, 8/125, 8/2000, 16/2000, 32/2000, 64/500, 64/1000</span> и
+                    <span translate="no">CONTESTIA 4/1000, 4/2000, 8/125, 8/2000, 16/250, 16/2000, 32/2000, 64/500, 64/2000</span>
+                    (тонов / ширина в Гц; для вариантов шириной 2000 Гц нужен самый широкий фильтр данных радиостанции).
+                    В файлах <span translate="no">ADIF</span> <span translate="no">THOR MICRO</span> записывается как
+                    <span translate="no">THOR-M</span>.</li>
+                <li><span translate="no">MT63</span> (ширина в Гц, L = длинное перемежение, S = короткое): 64 несущие одновременно, шириной 500, 1000 или 2000 Гц,
+                    примерно от 5 до 20 символов в секунду; устойчив к замираниям и импульсным помехам, используется в аварийных сетях.
+                    Полоса приёма — середина сигнала. Длинное перемежение устойчивее, короткое
+                    начинает выводить текст раньше.</li>
+                <li>Частоты: на 20 м <span translate="no">THOR</span> 14,077, <span translate="no">Contestia</span> 14,1095 и <span translate="no">MT63</span> 14,105 МГц; на остальных <span translate="no">THOR</span> использует
+                    частоты <span translate="no">DominoEX</span>, <span translate="no">Contestia</span> — частоты <span translate="no">Olivia</span>, а <span translate="no">MT63</span> — широкие цифровые участки (например, 7,050 МГц). Частота, которую вы задали
+                    сами, имеет приоритет.</li>
+                <li>Журнал: журнал ручной записи открывается с названием вида связи (например, <span translate="no">THOR 16</span>); в файлах <span translate="no">ADIF</span> <span translate="no">THOR</span> записывается как
+                    вид связи <span translate="no">THOR</span> с его подвидом (<span translate="no">THOR16</span> ...), <span translate="no">Contestia</span> — как вид связи <span translate="no">CONTESTI</span>, а <span translate="no">MT63</span> — как вид связи <span translate="no">MT63</span> (в <span translate="no">ADIF</span> для этих
+                    двух подвидов нет).</li>
+                <li><span translate="no">Throb</span> и <span translate="no">ThrobX</span> (строки <span translate="no">THROB 1</span>,
                     <span translate="no">THROB 2</span>, <span translate="no">THROB 4</span>, <span translate="no">THROBX 1</span>,
                     <span translate="no">THROBX 2</span>, <span translate="no">THROBX 4</span>; число означает символов в секунду):
                     один символ на импульс, передаётся одним или двумя тонами из 9 (<span translate="no">ThrobX</span>: 11), шириной примерно от 70 до
                     170 Гц. Медленный и простой; заглавные буквы, цифры и несколько знаков препинания (остальные символы передаются
                     как пробелы). В <span translate="no">ThrobX</span> знаков препинания больше. Используются
                     частоты <span translate="no">DominoEX</span>.</li>
-                <li><span translate="no">IFKP</span> (строки <span translate="no">IFKP 0.5</span>, <span translate="no">IFKP 1.0</span>, <span translate="no">IFKP 2.0</span>) и <span translate="no">FSQ</span> (строки <span translate="no">FSQ 2</span>,
-                    <span translate="no">FSQ 3</span>, <span translate="no">FSQ 4.5</span>, <span translate="no">FSQ 6</span>; число — скорость в символах в
-                    секунду): 33 тона шириной около 390 Гц (<span translate="no">FSQ</span>: 300
-                    Гц), каждый тон на ступень выше предыдущего, поэтому настройка
-                    с отклонением на несколько герц не имеет значения. Строчные
-                    буквы, пробел и точка занимают одну ступень, всё остальное
-                    — две: набирайте строчными, чтобы передавать быстрее. Долгий запуск
-                    не нужен: текст появляется с первых символов. <span translate="no">FSQ</span> отправляет
-                    каждую строку одной передачей и ставит перед ней ваш
-                    позывной, двоеточие и двухбуквенную проверку (<span translate="no">ab1cde:5f</span>), как это делают
-                    станции <span translate="no">FSQ</span>. Две адресные команды: наберите позывной и вопросительный
-                    знак (<span translate="no">k1abc?</span>), чтобы запросить у этой станции рапорт о
-                    сигнале (она отвечает <span translate="no">k1abc:f3ab1cde snr=12 db</span>), или наберите <span translate="no">heartbeat</span>, чтобы отправить
-                    только свой заголовок, и станции внесут вас в список
-                    услышанных. Ретрансляция, почтовые ящики и файлы не предлагаются.</li>
+                <li><span translate="no">IFKP</span> (строки <span translate="no">IFKP 0.5</span>, <span translate="no">IFKP 1.0</span>,
+                    <span translate="no">IFKP 2.0</span>) и <span translate="no">FSQ</span> (строки <span translate="no">FSQ 2</span>,
+                    <span translate="no">FSQ 3</span>, <span translate="no">FSQ 4.5</span>, <span translate="no">FSQ 6</span>; число
+                    — скорость в символах в секунду): 33 тона шириной около 390 Гц (<span translate="no">FSQ</span>: 300 Гц), каждый тон
+                    на ступень выше предыдущего, поэтому настройка с отклонением на несколько герц не имеет значения. Строчные буквы, пробел и
+                    точка занимают одну ступень, всё остальное — две: набирайте строчными, чтобы передавать быстрее. Долгий запуск не нужен:
+                    текст появляется с первых символов. <span translate="no">FSQ</span> отправляет каждую строку одной передачей и ставит
+                    перед ней ваш позывной, двоеточие и двухбуквенную проверку (<span translate="no">ab1cde:5f</span>), как это делают
+                    станции <span translate="no">FSQ</span>. Две адресные команды: наберите позывной и вопросительный знак
+                    (<span translate="no">k1abc?</span>), чтобы запросить у этой станции рапорт о сигнале (она отвечает
+                    <span translate="no">k1abc:f3ab1cde snr=12 db</span>), или наберите <span translate="no">heartbeat</span>, чтобы отправить
+                    только свой заголовок, и станции внесут вас в список услышанных. Ретрансляция, почтовые ящики и файлы не предлагаются.</li>
+                <li id="mode-wsq"><span translate="no">WSQ</span> (строка <span translate="no">WSQ</span>; выбор <span translate="no">0.5</span>, <span translate="no">1.0</span>, <span translate="no">0.25</span> и <span translate="no">WSQ2</span>): режим разговора на слабых сигналах низкочастотных диапазонов (2200 м, 630 м, 160 м). Та же идея 33 ступенчатых тонов и алфавита, что и у <span translate="no">FSQ</span>, но очень медленный: на <span translate="no">0.5</span> один тон каждые две секунды, около 50 Гц шириной, около 5 слов в минуту, читается примерно до -26 дБ (в 3 кГц), близко к <span translate="no">WSPR</span>, со свободным текстом. <span translate="no">1.0</span> вдвое быстрее (100 Гц шириной, примерно на 3 дБ менее чувствителен), <span translate="no">0.25</span> вдвое медленнее (25 Гц, примерно на 3 дБ чувствительнее), а <span translate="no">WSQ2</span> — прежний вариант 0.5 с большим интервалом между тонами (64 Гц) для станций, которые им ещё пользуются. Каждая передача начинается с вашего позывного и его контрольного знака (<span translate="no">ab1cde:5f</span>), и работают те же адресные команды, что и в <span translate="no">FSQ</span> (<span translate="no">k1abc?</span> для рапорта о сигнале). Приёмник сам находит тайминг и тоны и печатает несколько символов с отставанием от сигнала (он решает каждую букву по следующим уже принятым тонам), поэтому текст появляется небольшими порциями; шум ничего не печатает. Строчные буквы передаются вдвое быстрее прописных. На 630 м шкала — это вызывная частота режима, 474.000 кГц (сигнал на 475.5 кГц, сразу под <span translate="no">WSPR</span>); у 2200 м и 160 м нет согласованного канала: задайте частоту сами. Передача из нескольких слов длится минуты: увеличьте предел непрерывной передачи, если он у вас короткий. В файлах <span translate="no">ADIF</span> он записывается как режим <span translate="no">MFSK</span> (у <span translate="no">ADIF</span> нет подрежима <span translate="no">WSQ</span>).</li>
                 <li>Предел непрерывной передачи действует как в <span translate="no">RTTY</span>. Эти режимы новые и могут ещё измениться.</li>
             </ul>
 
@@ -4276,8 +4594,85 @@
             <a href="#top" class="back-to-toc">&uarr; Вернуться к оглавлению</a>
         </section>
 
+        <section id="mode-scamp">
+            <h2><span translate="no">SCAMP</span> (экспериментально)</h2>
+            <p class="mode-specs"><strong>Спецификации:</strong> D. Marks (KW4TI), &ldquo;Simple Conversational Amateur
+                Messaging Protocol (SCAMP)&rdquo;, draft 0.91, 2023.</p>
+            <p>
+                Клавиатурный режим для простых радиостанций: два тона (<span translate="no">FSK</span>) или манипулируемая несущая
+                (<span translate="no">OOK</span>), каждая пара знаков защищена кодом с исправлением ошибок. Выберите
+                <strong><span translate="no">SCAMP</span></strong> (экспериментально) в селекторе режимов: экран
+                <span translate="no">RTTY</span> открывается с этим модемом, а выбор рядом с режимом задаёт
+                подрежим: <span translate="no">FSK</span> (33 бод, стандартный), <span translate="no">FAST</span> (83 бод),
+                <span translate="no">SLOW</span> (14 бод), <span translate="no">VSLOW</span> (7 бод),
+                <span translate="no">OOK</span> (31 бод) или <span translate="no">OOKSLW</span> (14 бод, амплитудная манипуляция «вкл-выкл»).
+                Чем медленнее подрежим, тем более слабый сигнал он принимает.
+            </p>
+            <p>
+                qFT8 читает сигнал <span translate="no">SCAMP</span> в пределах полутора бод в обе стороны от полосы
+                приёма, в том числе сигнал, начавшийся до того, как вы на него настроились. Отправьте память или наберите строку: каждая строка уходит одной
+                передачей с центром на полосе передачи, в пределах <a href="#tx-limit">предела непрерывной
+                передачи</a> радиостанции и только пока главная кнопка показывает <span translate="no">TX ON</span>. Устоявшихся
+                частот вызова пока нет: qFT8 настраивает частоту <span translate="no">RTTY</span> диапазона. В журнал записывается как
+                <span translate="no">FSK</span> или <span translate="no">MTONE</span> с подвидом
+                (<span translate="no">SCAMP_FAST</span>, <span translate="no">SCAMP_OO</span> ...; у стандартного
+                <span translate="no">SCAMP FSK</span> нет собственного названия в формате журнала, и он записывается как
+                <span translate="no">FSK</span>). Этот режим новый и ещё может измениться.
+            </p>
+
+            <a href="#top" class="back-to-toc">&uarr; Вернуться к оглавлению</a>
+        </section>
+
+        <section id="mode-qrss">
+            <h2><span translate="no">QRSS</span>, <span translate="no">DFCW</span>, <span translate="no">FSK-CW</span>, медленный <span translate="no">Hell</span> и <span translate="no">PI4</span> (экспериментально)</h2>
+            <p>
+                <span translate="no">QRSS</span> — это азбука Морзе, передаваемая так медленно (точка от 3 секунд до 2 минут), что сигнал
+                далеко под уровнем шума всё равно рисует видимые точки и тире на медленном водопаде: вы <em>читаете</em> его с экрана, ничто
+                не декодируется в буквы. Выберите <strong><span translate="no">QRSS</span></strong> (экспериментально) в
+                разделе <strong>МАЯКИ</strong> селектора режимов: экран <span translate="no">RTTY</span> открывается с
+                модемом <span translate="no">QRSS</span>, водопад прокручивается медленно (с 3-секундными точками — около четырёх минут на
+                экран, для более длинных точек пропорционально медленнее), а выбор рядом с режимом задаёт подрежим:
+            </p>
+            <ul>
+                <li><strong>3</strong>, <strong>6</strong>, <strong>10</strong>, <strong>30</strong>, <strong>60</strong>,
+                    <strong>120</strong>: <span translate="no">QRSS</span>, несущая включается и выключается, число — длительность точки
+                    в секундах (тире равно трём точкам).</li>
+                <li><strong>D3</strong> .. <strong>D120</strong>: <span translate="no">DFCW</span>, точки и тире одинаковой
+                    длительности на двух тонах с разносом 5 Гц (тире — на верхнем), между ними треть точки: примерно вдвое быстрее,
+                    чем <span translate="no">QRSS</span> с той же точкой.</li>
+                <li><strong>F3</strong> .. <strong>F120</strong>: <span translate="no">FSK-CW</span>, несущая никогда не прерывается,
+                    нажатие ключа — на 5 Гц выше.</li>
+                <li><strong>HELL</strong>: медленный <span translate="no">Hell</span>, каждый знак рисуется как 5 x 7 точек, одна точка в
+                    секунду, строки разнесены на 1,6 Гц снизу вверх: около 42 секунд на знак.</li>
+                <li><strong>PI4</strong> и <strong>PI4-80</strong>: цифровые маяки сети маяков УКВ и СВЧ. Здесь
+                    qFT8 декодирует: каждую минуту <span translate="no">UTC</span> кадр маяка (его первые 24 секунды)
+                    ищется в пределах 150 Гц от полосы приёма, и его сообщение выводится строкой, например
+                    <code>PI4 OZ7IGY -12 dB 802 Hz</code>. Поставьте полосу приёма на несущую маяка.</li>
+            </ul>
+            <p>
+                Окна <span translate="no">QRSS</span> диапазона лежат сразу под 200 Гц <span translate="no">WSPR</span>:
+                qFT8 настраивает радиостанцию на частоту <span translate="no">WSPR</span> диапазона, и окно
+                <span translate="no">QRSS</span> тогда находится примерно на 1300–1400 Гц водопада (на 30 м от 10,1400 до
+                10,1401 МГц). Поставьте туда полосу передачи. Память уходит одной передачей; текст, набранный на клавиатуре,
+                уходит по одной строке, когда вы нажимаете Enter. Можно передавать буквы, цифры и <code>/ ? . , = +</code>.
+                Передача длиннее 10 минут не отправляется (медленные подрежимы предназначены в основном для приёма; ваш позывной в
+                <span translate="no">QRSS</span> 3 занимает около трёх с половиной минут), и каждая передача соблюдает
+                <a href="#tx-limit">предел непрерывной передачи</a> радиостанции. <span translate="no">PI4</span> передаёт всю
+                свою минуту (кадр, ваш позывной азбукой Морзе с 25-й секунды, затем несущую до 59,5 секунды), начиная со следующей
+                минуты <span translate="no">UTC</span>; ваше сообщение — первое слово текста, до 8 знаков.
+                Как всегда, ничего не передаётся, пока главная кнопка показывает <span translate="no">TX OFF</span>.
+            </p>
+            <p>
+                Журнал: <span translate="no">QRSS</span>, <span translate="no">DFCW</span> и <span translate="no">FSK-CW</span>
+                записываются в файлы <span translate="no">ADIF</span> как вид связи <span translate="no">CW</span>, медленный
+                <span translate="no">Hell</span> — как <span translate="no">HELL</span>, <span translate="no">PI4</span> — как
+                <span translate="no">MFSK</span>.
+            </p>
+        </section>
+
         <section id="mode-packet">
             <h2><span translate="no">Packet (APRS)</span> (экспериментально)</h2>
+            <p class="mode-specs"><strong>Спецификации:</strong> протокол доступа к каналу AX.25, версия 2.2; модем G3RUH на 9600 бод; проект прямой коррекции ошибок FX.25; проект IL2P v0.6; ITU-T V.26 и V.27.</p>
             <p>
                 <span translate="no">Packet</span> передаёт короткие кадры <span translate="no">AX.25</span> в виде двух звуковых тонов;
                 <span translate="no">APRS</span> использует их для позиций, объектов, погоды и коротких сообщений. Выберите
@@ -4287,10 +4682,13 @@
             </p>
             <ul>
                 <li><span translate="no">APRS 1200</span>: 1200 бод через радиостанцию <span translate="no">FM</span> на
-                    2 м (144,800 МГц в Европе и Африке, 144,390 МГц в Америке, 145,175 МГц в регионе 3; также
+                    2 м (144,800 МГц в Европе и Африке, 144,390 МГц в Америке (144,930 МГц в Аргентине и Уругвае), 145,175 МГц в регионе 3; также
                     <span translate="no">ISS</span> на 145,825 МГц). Тона фиксированы; полосы не важны.</li>
                 <li><span translate="no">HF PACKET 300</span>: 300 бод в <span translate="no">USB</span> на KB (30 м:
                     10,1473 МГц, также 20 м и 40 м). Поставьте полосу приёма на середину двух тонов.</li>
+                <li><span translate="no">PACKET 2400</span> (<span translate="no">QPSK</span>, 1200 бод на несущей 1800 Гц) и <span translate="no">PACKET 4800</span> (<span translate="no">8PSK</span>, 1600 бод): через обычный звуковой тракт <span translate="no">FM</span>-радиостанции, как <span translate="no">APRS 1200</span>. Эти скорости используются на каналах местных узлов и <span translate="no">BBS</span>: в регионе 2 qFT8 настраивает 2 м на 145,010 МГц; в других местах установите канал своего местного узла.</li>
+                <li><strong>Формат кадров</strong> (Настройки &gt; <span translate="no">Packet</span>): в каком формате передаются ваши кадры. <span translate="no">AX.25</span> (по умолчанию) читает любая пакетная станция; <span translate="no">FX.25</span> добавляет коррекцию ошибок и по-прежнему читается обычными станциями; <span translate="no">IL2P</span> устойчивее, но читается только станциями <span translate="no">IL2P</span>. На 2400 и 4800 qFT8 принимает все три сразу; на 300 и 1200 он принимает <span translate="no">FX.25</span> и <span translate="no">IL2P</span>, пока выбран один из них.</li>
+                <li><strong>Показывать кадры соединений</strong> (Настройки &gt; <span translate="no">Packet</span>, по умолчанию выключено): кадры соединений между другими станциями (трафик узлов и <span translate="no">BBS</span>) показываются по одной строке на кадр, только заголовки: кто, тип кадра и его номера, а для кадров данных только их длина (<span translate="no">N0CALL-2&gt;NODE &lt;I C S4 R5&gt; pid=F0 len=42</span>). Содержимое соединения никогда не показывается.</li>
                 <li>Каждый услышанный кадр -- одна строка принятого текста в виде <span translate="no">CALL&gt;DEST,PATH:info</span>.
                     Станции, объекты и метеостанции, передающие позицию, также появляются на карте с
                     расстоянием от вашего локатора.</li>
@@ -4307,6 +4705,95 @@
                 <li><strong>HEARD</strong>: список услышанных пакетных станций (расстояние, давность, последний текст); открывает карту.</li>
                 <li>На APRS 1200 qFT8 один раз просит переключить радио на FM вручную: он пока не переключает радио на FM.</li>
             </ul>
+
+            <a href="#top" class="back-to-toc">&uarr; Вернуться к оглавлению</a>
+        </section>
+
+        <section id="mode-fsk-arq">
+            <h2><span translate="no">FSK ARQ</span> (совместим с <span translate="no">PACTOR-I</span>, экспериментально)</h2>
+            <p class="mode-specs"><strong>Спецификации:</strong> H.-P. Helfert (DL6MAA) и U. Strate (DF4KV), собственное описание
+                протокола (Level 1, 1990); описание ARRL и его таблица Хаффмана.</p>
+            <p>
+                Клавиатурный режим, который работает со станциями, совместимыми с <span translate="no">PACTOR-I</span>: два тона с разносом 200 Гц на 100 или
+                200 бод, в <span translate="no">USB</span>. Выберите <strong><span translate="no">FSK ARQ</span></strong>
+                (экспериментально) в разделе <strong>ПАКЕТЫ / ДАННЫЕ</strong> селектора режимов: экран <span translate="no">RTTY</span>
+                открывается с этим модемом, а выбор рядом с режимом задаёт:
+            </p>
+            <ul>
+                <li><strong>ARQ</strong>: соединение с одной станцией. Каждый пакет подтверждается и передаётся повторно, пока он не будет
+                    принят правильно, поэтому текст приходит без ошибок (плохо принятые копии пакета складываются, что
+                    позволяет прочитать его при более слабом сигнале). Соединение начинается на 200 бод, само переходит на 100 бод
+                    и обратно. Введите позывной станции в поле позывного и отправьте память или наберите строку: qFT8 вызывает станцию
+                    (кадр соединения каждые 1,25 секунды, до 20 секунд), и текст идёт по соединению, как только оно установлено. Когда
+                    у другой станции есть текст для передачи, а ваш уже ушёл, направление меняется само. STOP завершает соединение
+                    по правилам (другая станция это подтверждает); повторное STOP завершает его сразу. На вызов вашего позывного
+                    qFT8 отвечает сам, но только в <strong>ARQ</strong> и только пока главная кнопка показывает
+                    <span translate="no">TX ON</span>. Строки в принятом тексте сообщают о начале и конце соединения.</li>
+                <li><strong>FEC</strong> и <strong>FEC200</strong>: передача для всех (unproto), каждый пакет передаётся дважды,
+                    на 100 или 200 бод. Ничего не подтверждается: используйте это для вызовов CQ и для станций, которые только слушают.</li>
+            </ul>
+            <p>
+                В каждом подрежиме qFT8 читает каждый пакет <span translate="no">FSK ARQ</span> в полосе пропускания в пределах примерно
+                80 Гц от полосы приёма: общие передачи и соединения других станций, на обеих скоростях (повторы показываются один раз), и
+                называет станцию, которую вызывает кадр соединения (в квадратных скобках). Поставьте полосы приёма и передачи на середину
+                двух тонов; для соединения обе полосы должны стоять на сигнале другой станции. qFT8 настраивает радиостанцию на частоту данных КВ
+                диапазона, где сегодня встречаются станции, совместимые с <span translate="no">PACTOR-I</span> (20 м 14,105 МГц, 40 м 7,101 МГц,
+                30 м 10,143 МГц, 80 м 3,590 МГц, <span translate="no">USB</span>; сигнал на 1500 Гц выше). Соединениям нужно быстрое переключение:
+                весь цикл смены направления обеих станций вместе с трассой должен укладываться примерно в 170 мс, поэтому держите собственную
+                задержку передачи радиостанции короткой.
+            </p>
+            <p>
+                Каждый пакет или подтверждение — отдельная короткая передача (не более 0,96 с); общая передача — одна
+                передача длиной во весь её текст. Все они соблюдают <a href="#tx-limit">предел непрерывной
+                передачи</a> радиостанции, а соединение на полной скорости передаёт примерно три четверти времени, поэтому долгое соединение при низком
+                пределе может остановиться. Как всегда, ничего не передаётся, пока главная кнопка показывает <span translate="no">TX OFF</span>, а соединение
+                сразу завершается, когда она переходит в <span translate="no">TX OFF</span>. В журнал записывается как <span translate="no">PAC</span>.
+                Этот режим новый и ещё может измениться.
+            </p>
+
+            <a href="#top" class="back-to-toc">&uarr; Вернуться к оглавлению</a>
+        </section>
+
+        <section id="mode-amtor">
+            <h2><span translate="no">AMTOR</span> (экспериментально)</h2>
+            <p class="mode-specs"><strong>Спецификации:</strong> ITU-R M.476-5 (7-элементный код, режим A и режим B) и
+                ITU-R M.625-4 (фазирование режима B).</p>
+            <p>
+                Любительский вариант телетайпного режима, которым пользуются суда (<span translate="no">SITOR</span>): два тона с разносом 170 Гц на
+                100 бод, в <span translate="no">USB</span>, с кодом, в котором каждый знак состоит из четырёх высоких и трёх низких
+                элементов, так что искажённый знак обнаруживается. Выберите <strong><span translate="no">AMTOR</span></strong> (экспериментально)
+                в разделе <strong>ПАКЕТЫ / ДАННЫЕ</strong> селектора режимов: экран <span translate="no">RTTY</span> открывается
+                с этим модемом, а выбор рядом с режимом задаёт:
+            </p>
+            <ul>
+                <li><strong>ARQ</strong> (режим A): соединение с одной станцией. Знаки идут по три за раз; другая станция отвечает
+                    на каждый блок и запрашивает повторно тот, который приняла искажённым, поэтому текст приходит без ошибок. Введите
+                    позывной станции в поле позывного и отправьте память или наберите строку: qFT8 вызывает станцию по её четырёхбуквенному
+                    избирательному вызову (первая буква и три последние буквы позывного; можно также ввести сами четыре
+                    буквы), и текст идёт по соединению, как только оно установлено. Когда ваш текст ушёл, qFT8 передаёт
+                    <span translate="no">+?</span>, и очередь переходит к другой станции; чтобы вернуть её, снова начните набирать. STOP завершает
+                    соединение по правилам; повторное STOP завершает его сразу. На вызов вашего собственного избирательного вызова (составленного из вашего позывного)
+                    qFT8 отвечает сам, но только в <strong>ARQ</strong> и только пока главная кнопка показывает
+                    <span translate="no">TX ON</span>.</li>
+                <li><strong>FEC</strong> (режим B): передача для всех, каждый знак передаётся дважды. Ничего не
+                    подтверждается: используйте это для вызовов CQ, бюллетеней и для станций, которые только слушают.</li>
+            </ul>
+            <p>
+                В обоих подрежимах qFT8 читает на полосе приёма каждую передачу режима B (тот же сигнал, что и
+                <span translate="no">SITOR-B</span> и <span translate="no">NAVTEX</span>): две копии каждого знака
+                объединяются, поэтому текст проходит при более низком уровне сигнала, чем позволяет одна копия. В коде есть только заглавные буквы,
+                цифры и несколько знаков: то, что вы набираете, передаётся заглавными буквами, а остальные символы пропускаются. Поставьте
+                полосы приёма и передачи на середину двух тонов. Соединению нужно быстрое переключение: цикл 450 мс оставляет
+                около 100 мс на звуковые тракты обеих станций и переключение радиостанций вместе, поэтому лучше всего подходит звуковая карта с малой
+                задержкой.
+            </p>
+            <p>
+                Каждый блок или ответ соединения — отдельная короткая передача (не более 0,21 с); передача для всех — одна
+                передача длиной во весь её текст. Все они соблюдают <a href="#tx-limit">предел непрерывной
+                передачи</a> радиостанции. Как всегда, ничего не передаётся, пока главная кнопка показывает <span translate="no">TX OFF</span>, а соединение
+                сразу завершается, когда она переходит в <span translate="no">TX OFF</span>. В журнал записывается как <span translate="no">TOR</span>
+                (передача для всех — с подрежимом <span translate="no">AMTORFEC</span>). Этот режим новый и ещё может измениться.
+            </p>
 
             <a href="#top" class="back-to-toc">&uarr; Вернуться к оглавлению</a>
         </section>
@@ -4465,6 +4952,27 @@
             <p><strong>СБРОСИТЬ НАСТРОЙКИ</strong> возвращает все настройки <span translate="no">SSTV</span> к исходным значениям.</p>
 
             <a href="#top" class="back-to-toc">&uarr; Вернуться к оглавлению</a>
+        </section>
+
+        <section id="hamdrm-mode">
+            <h2><span translate="no">HamDRM</span> (цифровые изображения, экспериментально)</h2>
+            <p><span translate="no">HamDRM</span> передаёт изображение как файл, в цифровом виде: изображение приходит точно таким, каким
+                было отправлено, или не приходит совсем, а не приходит зашумлённым, как в <span translate="no">SSTV</span>. Выберите
+                <strong><span translate="no">HamDRM</span></strong> в разделе «Картинки» вкладки HAM: он использует
+                панель изображений <a href="#sstv-mode"><span translate="no">SSTV</span></a> с тем же изображением, стилями,
+                лентой и галереей. qFT8 работает с обычным сигналом <span translate="no">HamDRM</span>: режим устойчивости A,
+                ширина 2,5 кГц, на <span translate="no">USB</span> радиостанции.</p>
+            <ul>
+                <li><strong>Приём</strong>: в области сообщений сначала написано «поиск», затем отношение сигнал/шум и сколько
+                    сегментов изображения уже пришло (и позывной отправителя). Изображение показывается и сохраняется в
+                    ленте, когда пришёл весь файл; благодаря обычной защите Рида-Соломона потерянные сегменты восстанавливаются.
+                    Показываются изображения JPEG и JPEG 2000; о файле другого типа сообщается, но он не показывается.</li>
+                <li><strong>Передача</strong>: загрузите изображение и нажмите ПЕРЕДАТЬ, как в <span translate="no">SSTV</span>. Выбор
+                    режима на нижней панели предлагает <span translate="no">HamDRM QAM4</span> (самый устойчивый и
+                    самый медленный), <span translate="no">QAM16</span> и <span translate="no">QAM64</span> (самый быстрый, нужен хороший
+                    сигнал), у каждого указано время в секундах. Изображение уходит как JPEG 320 x 240, названный по вашему позывному,
+                    с защитой Рида-Соломона, в пределах <a href="#tx-limit">предела непрерывной передачи</a>.</li>
+            </ul>
         </section>
 
 
@@ -4726,6 +5234,12 @@
                 <li><strong><span translate="no">50 µs</span> / <span translate="no">75 µs</span></strong>:
                     коррекция предыскажений <span translate="no">FM</span>. qFT8 выбирает её по вашему локатору (75 µs в Америке); нажмите, чтобы
                     изменить.</li>
+                <li><strong>Сейчас в эфире</strong>: под названием станции — её <span translate="no">RadioText</span>; когда
+                    станция помечает название и исполнителя (<span translate="no">RadioText Plus</span>), строка показывает
+                    <em>Название - Исполнитель</em>. Серая строка добавляет собственное название типа программы станции (например,
+                    <span translate="no">FOOTBALL</span>) и <span translate="no">TMC</span>, когда станция передаёт сообщения
+                    о дорожном движении; их номера попадают только в журнал необработанных сообщений (таблицы, превращающие их в дороги и события,
+                    лицензируются по странам).</li>
                 <li><strong><span translate="no">REC</span></strong> записывает станцию, которую вы слушаете, в звуковой файл;
                     <span translate="no">RECORDINGS</span> показывает их списком, чтобы воспроизвести, поделиться или удалить. Записи остаются на этом устройстве.</li>
             </ul>
@@ -4821,10 +5335,61 @@
 
             <h3 id="swl-receive">Что можно принимать и декодировать</h3>
             <ul>
-                <li><strong>Все режимы приёма qFT8</strong>: <span translate="no">FT8, FT4, FT2, LQ8, JS8, WSPR, FST4, FST4W, Q65, MSK144, JT65, JT9, JT4</span>, <span translate="no">CW</span> (Морзе), <span translate="no">RTTY</span>, <span translate="no">PSK31 / PSK63</span>, <span translate="no">Olivia, MFSK, DominoEX, THOR, Contestia, MT63, Throb, IFKP, FSQ</span>, изображения <span translate="no">SSTV</span> и голос <span translate="no">SSB</span> для прослушивания. Выбирайте режим в селекторе режимов как обычно; экран каждого режима описан в его собственном разделе этого руководства.</li>
-                <li><strong>Через любой приёмник, который может использовать qFT8</strong>: <span translate="no">SDR</span> только для приёма (см. <a href="#swl-devices">Устройства для прослушивания</a>) или обычный радиоприёмник, подключённый обычным способом. <span translate="no">SDR</span> даёт qFT8 тот же звук, что и радио в верхней (или нижней) боковой полосе, поэтому все режимы работают на нём точно так же, как на радио.</li>
-                <li><strong>На всех диапазонах, которые покрывает приёмник</strong>: кнопки диапазонов настраивают приёмник; <span translate="no">SDR</span>, например <span translate="no">RTL-SDR</span>, достаёт также до частот цифровых режимов <span translate="no">2 m</span> и <span translate="no">70 cm</span>.</li>
-                <li><strong>Споты и карта</strong>: каждая декодированная станция попадает в список на вкладке «Станции» и отображается на Карте мира с расстоянием и азимутом, как и при передаче.</li>
+                <li><strong>Все режимы приёма qFT8</strong>: <span translate="no">FT8, FT4, FT2, LQ8, JS8, WSPR, FST4, FST4W, Q65, MSK144, JT65, JT9, JT4, QRA64</span>,
+                    <span translate="no">CW</span> (Морзе), <span translate="no">RTTY</span>, <span translate="no">PSK31 / PSK63</span>,
+                    <span translate="no">Olivia, MFSK, DominoEX, THOR, Contestia, MT63, Throb, IFKP, FSQ, WSQ</span>, изображения <span translate="no">SSTV</span>
+                    и голос <span translate="no">SSB</span> для прослушивания. Выбирайте режим в селекторе режимов как обычно; экран каждого режима
+                    описан в его собственном разделе этого руководства.</li>
+                <li><strong>Через любой приёмник, который может использовать qFT8</strong>: <span translate="no">SDR</span> только для приёма
+                    (см. <a href="#swl-devices">Устройства для прослушивания</a>) или обычный радиоприёмник, подключённый обычным способом.
+                    <span translate="no">SDR</span> даёт qFT8 тот же звук, что и радио в верхней (или нижней) боковой полосе, поэтому все
+                    режимы работают на нём точно так же, как на радио.</li>
+                <li><strong>На всех диапазонах, которые покрывает приёмник</strong>: кнопки диапазонов настраивают приёмник;
+                    <span translate="no">SDR</span>, например <span translate="no">RTL-SDR</span>, достаёт также до частот цифровых режимов
+                    <span translate="no">2 m</span> и <span translate="no">70 cm</span>.</li>
+                <li><strong>Споты и карта</strong>: каждая декодированная станция попадает в список на вкладке «Станции» и отображается на
+                    Карте мира с расстоянием и азимутом, как и при передаче.</li>
+                <li id="swl-balloons"><strong>Шары</strong>: приёмник шаров на вкладке SWL декодирует телеметрию Horus Binary
+                    (<span translate="no">v1</span>, <span translate="no">v2</span> и <span translate="no">v3</span>: 4FSK на
+                    100 бод с обычной радиостанции или <span translate="no">SDR</span> в верхней боковой полосе; кадры
+                    <span translate="no">v3</span> от 32 до 128 байт с позывным полезной нагрузки, координатами, высотой,
+                    скоростью, числом спутников, скоростью подъёма, температурами, напряжениями и её собственными именованными датчиками), строки телеметрии на 300 / 600 бод
+                    и изображения <span translate="no">SSDV</span>; шары появляются в его списке и на
+                    карте. Пикошары на <span translate="no">HF</span> показывают свою телеметрию в
+                    <a href="#wspr-balloons">списке <span translate="no">WSPR</span></a>.</li>
+                <li id="swl-funcube"><strong>Спутники FUNcube</strong>: в строке любительских спутников на вкладке SWL есть
+                    приёмник <span translate="no">FUNcube</span> для телеметрических линий спутников семейства FUNcube
+                    (<span translate="no">AO-73</span> на <span translate="no">145.935 MHz</span>,
+                    <span translate="no">JY1Sat</span> на <span translate="no">145.840 MHz</span>): <span translate="no">BPSK</span>
+                    на 1200 бод с коррекцией ошибок <span translate="no">AO-40</span>, с радиостанции или
+                    <span translate="no">SDR</span> в верхней боковой полосе, с сигналом около 1500 Гц в звуке (компенсируйте
+                    доплеровский сдвиг спутника, как для любого спутника). Каждый кадр попадает в список со спутником, номером кадра
+                    в двухминутном расписании, напряжением и температурой батареи, токами солнечных панелей и нагрузки, тенью и безопасным
+                    режимом, а также сохранёнными текстовыми сообщениями, которые спутник повторяет. Только приём.</li>
+                <li id="swl-ax100"><strong>Спутники GOMspace AX100</strong>: приёмник <span translate="no">GOMspace AX100</span> в той же строке
+                    читает телеметрию множества кубсатов, летающих с радиомодулем <span translate="no">AX100</span>
+                    (например, на <span translate="no">437.800 MHz</span>): <span translate="no">FSK</span> /
+                    <span translate="no">GMSK</span> на 1200, 2400, 4800 и 9600 бод, все прослушиваются одновременно, с
+                    <span translate="no">SDR</span> (компенсируйте доплеровский сдвиг спутника). Каждый кадр, подтверждённый коррекцией
+                    ошибок, попадает в список со своей скоростью, адресами и портами заголовка
+                    <span translate="no">CubeSat Space Protocol</span> и своими данными (текстом, если это текст).
+                    Только приём.</li>
+                <li id="swl-sondes"><strong>Радиозонды</strong> (метеозонды, 400-406 МГц, с
+                    <span translate="no">SDR</span>): приёмник радиозондов на вкладке SWL читает все распространённые типы одновременно на
+                    частоте, на которую вы настроились, -- <span translate="no">RS41</span>, <span translate="no">DFM</span>, Meteomodem
+                    <span translate="no">M10</span> и <span translate="no">M20</span>, <span translate="no">iMet-4</span>,
+                    <span translate="no">iMet-54</span>, <span translate="no">LMS6</span>, Meteo-Radiy
+                    <span translate="no">MRZ</span> и Meteolabor <span translate="no">MTS01</span> --, так что вам не нужно
+                    знать, какой из них летит. Каждый зонд появляется в списке
+                    и на карте под своим серийным номером, с координатами, высотой, скоростью и скоростью подъёма; зонд, который ещё
+                    на земле без привязки GPS, попадает в список только после её получения. <span translate="no">MRZ</span> передаёт свой
+                    серийный номер частями: его координаты появляются, когда номер собран полностью (до полуминуты).</li>
+                <li id="swl-dsc"><strong>Морские вызовы (<span translate="no">DSC</span>)</strong>: строки <span translate="no">DSC</span> в LAB читают цифровые избирательные вызовы на вызывных каналах <span translate="no">MF</span> /
+                    <span translate="no">HF</span> (100 бод, сдвиг 170 Гц, с радиостанции в верхней боковой полосе, сигнал около 1700 Гц) и на канале 70
+                    <span translate="no">VHF</span> (1200 бод из звука <span translate="no">FM</span>). <strong>Автоопределитель режима</strong> (<strong>PROBE</strong>) называет
+                    их <em>DSC</em> (<code>DSC HF</code>, <code>DSC VHF</code> или <code>ATIS</code> для идентификатора, который радиостанция на внутренних водных путях
+                    передаёт после каждой передачи), как только выполняется собственная проверка вызова, поэтому вызов на <span translate="no">HF</span>
+                    не принимается за <span translate="no">NAVTEX</span> (та же скорость и тот же сдвиг), а вызов на <span translate="no">VHF</span> — за пакетную передачу. Только приём; вызовы никогда не экспортируются.</li>
             </ul>
             <p>
                 <span translate="no">SDR</span> никогда не передаёт в qFT8: пока он является приёмником, кнопка TX показывает <span translate="no">NO TX</span> / <span translate="no">SDR</span> и ничто не может включить передачу. Приёмник, который настраивает радио (морской <span translate="no">VHF</span>, авиационный и приёмники сигналов), также прекращает передачу, пока владеет радио: кнопка показывает <span translate="no">NO TX</span> / <span translate="no">RX</span>, а <span translate="no">TX</span> потом остаётся <span translate="no">OFF</span>, пока вы не нажмёте <span translate="no">TX ON</span>. С радио, которое может передавать, включите <a href="#swl-mode-howto">режим <span translate="no">SWL</span></a>, и qFT8 тоже не будет передавать.
@@ -4877,6 +5442,94 @@
                     <dt><span translate="no">SDRplay, LimeSDR, ADALM-Pluto, HackRF, Airspy, RTL-SDR</span> ... доступные через удалённый сервер SDR-хоста на порту 55132</dt>
                     <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: remote SDR host (network: SDRplay, LimeSDR, Pluto ...)</span></dd>
                     <dd><span class="row-label">Частоты</span> то, что покрывает общий приёмник</dd>
+                    <dd><span class="row-label">Телефон</span> да</dd>
+                    <dd><span class="row-label">Компьютер</span> да</dd>
+                    <dd><span class="row-label">iPhone / iPad</span> да</dd>
+                </div>
+                <div>
+                    <dt>Любой SDR, доступный через <span translate="no">SDR++</span> в режиме сервера (порт 5259; экспериментально)</dt>
+                    <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: SDR++ server (network)</span> (частота дискретизации и усиление задаются на сервере; одновременно только один клиент)</dd>
+                    <dd><span class="row-label">Частоты</span> то, что покрывает общий приёмник</dd>
+                    <dd><span class="row-label">Телефон</span> да</dd>
+                    <dd><span class="row-label">Компьютер</span> да</dd>
+                    <dd><span class="row-label">iPhone / iPad</span> да</dd>
+                </div>
+                <div>
+                    <dt><span translate="no">Airspy HF+</span>, подключённый по <span translate="no">USB</span> (экспериментально)</dt>
+                    <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: Airspy HF+ (USB)</span></dd>
+                    <dd><span class="row-label">Частоты</span> то, что покрывает приёмник</dd>
+                    <dd><span class="row-label">Телефон</span> да (USB OTG)</dd>
+                    <dd><span class="row-label">Компьютер</span> Linux</dd>
+                    <dd><span class="row-label">iPhone / iPad</span> нет</dd>
+                </div>
+                <div>
+                    <dt><span translate="no">Airspy R2</span> или <span translate="no">Airspy Mini</span>, подключённый по <span translate="no">USB</span> (экспериментально)</dt>
+                    <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: Airspy R2 / Mini (USB)</span></dd>
+                    <dd><span class="row-label">Частоты</span> то, что покрывает приёмник</dd>
+                    <dd><span class="row-label">Телефон</span> да (USB OTG)</dd>
+                    <dd><span class="row-label">Компьютер</span> Linux</dd>
+                    <dd><span class="row-label">iPhone / iPad</span> нет</dd>
+                </div>
+                <div>
+                    <dt><span translate="no">HackRF</span>, подключённый по <span translate="no">USB</span>, только приём (экспериментально)</dt>
+                    <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: HackRF (USB, receive only)</span></dd>
+                    <dd><span class="row-label">Частоты</span> то, что покрывает приёмник</dd>
+                    <dd><span class="row-label">Телефон</span> да (USB OTG)</dd>
+                    <dd><span class="row-label">Компьютер</span> Linux</dd>
+                    <dd><span class="row-label">iPhone / iPad</span> нет</dd>
+                </div>
+                <div>
+                    <dt><span translate="no">ADALM-Pluto</span>, только приём (экспериментально): пустой адрес = Pluto, подключённый к этому устройству (192.168.2.1)</dt>
+                    <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: ADALM-Pluto (USB network, receive only)</span></dd>
+                    <dd><span class="row-label">Частоты</span> то, что покрывает приёмник</dd>
+                    <dd><span class="row-label">Телефон</span> да</dd>
+                    <dd><span class="row-label">Компьютер</span> да</dd>
+                    <dd><span class="row-label">iPhone / iPad</span> да, по сети</dd>
+                </div>
+                <div>
+                    <dt>Стереоприёмник I/Q на звуковом входе: <span translate="no">SoftRock</span>, <span translate="no">FUNcube</span> ... (экспериментально)</dt>
+                    <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: sound-card I/Q (SoftRock, FUNcube ...)</span></dd>
+                    <dd><span class="row-label">Частоты</span> вокруг центральной частоты, которую вы вводите в кГц</dd>
+                    <dd><span class="row-label">Телефон</span> да</dd>
+                    <dd><span class="row-label">Компьютер</span> да</dd>
+                    <dd><span class="row-label">iPhone / iPad</span> нет</dd>
+                </div>
+                <div>
+                    <dt><span translate="no">ANAN</span>, <span translate="no">Saturn</span>, <span translate="no">Orion</span> и другие радиостанции с протоколом <span translate="no">OpenHPSDR</span> 2 (только приём; экспериментально)</dt>
+                    <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: OpenHPSDR protocol 2 (network: ANAN, Saturn, Orion ...)</span></dd>
+                    <dd><span class="row-label">Частоты</span> то, что покрывает радиостанция</dd>
+                    <dd><span class="row-label">Телефон</span> да</dd>
+                    <dd><span class="row-label">Компьютер</span> да</dd>
+                    <dd><span class="row-label">iPhone / iPad</span> да</dd>
+                </div>
+                <div>
+                    <dt>I/Q радиостанции или программы <span translate="no">SDR</span>, которая предоставляет <span translate="no">TCI</span> (экспериментально)</dt>
+                    <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: TCI IQ stream (network)</span></dd>
+                    <dd><span class="row-label">Частоты</span> то, что покрывает программа</dd>
+                    <dd><span class="row-label">Телефон</span> да</dd>
+                    <dd><span class="row-label">Компьютер</span> да</dd>
+                    <dd><span class="row-label">iPhone / iPad</span> да</dd>
+                </div>
+                <div>
+                    <dt>Канал I/Q, создаваемый по запросу сервером широкополосного приёмника в вашей собственной сети, через многоадресный <span translate="no">RTP</span> (экспериментально)</dt>
+                    <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: multicast RTP receiver (network, port 5006)</span></dd>
+                    <dd><span class="row-label">Частоты</span> то, что покрывает сервер</dd>
+                    <dd><span class="row-label">Телефон</span> да</dd>
+                    <dd><span class="row-label">Компьютер</span> да</dd>
+                    <dd><span class="row-label">iPhone / iPad</span> нет</dd>
+                </div>
+                <div>
+                    <dt>Ваш собственный или открыто доступный веб-приёмник: звуковой канал внутри его диапазона (экспериментально)</dt>
+                    <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: web receiver, audio channel (network)</span></dd>
+                    <dd><span class="row-label">Частоты</span> то, что покрывает приёмник</dd>
+                    <dd><span class="row-label">Телефон</span> да</dd>
+                    <dd><span class="row-label">Компьютер</span> да</dd>
+                    <dd><span class="row-label">iPhone / iPad</span> да</dd>
+                </div>
+                <div>
+                    <dt>Широкополосный веб-приёмник (порт 9002): qFT8 берёт собственное звуковое окно в диапазоне приёмника (экспериментально)</dt>
+                    <dd><span class="row-label">Строка устройства</span> <span dir="ltr" translate="no">SDR: wideband web receiver (network)</span></dd>
+                    <dd><span class="row-label">Частоты</span> то, что покрывает приёмник</dd>
                     <dd><span class="row-label">Телефон</span> да</dd>
                     <dd><span class="row-label">Компьютер</span> да</dd>
                     <dd><span class="row-label">iPhone / iPad</span> да</dd>
@@ -5058,6 +5711,50 @@
 
             <p>
                 Каждое изображение, которое завершают приёмники метеофакса, метеоспутников (<span translate="no">APT</span>, Meteor <span translate="no">LRPT</span>) и аэростатов (<span translate="no">SSDV</span>), сразу, без вопросов, сохраняется в ту же папку, что и изображения <span translate="no">SSTV</span>: на телефоне это <code>Pictures/qFT8 SSTV</code> галереи, на компьютере <code>qFT8 SSTV</code> в папке «Изображения», на iPhone папка <code>qFT8 SSTV</code> приложения и «Фото». Имя говорит, что это, в <span translate="no">UTC</span>: <code>WEFAX_20261108_1530Z_7880kHz_DDK3.png</code> (приёмник, дата, время, частота, станция); изображение, прерванное, потому что вы остановили приёмник, заканчивается на <code>_partial</code>. Строка под изображением сообщает, куда оно попало; <strong>Поделиться</strong> (телефон, iPhone) передаёт его другому приложению, <strong>Открыть папку</strong> (компьютер) показывает его в папке, а <strong>СКАЧАТЬ</strong> (веб-пульт) сохраняет копию на устройстве, где работает браузер. Изображение сохраняется как принято, а не так, как его показывает вид <strong>НЕГАТИВ</strong>.
+            </p>
+
+            <h3 id="swl-time-signals">Сигналы точного времени</h3>
+            <p>
+                Две строки принимают станции сигналов точного времени: <span translate="no">DCF77 / MSF / WWVB</span> (77,5 и 60 кГц)
+                и <span translate="no">WWV / CHU / JJY</span> (<span translate="no">WWV</span> на частотах от 2,5 до 25 МГц,
+                <span translate="no">CHU</span> на 3,33, 7,85 и 14,67 МГц, <span translate="no">JJY</span> на 40 и
+                60 кГц), через радиостанцию в <span translate="no">USB</span> или <span translate="no">CW</span> (несущая
+                слышна как тон около 1 кГц) или через <span translate="no">SDR</span>. Каждая декодированная минута — строка: дата и
+                время в <span translate="no">UTC</span> (и гражданское время станции, если она его передаёт), а после них — насколько
+                часы этого устройства расходятся со станцией, например <code>device clock 0.12 s ahead</code>. Это
+                значение включает собственную задержку звука приёмника (около десятой доли секунды; интернет-приёмник добавляет
+                0,2–0,3 с), и часы никогда не меняются: ни часы устройства, ни время qFT8. Минута показывается,
+                когда с ней согласуется соседняя минута, поэтому первая строка появляется через две-три минуты. Только
+                приём.
+            </p>
+
+            <p>
+                В списке станций этих же двух строк есть также: <span translate="no">ALS162</span> (162 кГц, Франция:
+                её временной код заключён в фазе несущей, поэтому он читается с радиостанцией в <span translate="no">USB</span> или
+                <span translate="no">CW</span>, но никогда не в <span translate="no">AM</span>; строка показывает также признак государственного
+                праздника Франции), <span translate="no">RBU</span> (66,67 кГц, Москва) и <span translate="no">RTZ</span>
+                (50 кГц, Иркутск), которые передают дату по московскому / иркутскому времени с разницей относительно
+                <span translate="no">UTC</span> и <span translate="no">DUT1</span>, а также <span translate="no">MIKES</span>
+                (25 МГц, Финляндия, код <span translate="no">DCF77</span> в <span translate="no">UTC</span>; слышна только
+                вблизи Эспоо). Строки показывают время в <span translate="no">UTC</span>.
+            </p>
+            <p>
+                <strong>Автоопределитель режима</strong> (<strong>PROBE</strong>) распознаёт <span translate="no">DCF77</span>,
+                <span translate="no">MSF</span>, <span translate="no">WWVB</span> и <span translate="no">JJY</span> по их
+                ежесекундной манипуляции примерно после минуты звука (<em>Сигнал времени</em>, с названием станции).
+            </p>
+
+            <h3 id="swl-dsc">Вызовы судов (<span translate="no">DSC</span>)</h3>
+            <p>
+                Строки <span translate="no">DSC</span> (<span translate="no">MF</span> / <span translate="no">HF</span> через
+                радиостанцию в <span translate="no">USB</span> и канал 70 <span translate="no">VHF</span> через
+                <span translate="no">FM</span>-радиостанцию или <span translate="no">SDR</span>) показывают каждый вызов: кто кого вызывает, его
+                категорию и что запрашивается. Подтверждение бедствия или ретрансляция бедствия также называют терпящее бедствие судно,
+                характер бедствия, его координаты и время в переданном виде, а также то, как станции будут связываться дальше. Некоторые радиостанции добавляют
+                короткую дополнительную часть (расширение): qFT8 показывает название станции, число людей на борту и то, что
+                запрашивается; дополнительные значения координат, скорости и курса называются, но не показываются. На морском канале
+                <span translate="no">VHF</span> короткая посылка, которую радиостанция на внутренних водных путях Европы передаёт после каждой передачи (<span translate="no">ATIS</span>),
+                показывается как <code>ATIS</code> со своим десятизначным идентификатором. Только приём; вызовы никогда не экспортируются.
             </p>
 
             <h3 id="swl-dv-internet">Цифровые голосовые данные через интернет</h3>
@@ -5381,8 +6078,14 @@ cd qFT8
                 </div>
                 <p>
                     <strong>Пароль</strong> показывает пароль, который понадобится другому устройству.
-                    <strong>НОВЫЙ ПАРОЛЬ</strong> создаёт другой; коснитесь самого пароля, чтобы ввести свой (7
-                    символов или больше).
+                    <strong>НОВЫЙ ПАРОЛЬ</strong> создаёт другой; коснитесь самого пароля, чтобы ввести свой (8 символов или больше: более короткий показывается с красным предупреждением, так как его можно найти перебором).
+                </p>
+                <p>
+                    <strong>Принимать подключения и извне локальной сети (интернет, VPN)</strong> у нового bridge выключено: тогда он принимает
+                    только устройства вашей локальной сети (Wi-Fi, сетевой кабель, само устройство и VPN с частными адресами) и отклоняет всё остальное,
+                    а другое устройство узнаёт причину. Отмечайте это только для доступа к bridge снаружи, через интернет или VPN-сервис,
+                    и тогда используйте длинный или сгенерированный пароль. У bridge, настроенного до появления этой настройки, она отмечена,
+                    поэтому он работает как раньше; снимите отметку, если пользуетесь bridge только дома.
                 </p>
                 <p>
                     Пока устройство работает как bridge, qFT8 на нём больше ничего не делает.
@@ -5435,6 +6138,7 @@ cd qFT8
                     <li><code>--password TEXT</code>: ваш собственный пароль вместо созданного.</li>
                     <li><code>--show-password</code>: снова показать сохранённый пароль.</li>
                     <li><code>--new-password</code>: создать новый.</li>
+                    <li><code>--local-only</code> / <code>--from-anywhere</code>: принимать только локальную сеть (так работает новый bridge) или также подключения из интернета и VPN-сервисов. Выбор сохраняется для следующих запусков; ранее настроенный bridge по-прежнему принимает подключения откуда угодно.</li>
                     <li><code>--name TEXT</code>: имя, которое другие устройства видят в своём списке (иначе
                         "qFT8 bridge"), полезно, если bridge больше одного.</li>
                     <li><code>--only TEXT</code>: открыть доступ только к последовательному порту и звуковому
@@ -5526,14 +6230,17 @@ cd qFT8
                 </ul>
                 <div class="highlight">
                     <p><strong>О безопасности:</strong> Пароль защищает <strong>управление</strong> вашим
-                        трансивером: без него никто не может пользоваться bridge, а сам пароль никогда не передаётся по
-                        сети. Конфиденциальной связь он не делает: звук и команды трансивера не шифруются. Используйте
-                        bridge только внутри своей сети и не открывайте его в интернет.</p>
+                        трансивером: без него никто не может пользоваться bridge, а сам пароль никогда не передаётся по сети (обе стороны доказывают, что знают его).
+                        При включённом <strong>Шифровать соединения bridge</strong> (по умолчанию, на обоих устройствах) звук и команды трансивера тоже шифруются, а каждое
+                        сообщение подписывается, так что по дороге ничего нельзя прочитать, изменить или повторить. Остаётся лишь подбор пароля к самому bridge, который он замедляет до нескольких попыток в минуту:
+                        оставьте сгенерированный пароль или используйте длинный, а <strong>Принимать подключения и извне локальной сети</strong> держите выключенным, если это не нужно.</p>
                 </div>
 
                 <h4>Ограничения</h4>
                 <ul>
-                    <li><strong>Только локальная сеть.</strong> Bridge не рассчитан на доступ через интернет. VPN, который направляет трафик вашей домашней сети через свой туннель, тоже скрывает bridge: отключите его или разрешите в нём доступ к локальной сети на обоих устройствах.</li>
+                    <li><strong>Сначала локальная сеть.</strong> Bridge создан для вашей собственной сети, а новый bridge принимает только её
+                        (см. <strong>Принимать подключения и извне локальной сети</strong> выше). VPN, который направляет трафик вашей домашней сети через свой туннель, тоже скрывает bridge:
+                        отключите его или разрешите в нём доступ к локальной сети на обоих устройствах.</li>
                     <li><strong>Одно устройство за раз.</strong> Когда подключается второе устройство, оно перехватывает
                         управление; первое показывает <strong>Другое устройство заняло bridge. Нажмите ПОДКЛЮЧИТЬ,
                         чтобы вернуть его.</strong></li>
@@ -5878,6 +6585,38 @@ cd qFT8
 
         <section id="troubleshooting">
             <h2>Устранение неполадок</h2>
+
+            <h3 id="trouble-radio">ДИАГНОСТИКА РАДИО: трансивер проверяется шаг за шагом</h3>
+            <p>
+                <strong>ДИАГНОСТИКА РАДИО</strong> находится в Настройках, под сводкой <em>Конфигурация трансивера</em>; у каждого предупреждения о радио (красная карточка <span translate="no">No CAT</span>, радио, которое не отвечает, другое радио, которое ответило, разрешение <span translate="no">USB</span>, нет звука, звуковая карта, переставшая воспроизводить, предупреждение <span translate="no">SWR</span> и другие) есть кнопка <strong>ДИАГНОСТИКА</strong>, открывающая её на нужном шаге, а <strong>СООБЩИТЬ ОБ ОШИБКЕ</strong> сначала спрашивает <em>Это проблема радио?</em> с той же кнопкой. Работает на телефоне, компьютере, iPhone и в веб-пульте (там проверяется радио того устройства, на котором запущен qFT8, и нужен полный доступ).
+            </p>
+            <p>
+                Сначала спрашивается, как подключено радио (кабель <span translate="no">USB</span>, Bluetooth, сеть, мост <span translate="no">qFT8</span> или только звук с <span translate="no">VOX</span>), затем проверяется по одному пункту, и сообщается, что найдено, с реальными значениями (порт, скорость, байты, которые вернуло радио, уровень звука), а при неполадке показывается <em>Что попробовать</em>, самое вероятное первым, с кнопкой на нужную страницу настроек:
+            </p>
+            <ol>
+                <li>Как подключено радио.</li>
+                <li>Что-то подключено: устройства <span translate="no">USB</span>, которые видит qFT8 (или сопряжённые устройства Bluetooth, адрес сетевого радио, мост).</li>
+                <li>Переходники и кабели: хабы, док-станции, зарядные устройства и разветвители между радио и телефоном или компьютером.</li>
+                <li>Устройство: то, которое, скорее всего, ваше радио, его порт <span translate="no">CAT</span> у радио с двумя портами.</li>
+                <li>qFT8 может его открыть: разрешение Android, порт, занятый другой программой, отсутствующий драйвер (называется по чипу и системе), группа Linux <em>dialout</em>.</li>
+                <li>Какое радио: модель, которую сообщает радио, или список для выбора.</li>
+                <li>Радио отвечает: qFT8 запрашивает у радио его частоту. Если ответа нет, пробуются все стандартные скорости (от 4800 до 115200 бод), а для радио Icom и Xiegu находится адрес, с которого они отвечают, после чего предлагается <strong>ИСПОЛЬЗОВАТЬ 9600 БОД</strong> или <strong>ИСПОЛЬЗОВАТЬ ЭТО РАДИО</strong>.</li>
+                <li>Радио настроено для цифры: что радио нужно для цифровых режимов (только информация).</li>
+                <li>Входящий звук: индикатор уровня в течение 5 секунд; тишина, очень тихий и слишком громкий звук названы вместе с их причинами.</li>
+                <li>Исходящий звук: звук передачи идёт на звуковую карту радио.</li>
+                <li>Включение передачи: используемый способ и, если хотите, <strong><span translate="no">TEST PTT - TRANSMIT</span></strong>.</li>
+                <li>Часы: насколько часы отстают или спешат.</li>
+                <li>Декодирование: станции, декодированные за последнюю минуту.</li>
+            </ol>
+            <p>
+                Сводка называет первое, что нужно исправить; <strong>КОПИРОВАТЬ РЕЗУЛЬТАТ</strong> копирует всё как текст, а <strong>ОТПРАВИТЬ ОТЧЁТ ОБ ОШИБКЕ</strong> открывает отчёт с приложенным результатом.
+            </p>
+            <p>
+                <strong>Безопасность.</strong> Проверки только слушают и задают радио вопросы (его частота, его ID); они никогда не включают <span translate="no">TX</span>, никогда не меняют вашу мощность и никогда не отправляют звук в радио. Поиск скорости заново открывает порт радио, поэтому ждёт, пока <span translate="no">TX</span> будет <span translate="no">OFF</span> (предлагает <strong><span translate="no">TX OFF</span></strong> и никогда не включает <span translate="no">TX</span> обратно). Единственная проверка, которая передаёт, это <strong><span translate="no">TEST PTT - TRANSMIT</span></strong>, и только когда вы её нажимаете: она включает радио на передачу, как <span translate="no">TUNE</span>, на 3 секунды (в пределах лимитов передачи) на вашу антенну или эквивалент нагрузки с собственной мощностью радио и считывает, что сообщает радио (передаёт или нет, мощность, <span translate="no">SWR</span>), чтобы сказать, выглядит ли это правильно. <strong>СМЕНИТЬ ДИАПАЗОН</strong> рядом сначала открывает список диапазонов, если нужен тест на другом диапазоне.
+            </p>
+            <p>
+                На iPhone или iPad первый экран сообщает, что устройство не может управлять радио через кабель <span translate="no">USB</span>, и предлагает Bluetooth <span translate="no">LE</span>, сеть, мост и только звук.
+            </p>
 
             <h3 id="trouble-link-lost">&ldquo;связь с радио потеряна&rdquo;</h3>
             <p>

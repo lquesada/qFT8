@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 jezika",
     "FEATX_MODES_T": "Modovi",
     "FEATX_MODES_D": "Digitalni modovi za slabe signale, chat tastaturom, Morse, teletajp, slike i glas. Q65, MSK144, FST4, FST4W i JTTY su eksperimentalni.",
-    "FEATX_MODES_SUB": "Podmodovi se biraju uz mod: JT9 od B do H, spori JT9-2 do JT9-30 i E do H FAST; JT65 B2 i C2; RTTY sa pomakom 85 i 23 Hz; THOR i DominoEX od MICRO naviše; više postavki za Olivia, Contestia i MFSK. Slike se mogu slati i kao amaterski faks (eksperimentalno).",
+    "FEATX_MODES_SUB": "Podmodovi se biraju uz mod: JT9 od B do H, spori JT9-2 do JT9-30 i E do H FAST; JT65 B2 i C2; RTTY (ITA2, MTK-2, ASCII) sa pomakom 85, 23 i 450 Hz; THOR i DominoEX od MICRO naviše; više postavki za Olivia, Contestia i MFSK. Slike se mogu slati i kao amaterski faks (eksperimentalno).",
     "FEATX_RADIOS_T": "Radiji",
     "FEATX_RADIOS_D": "Plug and play preko USB-a s 156 modela radija: qFT8 prepoznaje radio i sam podešava CAT i zvuk. Svaki drugi radio radi preko VOX audio kabla ili DigiRiga.",
     "FEATX_SDR_T": "SDR prijemnici i slušanje (SWL)",

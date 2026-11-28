@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63개 언어",
     "FEATX_MODES_T": "모드",
     "FEATX_MODES_D": "약신호 디지털 모드, 키보드 채팅, 모스 부호, 텔레타이프, 사진, 음성. Q65, MSK144, FST4, FST4W, JTTY는 실험적입니다.",
-    "FEATX_MODES_SUB": "서브모드는 모드 옆에서 고릅니다: JT9 B~H, 느린 JT9-2~JT9-30과 E~H FAST, JT65 B2와 C2, 시프트 85 Hz와 23 Hz의 RTTY, MICRO부터의 THOR와 DominoEX, 그리고 더 많은 Olivia, Contestia, MFSK 설정. 사진은 아마추어 팩스로도 보낼 수 있습니다(실험적).",
+    "FEATX_MODES_SUB": "서브모드는 모드 옆에서 고릅니다: JT9 B~H, 느린 JT9-2~JT9-30과 E~H FAST, JT65 B2와 C2, 시프트 85, 23 Hz와 450 Hz의 RTTY (ITA2, MTK-2, ASCII), MICRO부터의 THOR와 DominoEX, 그리고 더 많은 Olivia, Contestia, MFSK 설정. 사진은 아마추어 팩스로도 보낼 수 있습니다(실험적).",
     "FEATX_RADIOS_T": "무전기",
     "FEATX_RADIOS_D": "USB로 연결하면 끝, 156종의 무전기 지원: qFT8이 무전기를 인식하고 CAT와 오디오를 알아서 설정합니다. 그 밖의 무전기는 VOX 오디오 케이블이나 DigiRig로 사용할 수 있습니다.",
     "FEATX_SDR_T": "SDR 수신기와 청취(SWL)",

@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63টি ভাষা",
     "FEATX_MODES_T": "মোড",
     "FEATX_MODES_D": "দুর্বল সংকেতের ডিজিটাল মোড, কীবোর্ড চ্যাট, মর্স, টেলিটাইপ, ছবি ও ভয়েস। Q65, MSK144, FST4, FST4W এবং JTTY পরীক্ষামূলক।",
-    "FEATX_MODES_SUB": "সাব-মোড মোডের পাশে বেছে নেওয়া হয়: JT9 B থেকে H, ধীর JT9-2 থেকে JT9-30 এবং E থেকে H FAST; JT65 B2 ও C2; 85 ও 23 Hz শিফটের RTTY; MICRO থেকে উপরের THOR ও DominoEX; Olivia, Contestia ও MFSK-এর আরও সেটিংস। ছবি অ্যামেচার ফ্যাক্স হিসেবেও পাঠানো যায় (পরীক্ষামূলক)।",
+    "FEATX_MODES_SUB": "সাব-মোড মোডের পাশে বেছে নেওয়া হয়: JT9 B থেকে H, ধীর JT9-2 থেকে JT9-30 এবং E থেকে H FAST; JT65 B2 ও C2; 85, 23 ও 450 Hz শিফটের RTTY (ITA2, MTK-2, ASCII); MICRO থেকে উপরের THOR ও DominoEX; Olivia, Contestia ও MFSK-এর আরও সেটিংস। ছবি অ্যামেচার ফ্যাক্স হিসেবেও পাঠানো যায় (পরীক্ষামূলক)।",
     "FEATX_RADIOS_T": "রেডিও",
     "FEATX_RADIOS_D": "USB-তে প্লাগ অ্যান্ড প্লে, 156টি রেডিও মডেলসহ: qFT8 রেডিও চিনে নেয় এবং CAT ও অডিও নিজেই সেট করে। অন্য যেকোনো রেডিও VOX অডিও কেবল বা DigiRig দিয়ে চলে।",
     "FEATX_SDR_T": "SDR রিসিভার ও শোনা (SWL)",

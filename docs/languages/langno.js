@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 språk",
     "FEATX_MODES_T": "Moduser",
     "FEATX_MODES_D": "Digitale moduser for svake signaler, tastaturchat, morse, fjernskriver, bilder og tale. Q65, MSK144, FST4, FST4W og JTTY er eksperimentelle.",
-    "FEATX_MODES_SUB": "Undermoduser velges ved siden av modusen: JT9 B til H, de langsomme JT9-2 til JT9-30 og E til H FAST; JT65 B2 og C2; RTTY med 85 og 23 Hz skift; THOR og DominoEX fra MICRO og opp; flere innstillinger for Olivia, Contestia og MFSK. Bilder kan også sendes som amatørfax (eksperimentelt).",
+    "FEATX_MODES_SUB": "Undermoduser velges ved siden av modusen: JT9 B til H, de langsomme JT9-2 til JT9-30 og E til H FAST; JT65 B2 og C2; RTTY (ITA2, MTK-2, ASCII) med 85, 23 og 450 Hz skift; THOR og DominoEX fra MICRO og opp; flere innstillinger for Olivia, Contestia og MFSK. Bilder kan også sendes som amatørfax (eksperimentelt).",
     "FEATX_RADIOS_T": "Radioer",
     "FEATX_RADIOS_D": "Plug and play via USB med 156 radiomodeller: qFT8 gjenkjenner radioen og setter opp CAT og lyd selv. Alle andre radioer fungerer via en VOX-lydkabel eller en DigiRig.",
     "FEATX_SDR_T": "SDR-mottakere og lytting (SWL)",

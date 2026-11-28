@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "Lugha 63",
     "FEATX_MODES_T": "Modi",
     "FEATX_MODES_D": "Modi za kidijitali za mawimbi hafifu, gumzo la kibodi, Morse, teletype, picha na sauti. Q65, MSK144, FST4, FST4W na JTTY ni za majaribio.",
-    "FEATX_MODES_SUB": "Hali ndogo huchaguliwa kando ya hali: JT9 B hadi H, JT9-2 hadi JT9-30 za polepole na zile za E hadi H FAST; JT65 B2 na C2; RTTY kwa shifti ya 85 na 23 Hz; THOR na DominoEX kuanzia MICRO kwenda juu; mipangilio zaidi ya Olivia, Contestia na MFSK. Picha pia hutumwa kama faksi ya wasiokuwa wataalamu (ya majaribio).",
+    "FEATX_MODES_SUB": "Hali ndogo huchaguliwa kando ya hali: JT9 B hadi H, JT9-2 hadi JT9-30 za polepole na zile za E hadi H FAST; JT65 B2 na C2; RTTY (ITA2, MTK-2, ASCII) kwa shifti ya 85, 23 na 450 Hz; THOR na DominoEX kuanzia MICRO kwenda juu; mipangilio zaidi ya Olivia, Contestia na MFSK. Picha pia hutumwa kama faksi ya wasiokuwa wataalamu (ya majaribio).",
     "FEATX_RADIOS_T": "Redio",
     "FEATX_RADIOS_D": "Chomeka na utumie kupitia USB na modeli 156 za redio: qFT8 hutambua redio na kusanidi CAT na sauti yenyewe. Redio nyingine yoyote hufanya kazi kupitia kebo ya sauti ya VOX au DigiRig.",
     "FEATX_SDR_T": "Vipokezi vya SDR na kusikiliza (SWL)",

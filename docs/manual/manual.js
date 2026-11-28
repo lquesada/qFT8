@@ -14,7 +14,7 @@
 
     var KEY = "qft8-manual-lang";
     // Older or alternative codes browsers send for languages the manual names differently.
-    var ALIAS = { nb: "no", nn: "no", iw: "he", "in": "id", ji: "yi", tl: "fil" };
+    var ALIAS = { nb: "no", nn: "no", iw: "he", "in": "id", ji: "yi", tl: "fil", sr: "sr-latn" };   // sr: the Latin-alphabet manual
 
     function has(have, code) {
         return have.indexOf(code) >= 0;

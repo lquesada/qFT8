@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 زبان",
     "FEATX_MODES_T": "مدها",
     "FEATX_MODES_D": "مدهای دیجیتال سیگنال ضعیف، چت با صفحه‌کلید، مورس، تله‌تایپ، تصویر و صدا. Q65, MSK144, FST4, FST4W و JTTY آزمایشی هستند.",
-    "FEATX_MODES_SUB": "حالت‌های فرعی کنار حالت انتخاب می‌شوند: JT9 از B تا H، JT9-2 تا JT9-30 کند و حالت‌های E تا H FAST؛ JT65 B2 و C2؛ RTTY با شیفت 85 و 23 Hz؛ THOR و DominoEX از MICRO به بالا؛ تنظیمات بیشتر Olivia، Contestia و MFSK. تصاویر را می‌توان به صورت فکس آماتوری هم فرستاد (آزمایشی).",
+    "FEATX_MODES_SUB": "حالت‌های فرعی کنار حالت انتخاب می‌شوند: JT9 از B تا H، JT9-2 تا JT9-30 کند و حالت‌های E تا H FAST؛ JT65 B2 و C2؛ RTTY (ITA2, MTK-2, ASCII) با شیفت 85, 23 و 450 Hz؛ THOR و DominoEX از MICRO به بالا؛ تنظیمات بیشتر Olivia، Contestia و MFSK. تصاویر را می‌توان به صورت فکس آماتوری هم فرستاد (آزمایشی).",
     "FEATX_RADIOS_T": "رادیوها",
     "FEATX_RADIOS_D": "وصل کن و کار کن از طریق USB با 156 مدل رادیو: qFT8 رادیو را می‌شناسد و CAT و صدا را خودش تنظیم می‌کند. هر رادیوی دیگری با کابل صوتی VOX یا DigiRig کار می‌کند.",
     "FEATX_SDR_T": "گیرنده‌های SDR و شنیداری (SWL)",

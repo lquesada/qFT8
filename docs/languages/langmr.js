@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 भाषा",
     "FEATX_MODES_T": "मोड्स",
     "FEATX_MODES_D": "कमकुवत-सिग्नल डिजिटल मोड्स, कीबोर्ड चॅट, मोर्स, टेलिटाइप, चित्रे आणि आवाज. Q65, MSK144, FST4, FST4W आणि JTTY प्रायोगिक आहेत.",
-    "FEATX_MODES_SUB": "उप-मोड मोडच्या शेजारी निवडले जातात: JT9 B ते H, हळू JT9-2 ते JT9-30 आणि E ते H FAST; JT65 B2 आणि C2; 85 आणि 23 Hz शिफ्टवर RTTY; MICRO पासून वर THOR आणि DominoEX; Olivia, Contestia आणि MFSK च्या आणखी सेटिंग्ज. चित्रे हौशी फॅक्स म्हणूनही पाठवता येतात (प्रायोगिक).",
+    "FEATX_MODES_SUB": "उप-मोड मोडच्या शेजारी निवडले जातात: JT9 B ते H, हळू JT9-2 ते JT9-30 आणि E ते H FAST; JT65 B2 आणि C2; 85, 23 आणि 450 Hz शिफ्टवर RTTY (ITA2, MTK-2, ASCII); MICRO पासून वर THOR आणि DominoEX; Olivia, Contestia आणि MFSK च्या आणखी सेटिंग्ज. चित्रे हौशी फॅक्स म्हणूनही पाठवता येतात (प्रायोगिक).",
     "FEATX_RADIOS_T": "रेडिओ",
     "FEATX_RADIOS_D": "156 रेडिओ मॉडेल्ससह USB वर प्लग अँड प्ले: qFT8 रेडिओ ओळखते आणि CAT व ऑडिओ स्वतःहून सेट करते. इतर कोणताही रेडिओ VOX ऑडिओ केबल किंवा DigiRig द्वारे कार्य करतो.",
     "FEATX_SDR_T": "SDR रिसीव्हर्स आणि ऐकणे (SWL)",

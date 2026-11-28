@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 gjuhë",
     "FEATX_MODES_T": "Mënyrat",
     "FEATX_MODES_D": "Mënyra digjitale për sinjale të dobëta, bisedë me tastierë, Morse, teletajp, figura dhe zë. Q65, MSK144, FST4, FST4W dhe JTTY janë eksperimentale.",
-    "FEATX_MODES_SUB": "Nënmodalitetet zgjidhen pranë modalitetit: JT9 nga B në H, të ngadalshmit JT9-2 deri JT9-30 dhe ata E deri H FAST; JT65 B2 dhe C2; RTTY me zhvendosje 85 dhe 23 Hz; THOR dhe DominoEX nga MICRO e lart; më shumë cilësime Olivia, Contestia dhe MFSK. Fotot dërgohen edhe si faks amator (eksperimentale).",
+    "FEATX_MODES_SUB": "Nënmodalitetet zgjidhen pranë modalitetit: JT9 nga B në H, të ngadalshmit JT9-2 deri JT9-30 dhe ata E deri H FAST; JT65 B2 dhe C2; RTTY (ITA2, MTK-2, ASCII) me zhvendosje 85, 23 dhe 450 Hz; THOR dhe DominoEX nga MICRO e lart; më shumë cilësime Olivia, Contestia dhe MFSK. Fotot dërgohen edhe si faks amator (eksperimentale).",
     "FEATX_RADIOS_T": "Radiot",
     "FEATX_RADIOS_D": "Lidh dhe përdor përmes USB me 156 modele radiosh: qFT8 e njeh radion dhe konfiguron vetë CAT dhe audion. Çdo radio tjetër funksionon përmes një kablloje audio VOX ose një DigiRig.",
     "FEATX_SDR_T": "Marrës SDR dhe dëgjim (SWL)",

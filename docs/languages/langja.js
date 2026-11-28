@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 言語",
     "FEATX_MODES_T": "モード",
     "FEATX_MODES_D": "微弱信号のデジタルモード、キーボードチャット、モールス、テレタイプ、画像、音声。Q65、MSK144、FST4、FST4W、JTTY は実験的です。",
-    "FEATX_MODES_SUB": "サブモードはモードの隣で選びます：JT9 の B～H、低速の JT9-2～JT9-30、E～H FAST、JT65 の B2 と C2、シフト 85 Hz と 23 Hz の RTTY、MICRO 以上の THOR と DominoEX、さらに Olivia、Contestia、MFSK の設定が増えました。画像はアマチュアファクスとしても送信できます（実験的）。",
+    "FEATX_MODES_SUB": "サブモードはモードの隣で選びます：JT9 の B～H、低速の JT9-2～JT9-30、E～H FAST、JT65 の B2 と C2、シフト 85, 23 Hz と 450 Hz の RTTY (ITA2, MTK-2, ASCII)、MICRO 以上の THOR と DominoEX、さらに Olivia、Contestia、MFSK の設定が増えました。画像はアマチュアファクスとしても送信できます（実験的）。",
     "FEATX_RADIOS_T": "無線機",
     "FEATX_RADIOS_D": "USB でつなぐだけ、156 機種に対応：qFT8 が無線機を認識し、CAT とオーディオを自動で設定します。それ以外の無線機も VOX オーディオケーブルまたは DigiRig で使えます。",
     "FEATX_SDR_T": "SDR 受信機と受信（SWL）",

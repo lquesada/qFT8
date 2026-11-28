@@ -1,15 +1,19 @@
 // Supported application languages
-const supportedLanguages = ['en', 'es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th'];
-const manualLanguages = ['es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'ja'];
+const supportedLanguages = ['en', 'es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th', 'sr-latn', 'el', 'hr', 'bg', 'sl', 'lt', 'lv', 'et', 'fa', 'fil', 'mk', 'sq', 'bs', 'be', 'kk', 'ka', 'hy', 'is', 'ms', 'sw', 'ta', 'te', 'mr', 'ne', 'si', 'mn'];
+const manualLanguages = ['es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th', 'sr-latn', 'el', 'hr', 'bg', 'sl', 'lt', 'lv', 'et', 'fa', 'fil', 'mk', 'sq', 'bs', 'be', 'kk', 'ka', 'hy', 'is', 'ms', 'sw', 'ta', 'te', 'mr', 'ne', 'si', 'mn'];
 
 // PT-TWO-VARIANTS-1: the site's language code for a browser language tag ("de-AT" -> "de"). Portuguese is two
 // languages here: Brazil, and a tag that names no country, read "pt-br"; Portugal and every other country "pt-pt".
 // The old single code "pt" (old links, a stored choice, ?lang=pt) goes through the same rule.
+// Chinese is two as well: Taiwan, Hong Kong, Macau and zh-Hant read "zh-hant", every other zh "zh". Serbian is the
+// Latin-alphabet site; older or alternative codes browsers send map to the site's (nb/nn, iw, in, tl).
 function siteLanguageFor(tag) {
-    const t = String(tag || '').toLowerCase().replace('_', '-');
+    const t = String(tag || '').toLowerCase().replace(/_/g, '-');
     const base = t.split('-')[0];
     if (base === 'pt') return (t === 'pt' || t === 'pt-br') ? 'pt-br' : 'pt-pt';
-    return base;
+    if (base === 'zh') return /^zh-(tw|hk|mo|hant)\b/.test(t) ? 'zh-hant' : 'zh';
+    const alias = { sr: 'sr-latn', nb: 'no', nn: 'no', iw: 'he', 'in': 'id', tl: 'fil' };
+    return alias[base] || base;
 }
 
 function initPageMetadata() {
@@ -35,7 +39,7 @@ function initPageMetadata() {
         const yearStr = `2026-${currentYear}`;
         document.querySelectorAll('.footer p, [data-i18n="FOOTER_COPYRIGHT"]').forEach(p => {
             if (p.innerHTML.includes('Luis Quesada Torres')) {
-                p.innerHTML = p.innerHTML.replace(/(Copyright\s+(?:&copy;|©)\s*)2026(-\d+)?/gi, `$1${yearStr}`);
+                p.innerHTML = p.innerHTML.replace(/((?:&copy;|©)\s*)2026(-\d+)?/gi, `$1${yearStr}`);   // any language's word for Copyright
             }
         });
     }

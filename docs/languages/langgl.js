@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 idiomas",
     "FEATX_MODES_T": "Modos",
     "FEATX_MODES_D": "Modos dixitais de sinal feble, chat por teclado, Morse, teletipo, imaxes e voz. Q65, MSK144, FST4, FST4W e JTTY son experimentais.",
-    "FEATX_MODES_SUB": "Os submodos escóllense xunto ao modo: JT9 de B a H, os lentos JT9-2 a JT9-30 e os E a H FAST; JT65 B2 e C2; RTTY con desprazamento de 85 e 23 Hz; THOR e DominoEX desde MICRO; máis axustes de Olivia, Contestia e MFSK. As imaxes tamén saen como fax de radioafeccionado (experimental).",
+    "FEATX_MODES_SUB": "Os submodos escóllense xunto ao modo: JT9 de B a H, os lentos JT9-2 a JT9-30 e os E a H FAST; JT65 B2 e C2; RTTY (ITA2, MTK-2, ASCII) con desprazamento de 85, 23 e 450 Hz; THOR e DominoEX desde MICRO; máis axustes de Olivia, Contestia e MFSK. As imaxes tamén saen como fax de radioafeccionado (experimental).",
     "FEATX_RADIOS_T": "Radios",
     "FEATX_RADIOS_D": "Conectar e usar por USB con 156 modelos de radio: qFT8 recoñece a radio e configura el só CAT e audio. Calquera outra radio funciona mediante un cable de audio VOX ou un DigiRig.",
     "FEATX_SDR_T": "Receptores SDR e escoita (SWL)",

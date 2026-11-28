@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 dil",
     "FEATX_MODES_T": "Modlar",
     "FEATX_MODES_D": "Zayıf sinyal sayısal modları, klavye sohbeti, Mors, teleyazıcı, resim ve ses. Q65, MSK144, FST4, FST4W ve JTTY deneyseldir.",
-    "FEATX_MODES_SUB": "Alt modlar modun yanında seçilir: JT9 B'den H'ye, yavaş JT9-2'den JT9-30'a ve E'den H'ye FAST olanlar; JT65 B2 ve C2; 85 ve 23 Hz kaymalı RTTY; MICRO'dan başlayan THOR ve DominoEX; daha fazla Olivia, Contestia ve MFSK ayarı. Resimler amatör faks olarak da gönderilir (deneysel).",
+    "FEATX_MODES_SUB": "Alt modlar modun yanında seçilir: JT9 B'den H'ye, yavaş JT9-2'den JT9-30'a ve E'den H'ye FAST olanlar; JT65 B2 ve C2; 85, 23 ve 450 Hz kaymalı RTTY (ITA2, MTK-2, ASCII); MICRO'dan başlayan THOR ve DominoEX; daha fazla Olivia, Contestia ve MFSK ayarı. Resimler amatör faks olarak da gönderilir (deneysel).",
     "FEATX_RADIOS_T": "Telsizler",
     "FEATX_RADIOS_D": "USB ile tak ve çalıştır: 156 telsiz modeli. qFT8 telsizi tanır, CAT ve sesi kendisi ayarlar. Diğer her telsiz bir VOX ses kablosu veya DigiRig ile çalışır.",
     "FEATX_SDR_T": "SDR alıcılar ve dinleme (SWL)",

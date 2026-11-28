@@ -121,6 +121,7 @@
                 <li><a href="#qso-services">QSO upload services</a></li>
                 <li><a href="#qrz-integration"><span translate="no">QRZ</span> Integration</a>
                 </li>
+                <li><a href="#qrz-names"><span translate="no">QRZ</span> names</a></li>
                 <li><a href="#lotw-integration"><span translate="no">LoTW</span>
                         Integration</a></li>
                 <li><a href="#wavelog"><span translate="no">Wavelog</span></a></li>
@@ -161,8 +162,13 @@
                 <li><a href="#olivia-mode"><span translate="no">Olivia</span>, <span translate="no">MFSK16</span> and <span translate="no">DominoEX</span></a></li>
                 <li><a href="#thor-mode"><span translate="no">THOR</span>, <span translate="no">Contestia</span> and <span translate="no">MT63</span></a></li>
                 <li><a href="#hell-mode"><span translate="no">Hellschreiber</span> (<span translate="no">Feld Hell</span>)</a></li>
+                <li><a href="#mode-scamp"><span translate="no">SCAMP</span> (experimental)</a></li>
                 <li><a href="#mode-packet"><span translate="no">Packet (APRS)</span></a></li>
+                <li><a href="#mode-fsk-arq"><span translate="no">FSK ARQ</span> (<span translate="no">PACTOR-I</span> compatible)</a></li>
+                <li><a href="#mode-amtor"><span translate="no">AMTOR</span></a></li>
+                <li><a href="#mode-qrss"><span translate="no">QRSS</span>, <span translate="no">DFCW</span>, <span translate="no">FSK-CW</span>, slow <span translate="no">Hell</span> and <span translate="no">PI4</span> (slow beacons)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (pictures)</a></li>
+                <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (digital pictures)</a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (pictures on the waterfall)</a></li>
                 <li><a href="#satellites">Satellites and the map compass</a></li>
                 <li><a href="#bcast-receive">Broadcast radio: <span translate="no">FM</span> + <span translate="no">RDS</span> and <span translate="no">AM</span></a></li>
@@ -298,6 +304,7 @@
                 <li><strong>Xiegu G7250</strong> (experimental): over USB or over Bluetooth (its Bluetooth name XG-BT-G7250 picks it); keyed by its <span translate="no">CAT</span> PTT command. Set the radio to DIG-ON for USB audio.</li>
                 <li><strong>Kenwood TS-480 / TS-590 / TS-2000 series</strong></li>
                 <li><strong>FX-4CR</strong></li>
+                <li><strong>FX-4CR (F5BUD V2 firmware)</strong></li>
                 <li><strong>QuantumSDR</strong></li>
                 <li><strong>(tr)uSDX / uSDX+ / usdr</strong></li>
                 <li><strong>(tr)uSDX (audio over USB)</strong> (experimental): the same radio when its audio should travel inside its USB cable. A (tr)uSDX has no USB sound card: pick this row by hand in <strong>Settings &gt; Device</strong> (<code>AUTO</code> keeps the plain row) and qFT8 opens the cable at 115200 baud, 8N1 (the radio needs firmware 2.00t or later), asks the radio to stream its receive audio inside the <span translate="no">CAT</span> link and decodes from it; FT8, FT4, LQ and the other slot modes transmit their audio the same way, between the radio's <span translate="no">CAT</span> key-up and back-to-receive commands, only while you have <span translate="no">TX ON</span>. The audio is 8-bit (about 46 dB of range), plenty for the digital modes. Voice, CW, RTTY and SSTV do not transmit through it yet. Not yet tried on a real radio.</li>
@@ -1574,6 +1581,50 @@
                 The options are described in <a href="#jt4-settings">Settings &gt; <span translate="no">JT4</span></a>.
             </p>
 
+            <h3 id="mode-qra64"><span translate="no">QRA64</span></h3>
+            <p>
+                <span translate="no">QRA64</span> is a one-minute weak-signal QSO mode for 6 m, 2 m and microwave <span translate="no">EME</span>. It is experimental in qFT8:
+            </p>
+            <ul>
+                <li>One-minute slots, as <span translate="no">JT65</span>: a transmission starts one second into an even or odd <span translate="no">UTC</span> minute and lasts about 48 s.</li>
+                <li>Messages: the same 72-bit messages as <span translate="no">JT65</span>, <span translate="no">JT9</span> and <span translate="no">JT4</span>, and the same QSO flow as <span translate="no">FT8</span> (<span translate="no">AUTO</span>, the stations list, the log).</li>
+                <li>Sub-modes A to E: 64 tones, 1.736 Hz apart in A and 2, 4, 8 or 16 times wider in B to E (about 1780 Hz in E), for the Doppler spread of the higher bands. A is used on 6 m and 2 m, the wider ones on the microwave bands. Chosen beside the mode in the bottom bar or in Settings; both stations must use the same one.</li>
+                <li>The receiver also tries what it already knows: <span translate="no">CQ</span> as the first word always, your own call, and your call with the station you are working; a decode found that way is marked as a weak one.</li>
+            </ul>
+            <p>
+                The options are described in <a href="#qra64-settings">Settings &gt; <span translate="no">QRA64</span></a>.
+            </p>
+
+            <h3 id="mode-meteor"><span translate="no">METEOR</span>: meteor scatter</h3>
+            <p>
+                The <span translate="no">METEOR</span> (experimental) row of the mode selector holds the meteor-scatter modes: a
+                meteor's trail reflects a 6 m or 2 m signal for a fraction of a second up to a few seconds (a <em>ping</em>), so
+                each station sends its message over and over for the whole period and the other one reads every ping. Pick the
+                sub-mode beside the mode in the bottom bar:
+            </p>
+            <ul>
+                <li><strong>441</strong>: <span translate="no">FSK441</span>, the usual meteor-scatter mode on 2 m and 6 m: four tones (882 to 2205 Hz), 147 characters a second.</li>
+                <li><strong>315</strong>: <span translate="no">FSK315</span>, the same at 315 baud (945 to 1890 Hz), used on 10 m.</li>
+                <li><strong>ISC-A</strong>, <strong>ISC-B</strong>: <span translate="no">ISCAT-A</span> and <span translate="no">ISCAT-B</span>, 42 tones with a sync pattern, for weak pings and ionospheric scatter on 6 m; the receiver adds every ping of the period up.</li>
+                <li><strong>JT6M</strong>: <span translate="no">JT6M</span>, 44 tones (a sync tone every third one), the 6 m mode; the receiver adds the pings up too.</li>
+                <li><strong>HS1k</strong> .. <strong>HS6k</strong>: high-speed <span translate="no">CW</span> (<span translate="no">HSCW</span>) at 1000, 2000, 4000 or 6000 letters a minute, a 1000 Hz tone, one-minute periods.</li>
+            </ul>
+            <p>
+                Periods are 30 seconds (high-speed <span translate="no">CW</span> one minute): you send in the even or odd ones,
+                from 0.2 s into the period until 0.8 s before its end. Each ping read is a line in the decode list with the
+                time in the period where the other modes show <span translate="no">DT</span>. The QSO goes as the published
+                meteor-scatter procedure: <code>CQ K1ABC</code>, <code>K1ABC W9XYZ</code> (the calls),
+                <code>W9XYZ K1ABC 26</code> (the calls and the report), <code>K1ABC W9XYZ R26</code>, <code>RRR</code> and
+                <code>73</code>. The report has two digits: the burst length (2 = up to 5 s) and the strength (6 = weak up to
+                9 = strong); qFT8 sends 26 to 29 from the signal strength and shows a received one in the stations list as a dB
+                value, so <span translate="no">AUTO</span> and the log work as in <span translate="no">FT8</span>. The receiver
+                also reads the four shorthand messages (<code>R26</code>, <code>R27</code>, <code>RRR</code>, <code>73</code> as
+                one steady tone) of <span translate="no">FSK441</span> and <span translate="no">FSK315</span>.
+            </p>
+            <p>
+                The options are described in <a href="#meteor-settings">Settings &gt; <span translate="no">METEOR</span></a>.
+            </p>
+
             <a href="#top" class="back-to-toc">&uarr; Back to Table of Contents</a>
         </section>
 
@@ -2042,7 +2093,7 @@
                     are in a slightly brighter box with a bold name; the mode in use keeps its own look. Experimental modes say so on a second small line, the word <strong>experimental</strong> in red. The <strong>Experimental</strong> check box beside <strong>Show all</strong> (off at first, except after SWL ONLY at the first start; kept in the settings) decides whether they are listed at all: off, no experimental mode, no empty section, no SWL tab when it has nothing and no PROBE; on, all of them. A mode you are using stays in the list until you leave it. The experimental ones include SSB I/Q, AM I/Q, FM I/Q, airband, marine VHF, FreeDV, M17 voice, DMR, D-STAR, Fusion and M17 data, and every SWL receiver.</li>
                 <li><strong>SWL</strong>: the receivers, one button each, with what they decode under the name: broadcast, HF utility and time signals,
                     air and sea, weather, balloons and satellites, IoT and mesh. They are described in <a href="#swl">Using qFT8 for SWL</a>.</li>
-                <li>Families of modes have <strong>one button</strong>: <strong>PSK</strong> (PSK31, PSK63, PSK125, PSK250, QPSK31, QPSK63, PSK500, QPSK125, QPSK250) and
+                <li>Families of modes have <strong>one button</strong>: <strong>PSK</strong> (PSK31, PSK63, PSK125, PSK250, QPSK31, QPSK63, PSK500, QPSK125, QPSK250, then PSK-R, 8PSK with and without error correction, PSK1000, QPSK500, PSK63F and the multi-carrier modes) and
                     <strong>MFSK family</strong> (MFSK, THOR, DominoEX, Throb); Olivia, Contestia, MT63 and the other keyboard modes too. The variant is
                     picked in the bottom bar beside the mode, as the sub-modes of <span translate="no">JT65</span> are (A, B, C): the closed picker shows short names
                     (31, Q63, M16, TH22, 8/250, 32/1K) and the open one the full names. Each family remembers the variant you used last, and every
@@ -2068,6 +2119,9 @@
                 and qFT8 asks &ldquo;Go to FT8 on 14075.250 kHz?&rdquo; (the mode and the frequency of that signal): <strong>YES</strong> switches to it.
                 It is experimental: it can be wrong, and it never names room noise, voices, music or hum. In Settings &gt; Spectrogram the check box
                 <strong>Name other signals on the spectrogram (mode detector)</strong> lets it keep listening while you operate.
+                Signals that may not be decoded are named in brown and never decoded: for example a five-tone selective call
+                (<em>Five-tone selcall</em>, with its family: <span translate="no">CCIR</span>, <span translate="no">EEA</span>,
+                <span translate="no">ZVEI</span> or <span translate="no">EIA</span>; its digits are never shown).
             </p>
 
             <h3 id="ui-band-select">The band selector</h3>
@@ -2078,6 +2132,9 @@
                 modes of the RTTY pane (<span translate="no">PSK, Olivia, Hell, JTTY</span> ...) show their own, and
                 <span translate="no">FreeDV</span> shows its calling frequencies (20 m <span translate="no">14.236</span> and <span translate="no">14.240</span>,
                 40 m <span translate="no">7.177</span> and <span translate="no">7.197</span>, ...; 80 m and 60 m by region). A band in red has no frequency in this mode (60 m in FT4, for example) and cannot be picked.
+                Where your country allows CB in the mode you use (see <a href="#tx-legal">Transmitting and the law</a>), an <strong>11m / CB</strong> row sits
+                between 12 m and 10 m with its CB channels, for example <span translate="no">27.245</span> (CB channel 25, data),
+                <span translate="no">27.385 LSB</span> (channel 38, SSB calling) and <span translate="no">27.185</span> (channel 19); on 11 m the selector's header reads (11m).
                 Below the bands are your custom bands A to E (an empty one opens the settings to fill it), a box for any frequency (in
                 <span translate="no">FT8</span> and the other band modes it becomes that band's frequency; in <span translate="no">SSB, CW, RTTY</span> and
                 <span translate="no">SSTV</span> it tunes the radio), a gear to the band settings and the check box <strong>Keep the radio on the selected frequency</strong>:
@@ -2291,11 +2348,15 @@
                 <li><strong>Recordings</strong> (only with <strong>Show advanced settings</strong> ticked, below the tools):
                     <strong><span translate="no">START RECORDING</span></strong> records what you receive and transmit into a
                     <span translate="no">.qft8</span> file on this device (<strong><span translate="no">STOP RECORDING</span></strong>
-                    and the time while it records); the magnifier and the gear open the Recordings page with the saved recordings
-                    (play, share, rename, delete). <strong>Recording shortcut</strong> also shows a small
+                    and the time while it records; a recording stops by itself after 3 hours, or earlier when the storage is
+                    almost full, and is saved); the magnifier and the gear open the Recordings page with the saved recordings
+                    (play, share, crop, rename, delete). Crop (the scissors) saves the part between two times you type
+                    (m:ss or h:mm:ss), or that you mark by dragging the two yellow handles on the small picture of the whole
+                    recording, as a new recording with the original's details; the original is kept. <strong>Recording shortcut</strong> also shows a small
                     <span translate="no">REC</span> button at the bottom right of the waterfall. Opening a
                     <span translate="no">.qft8</span> file (or a link to one) plays it back whatever this box says: a slim bar along
-                    the bottom of the waterfall has play, the position, <strong>?</strong> (the recording's own text) and a cross
+                    the bottom of the waterfall has play, the position, the time (where it is / how long it is, always shown),
+                    <strong>?</strong> (the recording's own text) and a cross
                     to leave; nothing is transmitted while a recording plays (the <span translate="no">TX</span> button is gone).</li>
                 <li><strong>Check for new versions on startup</strong> and <strong>Send an anonymous daily performance summary</strong> (see <a href="#reports-updates">Bug reports and new versions</a>).</li>
                 <li><strong>Language</strong>: the language of qFT8, below a line at the end of the list.</li>
@@ -2367,7 +2428,7 @@
             <ul>
                 <li>qFT8 does not key the radio outside the amateur bands of your region (ITU Region 1, 2 or 3), and says so; the <span translate="no">TX</span> button reads <span translate="no">NO HAM BAND</span>.</li>
                 <li>Some countries allow only part of a band, or need a special permission or a notification first. On those bands (including 160 m, 80 m, 40 m and 2 m in Region 3, 23 cm, 70 cm and 13 cm) qFT8 shows a notice once per band, for example &ldquo;Some countries allow only part of 60m, or need a special permission or a notification first. Check your licence.&rdquo;; it never stops you for that notice.</li>
-                <li>Once qFT8 knows your country (see <a href="#swl-legal">Listening and the law</a>), it also follows that country's own band plan where it is narrower than your region's. This is so far built in for France, Germany, United Kingdom, Switzerland, Italy, Spain, Netherlands, Belgium, Austria, United States, Australia and Japan. Where the country's plan clearly rules a frequency out (for example 60 m outside 5351.5&ndash;5366.5 kHz in Germany, 40 m above 7200 kHz in Japan, 13 cm 2310&ndash;2390 MHz in United States) <span translate="no">TX</span> stays armed, nothing is sent and the button reads <span translate="no">NO HAM BAND</span>; where the plan is less certain you only see the licence notice.</li>
+                <li>Once qFT8 knows your country (see <a href="#swl-legal">Listening and the law</a>), it also follows that country's own band plan where it is narrower than your region's. This is so far built in for France, Germany, United Kingdom (England, Scotland, Wales and Northern Ireland, also in the country list, use the same plan), Switzerland, Italy, Spain, Netherlands, Belgium, Austria, United States, Australia and Japan. Where the country's plan clearly rules a frequency out (for example 60 m outside 5351.5&ndash;5366.5 kHz in Germany, 40 m above 7200 kHz in Japan, 13 cm 2310&ndash;2390 MHz in United States) <span translate="no">TX</span> stays armed, nothing is sent and the button reads <span translate="no">NO HAM BAND</span>; where the plan is less certain you only see the licence notice.</li>
                 <li>11 m (the Citizens Band, CB, around 27 MHz) is not an amateur band. qFT8 transmits there only where your country (by your callsign or your location) allows CB in the mode you use: voice (AM, FM, SSB) in the countries whose CB rules qFT8 knows (United States, Canada, France, Germany, United Kingdom, Spain, Austria, Czech Republic, Poland, Sweden, Estonia, Belgium, Netherlands, Ireland, Denmark, Finland, Norway, Slovakia, Croatia, Switzerland, Portugal (AM and FM), Australia, New Zealand); data modes such as FT8 only on the channels a country explicitly opens to data (Germany and Portugal channels 6, 7, 24, 25; Czech Republic channels 24, 25). Anywhere else, and outside the CB channels (for example 27.700 MHz), the button reads <span translate="no">NO HAM BAND</span> and a notice says why.</li>
                 <li>The first time you switch <span translate="no">TX</span> on on 11 m, or move onto 11 m with <span translate="no">TX</span> on, qFT8 asks you once to accept that the CB channels, modes, power and equipment are your responsibility (qFT8 never changes your radio's power). Until you answer nothing is sent; accepting is remembered and <span translate="no">TX</span> goes on, cancelling turns <span translate="no">TX</span> off. The web remote shows the same question.</li>
                 <li>You always remain responsible for your licence and the band plan where you operate.</li>
@@ -3538,6 +3599,40 @@
             <a href="#top" class="back-to-toc">&uarr; Back to Table of Contents</a>
         </section>
 
+        <section id="qrz-names">
+            <h2><span translate="no">QRZ</span> names</h2>
+            <p>
+                qFT8 can look up the name of the operator of each new <span translate="no">QSO</span> on <span translate="no">QRZ.com</span> and keep it in your log.
+                This uses your <span translate="no">QRZ</span> login (username and password), not the logbook API key of <a href="#qrz-integration"><span translate="no">QRZ</span> Integration</a>.
+            </p>
+            <h3>Setting it up</h3>
+            <ul>
+                <li>In <strong>Settings</strong>, <strong>Data sources</strong>, enter your <strong>QRZ user name</strong> and <strong>QRZ password</strong> and press <strong>VALIDATE</strong>. The button turns green when <span translate="no">QRZ</span> accepts the login, red when it refuses it; the line beside it says whether the account is a <span translate="no">QRZ XML</span> subscriber (until which date) or a free account.</li>
+                <li>Then tick <strong>Use QRZ to fetch names</strong>. The box can be ticked only after a successful <span translate="no">VALIDATE</span>. Changing the username or password needs <span translate="no">VALIDATE</span> again.</li>
+                <li>The password is kept like the other service passwords: it never appears on screen or in qFT8's own log files, and a settings export includes it only when you tick the option to include passwords.</li>
+            </ul>
+            <h3>What it does</h3>
+            <ul>
+                <li>Every <span translate="no">QSO</span> logged while the box is ticked (by hand or in <span translate="no">AUTO</span>) gets its name in the background, one lookup at a time, right after it is logged. A name already fetched for the same callsign is reused without asking <span translate="no">QRZ</span> again; a portable call such as <span translate="no">EA8/DL1ABC</span> is tried once more as its home call.</li>
+                <li>When <span translate="no">QRZ</span> has no name for the callsign, the <span translate="no">QSO</span> is marked as not available and is not asked again by itself.</li>
+                <li>Without network, qFT8 tries again later (after 5 minutes, 15 minutes, 1 hour, 4 hours, then once a day).</li>
+                <li>A free <span translate="no">QRZ</span> account allows about 100 lookups a day. When they are used up, qFT8 shows a short notice (at most once a day) and the names still waiting are fetched the next day.</li>
+                <li>Older and imported <span translate="no">QSOs</span>: with <strong>Download this many names daily</strong> ticked (it is by default, with 50), qFT8 also looks up once a day the newest <span translate="no">QSOs</span> that have no name yet, up to the number chosen (10 to 1000). A free <span translate="no">QRZ</span> account takes at most 20 a day this way, so the new <span translate="no">QSOs</span> keep the rest of its 100.</li>
+                <li>With a <span translate="no">QRZ XML</span> subscription, the line <strong>QSOs without a name</strong> counts them and <strong>DOWNLOAD THE NEXT 50</strong> looks up the names of the newest 50 of them at once.</li>
+                <li>qFT8 never hurries <span translate="no">QRZ</span>: it asks one name at a time, and the daily and <strong>DOWNLOAD THE NEXT 50</strong> lookups wait at least 10 seconds after each answer. A <span translate="no">QSO</span> just logged goes first.</li>
+                <li>A name you type yourself, or one read from an <span translate="no">ADIF</span> file, is never replaced by a lookup.</li>
+            </ul>
+            <h3>In the log</h3>
+            <ul>
+                <li>The <a href="#qso-editor"><span translate="no">QSO</span> editor</a> shows <strong>Name</strong> right under the callsign. Tap it: <strong>EDIT</strong> lets you type the name; <strong>FETCH FROM QRZ</strong> looks it up now. When the name came from <span translate="no">QRZ</span>, a tap goes straight to the text box. An empty Name row says "waiting for <span translate="no">QRZ</span>" or "not on <span translate="no">QRZ</span>".</li>
+                <li>The QSO log can show the columns <strong>DXCC</strong>, <strong>Name</strong>, <strong>POTA ref</strong> and <strong>SOTA ref</strong>, in any combination; the ones shown share the free width. Choose them in <strong>Settings</strong>, <strong>Application</strong> (Show fields in stations and QSO log pane) or in the log's <span translate="no">QSO</span> / <span translate="no">SWL</span> menu, below <strong>Log files</strong>: both are the same setting.</li>
+                <li>If you choose <strong>FETCH FROM QRZ</strong> or the <strong>Name</strong> column before QRZ names are set up, qFT8 offers <strong>SET UP</strong>, which opens <strong>Data sources</strong> directly, even when advanced settings are hidden.</li>
+                <li>The name is written as <span translate="no">ADIF NAME</span> in every export and in what qFT8 sends to the logbook services and the logging programs on your network; a name fetched after a <span translate="no">QSO</span> was uploaded does not upload that <span translate="no">QSO</span> again.</li>
+            </ul>
+
+            <a href="#top" class="back-to-toc">&uarr; Back to Table of Contents</a>
+        </section>
+
         <section id="lotw-integration">
             <h2><span translate="no">Logbook of the World (LoTW)</span> Integration</h2>
             <p>
@@ -4684,6 +4779,9 @@
             <p>
                 Pick <strong><span translate="no">WSPR</span></strong> with the mode selector of the bottom bar. The Stations tab becomes the <span translate="no">WSPR</span> pane (in the web remote the tab is called <strong><span translate="no">WSPR</span> Mode</strong>), the spectrogram scrolls slowly to match the 2-minute slots, and the part of the spectrogram outside 1400&ndash;1600 Hz is shaded: every <span translate="no">WSPR</span> signal of the band sits in those 200 Hz.
             </p>
+            <p id="wspr-15">
+                <strong><span translate="no">WSPR-15</span></strong> (experimental) is the same beacon with every tone eight times longer and eight times closer: a transmission lasts 884.7 seconds (almost 15 minutes) and starts one second after the quarter hour, the four tones are 0.18 Hz apart, and it reaches signals about 9 dB weaker than <span translate="no">WSPR</span>. It is used on the 2200 m and 630 m bands, in the 25 Hz from 1600 to 1625 Hz above the <span translate="no">WSPR</span> dial frequency. In <span translate="no">WSPR</span> the bottom bar has a picker beside the mode: <strong>120</strong> (<span translate="no">WSPR-2</span>, the 2-minute <span translate="no">WSPR</span>) or <strong>900</strong> (<span translate="no">WSPR-15</span>); everything in the pane, the slots, the status line and the beacon follow it, and the spots go to <span translate="no">WSPRnet</span> as <span translate="no">WSPR-15</span>. One transmission keys the radio for almost 15 minutes: the radio's <a href="#tx-limit">Continuous transmission limit</a> must be <strong>No limit</strong> for it. Its tones are too close for the radios that make the tones themselves over <span translate="no">CAT</span>, so it is always sent as audio.
+            </p>
 
             <h3 id="wspr-pane">The <span translate="no">WSPR</span> pane</h3>
             <div class="phone-mockup">
@@ -4704,6 +4802,28 @@
             <p>
                 The message bar of the bottom bar shows the message your beacon sends: your callsign, the first four characters of your locator and the power of item #3, for example <code>HB9IPH JN47 37</code>.
             </p>
+
+            <h3 id="wspr-balloons">Balloon telemetry in the list</h3>
+            <p>
+                Many pico balloons carry a small <span translate="no">WSPR</span> tracker. qFT8 reads their telemetry from the
+                spots themselves and shows it in the country column of the row (the spot itself is listed and sent to
+                <span translate="no">WSPRnet</span> exactly as heard). Nothing needs to be set.
+            </p>
+            <ul>
+                <li><strong><span translate="no">U4B</span></strong>: the telemetry message of a <span translate="no">U4B</span>-style tracker
+                    (its callsign starts with <code>0</code>, <code>1</code> or <code>Q</code> and has a digit third, for example
+                    <code>QP6UVC JI83 33</code>). The row shows the tracker's own callsign and its six-character locator (when its
+                    own message was heard in the slot before, on the same frequency), the altitude, the speed in knots, the
+                    temperature and the battery voltage, for example
+                    <code>U4B N0CALL JI83rq 12720 m 4 kn -2 °C 4.60 V</code>. Without the tracker's own message the row starts
+                    with <code>U4B ..rq</code>: only the last two locator characters are in the telemetry. A <code>?</code>
+                    after the locator means the tracker reported no <span translate="no">GPS</span> fix.</li>
+                <li><strong><span translate="no">U4B+ #n</span></strong>: an extended telemetry message of type <em>n</em>. Its
+                    contents are defined by each tracker, so qFT8 names it but does not decode it.</li>
+                <li><strong>≈ <em>altitude</em></strong>: a station that sends its four-character locator and, a few minutes
+                    later, a six-character one with a different power: such trackers put the altitude in the power
+                    (300 m per dBm), so the row of the six-character message shows, for example, <code>≈9900 m</code>.</li>
+            </ul>
 
             <h3 id="wspr-flow">Receiving and beaconing</h3>
             <ol>
@@ -5260,8 +5380,12 @@
                 <strong>Loop</strong>: the button with two arrows in a loop, at the right end of each memory, sends that
                 memory again and again, for a CQ or a beacon-like call. A tap on it asks for the pause between two sends:
                 3, 5, 10, 15, 30, 60, 90, 120, 180, 240 or 300 seconds, counted from the end of the message (<strong>Off</strong>
-                stops it). <strong>Number of sends</strong> at the top of that list sets how many times it is sent in all:
-                endless (the first choice), or 1, 2, 3, 5 or 10 times, after which the loop ends by itself. While
+                stops it); <strong>Exact pause...</strong> at the end of the list takes any whole number of seconds from 1 to
+                86400 (24 hours), typed as on a transceiver, and that pause is in the list from then on. The transmission limits still
+                apply: a loop whose pause is too short for the radio's rolling transmit window waits for the window (the
+                button counts down the longer pause) before it sends again. <strong>Number of sends</strong> at the top of that list sets how many times it is sent in all:
+                endless (the first choice), or 1, 2, 3, 5 or 10 times, or <strong>Exact number...</strong> (any number from
+                1 to 999, kept in the list from then on), after which the loop ends by itself. While
                 it loops the button is green and counts down the pause. It works only while <span translate="no">TX</span>
                 is <span translate="no">ON</span>; any touch of the paddles or the key (that touch is not sent), another
                 memory, a typed message, <span translate="no">STOP</span>, <span translate="no">TX OFF</span> or a station
@@ -5289,6 +5413,19 @@
                 <strong>Decoding and display</strong> (<strong>Auto-decode</strong>, <strong>Multi-decoder</strong> for
                 the text of every signal on the waterfall, the horizontal spectrogram, the filter when entering the
                 mode), <strong>Monitor (speaker)</strong> and <strong>Prosigns and signs</strong>.
+            </p>
+            <p id="cw-alphabet">
+                <strong>Prosigns and signs</strong> starts with <strong>Morse alphabet</strong>: Latin (the
+                international code) or a national Morse code, <span translate="no">Кириллица</span> (Russian, with the
+                Ukrainian letters when sending), Greek, Hebrew, Arabic, Japanese (<span translate="no">Wabun</span>) or
+                Korean. With a national alphabet the decoder shows the letters of that script, and what you type or
+                keep in a memory in that script is keyed with its own codes (Russian <span translate="no">В</span> as
+                <span translate="no">.--</span>, not as V). Callsigns, reports, figures, <span translate="no">CQ</span>,
+                <span translate="no">DE</span>, <span translate="no">K</span> and the Q codes stay Latin. Japanese text is
+                sent between <span translate="no">&lt;DO&gt;</span> and <span translate="no">&lt;SN&gt;</span>, added by
+                themselves, and is read only between them; voiced kana are keyed as the kana and its dakuten. Korean is
+                keyed and shown as its letters (jamo), one per code. With a national alphabet every signal is read by the
+                classic decoder, as the neural reader knows the Latin letters only.
             </p>
 
             <h3 id="cw-sidetone">Sidetone</h3>
@@ -5326,12 +5463,74 @@
                 <li>never logs a QSO it could not complete.</li>
             </ul>
             <p>
-                While AUTO is on the paddles are disabled and a line says
-                <strong><span translate="no">Disable AUTO to transmit manually</span></strong>.
-                <strong><span translate="no">STOP</span></strong> also switches AUTO off. If you never want it, turn
-                <strong>Show auto mode</strong> off in <strong>Settings &gt; <span translate="no">CW</span></strong> and the
-                button is hidden.
+                <strong>With AUTO on, the pane looks like the <span translate="no">FT8</span> stations list.</strong> The
+                spectrogram, the buttons at the top and the column on the right (<span translate="no">WPM</span>,
+                <span translate="no">FARNSWORTH</span>, <span translate="no">FILTER</span>, <span translate="no">NR</span>,
+                <span translate="no">SIDETONE</span>) stay as they are; the memories, the typing line and the paddles make
+                room for the list of the <span translate="no">CW</span> stations qFT8 hears, with the same row as in
+                <span translate="no">FT8</span>: callsign, country, locator when it was sent, <span translate="no">CW</span>,
+                band, what the station is doing (<span translate="no">CQ</span>, <span translate="no">CALL</span> when it calls
+                you, <span translate="no">BUSY</span> when it works somebody else, <span translate="no">GONE</span> when it has
+                not been heard for two minutes), its level, its speed in <span translate="no">WPM</span>, the distance, and
+                its last over. Over the list, the same three drop-downs as in <span translate="no">FT8</span> choose what AUTO
+                does: <strong><span translate="no">Call CQ</span></strong> (the default) calls <span translate="no">CQ</span>
+                on your frequency and answers who calls you; any other choice (<strong>Anyone</strong>,
+                <strong>Nearby</strong>, <strong>Far</strong>, <strong><span translate="no">DXCC</span></strong> ...) makes
+                AUTO answer, by itself, the best station calling <span translate="no">CQ</span> in the list, in that order,
+                once per callsign (or as the other two drop-downs say). <strong><span translate="no">CALL</span></strong> on a
+                row puts both bars on that station and AUTO works it at once (it answers its
+                <span translate="no">CQ</span>, answers it if it called you, or calls it).
+                <strong><span translate="no">CLEAR</span></strong> empties the list, <strong>+</strong> adds a station by
+                hand and calls it, and <strong><span translate="no">CQ</span></strong> goes back to
+                <span translate="no">Call CQ</span>. Switch AUTO off and the pane is exactly as before.
             </p>
+            <p>
+                <strong><span translate="no">STOP</span></strong> stops what is being sent and also switches AUTO off. If you
+                never want AUTO, turn <strong>Show auto mode</strong> off in <strong>Settings &gt;
+                <span translate="no">CW</span></strong> and the button is hidden.
+            </p>
+            <p>
+                <strong>Switching AUTO on again does not start from scratch.</strong> It looks at what happened in the last
+                three minutes on this band and goes on from there:
+            </p>
+            <ul>
+                <li>AUTO was in a QSO when it went off (the AUTO button, <span translate="no">STOP</span>, or a callsign
+                    typed in <strong>Target</strong>): it goes on with that QSO, with what it still owes (the report,
+                    the answer or the 73). A callsign you corrected in <strong>Target</strong> is the one it sends and
+                    logs;</li>
+                <li>a station called you and AUTO could not read its callsign: type the callsign in
+                    <strong>Target</strong> and switch AUTO on. It answers that station with your report instead of
+                    calling <span translate="no">CQ</span> again;</li>
+                <li><strong>a direct call</strong>: pick a station (or type its callsign) as the <strong>Target</strong>
+                    and switch AUTO on. AUTO answers its <span translate="no">CQ</span> if it is calling one, otherwise it
+                    calls it, and works it to the log. After that QSO AUTO only listens (it still answers a station that
+                    calls you, but calls no <span translate="no">CQ</span> of its own), unless AUTO was calling
+                    <span translate="no">CQ</span> just before: then it goes back to calling <span translate="no">CQ</span>.</li>
+            </ul>
+            <p>
+                A short note says what AUTO took up: <strong><span translate="no">AUTO answers K1ABC</span></strong>,
+                <strong><span translate="no">AUTO calls K1ABC</span></strong> or
+                <strong><span translate="no">AUTO continues the QSO with K1ABC</span></strong>. With nothing going on it
+                starts as always: it listens, then calls <span translate="no">CQ</span>. A station already in the log
+                today is not called again, a target remembered from an earlier session does not count, and leaving
+                <span translate="no">CW</span> or changing band forgets the rest. All of it still only while
+                <span translate="no">TX</span> is <span translate="no">ON</span>; the first over waits until the
+                frequency is free.
+            </p>
+            <p><strong>What moves a QSO on.</strong> AUTO needs the callsigns and the reports, nothing more (a name and
+                a location are taken when they come, never required):</p>
+            <ul>
+                <li>after your <span translate="no">CQ</span>, a station sending its callsign ("K1ABC K", or twice) is a
+                    caller, as usual in <span translate="no">CW</span>, once it is clearly a callsign and not what noise
+                    decodes to; AUTO sends it your report;</li>
+                <li>after your report, its report (with or without its callsign, "R 579 579 TU" as in contests) brings
+                    AUTO's 73, and the QSO is logged;</li>
+                <li>when AUTO answered a <span translate="no">CQ</span>: the report it receives is answered with yours
+                    (with R), and that station's R, TU, 73 or next <span translate="no">CQ</span> ends the QSO;</li>
+                <li>an over with nothing in it, a lone <span translate="no">K</span>, <span translate="no">KN</span>
+                    or <span translate="no">BK</span>, "E E" or "TT", is no answer: AUTO keeps waiting and repeats its
+                    over when the station stays silent.</li>
+            </ul>
 
             <h3 id="cw-auto-rit"><span translate="no">AUTO RIT</span>: following a station that calls you</h3>
             <p>
@@ -5415,9 +5614,12 @@
                     tap steps to the next.</li>
                 <li><strong><span translate="no">SHIFT</span></strong>: The distance between the two tones: 170 Hz (the
                     usual one), 200, 425 or 850 Hz. The filter follows the shift.</li>
-                <li>The narrow shifts: after 850 Hz, <span translate="no">SHIFT</span> also offers 85 and 23 Hz (also in
-                    Settings &gt; <span translate="no">RTTY</span>). A narrow shift is copied under the receive bar only: set
-                    it to the other station's; the other signals of the band are looked for at the usual shifts.</li>
+                <li>The narrow shifts: after 850 Hz, <span translate="no">SHIFT</span> also offers 85 and 23 Hz, then
+                    450 Hz (the shift some press and commercial stations use; also in Settings &gt;
+                    <span translate="no">RTTY</span>). A narrow shift, and 450 Hz, is copied under the receive bar only: set
+                    it to the other station's; the other signals of the band are looked for at the usual shifts. The
+                    <strong>AUTO MODE DETECTOR</strong> names a signal on a narrow shift or on 450 Hz too, with its speed
+                    and shift (for example <span translate="no">RTTY 45.45/85</span> or <span translate="no">RTTY 50/450</span>).</li>
                 <li><strong><span translate="no">REV</span></strong>: Swaps the two tones, for a station that sends them
                     the other way round. It is amber while it is on.</li>
                 <li><strong><span translate="no">FILTER</span></strong> and <strong><span translate="no">NR</span></strong>:
@@ -5542,6 +5744,16 @@
 
             <h3 id="rtty-settings">Settings &gt; <span translate="no">RTTY</span></h3>
             <ul>
+                <li id="rtty-code"><strong>Code</strong>: the character code. <span translate="no">ITA2</span> (the usual
+                    5-bit code), <span translate="no">MTK-2</span> (the 5-bit code with a third page of Cyrillic
+                    letters: Russian text is sent and read as it is written, and the Latin part of it still reads on an
+                    <span translate="no">ITA2</span> station), <span translate="no">ASCII 7</span> and
+                    <span translate="no">ASCII 8</span> (7 or 8 bits a character: every character, small letters too;
+                    <span translate="no">ASCII 8</span> also the accented Latin letters). Both stations must use the same
+                    code. The receive chip says which one is in use when it is not <span translate="no">ITA2</span>, and an
+                    <span translate="no">ASCII</span> QSO is logged as <span translate="no">RTTY</span> with the ADIF
+                    submode <span translate="no">ASCI</span>. The code is copied under the receive bar; the other signals of
+                    the band are read in <span translate="no">ITA2</span>.</li>
                 <li><strong>Modem</strong>: speed, shift, <strong>Reverse</strong>, the <strong>Figures table</strong>
                     (<span translate="no">International (ITA2)</span> or <span translate="no">US</span>: they differ on
                     five signs, and both stations must use the same one) and <strong>Unshift on space</strong> when
@@ -5623,7 +5835,7 @@
             <ul>
                 <li><strong>Sub-mode</strong>: the period and tone spacing, as in the picker.</li>
                 <li><strong>Averaging</strong> (on): adds up weak repeated transmissions so that they can be decoded.</li>
-                <li><strong>A priori</strong> (on): uses your own callsign and your QSO partner's to help the decoder.</li>
+                <li><strong>A priori</strong> (on): uses your own callsign and your QSO partner's to help the decoder; also, in a pile-up, your callsign with each of the stations decoded in the last 15 minutes (up to 40), so a known station answering your CQ is read about 1 to 2 dB weaker.</li>
                 <li><strong>Single decode</strong> (off): off decodes the whole band; on decodes only around the receive frequency.</li>
                 <li><strong>Receive tolerance</strong>: the width in Hz around the receive frequency (default 100).</li>
                 <li><strong><span translate="no">CLEAR AVERAGING</span></strong>: forgets the transmissions collected so far.</li>
@@ -5726,12 +5938,34 @@
                 <li>References: <span translate="no">J. Taylor K1JT</span>: &ldquo;<span translate="no">JT4 protocol description</span>&rdquo; (2007); <span translate="no">J. Layland, W. Lushbaugh</span>: &ldquo;<span translate="no">A Flexible High-Speed Sequential Decoder for Deep Space Channels</span>&rdquo;, <span translate="no">IEEE Trans. Comm. Tech.</span> (1971).</li>
             </ul>
 
+            <h3 id="qra64-settings">Settings &gt; <span translate="no">QRA64</span></h3>
+            <p>
+                <span translate="no">QRA64</span> (the <span translate="no">QRA64</span> (experimental) row of the mode selector) is a one-minute QSO mode with 64 tones and a Q-ary repeat-accumulate code; sensitivity about -26 dB (in 2500 Hz) in <span translate="no">QRA64A</span>. QSOs are logged as <span translate="no">MODE=QRA64</span> with the sub-mode (<span translate="no">QRA64A</span> to <span translate="no">QRA64E</span>) and spots go to <span translate="no">PSKReporter</span> as <span translate="no">QRA64</span>. Frequencies (USB dial): 6 m <span translate="no">50.276</span>, 2 m <span translate="no">144.120</span>, 70 cm <span translate="no">432.065</span>, 23 cm <span translate="no">1296.065</span>, 13 cm <span translate="no">2304.065</span> MHz; any other frequency with the Other band.
+            </p>
+            <ul>
+                <li>Sub-mode (A): A to E, as in the bottom bar.</li>
+                <li>Decode only near the receive frequency (off): off decodes the whole band; on decodes only around the receive frequency.</li>
+                <li>Receive tolerance: the width in Hz around the receive frequency (default 100).</li>
+                <li>References: <span translate="no">N. Palermo IV3NWV</span>: &ldquo;<span translate="no">Q-ary Repeat-Accumulate Codes for Weak Signals Communications</span>&rdquo; (2016).</li>
+            </ul>
+
+            <h3 id="meteor-settings">Settings &gt; <span translate="no">METEOR</span></h3>
+            <p>
+                <span translate="no">METEOR</span> (the <span translate="no">METEOR</span> (experimental) row of the mode selector) holds the meteor-scatter modes described in <a href="#mode-meteor"><span translate="no">METEOR</span>: meteor scatter</a>. QSOs are logged as <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> with <span translate="no">SUBMODE=ISCAT-A</span> or <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> with <span translate="no">SUBMODE=FSK315</span>, and high-speed <span translate="no">CW</span> as <span translate="no">MODE=CW</span>; spots go to <span translate="no">PSKReporter</span> with the mode's own name. Frequencies (USB dial): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> in Region 1 and <span translate="no">144.140</span> in Regions 2 and 3 MHz; any other frequency with the Other band.
+            </p>
+            <ul>
+                <li>Sub-mode (FSK441): the sub-modes of the bottom bar's picker.</li>
+                <li>Decode only near the receive frequency (off): off searches 400 Hz either side of the modes' tones (the dial's error); on only the receive tolerance.</li>
+                <li>Receive tolerance: the search in Hz either side (default 200).</li>
+                <li>References: <span translate="no">J. Taylor K1JT</span>, &ldquo;New software for VHF meteor-scatter communication&rdquo;, <span translate="no">QST</span>, December 2001, and the published <span translate="no">FSK441</span>, <span translate="no">JTMS</span>, <span translate="no">ISCAT</span> and <span translate="no">JT6M</span> protocol specifications; <span translate="no">A. Talbot G4JNT</span>, &ldquo;The <span translate="no">ISCAT</span> encoding process&rdquo;; <span translate="no">W8WN</span>, Region 2 <span translate="no">HSCW</span> / <span translate="no">FSK441</span> operating procedures.</li>
+            </ul>
+
             <a href="#top" class="back-to-toc">&uarr; Back to Table of Contents</a>
         </section>
 
         <section id="psk-mode">
             <h2><span translate="no">PSK31</span> and <span translate="no">PSK63</span> (experimental)</h2>
-            <span id="psk31-mode"></span><span id="psk63-mode"></span><span id="psk125-mode"></span><span id="psk250-mode"></span><span id="qpsk31-mode"></span><span id="qpsk63-mode"></span>
+            <span id="psk31-mode"></span><span id="psk63-mode"></span><span id="psk125-mode"></span><span id="psk250-mode"></span><span id="qpsk31-mode"></span><span id="qpsk63-mode"></span><span id="psk125r-mode"></span><span id="8psk-mode"></span>
             <p>
                 Pick <strong>PSK</strong> in the mode selector and <span translate="no">PSK31</span> or
                 <span translate="no">PSK63</span> beside the mode in the bottom bar: the same screen
@@ -5755,6 +5989,28 @@
                     <span translate="no">QPSK63</span> (four phases with error correction: the text survives some noise and
                     fading that garbles <span translate="no">PSK31</span>; both stations must use the same one). They are
                     logged by their own names.</li>
+                <li id="pskx-modes">Further sub-modes, at the end of the same picker: <span translate="no">PSK-R</span>
+                    (<span translate="no">PSK125R</span>, <span translate="no">PSK250R</span>, <span translate="no">PSK500R</span>,
+                    <span translate="no">PSK1000R</span>: <span translate="no">PSK</span> with error correction, used for
+                    message traffic), <span translate="no">8PSK125</span> to <span translate="no">8PSK1000</span> (eight
+                    phases: fast, for good conditions), the same with error correction (<span translate="no">8PSK125F</span>,
+                    <span translate="no">8PSK250F</span>, <span translate="no">8PSK500F</span>, <span translate="no">8PSK1000F</span>,
+                    <span translate="no">8PSK1200F</span>, <span translate="no">8PSK125FL</span>, <span translate="no">8PSK250FL</span>:
+                    they copy a signal 3 to 7 dB weaker; each over starts with a preamble of one to two seconds and the text
+                    appears up to two seconds after it is sent), the coded <span translate="no">OFDM</span> modes
+                    (<span translate="no">OFDM500F</span>: four carriers, 434 Hz wide; <span translate="no">OFDM750F</span>: three
+                    carriers, 625 Hz wide; both with error correction and a long interleaver that rides through fades and
+                    bursts of noise: the text appears 6 to 8 seconds after it is sent, and each over ends with 7 to 9
+                    seconds of idle), <span translate="no">PSK1000</span>, <span translate="no">QPSK500</span>,
+                    <span translate="no">PSK63F</span>, and the multi-carrier modes (several carriers side by side:
+                    <span translate="no">PSK125C12</span> .. <span translate="no">PSK1000C2</span>, and with error correction
+                    <span translate="no">PSK63RC4</span> .. <span translate="no">PSK1000RC2</span>). The closed picker shows a
+                    short name (<span translate="no">125R</span>, <span translate="no">8P500</span>, <span translate="no">8P1K2F</span>, <span translate="no">OF500F</span>, <span translate="no">63R10</span>).
+                    None is wider than 2.8 kHz. They copy only the signal under the receive bar (put the bar on its centre);
+                    the ones wider than 600 Hz start on the band's wide data frequency (on 20 m, 14.105 MHz). They are logged
+                    as <span translate="no">PSK</span> with their own name as the submode where <span translate="no">ADIF</span>
+                    lists one (the four single-carrier <span translate="no">PSK-R</span> speeds, the plain multi-carrier
+                    modes and the <span translate="no">OFDM</span> ones have none: plain <span translate="no">PSK</span>).</li>
                 <li>It uses the settings of Settings &gt; <span translate="no">RTTY</span> (decoding, monitor,
                     memories). <span translate="no">PSK</span> is new and may still change.</li>
             </ul>
@@ -5848,7 +6104,13 @@
                     <strong><span translate="no">THOR 25X4</span></strong>, <strong><span translate="no">THOR 50X1</span></strong>,
                     <strong><span translate="no">THOR 50X2</span></strong> and <strong><span translate="no">THOR 100</span></strong>
                     (fast, 900 to 1800 Hz wide, with a stronger error correction); <strong><span translate="no">CONTESTIA 4/500</span></strong>,
-                    <strong><span translate="no">CONTESTIA 8/1000</span></strong> and <strong><span translate="no">CONTESTIA 64/1000</span></strong>.
+                    <strong><span translate="no">CONTESTIA 8/1000</span></strong> and <strong><span translate="no">CONTESTIA 64/1000</span></strong>;
+                    <strong><span translate="no">THOR 32</span></strong>, <strong><span translate="no">THOR 44</span></strong> and
+                    <strong><span translate="no">THOR 56</span></strong> (faster single-spaced speeds, 560 to 1000 Hz wide).
+                    The rest of the <span translate="no">Olivia</span> and <span translate="no">Contestia</span> grid is there too:
+                    <span translate="no">OLIVIA 4/1000, 4/2000, 8/125, 8/2000, 16/2000, 32/2000, 64/500, 64/1000</span> and
+                    <span translate="no">CONTESTIA 4/1000, 4/2000, 8/125, 8/2000, 16/250, 16/2000, 32/2000, 64/500, 64/2000</span>
+                    (tones / width in Hz; the 2000 Hz ones need the radio's widest data filter).
                     In <span translate="no">ADIF</span> files <span translate="no">THOR MICRO</span> is written as
                     <span translate="no">THOR-M</span>.</li>
                 <li><span translate="no">MT63</span> (width in Hz, L = long, S = short interleave): 64 carriers at once, 500, 1000 or 2000 Hz wide,
@@ -5880,6 +6142,24 @@
                     (<span translate="no">k1abc?</span>) to ask that station for a signal report (it answers
                     <span translate="no">k1abc:f3ab1cde snr=12 db</span>), or type <span translate="no">heartbeat</span> to send
                     your heading alone, so stations list you as heard. Relays, mailboxes and files are not offered.</li>
+                <li id="mode-wsq"><span translate="no">WSQ</span> (row <span translate="no">WSQ</span>; picker
+                    <span translate="no">0.5</span>, <span translate="no">1.0</span>, <span translate="no">0.25</span> and
+                    <span translate="no">WSQ2</span>): the weak-signal chat mode of the low bands (2200 m, 630 m, 160 m). The same
+                    33-tone stepping and alphabet idea as <span translate="no">FSQ</span>, but very slow: at
+                    <span translate="no">0.5</span> one tone every two seconds, about 50 Hz wide, about 5 words a minute, and
+                    readable down to about -26 dB (in 3 kHz) -- close to <span translate="no">WSPR</span>, with free text.
+                    <span translate="no">1.0</span> is twice as fast (100 Hz wide, about 3 dB less sensitive),
+                    <span translate="no">0.25</span> half as fast (25 Hz, about 3 dB more), and <span translate="no">WSQ2</span>
+                    is the older 0.5 variant with wider tone spacing (64 Hz) for stations still using it. Each over starts
+                    with your call and its check (<span translate="no">ab1cde:5f</span>) and the same directed commands as
+                    <span translate="no">FSQ</span> work (<span translate="no">k1abc?</span> for a signal report). The receiver
+                    finds the timing and the tones itself and prints a few symbols behind the signal (it decides each letter
+                    with the next few tones in hand), so text appears in small bursts; noise prints nothing. Lower case is
+                    twice as fast as upper case. On 630 m the dial is the mode's calling frequency, 474.000 kHz (the signal at
+                    475.5 kHz, just below <span translate="no">WSPR</span>); 2200 m and 160 m have no agreed channel: set the
+                    frequency yourself. An over of a few words takes minutes: raise the continuous transmission limit
+                    if yours is short. In <span translate="no">ADIF</span> files it is written as mode
+                    <span translate="no">MFSK</span> (<span translate="no">ADIF</span> has no <span translate="no">WSQ</span> submode).</li>
                 <li>The continuous transmission limit applies as in <span translate="no">RTTY</span>. These modes are new and may still change.</li>
             </ul>
 
@@ -5903,8 +6183,15 @@
                 <li><span translate="no">MODE</span> (in the place of <span translate="no">BAUD</span>) steps through the
                     variants: <span translate="no">FELD</span> (<span translate="no">Feld Hell</span>, the common one),
                     <span translate="no">SLOW</span>, <span translate="no">X5</span>, <span translate="no">X9</span>,
-                    <span translate="no">FSK</span>, <span translate="no">FSK105</span> and <span translate="no">HELL80</span>.
-                    Both stations must use the same one.</li>
+                    <span translate="no">FSK</span>, <span translate="no">FSK105</span>, <span translate="no">HELL80</span>,
+                    <span translate="no">PSK</span> and <span translate="no">PSK105</span> (<span translate="no">PSK Hell</span>:
+                    a steady carrier, the dots as phase changes; 245 or 105 dots a second),
+                    <span translate="no">C/MT</span> and <span translate="no">C/MT7</span> (<span translate="no">C/MT Hell</span>:
+                    one tone per pixel row, 14 or 7 tones, a whole column at once, about 220 or 140 Hz wide) and
+                    <span translate="no">S/MT</span> (<span translate="no">S/MT Hell</span>: 7 tones 30 Hz apart, one pixel
+                    after the other, slow and narrow).
+                    Both stations must use the same one. For the multi-tone variants put the receive bar in the middle of
+                    the tones.</li>
                 <li><span translate="no">SLANT</span> (in the place of <span translate="no">SHIFT</span>) straightens a
                     picture that leans: the other station's sound card runs a little fast or slow. Step it until the
                     letters stand upright.</li>
@@ -5916,7 +6203,9 @@
                     14.063 MHz); elsewhere the <span translate="no">RTTY</span> frequency.</li>
                 <li>Logging: the logger opens with mode <span translate="no">HELL</span> (or the variant, for example
                     <span translate="no">HELL X5</span>), written to <span translate="no">ADIF</span> files as mode
-                    <span translate="no">HELL</span> with the variant's submode.</li>
+                    <span translate="no">HELL</span> with the variant's submode (<span translate="no">PSKHELL</span> for both
+                    <span translate="no">PSK Hell</span> speeds; <span translate="no">C/MT</span> and <span translate="no">S/MT</span>
+                    have no submode of their own).</li>
                 <li>The continuous transmission limit applies as in <span translate="no">RTTY</span>:
                     <span translate="no">Feld Hell</span> sends about 2.5 letters a second, so a long text is refused or
                     stopped at the limit. This mode is new and may still change.</li>
@@ -5925,8 +6214,86 @@
             <a href="#top" class="back-to-toc">&uarr; Back to Table of Contents</a>
         </section>
 
+        <section id="mode-scamp">
+            <h2><span translate="no">SCAMP</span> (experimental)</h2>
+            <p class="mode-specs"><strong>Specifications:</strong> D. Marks (KW4TI), &ldquo;Simple Conversational Amateur
+                Messaging Protocol (SCAMP)&rdquo;, draft 0.91, 2023.</p>
+            <p>
+                A keyboard mode made for simple radios: two tones (<span translate="no">FSK</span>) or a keyed carrier
+                (<span translate="no">OOK</span>), every pair of characters protected by an error-correcting code. Pick
+                <strong><span translate="no">SCAMP</span></strong> (experimental) in the mode selector: the
+                <span translate="no">RTTY</span> screen opens with this modem, and the picker beside the mode chooses the
+                sub-mode: <span translate="no">FSK</span> (33 baud, the standard one), <span translate="no">FAST</span> (83 baud),
+                <span translate="no">SLOW</span> (14 baud), <span translate="no">VSLOW</span> (7 baud),
+                <span translate="no">OOK</span> (31 baud) or <span translate="no">OOKSLW</span> (14 baud, on-off keying).
+                The slower the sub-mode, the weaker the signal it copies.
+            </p>
+            <p>
+                qFT8 reads a <span translate="no">SCAMP</span> signal up to one and a half baud either side of the receive
+                bar, also one that started before you tuned to it. Send a memory or type a line: each line goes out as one
+                transmission centred on the transmit bar, within the radio's <a href="#tx-limit">Continuous transmission
+                limit</a> and only while the main button says <span translate="no">TX ON</span>. There are no established
+                calling frequencies yet: qFT8 tunes the band's <span translate="no">RTTY</span> frequency. Logged as
+                <span translate="no">FSK</span> or <span translate="no">MTONE</span> with the sub-mode
+                (<span translate="no">SCAMP_FAST</span>, <span translate="no">SCAMP_OO</span> ...; the standard
+                <span translate="no">SCAMP FSK</span> has no name of its own in the log format and is logged as
+                <span translate="no">FSK</span>). This mode is new and may still change.
+            </p>
+
+            <a href="#top" class="back-to-toc">&uarr; Back to Table of Contents</a>
+        </section>
+
+        <section id="mode-qrss">
+            <h2><span translate="no">QRSS</span>, <span translate="no">DFCW</span>, <span translate="no">FSK-CW</span>, slow <span translate="no">Hell</span> and <span translate="no">PI4</span> (experimental)</h2>
+            <p>
+                <span translate="no">QRSS</span> is Morse code sent so slowly (a dot of 3 seconds up to 2 minutes) that a signal far
+                below the noise still draws visible dots and dashes on a slow waterfall: you <em>read</em> it off the screen, nothing
+                is decoded to letters. Pick <strong><span translate="no">QRSS</span></strong> (experimental) in the
+                <strong>BEACONS</strong> section of the mode selector: the <span translate="no">RTTY</span> screen opens with the
+                <span translate="no">QRSS</span> modem, the waterfall scrolls slowly (with 3-second dots about four minutes a
+                screen, slower in proportion for the longer dots) and the picker beside the mode chooses the sub-mode:
+            </p>
+            <ul>
+                <li><strong>3</strong>, <strong>6</strong>, <strong>10</strong>, <strong>30</strong>, <strong>60</strong>,
+                    <strong>120</strong>: <span translate="no">QRSS</span>, the carrier switched on and off, the number is the dot
+                    in seconds (a dash is three dots).</li>
+                <li><strong>D3</strong> .. <strong>D120</strong>: <span translate="no">DFCW</span>, dots and dashes of the same
+                    length on two tones 5 Hz apart (the dash the upper one), a third of a dot between them: about twice as fast
+                    as <span translate="no">QRSS</span> at the same dot.</li>
+                <li><strong>F3</strong> .. <strong>F120</strong>: <span translate="no">FSK-CW</span>, the carrier never stops, the
+                    key-down 5 Hz higher.</li>
+                <li><strong>HELL</strong>: slow <span translate="no">Hell</span>, each character drawn as 5 x 7 dots, one dot a
+                    second, the rows 1.6 Hz apart from the bottom up: about 42 seconds a character.</li>
+                <li><strong>PI4</strong> and <strong>PI4-80</strong>: the digital beacons of the VHF and UHF beacon network. Here
+                    qFT8 decodes: every <span translate="no">UTC</span> minute the beacon's frame (its first 24 seconds) is
+                    searched within 150 Hz of the receive bar and its message printed as a line, for example
+                    <code>PI4 OZ7IGY -12 dB 802 Hz</code>. Put the receive bar on the beacon's carrier.</li>
+            </ul>
+            <p>
+                The band's <span translate="no">QRSS</span> windows lie just below <span translate="no">WSPR</span>'s 200 Hz:
+                qFT8 tunes the radio to the band's <span translate="no">WSPR</span> dial frequency, and the
+                <span translate="no">QRSS</span> window is then about 1300 to 1400 Hz on the waterfall (on 30 m 10.1400 to
+                10.1401 MHz). Put the transmit bar there. A memory goes out as one transmission; text typed with the keyboard
+                goes out a line at a time, when you press Enter. Letters, digits and <code>/ ? . , = +</code> can be sent.
+                A transmission longer than 10 minutes is not sent (the slow sub-modes are mostly for receiving; your callsign in
+                <span translate="no">QRSS</span> 3 takes about three and a half minutes), and every transmission keeps to the
+                radio's <a href="#tx-limit">Continuous transmission limit</a>. <span translate="no">PI4</span> sends its whole
+                minute (the frame, your callsign in Morse at 25 seconds, then the carrier until 59.5 seconds) from the next
+                <span translate="no">UTC</span> minute; your message is the first word of the text, up to 8 characters.
+                As always nothing is sent while the main button says <span translate="no">TX OFF</span>.
+            </p>
+            <p>
+                Logging: <span translate="no">QRSS</span>, <span translate="no">DFCW</span> and <span translate="no">FSK-CW</span>
+                are written to <span translate="no">ADIF</span> files as mode <span translate="no">CW</span>, slow
+                <span translate="no">Hell</span> as <span translate="no">HELL</span>, <span translate="no">PI4</span> as
+                <span translate="no">MFSK</span>.
+            </p>
+        </section>
+
         <section id="mode-packet">
             <h2><span translate="no">Packet (APRS)</span> (experimental)</h2>
+            <p class="mode-specs"><strong>Specifications:</strong> AX.25 Link Access Protocol version 2.2; the G3RUH 9600 baud
+                modem; the FX.25 forward error correction draft; IL2P draft v0.6; ITU-T V.26 and V.27.</p>
             <p>
                 <span translate="no">Packet</span> sends short <span translate="no">AX.25</span> frames as two audio tones;
                 <span translate="no">APRS</span> uses them for positions, objects, weather and short messages. Pick
@@ -5940,6 +6307,22 @@
                     <span translate="no">ISS</span> on 145.825 MHz). The tones are fixed; the bars do not matter.</li>
                 <li><span translate="no">HF PACKET 300</span>: 300 baud in <span translate="no">USB</span> on HF (30 m:
                     10.1473 MHz, also 20 m and 40 m). Put the receive bar on the middle of the two tones.</li>
+                <li><span translate="no">PACKET 2400</span> (<span translate="no">QPSK</span>, 1200 baud on an 1800 Hz
+                    carrier) and <span translate="no">PACKET 4800</span> (<span translate="no">8PSK</span>, 1600 baud):
+                    through an <span translate="no">FM</span> radio's usual audio, like <span translate="no">APRS 1200</span>.
+                    These speeds run on local node and <span translate="no">BBS</span> channels: in region 2 qFT8 tunes 2 m to
+                    145.010 MHz; elsewhere set the channel of your local node.</li>
+                <li><strong>Framing</strong> (Settings &gt; <span translate="no">Packet</span>): what your frames are sent in.
+                    <span translate="no">AX.25</span> (the default) is read by every packet station;
+                    <span translate="no">FX.25</span> adds error correction and is still read by plain stations;
+                    <span translate="no">IL2P</span> is stronger but read only by <span translate="no">IL2P</span> stations.
+                    At 2400 and 4800 qFT8 receives all three at once; at 300 and 1200 it receives <span translate="no">FX.25</span>
+                    and <span translate="no">IL2P</span> while one of them is chosen.</li>
+                <li><strong>Show connected-mode frames</strong> (Settings &gt; <span translate="no">Packet</span>, off by
+                    default): frames of connections between other stations (node and <span translate="no">BBS</span> traffic)
+                    appear as one line each, headers only: who, the frame type and its numbers, and for data frames only
+                    their length (<span translate="no">N0CALL-2&gt;NODE &lt;I C S4 R5&gt; pid=F0 len=42</span>). The content of
+                    a connection is never shown.</li>
                 <li>Every frame heard is one line of the received text, as <span translate="no">CALL&gt;DEST,PATH:info</span>.
                     Stations, objects and weather stations that send a position also appear on the map, with their
                     distance from your locator.</li>
@@ -5964,6 +6347,95 @@
                 <li><strong>HEARD</strong>: lists the packet stations heard (distance, age, last text) and opens the map.</li>
                 <li>On APRS 1200 qFT8 says once to set the radio to FM by hand: it does not switch a radio to FM yet.</li>
             </ul>
+
+            <a href="#top" class="back-to-toc">&uarr; Back to Table of Contents</a>
+        </section>
+
+        <section id="mode-fsk-arq">
+            <h2><span translate="no">FSK ARQ</span> (<span translate="no">PACTOR-I</span> compatible, experimental)</h2>
+            <p class="mode-specs"><strong>Specifications:</strong> H.-P. Helfert (DL6MAA) and U. Strate (DF4KV), the protocol's own
+                description (Level 1, 1990); the ARRL description and its Huffman table.</p>
+            <p>
+                A keyboard mode that works with <span translate="no">PACTOR-I</span> compatible stations: two tones 200 Hz apart at 100 or
+                200 baud, in <span translate="no">USB</span>. Pick <strong><span translate="no">FSK ARQ</span></strong>
+                (experimental) in the <strong>PACKET</strong> section of the mode selector: the <span translate="no">RTTY</span>
+                screen opens with this modem, and the picker beside the mode chooses:
+            </p>
+            <ul>
+                <li><strong>ARQ</strong>: a link with one station. Every packet is acknowledged and sent again until it is
+                    received right, so the text arrives without errors (copies of a packet received badly are added up, which
+                    reads it at lower signal levels). The link starts at 200 baud and goes down to 100 baud, and up again, by
+                    itself. Put the station's call in the call box and send a memory or type a line: qFT8 calls the station
+                    (a connect frame every 1.25 seconds, up to 20 seconds) and the text goes over the link once it is up. When
+                    the other station has text to send and yours has gone, the direction changes by itself. STOP ends the link
+                    in order (the other station acknowledges it); STOP again ends it at once. A call to your callsign is
+                    answered by itself, but only in <strong>ARQ</strong> and only while the main button says
+                    <span translate="no">TX ON</span>. Lines in the received text say when a link starts and ends.</li>
+                <li><strong>FEC</strong> and <strong>FEC200</strong>: a broadcast to everyone (unproto), each packet sent twice,
+                    at 100 or 200 baud. Nothing is acknowledged: use it for CQ calls and for stations that only listen.</li>
+            </ul>
+            <p>
+                In every sub-mode qFT8 reads every <span translate="no">FSK ARQ</span> packet in the passband within about
+                80 Hz of the receive bar: broadcasts and other stations' links, at both speeds (repeats are shown once), and it
+                names the station a connect frame calls (in square brackets). Put the receive and transmit bars on the middle of
+                the two tones; for a link both bars must be on the other station's signal. qFT8 tunes the radio to the band's HF data
+                frequency, where <span translate="no">PACTOR-I</span> compatible stations are found today (20 m 14.105 MHz, 40 m 7.101 MHz,
+                30 m 10.143 MHz, 80 m 3.590 MHz, <span translate="no">USB</span>; the signal 1500 Hz above). Links need a short switch-over:
+                the whole turnaround of both stations and the path must stay within about 170 ms, so keep the radio's own
+                transmit delay short.
+            </p>
+            <p>
+                Every packet or acknowledgement is a short transmission of its own (0.96 s at most); a broadcast is one
+                transmission as long as its text. All of them keep to the radio's <a href="#tx-limit">Continuous transmission
+                limit</a>, and a link at full speed transmits about three quarters of the time, so a long link may stop at a low
+                limit. As always nothing is sent while the main button says <span translate="no">TX OFF</span>, and a link
+                ends at once when it goes to <span translate="no">TX OFF</span>. Logged as <span translate="no">PAC</span>.
+                This mode is new and may still change.
+            </p>
+
+            <a href="#top" class="back-to-toc">&uarr; Back to Table of Contents</a>
+        </section>
+
+        <section id="mode-amtor">
+            <h2><span translate="no">AMTOR</span> (experimental)</h2>
+            <p class="mode-specs"><strong>Specifications:</strong> ITU-R M.476-5 (the 7-unit code, mode A and mode B) and
+                ITU-R M.625-4 (the phasing of mode B).</p>
+            <p>
+                The amateur form of the teleprinter mode ships use (<span translate="no">SITOR</span>): two tones 170 Hz apart at
+                100 baud, in <span translate="no">USB</span>, with a code in which every character has four high and three low
+                elements, so a damaged character is seen. Pick <strong><span translate="no">AMTOR</span></strong> (experimental)
+                in the <strong>PACKET</strong> section of the mode selector: the <span translate="no">RTTY</span> screen opens
+                with this modem, and the picker beside the mode chooses:
+            </p>
+            <ul>
+                <li><strong>ARQ</strong> (mode A): a link with one station. Three characters at a time; the other station answers
+                    every block and asks again for one it received damaged, so the text arrives without errors. Put the
+                    station's callsign in the call box and send a memory or type a line: qFT8 calls it by its four-letter
+                    selective call (the first letter and the last three letters of the callsign; you can also type the four
+                    letters themselves) and the text goes over the link once it is up. When your text has gone, qFT8 sends
+                    <span translate="no">+?</span> and the other station has the turn; type again to take it back. STOP ends the
+                    link in order; STOP again ends it at once. A call to your own selective call (made from your callsign) is
+                    answered by itself, but only in <strong>ARQ</strong> and only while the main button says
+                    <span translate="no">TX ON</span>.</li>
+                <li><strong>FEC</strong> (mode B): a broadcast to everyone, every character sent twice. Nothing is
+                    acknowledged: use it for CQ calls, bulletins and stations that only listen.</li>
+            </ul>
+            <p>
+                In both sub-modes qFT8 reads every mode B broadcast on the receive bar (the same signal as
+                <span translate="no">SITOR-B</span> and <span translate="no">NAVTEX</span>): the two copies of each character are
+                combined, so text comes through at lower signal levels than one copy allows. The code has capital letters,
+                figures and a few signs only: what you type is sent in capitals and other characters are left out. Put the
+                receive and transmit bars on the middle of the two tones. A link needs a fast turnaround: the 450 ms cycle leaves
+                about 100 ms for both stations' audio paths and the radios' switching together, so a sound card with a short
+                delay works best.
+            </p>
+            <p>
+                Every block or answer of a link is a short transmission of its own (0.21 s at most); a broadcast is one
+                transmission as long as its text. All of them keep to the radio's <a href="#tx-limit">Continuous transmission
+                limit</a>. As always nothing is sent while the main button says <span translate="no">TX OFF</span>, and a link
+                ends at once when it goes to <span translate="no">TX OFF</span>. Logged as <span translate="no">TOR</span>
+                (a broadcast with the submode <span translate="no">AMTORFEC</span>). This mode is new and may still change.
+            </p>
 
             <a href="#top" class="back-to-toc">&uarr; Back to Table of Contents</a>
         </section>
@@ -6039,7 +6511,11 @@
                 <li><strong>The strip</strong>: the picture arriving first, then the kept pictures, newest first
                     (<a href="#sstv-strip">the received pictures</a>).</li>
                 <li><strong>The <span translate="no">SSTV</span> mode selector</strong> of the bottom bar: Martin,
-                    Scottie, Robot, PD, Wraase and Pasokon modes, each with the seconds a picture takes. It is the mode
+                    Scottie, Robot, PD, Wraase and Pasokon modes, each with the seconds a picture takes, then the amateur
+                    fax formats, then the rarer modes: Robot 12 and 24, Martin HQ1 and HQ2, Wraase SC-1 and SC-2 30 / 60,
+                    the black-and-white Robot and Wraase modes, the MP, MR and ML modes (16-bit header) and their narrow
+                    MP-N / MC-N twins, FAX480 and the AVT modes (no line sync: timed by their digital header). A picture in
+                    one of the rarer modes is found by its header. It is the mode
                     pictures are sent in, and the mode received when <span translate="no">AUTO</span> is off. Beside
                     it, the message area says what is happening ("listening", "receiving" with the percentage,
                     "sending" with the seconds left).</li>
@@ -6321,6 +6797,27 @@
             <p><strong>RESET TO DEFAULTS</strong> puts every <span translate="no">SSTV</span> setting back.</p>
 
             <a href="#top" class="back-to-toc">&uarr; Back to Table of Contents</a>
+        </section>
+
+        <section id="hamdrm-mode">
+            <h2><span translate="no">HamDRM</span> (digital pictures, experimental)</h2>
+            <p><span translate="no">HamDRM</span> sends a picture as a file, digitally: the picture arrives exactly as it was
+                sent, or not at all, instead of arriving noisy as in <span translate="no">SSTV</span>. Pick
+                <strong><span translate="no">HamDRM</span></strong> in the IMAGES section of the HAM tab: it uses the
+                <a href="#sstv-mode"><span translate="no">SSTV</span></a> picture pane, with the same picture, styles,
+                strip and gallery. qFT8 works with the usual <span translate="no">HamDRM</span> signal: robustness mode A,
+                2.5 kHz wide, on the radio's <span translate="no">USB</span>.</p>
+            <ul>
+                <li><strong>Receiving</strong>: the message area says "searching", then the signal-to-noise ratio and how
+                    many segments of the picture have arrived (and the sender's callsign). A picture is shown, and kept in
+                    the strip, when the whole file is in; with the usual Reed-Solomon protection, lost segments are rebuilt.
+                    JPEG and JPEG 2000 pictures are shown; a file of another kind is announced but not shown.</li>
+                <li><strong>Sending</strong>: load a picture and press SEND as in <span translate="no">SSTV</span>. The
+                    mode selector of the bottom bar offers <span translate="no">HamDRM QAM4</span> (the most robust and
+                    slowest), <span translate="no">QAM16</span> and <span translate="no">QAM64</span> (fastest, needs a good
+                    signal), each with its seconds. The picture goes out as a 320 x 240 JPEG named after your callsign,
+                    with Reed-Solomon protection, within the <a href="#tx-limit">continuous transmission limit</a>.</li>
+            </ul>
         </section>
 
 
@@ -6624,6 +7121,12 @@
                 <li><strong><span translate="no">50 µs</span> / <span translate="no">75 µs</span></strong>: the
                     <span translate="no">FM</span> de-emphasis. qFT8 picks it from your locator (75 µs in the Americas); tap to
                     change it.</li>
+                <li><strong>Now playing</strong>: under the station name, its <span translate="no">RadioText</span>; when the
+                    station tags the title and the artist (<span translate="no">RadioText Plus</span>) the line reads
+                    <em>Title - Artist</em> instead. The grey line adds the station's own programme type name (for example
+                    <span translate="no">FOOTBALL</span>) and <span translate="no">TMC</span> when the station carries traffic
+                    messages; their numbers go to the raw message log only (the tables that turn them into roads and events are
+                    licensed per country).</li>
                 <li><strong><span translate="no">REC</span></strong> records the station you hear to a sound file;
                     <span translate="no">RECORDINGS</span> lists them to play, share or delete. Recordings stay on this device.</li>
             </ul>
@@ -6756,9 +7259,9 @@
 
             <h3 id="swl-receive">What you can receive and decode</h3>
             <ul>
-                <li><strong>Every receive mode of qFT8</strong>: <span translate="no">FT8, FT4, FT2, LQ8, JS8, WSPR, FST4, FST4W, Q65, MSK144, JT65, JT9, JT4</span>,
+                <li><strong>Every receive mode of qFT8</strong>: <span translate="no">FT8, FT4, FT2, LQ8, JS8, WSPR, FST4, FST4W, Q65, MSK144, JT65, JT9, JT4, QRA64</span>,
                     <span translate="no">CW</span> (Morse), <span translate="no">RTTY</span>, <span translate="no">PSK31 / PSK63</span>,
-                    <span translate="no">Olivia, MFSK, DominoEX, THOR, Contestia, MT63, Throb, IFKP, FSQ</span>, <span translate="no">SSTV</span> pictures,
+                    <span translate="no">Olivia, MFSK, DominoEX, THOR, Contestia, MT63, Throb, IFKP, FSQ, WSQ</span>, <span translate="no">SSTV</span> pictures,
                     and <span translate="no">SSB</span> voice to listen to. Pick the mode in the mode selector as usual; each mode's
                     own section of this manual describes its screen.</li>
                 <li><strong>Through any receiver qFT8 can use</strong>: a receive-only <span translate="no">SDR</span>
@@ -6770,6 +7273,50 @@
                     <span translate="no">2 m</span> and <span translate="no">70 cm</span> digital-mode frequencies.</li>
                 <li><strong>Spots and the map</strong>: every station decoded is listed in the Stations tab and drawn on the
                     World Map with its distance and bearing, as when you transmit.</li>
+                <li id="swl-balloons"><strong>Balloons</strong>: the SWL tab's balloons receiver decodes Horus Binary telemetry
+                    (<span translate="no">v1</span>, <span translate="no">v2</span> and <span translate="no">v3</span>: 4FSK at
+                    100 baud from an ordinary radio or an <span translate="no">SDR</span> in upper sideband, the
+                    <span translate="no">v3</span> frames of 32 to 128 bytes with the payload's callsign, position, altitude,
+                    speed, satellites, climb rate, temperatures, voltages and its own named sensors), the 300 / 600 baud
+                    telemetry lines and <span translate="no">SSDV</span> pictures; the balloons appear in its list and on the
+                    map. Pico balloons on <span translate="no">HF</span> show their telemetry in the
+                    <a href="#wspr-balloons"><span translate="no">WSPR</span> list</a>.</li>
+                <li id="swl-funcube"><strong>FUNcube satellites</strong>: the SWL tab's ham satellites row has a
+                    <span translate="no">FUNcube</span> receiver for the telemetry downlinks of the FUNcube family
+                    (<span translate="no">AO-73</span> on <span translate="no">145.935 MHz</span>,
+                    <span translate="no">JY1Sat</span> on <span translate="no">145.840 MHz</span>): <span translate="no">BPSK</span>
+                    at 1200 baud with the <span translate="no">AO-40</span> error correction, from a radio or an
+                    <span translate="no">SDR</span> in upper sideband with the signal near 1500 Hz in the audio (keep the
+                    satellite's Doppler shift corrected, as for any satellite). Each frame is listed with the satellite, the frame
+                    of the two-minute schedule, the battery voltage and temperature, the solar and load currents, eclipse and safe
+                    mode, and the stored text messages the satellite repeats. Receive only.</li>
+                <li id="swl-ax100"><strong>GOMspace AX100 satellites</strong>: the same row's <span translate="no">GOMspace AX100</span>
+                    receiver reads the telemetry of the many CubeSats that fly the <span translate="no">AX100</span> radio
+                    (for example on <span translate="no">437.800 MHz</span>): <span translate="no">FSK</span> /
+                    <span translate="no">GMSK</span> at 1200, 2400, 4800 and 9600 baud, all listened to at once, from an
+                    <span translate="no">SDR</span> (keep the satellite's Doppler shift corrected). Each frame the error
+                    correction confirms is listed with its rate, the addresses and ports of its
+                    <span translate="no">CubeSat Space Protocol</span> header and its data (as text when it is text).
+                    Receive only.</li>
+                <li id="swl-sondes"><strong>Radiosondes</strong> (weather balloons, 400-406 MHz, with an
+                    <span translate="no">SDR</span>): the SWL tab's Sondes receiver reads every common type at once on the
+                    frequency you tune -- <span translate="no">RS41</span>, <span translate="no">DFM</span>, Meteomodem
+                    <span translate="no">M10</span> and <span translate="no">M20</span>, <span translate="no">iMet-4</span>,
+                    <span translate="no">iMet-54</span>, <span translate="no">LMS6</span>, Meteo-Radiy
+                    <span translate="no">MRZ</span> and Meteolabor <span translate="no">MTS01</span> -- so you do not need to
+                    know which one flies. Each sonde appears in the list
+                    and on the map under its own serial number with its position, altitude, speed and climb rate; a sonde still
+                    on the ground without a GPS fix is listed only once it has one. An <span translate="no">MRZ</span> sends its
+                    serial number in pieces: its positions appear once the serial is complete (up to half a minute).</li>
+                <li id="swl-dsc"><strong>Maritime calling (<span translate="no">DSC</span>)</strong>: the LAB's
+                    <span translate="no">DSC</span> rows read digital selective calls on the <span translate="no">MF</span> /
+                    <span translate="no">HF</span> calling channels (100 baud, 170 Hz shift, from a radio in upper sideband with
+                    the signal near 1700 Hz) and on <span translate="no">VHF</span> channel 70 (1200 baud from
+                    <span translate="no">FM</span> audio). The <strong>AUTO MODE DETECTOR</strong> (<strong>PROBE</strong>) names
+                    them <em>DSC</em> (<code>DSC HF</code>, <code>DSC VHF</code>, or <code>ATIS</code> for the identity an inland
+                    waterway radio sends after each over) once a call's own check holds, so an <span translate="no">HF</span>
+                    call is not taken for <span translate="no">NAVTEX</span> (the same speed and shift) nor a
+                    <span translate="no">VHF</span> one for packet. Receive only; calls are never exported.</li>
             </ul>
             <p>
                 An <span translate="no">SDR</span> never transmits in qFT8: while one is the receiver, the TX button reads
@@ -7239,6 +7786,51 @@
                 <strong>NEGATIVE</strong> view shows it.
             </p>
 
+            <h3 id="swl-time-signals">Time signals</h3>
+            <p>
+                Two rows receive the time-signal stations: <span translate="no">DCF77 / MSF / WWVB</span> (77.5 and 60 kHz)
+                and <span translate="no">WWV / CHU / JJY</span> (<span translate="no">WWV</span> on 2.5 to 25 MHz,
+                <span translate="no">CHU</span> on 3.33, 7.85 and 14.67 MHz, <span translate="no">JJY</span> on 40 and
+                60 kHz), through a radio in <span translate="no">USB</span> or <span translate="no">CW</span> (the carrier
+                heard as a tone near 1 kHz) or an <span translate="no">SDR</span>. Each decoded minute is a row: the date and
+                time in <span translate="no">UTC</span> (with the station's civil time where it sends one), and after it how
+                far this device's clock is from the station, for example <code>device clock 0.12 s ahead</code>. That
+                reading includes the receiver's own audio delay (a tenth of a second or so; an internet receiver adds
+                0.2 to 0.3 s), and the clock is never changed: neither the device's clock nor qFT8's time. A minute is shown
+                once a neighbouring minute agrees with it, so the first row comes after two to three minutes. Receive
+                only.
+            </p>
+            <p>
+                The same two rows also offer, in their station list: <span translate="no">ALS162</span> (162 kHz, France:
+                its time code is in the carrier's phase, so it is read with the radio in <span translate="no">USB</span> or
+                <span translate="no">CW</span>, never <span translate="no">AM</span>; the row also shows the French public
+                holiday flag), <span translate="no">RBU</span> (66.67 kHz, Moscow) and <span translate="no">RTZ</span>
+                (50 kHz, Irkutsk), which send the date in Moscow / Irkutsk time with the difference to
+                <span translate="no">UTC</span> and <span translate="no">DUT1</span>, and <span translate="no">MIKES</span>
+                (25 MHz, Finland, the <span translate="no">DCF77</span> code in <span translate="no">UTC</span>; heard only
+                near Espoo). The rows show the time in <span translate="no">UTC</span>.
+            </p>
+            <p>
+                The <strong>AUTO MODE DETECTOR</strong> (<strong>PROBE</strong>) names <span translate="no">DCF77</span>,
+                <span translate="no">MSF</span>, <span translate="no">WWVB</span>, <span translate="no">JJY</span> and
+                <span translate="no">MIKES</span> by their once-a-second keying, and <span translate="no">ALS162</span> and
+                <span translate="no">RBU</span> / <span translate="no">RTZ</span> by the pattern in their carrier's phase,
+                after about a minute of audio (<em>Time signal</em>, with the station).
+            </p>
+
+            <h3 id="swl-dsc">Ship calls (<span translate="no">DSC</span>)</h3>
+            <p>
+                The <span translate="no">DSC</span> rows (<span translate="no">MF</span> / <span translate="no">HF</span> through a
+                radio in <span translate="no">USB</span>, and <span translate="no">VHF</span> channel 70 through an
+                <span translate="no">FM</span> radio or an <span translate="no">SDR</span>) list each call: who calls whom, its
+                category and what is asked. A distress acknowledgement or a distress relay also names the ship in distress, the
+                nature of the distress, its position and time as sent, and how the stations will talk next. Some radios add a
+                short extra part (an expansion): qFT8 shows the station's name, the number of persons on board and what is asked
+                for; extra position, speed and course figures are named but not shown. On a marine <span translate="no">VHF</span>
+                channel, the short burst a radio on European inland waterways sends after each over (<span translate="no">ATIS</span>)
+                is shown as <code>ATIS</code> and its ten-digit identity. Receive only; calls are never exported.
+            </p>
+
             <h3 id="swl-dv-internet">Digital voice data over the internet</h3>
             <p>
                 The <span translate="no">DMR</span>, <span translate="no">D-STAR</span>, Fusion and
@@ -7267,7 +7859,7 @@
                     outside the amateur bands are not received anywhere. If your location is wrong, correct it with
                     <strong>MY LOCATION IS WRONG</strong> in the Signals pane.</li>
                 <li>The same applies in France, which includes Corsica, the overseas departments (Guadeloupe, Martinique, French Guiana, Réunion, Mayotte) and the French side of St. Martin (callsigns <span translate="no">F</span>, <span translate="no">TK</span>, <span translate="no">TM</span> and the overseas prefixes).</li>
-                <li><strong>Which country are you in?</strong> qFT8 takes your country from the most exact thing it knows: your precise location first, then an approximate location, then the centre of your locator or your callsign (either of the last two is enough to apply a restriction). When that country does not allow a mode, the dialog <strong>Which country are you in?</strong> says &ldquo;We think you are in …, where receiving or decoding this mode is not allowed.&rdquo;, with the countries listed nearest first, then all of them from A to Z. Change the country only if qFT8 detected it wrong: you are responsible for following the law of the country you are in. If the country you pick does not allow the mode either, the dialog says so. The country you chose is remembered (Settings &gt; <a href="#settings-time-location">TIME AND LOCATION</a>, <strong>Country</strong>) and asked again only if your location later contradicts it.</li>
+                <li><strong>Which country are you in?</strong> qFT8 takes your country from the most exact thing it knows: your precise location first, then an approximate location, then the centre of your locator or your callsign (either of the last two is enough to apply a restriction). When that country does not allow a mode, the dialog <strong>Which country are you in?</strong> says &ldquo;We think you are in …, where receiving or decoding this mode is not allowed.&rdquo;, with the countries listed nearest first, then all of them from A to Z. Change the country only if qFT8 detected it wrong: you are responsible for following the law of the country you are in. If the country you pick does not allow the mode either, the dialog says so. The country you chose is remembered (Settings &gt; <a href="#settings-time-location">TIME AND LOCATION</a>, <strong>Country</strong>) and asked again only if your location later contradicts it. England, Scotland, Wales and Northern Ireland are in the list beside the United Kingdom and follow exactly its rules; a callsign from one of them (G, GM, GW, GI and their M and 2 forms) suggests that nation.</li>
                 <li>Near a border qFT8 counts carefully: if your approximate location could be inside a country that does not allow the mode, it asks. If it guessed the wrong country, correct it in the <strong>Which country are you in?</strong> dialog or in Settings.</li>
                 <li>In the United Kingdom and in Ireland the TV receiver shows a notice, once per session, that a TV licence is needed to watch or record live TV; it names the country you are in.</li>
                 <li>A public <span translate="no">KiwiSDR</span> belongs to its owner: follow the owner's limits.</li>
@@ -7693,7 +8285,15 @@ cd qFT8
                 <p>
                     <strong>Password</strong> shows the password the other device will need.
                     <strong>NEW PASSWORD</strong> makes another one; touch the password itself to type your own
-                    (7 characters or more).
+                    (8 characters or more: a shorter one is shown with a red warning, as it can be found by trying).
+                </p>
+                <p>
+                    <strong>Allow connections from anywhere (internet, VPN)</strong> is off for a new bridge: it then
+                    accepts only devices on your local network (Wi-Fi, a network cable, the device itself, and VPNs
+                    that use private addresses) and refuses everything else, and the other device is told why. Tick it
+                    only to reach the bridge from outside, through the internet or a VPN service, and use a long or
+                    generated password then. A bridge that was already set up when this setting arrived has it
+                    ticked, so it keeps working as before; untick it if you only use the bridge at home.
                 </p>
                 <p>
                     While it is a bridge, qFT8 on that device does nothing else. <span translate="no">TX</span> is
@@ -7743,6 +8343,10 @@ cd qFT8
                     <li><code>--password TEXT</code>: your own password instead of the one it made.</li>
                     <li><code>--show-password</code>: show the kept password again.</li>
                     <li><code>--new-password</code>: make a new one.</li>
+                    <li><code>--local-only</code> / <code>--from-anywhere</code>: accept the local network only (what
+                        a new bridge does), or also connections from the internet and VPN services. The choice is kept
+                        for the next starts; a bridge that was set up before keeps accepting connections from
+                        anywhere.</li>
                     <li><code>--name TEXT</code>: the name other devices see in their list (it is
                         "qFT8 bridge" otherwise), useful with more than one bridge.</li>
                     <li><code>--only TEXT</code>: share only the radio's serial port and sound device, named by
@@ -7836,16 +8440,21 @@ cd qFT8
                 </ul>
                 <div class="highlight">
                     <p><strong>Security Note:</strong> The password protects <strong>control</strong> of your radio:
-                        nobody without it can use the bridge, and the password itself is never sent over the network.
-                        It does not make the link private: the audio and the radio's commands are not encrypted. Use
-                        the bridge inside your own network only, and do not open it to the internet.</p>
+                        nobody without it can use the bridge, and the password itself is never sent over the network
+                        (both sides prove they know it). With <strong>Encrypt bridge connections</strong> on (the
+                        default, on both devices) the audio and the radio's commands are also encrypted, and every
+                        message is signed, so nothing can be read, changed or replayed on the way. What is left is
+                        guessing the password against the bridge itself, which it slows down to a few tries a minute:
+                        keep the generated password or use a long one, and leave <strong>Allow connections from
+                        anywhere</strong> off unless you need it.</p>
                 </div>
 
                 <h4>Limits</h4>
                 <ul>
-                    <li><strong>Local network only.</strong> The bridge is not made to be reached over the
-                        internet. A VPN that sends your home network's traffic through its tunnel hides the bridge
-                        too: turn it off, or allow local network access in it, on both devices.</li>
+                    <li><strong>Local network first.</strong> The bridge is made for your own network, and a new
+                        bridge accepts only that (see <strong>Allow connections from anywhere</strong> above). A VPN
+                        that sends your home network's traffic through its tunnel hides the bridge too: turn it off, or
+                        allow local network access in it, on both devices.</li>
                     <li><strong>One device at a time.</strong> When a second device connects, it takes over; the
                         first one reads <strong>Another device took over the bridge. Press CONNECT to take it
                         back.</strong></li>
@@ -8210,6 +8819,61 @@ cd qFT8
 
         <section id="troubleshooting">
             <h2>Troubleshooting</h2>
+
+            <h3 id="trouble-radio">TROUBLESHOOT RADIO: the radio checked step by step</h3>
+            <p>
+                <strong><span translate="no">TROUBLESHOOT RADIO</span></strong> is in Settings, under the <em>Radio configuration</em>
+                summary; every warning about the radio (the red <span translate="no">No CAT</span> card, the radio that does not answer,
+                a different radio that answered, the <span translate="no">USB</span> permission, no audio, the sound card that stopped
+                playing, the <span translate="no">SWR</span> warning and the others) has a <strong><span translate="no">TROUBLESHOOT</span></strong>
+                button that opens it at the matching step, and <strong>REPORT BUG</strong> first asks <em>Is this a radio issue?</em>
+                with the same button. It works on the phone, the computer, the iPhone and in the web remote (there it checks the radio of
+                the device running qFT8, and needs full access).
+            </p>
+            <p>
+                It first asks how the radio is connected (<span translate="no">USB</span> cable, Bluetooth, network, a
+                <span translate="no">qFT8</span> bridge, or sound only with <span translate="no">VOX</span>), then checks one thing at a time
+                and says what it found, with real values (the port, the speed, the bytes the radio sent back, the sound level), and,
+                when something is wrong, <em>What to try</em>, most likely first, with a button to the right settings page:
+            </p>
+            <ol>
+                <li>How the radio is connected.</li>
+                <li>Something connected: the <span translate="no">USB</span> devices qFT8 sees (or the paired Bluetooth devices, the
+                    network radio's address, the bridge).</li>
+                <li>Adapters and cables: hubs, docks, chargers and splitters between the radio and the phone or computer.</li>
+                <li>The device: the one that is likely your radio, its <span translate="no">CAT</span> port on radios with two ports.</li>
+                <li>qFT8 can open it: Android's permission, a port another program holds, a missing driver (named for the chip and
+                    the system), the Linux <em>dialout</em> group.</li>
+                <li>Which radio: the model the radio reports, or a list to pick it from.</li>
+                <li>The radio answers: qFT8 asks the radio its frequency. If nothing comes back, it tries every standard speed
+                    (4800 to 115200 baud), and for Icom and Xiegu radios finds the address they answer from, then offers
+                    <strong>USE 9600 BAUD</strong> or <strong>USE THIS RADIO</strong>.</li>
+                <li>Radio set for data: what the radio needs for the digital modes (information only).</li>
+                <li>Sound coming in: a level meter for 5 seconds; silence, very quiet and too loud are named, with their causes.</li>
+                <li>Sound going out: the transmit sound goes to the radio's sound card.</li>
+                <li>Push to talk: the method in use and, if you want, <strong><span translate="no">TEST PTT - TRANSMIT</span></strong>.</li>
+                <li>Clock: how far the clock is off.</li>
+                <li>Decoding: the stations decoded in the last minute.</li>
+            </ol>
+            <p>
+                The summary names the first thing to fix; <strong>COPY RESULT</strong> copies everything as text and
+                <strong>SEND BUG REPORT</strong> opens the report with the result attached.
+            </p>
+            <p>
+                <strong>Safety.</strong> The checks only listen and ask the radio questions (its frequency, its ID); they never switch
+                <span translate="no">TX</span> on, never change your power and never send sound to the radio. The speed search opens the
+                radio's port again, so it waits until <span translate="no">TX</span> is <span translate="no">OFF</span> (it offers
+                <strong><span translate="no">TX OFF</span></strong> and never turns <span translate="no">TX</span> back on). The only check
+                that transmits is <strong><span translate="no">TEST PTT - TRANSMIT</span></strong>, and only when you press it: it keys
+                the radio like <span translate="no">TUNE</span> for 3 seconds (within the transmit limits), into your antenna or a dummy
+                load at the radio's own power, and reads what the radio reports (transmitting or not, power, <span translate="no">SWR</span>)
+                to say whether it looks right. <strong><span translate="no">CHANGE BAND</span></strong> next to it opens the band list
+                first if you want the test on another band.
+            </p>
+            <p>
+                On an iPhone or iPad the first screen says that the device cannot control a radio through a
+                <span translate="no">USB</span> cable, and offers Bluetooth <span translate="no">LE</span>, the network, a bridge and sound only.
+            </p>
 
             <h3 id="trouble-link-lost">&ldquo;radio link lost&rdquo;</h3>
             <p>

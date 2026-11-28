@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 种语言",
     "FEATX_MODES_T": "模式",
     "FEATX_MODES_D": "弱信号数字模式、键盘聊天、莫尔斯电码、电传打字、图片和语音。Q65、MSK144、FST4、FST4W 和 JTTY 为实验性。",
-    "FEATX_MODES_SUB": "子模式在模式旁选择：JT9 的 B 到 H、较慢的 JT9-2 到 JT9-30 以及 E 到 H FAST；JT65 的 B2 和 C2；85 和 23 Hz 频移的 RTTY；从 MICRO 起的 THOR 和 DominoEX；更多 Olivia、Contestia 和 MFSK 设置。图片也可作为业余传真发送（实验性）。",
+    "FEATX_MODES_SUB": "子模式在模式旁选择：JT9 的 B 到 H、较慢的 JT9-2 到 JT9-30 以及 E 到 H FAST；JT65 的 B2 和 C2；85, 23 和 450 Hz 频移的 RTTY (ITA2, MTK-2, ASCII)；从 MICRO 起的 THOR 和 DominoEX；更多 Olivia、Contestia 和 MFSK 设置。图片也可作为业余传真发送（实验性）。",
     "FEATX_RADIOS_T": "电台",
     "FEATX_RADIOS_D": "通过 USB 即插即用，支持 156 款电台：qFT8 自动识别电台，并自行设置 CAT 与音频。其他任何电台可通过 VOX 音频线或 DigiRig 使用。",
     "FEATX_SDR_T": "SDR 接收机与收听（SWL）",

@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 ngôn ngữ",
     "FEATX_MODES_T": "Chế độ",
     "FEATX_MODES_D": "Các chế độ số tín hiệu yếu, trò chuyện bằng bàn phím, Morse, teletype, hình ảnh và giọng nói. Q65, MSK144, FST4, FST4W và JTTY là thử nghiệm.",
-    "FEATX_MODES_SUB": "Chế độ con được chọn cạnh chế độ: JT9 từ B đến H, JT9-2 chậm đến JT9-30 và các chế độ E đến H FAST; JT65 B2 và C2; RTTY lệch 85 và 23 Hz; THOR và DominoEX từ MICRO trở lên; thêm tùy chọn Olivia, Contestia và MFSK. Ảnh cũng có thể gửi dưới dạng fax nghiệp dư (thử nghiệm).",
+    "FEATX_MODES_SUB": "Chế độ con được chọn cạnh chế độ: JT9 từ B đến H, JT9-2 chậm đến JT9-30 và các chế độ E đến H FAST; JT65 B2 và C2; RTTY (ITA2, MTK-2, ASCII) lệch 85, 23 và 450 Hz; THOR và DominoEX từ MICRO trở lên; thêm tùy chọn Olivia, Contestia và MFSK. Ảnh cũng có thể gửi dưới dạng fax nghiệp dư (thử nghiệm).",
     "FEATX_RADIOS_T": "Máy vô tuyến",
     "FEATX_RADIOS_D": "Cắm là chạy qua USB với 156 mẫu máy: qFT8 tự nhận diện máy và tự thiết lập CAT và âm thanh. Mọi máy khác hoạt động qua cáp âm thanh VOX hoặc DigiRig.",
     "FEATX_SDR_T": "Máy thu SDR và nghe (SWL)",

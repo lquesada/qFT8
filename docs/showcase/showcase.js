@@ -162,14 +162,15 @@
   async function load(c) {
     if (!clipCache[c.id]) {
       clipCache[c.id] = fetch(BASE + 'clips/' + c.file).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-        .then((b) => Qft8Clip.open(new Uint8Array(b)));
+        .then((b) => Qft8Clip.open(new Uint8Array(b)))
+        .catch((e) => { delete clipCache[c.id]; throw e; });   // a failed fetch is tried again next time, not kept
     }
     return clipCache[c.id];
   }
 
   // ---- player: a gapless loop (slotted clips on whole slot periods), seek bar, slot re-alignment (user 11-10 ~10:40) --
   const RATE = 24000, FADE_S = 0.004, ALIGN_TOL_MS = 150;
-  let ctx = null, src = null, analyser = null, startAt = 0, playing = false, raf = 0;
+  let ctx = null, src = null, analyser = null, startAt = 0, playing = false, raf = 0, playToken = 0;
   let curClip = null, buf = null, loopSec = 0, posAtStart = 0;
   function ensureCtx() {
     if (ctx) return;
@@ -210,15 +211,22 @@
   }
   async function play() {
     if (!cur) return;
+    // Each PLAY (and each STOP / mode change) gets a new token: a PLAY still waiting (audio start, the clip, the clock)
+    // when the mode changes or PLAY is pressed again gives up instead of starting the old clip over the new one.
+    const token = ++playToken, c = cur;
+    const stale = () => token !== playToken || cur !== c;
     ensureCtx();
     await ctx.resume();
-    const clip = await load(cur);
+    if (stale()) return;
+    const clip = await load(c);
+    if (stale()) return;
     curClip = clip;
     if (setSpan(clip, cur)) clearFall();
     // "slotted" comes from the clip itself (its META slot period): only those ask the time services, free-running
     // modes (no slot period) start at once and make no time request at all
     playingSlotted = clip.slotMs > 0;
     if (playingSlotted && !clockFresh()) await syncClock();
+    if (stale()) return;
     const m = makeBuffer(clip);
     buf = m.b; loopSec = m.loop;
     let wait = 0, skip = 0;
@@ -235,6 +243,7 @@
     loop();
   }
   function stop() {
+    playToken++;   // a PLAY still waiting gives up
     if (src) { try { src.onended = null; src.stop(); } catch (e) { /* not started */ } src = null; }
     playing = false;
     setButton();
@@ -290,6 +299,9 @@
     $('scPlay').classList.toggle('sc-on', playing);
   }
   $('scPlay').onclick = () => (playing ? stop() : play());
+  // WEB-LIBRARY-PLAY-STOP-1127 (user 11-27): "Open in the app" hands the clip to the app, which plays it: the page stops its
+  // own playback (and a PLAY still waiting for the clock) so the two never play at once; the link opens / downloads as before.
+  $('scOpen').addEventListener('click', () => stop());
 
   // PLAY NOW (user 11-24): while a slotted clip counts down to its UTC slot, a button starts it at once instead. Listening
   // only: off the slot the app does not decode it (the note under the button says so); the countdown stays the default.

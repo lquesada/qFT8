@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 kieltä",
     "FEATX_MODES_T": "Lähetelajit",
     "FEATX_MODES_D": "Digitaaliset heikon signaalin lähetelajit, näppäimistökeskustelu, morse, kaukokirjoitin, kuvat ja puhe. Q65, MSK144, FST4, FST4W ja JTTY ovat kokeellisia.",
-    "FEATX_MODES_SUB": "Alitilat valitaan tilan vierestä: JT9 B–H, hitaat JT9-2–JT9-30 ja E–H FAST; JT65 B2 ja C2; RTTY 85 ja 23 Hz siirrolla; THOR ja DominoEX MICROsta ylöspäin; lisää Olivia-, Contestia- ja MFSK-asetuksia. Kuvat voi lähettää myös amatöörifaksina (kokeellinen).",
+    "FEATX_MODES_SUB": "Alitilat valitaan tilan vierestä: JT9 B–H, hitaat JT9-2–JT9-30 ja E–H FAST; JT65 B2 ja C2; RTTY (ITA2, MTK-2, ASCII) 85, 23 ja 450 Hz siirrolla; THOR ja DominoEX MICROsta ylöspäin; lisää Olivia-, Contestia- ja MFSK-asetuksia. Kuvat voi lähettää myös amatöörifaksina (kokeellinen).",
     "FEATX_RADIOS_T": "Radiot",
     "FEATX_RADIOS_D": "Kytke ja käytä USB:llä 156 radiomallilla: qFT8 tunnistaa radion ja määrittää CAT:n ja äänen itse. Mikä tahansa muu radio toimii VOX-äänikaapelin tai DigiRigin kautta.",
     "FEATX_SDR_T": "SDR-vastaanottimet ja kuuntelu (SWL)",

@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "63 wika",
     "FEATX_MODES_T": "Mga Mode",
     "FEATX_MODES_D": "Mga digital mode para sa mahihinang signal, keyboard chat, Morse, teletype, mga larawan at boses. Eksperimental ang Q65, MSK144, FST4, FST4W at JTTY.",
-    "FEATX_MODES_SUB": "Pinipili ang sub-mode sa tabi ng mode: JT9 B hanggang H, ang mabagal na JT9-2 hanggang JT9-30 at ang E hanggang H FAST; JT65 B2 at C2; RTTY sa 85 at 23 Hz shift; THOR at DominoEX mula MICRO pataas; mas maraming setting ng Olivia, Contestia at MFSK. Maipapadala rin ang mga larawan bilang amateur fax (eksperimental).",
+    "FEATX_MODES_SUB": "Pinipili ang sub-mode sa tabi ng mode: JT9 B hanggang H, ang mabagal na JT9-2 hanggang JT9-30 at ang E hanggang H FAST; JT65 B2 at C2; RTTY (ITA2, MTK-2, ASCII) sa 85, 23 at 450 Hz shift; THOR at DominoEX mula MICRO pataas; mas maraming setting ng Olivia, Contestia at MFSK. Maipapadala rin ang mga larawan bilang amateur fax (eksperimental).",
     "FEATX_RADIOS_T": "Mga Radyo",
     "FEATX_RADIOS_D": "Plug and play sa USB sa 156 modelo ng radyo: kinikilala ng qFT8 ang radyo at kusang nagse-set up ng CAT at audio. Gumagana ang anumang ibang radyo sa pamamagitan ng VOX audio cable o DigiRig.",
     "FEATX_SDR_T": "Mga SDR receiver at pakikinig (SWL)",

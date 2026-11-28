@@ -70,7 +70,7 @@ const langData = {
     "FEAT2_LANGS": "⁧63 שפות⁩",
     "FEATX_MODES_T": "⁧שיטות⁩",
     "FEATX_MODES_D": "⁧שיטות דיגיטליות לאותות חלשים, צ'אט במקלדת, מורס, טלפרינטר, תמונות וקול. Q65, MSK144, FST4, FST4W ו-JTTY הן ניסיוניות.⁩",
-    "FEATX_MODES_SUB": "תת-מצבים נבחרים לצד המצב: JT9 מ-B עד H, JT9-2 האיטי עד JT9-30 וגם E עד H FAST; JT65 B2 ו-C2; RTTY בהסט של 85 ו-23 Hz; THOR ו-DominoEX מ-MICRO ומעלה; עוד הגדרות של Olivia, Contestia ו-MFSK. אפשר לשדר תמונות גם כפקס חובבים (ניסיוני).",
+    "FEATX_MODES_SUB": "תת-מצבים נבחרים לצד המצב: JT9 מ-B עד H, JT9-2 האיטי עד JT9-30 וגם E עד H FAST; JT65 B2 ו-C2; RTTY (ITA2, MTK-2, ASCII) בהסט של 85, 23 ו-450 Hz; THOR ו-DominoEX מ-MICRO ומעלה; עוד הגדרות של Olivia, Contestia ו-MFSK. אפשר לשדר תמונות גם כפקס חובבים (ניסיוני).",
     "FEATX_RADIOS_T": "⁧מכשירי קשר⁩",
     "FEATX_RADIOS_D": "⁧חבר והפעל דרך USB עם 156 דגמי מכשירי קשר: qFT8 מזהה את המכשיר ומגדיר בעצמו CAT ואודיו. כל מכשיר אחר עובד דרך כבל אודיו VOX או DigiRig.⁩",
     "FEATX_SDR_T": "⁧מקלטי SDR והאזנה (SWL)⁩",

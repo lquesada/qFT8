@@ -1,23 +1,27 @@
 // qFT8 Global Release and App Metadata Configuration
-const LATEST_VERSION = "3.38";
-const LATEST_DATE = "2026-11-26";
-const LATEST_SIZE = "17.68MB";
-const PC_SIZES = {"linux-32bits.tar.gz":"93.86MB","linux-64bits.tar.gz":"71.25MB","linux-arm64.tar.gz":"90.56MB","linux-armv7l.tar.gz":"85.40MB","macos-universal.dmg":"114.25MB","manual.zip":"17.88MB","windows-32bits.zip":"66.14MB","windows-64bits.zip":"58.54MB"};
-const JAR_SIZE = "44.22MB";
-const IPA_SIZE = "31.26MB";
+const LATEST_VERSION = "3.39";
+const LATEST_DATE = "2026-11-27";
+const LATEST_SIZE = "20.49MB";
+const PC_SIZES = {"linux-32bits.tar.gz":"97.57MB","linux-64bits.tar.gz":"74.90MB","linux-arm64.tar.gz":"94.20MB","linux-armv7l.tar.gz":"88.94MB","macos-universal.dmg":"119.07MB","manual.zip":"19.15MB","windows-32bits.zip":"69.68MB","windows-64bits.zip":"62.04MB"};
+const JAR_SIZE = "50.15MB";
+const IPA_SIZE = "33.47MB";
 
 // Supported application languages
-const supportedLanguages = ['en', 'es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th'];
-const manualLanguages = ['es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'ja'];
+const supportedLanguages = ['en', 'es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th', 'sr-latn', 'el', 'hr', 'bg', 'sl', 'lt', 'lv', 'et', 'fa', 'fil', 'mk', 'sq', 'bs', 'be', 'kk', 'ka', 'hy', 'is', 'ms', 'sw', 'ta', 'te', 'mr', 'ne', 'si', 'mn'];
+const manualLanguages = ['es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th', 'sr-latn', 'el', 'hr', 'bg', 'sl', 'lt', 'lv', 'et', 'fa', 'fil', 'mk', 'sq', 'bs', 'be', 'kk', 'ka', 'hy', 'is', 'ms', 'sw', 'ta', 'te', 'mr', 'ne', 'si', 'mn'];
 
 // PT-TWO-VARIANTS-1: the site's language code for a browser language tag ("de-AT" -> "de"). Portuguese is two
 // languages here: Brazil, and a tag that names no country, read "pt-br"; Portugal and every other country "pt-pt".
 // The old single code "pt" (old links, a stored choice, ?lang=pt) goes through the same rule.
+// Chinese is two as well: Taiwan, Hong Kong, Macau and zh-Hant read "zh-hant", every other zh "zh". Serbian is the
+// Latin-alphabet site; older or alternative codes browsers send map to the site's (nb/nn, iw, in, tl).
 function siteLanguageFor(tag) {
-    const t = String(tag || '').toLowerCase().replace('_', '-');
+    const t = String(tag || '').toLowerCase().replace(/_/g, '-');
     const base = t.split('-')[0];
     if (base === 'pt') return (t === 'pt' || t === 'pt-br') ? 'pt-br' : 'pt-pt';
-    return base;
+    if (base === 'zh') return /^zh-(tw|hk|mo|hant)\b/.test(t) ? 'zh-hant' : 'zh';
+    const alias = { sr: 'sr-latn', nb: 'no', nn: 'no', iw: 'he', 'in': 'id', tl: 'fil' };
+    return alias[base] || base;
 }
 
 function initPageMetadata() {
@@ -43,7 +47,7 @@ function initPageMetadata() {
         const yearStr = `2026-${currentYear}`;
         document.querySelectorAll('.footer p, [data-i18n="FOOTER_COPYRIGHT"]').forEach(p => {
             if (p.innerHTML.includes('Luis Quesada Torres')) {
-                p.innerHTML = p.innerHTML.replace(/(Copyright\s+(?:&copy;|©)\s*)2026(-\d+)?/gi, `$1${yearStr}`);
+                p.innerHTML = p.innerHTML.replace(/((?:&copy;|©)\s*)2026(-\d+)?/gi, `$1${yearStr}`);   // any language's word for Copyright
             }
         });
     }
