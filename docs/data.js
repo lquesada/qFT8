@@ -1,8 +1,8 @@
 // qFT8 Global Release and App Metadata Configuration
-const LATEST_VERSION = "3.43";
-const LATEST_DATE = "2026-12-06";
+const LATEST_VERSION = "3.44";
+const LATEST_DATE = "2026-12-08";
 const LATEST_SIZE = "24.33MB";
-const PC_SIZES = {"linux-32bits.tar.gz":"101.21MB","linux-64bits.tar.gz":"81.98MB","linux-arm64.tar.gz":"97.85MB","linux-armv7l.tar.gz":"92.57MB","macos-universal.dmg":"131.07MB","manual.zip":"20.00MB","windows-32bits.zip":"73.31MB","windows-64bits.zip":"65.67MB"};
+const PC_SIZES = {"linux-32bits.tar.gz":"101.21MB","linux-64bits.tar.gz":"81.98MB","linux-arm64.tar.gz":"97.84MB","linux-armv7l.tar.gz":"92.57MB","macos-universal.dmg":"131.10MB","manual.zip":"20.00MB","windows-32bits.zip":"73.31MB","windows-64bits.zip":"65.66MB"};
 const JAR_SIZE = "53.60MB";
 const IPA_SIZE = "36.22MB";
 
