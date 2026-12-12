@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Sarrafawa daga nesa ta kowace mashigar yanar gizo",
     "FEAT2_LANGS": "Harsuna 63",
     "FEATX_MODES_T": "Hanyoyin aiki",
-    "FEATX_MODES_D": "Hanyoyin dijital na raunanan sigina, hirar madannai, Morse, teletype, hotuna da murya. Q65, MSK144, FST4, FST4W da JTTY na gwaji ne.",
+    "FEATX_MODES_D": "Hanyoyin dijital na raunanan sigina, hirar madannai, Morse, teletype, hotuna da murya. Q65, MSK144, FST4 da FST4W na gwaji ne.",
     "FEATX_MODES_SUB": "Ana zaɓar ƙananan hanyoyi kusa da yanayin: JT9 B zuwa H, JT9-2 mai jinkiri zuwa JT9-30 da na E zuwa H FAST; JT65 B2 da C2; RTTY (ITA2, MTK-2, ASCII) a shift na 85, 23 da 450 Hz; THOR da DominoEX daga MICRO zuwa sama; ƙarin saitunan Olivia, Contestia da MFSK. Hotuna kuma suna fita a matsayin fax na masu sha'awar rediyo (na gwaji).",
     "FEATX_RADIOS_T": "Rediyo",
     "FEATX_RADIOS_D": "Ka haɗa ka yi aiki ta USB da samfuran rediyo 156: qFT8 yana gane rediyon kuma yana saita CAT da sauti da kansa. Duk wani rediyo yana aiki ta kebul na sauti na VOX ko DigiRig.",

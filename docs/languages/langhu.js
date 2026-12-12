@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Távvezérlés bármely böngészőből",
     "FEAT2_LANGS": "63 nyelv",
     "FEATX_MODES_T": "Üzemmódok",
-    "FEATX_MODES_D": "Digitális gyenge jeles üzemmódok, billentyűzetes csevegés, morze, távgépíró, képek és hang. A Q65, MSK144, FST4, FST4W és JTTY kísérleti.",
+    "FEATX_MODES_D": "Digitális gyenge jeles üzemmódok, billentyűzetes csevegés, morze, távgépíró, képek és hang. A Q65, MSK144, FST4 és FST4W kísérleti.",
     "FEATX_MODES_SUB": "Az almódokat a mód mellett választod: JT9 B-től H-ig, a lassú JT9-2-től JT9-30-ig és az E-től H-ig FAST módok; JT65 B2 és C2; RTTY (ITA2, MTK-2, ASCII) 85, 23 és 450 Hz eltolással; THOR és DominoEX MICRO-tól felfelé; további Olivia, Contestia és MFSK beállítások. A képek amatőr faxként is kimennek (kísérleti).",
     "FEATX_RADIOS_T": "Rádiók",
     "FEATX_RADIOS_D": "Csatlakoztasd és kész, USB-n, 156 rádiómodellel: a qFT8 felismeri a rádiót, és magától beállítja a CAT-ot és a hangot. Bármely más rádió VOX audiokábelen vagy DigiRigen keresztül működik.",

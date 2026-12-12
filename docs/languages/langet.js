@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Kaugjuhtimine mis tahes brauserist",
     "FEAT2_LANGS": "63 keelt",
     "FEATX_MODES_T": "Režiimid",
-    "FEATX_MODES_D": "Nõrkade signaalide digirežiimid, klaviatuurivestlus, Morse, kirjutusteletüüp, pildid ja hääl. Q65, MSK144, FST4, FST4W ja JTTY on katsetuslikud.",
+    "FEATX_MODES_D": "Nõrkade signaalide digirežiimid, klaviatuurivestlus, Morse, kirjutusteletüüp, pildid ja hääl. Q65, MSK144, FST4 ja FST4W on katsetuslikud.",
     "FEATX_MODES_SUB": "Alamrežiime valitakse režiimi kõrval: JT9 B kuni H, aeglased JT9-2 kuni JT9-30 ja E kuni H FAST; JT65 B2 ja C2; RTTY (ITA2, MTK-2, ASCII) 85, 23 ja 450 Hz nihkega; THOR ja DominoEX alates MICRO-st; rohkem Olivia, Contestia ja MFSK sätteid. Pilte saab saata ka amatöörfaksina (katsetuslik).",
     "FEATX_RADIOS_T": "Raadiod",
     "FEATX_RADIOS_D": "Ühenda ja kasuta USB kaudu 156 raadiomudeliga: qFT8 tunneb raadio ära ning seadistab CAT ja heli ise. Mis tahes muu raadio töötab VOX helikaabli või DigiRigi kaudu.",

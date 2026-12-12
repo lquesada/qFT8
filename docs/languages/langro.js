@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Control de la distanță din orice browser",
     "FEAT2_LANGS": "63 de limbi",
     "FEATX_MODES_T": "Moduri",
-    "FEATX_MODES_D": "Moduri digitale pentru semnale slabe, chat de la tastatură, Morse, teleimprimator, imagini și voce. Q65, MSK144, FST4, FST4W și JTTY sunt experimentale.",
+    "FEATX_MODES_D": "Moduri digitale pentru semnale slabe, chat de la tastatură, Morse, teleimprimator, imagini și voce. Q65, MSK144, FST4 și FST4W sunt experimentale.",
     "FEATX_MODES_SUB": "Submodurile se aleg lângă mod: JT9 de la B la H, cele lente JT9-2 până la JT9-30 și cele E la H FAST; JT65 B2 și C2; RTTY (ITA2, MTK-2, ASCII) cu deplasare de 85, 23 și 450 Hz; THOR și DominoEX de la MICRO în sus; mai multe setări Olivia, Contestia și MFSK. Imaginile pot fi trimise și ca fax de radioamator (experimental).",
     "FEATX_RADIOS_T": "Stații radio",
     "FEATX_RADIOS_D": "Plug and play prin USB cu 156 de modele de stații: qFT8 recunoaște stația și configurează singur CAT și audio. Orice altă stație funcționează printr-un cablu audio VOX sau un DigiRig.",

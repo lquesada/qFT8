@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Daljinsko upravljanje iz bilo kojeg preglednika",
     "FEAT2_LANGS": "63 jezika",
     "FEATX_MODES_T": "Načini rada",
-    "FEATX_MODES_D": "Digitalni načini rada za slabe signale, tipkovnički chat, Morse, teleprinter, slike i govor. Q65, MSK144, FST4, FST4W i JTTY su eksperimentalni.",
+    "FEATX_MODES_D": "Digitalni načini rada za slabe signale, tipkovnički chat, Morse, teleprinter, slike i govor. Q65, MSK144, FST4 i FST4W su eksperimentalni.",
     "FEATX_MODES_SUB": "Podmodovi se biraju uz mod: JT9 od B do H, spori JT9-2 do JT9-30 i E do H FAST; JT65 B2 i C2; RTTY (ITA2, MTK-2, ASCII) s pomakom 85, 23 i 450 Hz; THOR i DominoEX od MICRO naviše; više postavki za Olivia, Contestia i MFSK. Slike se mogu slati i kao amaterski faks (eksperimentalno).",
     "FEATX_RADIOS_T": "Radiji",
     "FEATX_RADIOS_D": "Spoji i radi preko USB-a s 156 modela radija: qFT8 prepoznaje radio i sam postavlja CAT i zvuk. Svaki drugi radio radi preko VOX audio kabela ili DigiRiga.",

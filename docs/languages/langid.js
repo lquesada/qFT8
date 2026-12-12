@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Kendali jarak jauh dari browser apa pun",
     "FEAT2_LANGS": "63 bahasa",
     "FEATX_MODES_T": "Mode",
-    "FEATX_MODES_D": "Mode digital sinyal lemah, obrolan keyboard, Morse, teleprinter, gambar, dan suara. Q65, MSK144, FST4, FST4W, dan JTTY bersifat eksperimental.",
+    "FEATX_MODES_D": "Mode digital sinyal lemah, obrolan keyboard, Morse, teleprinter, gambar, dan suara. Q65, MSK144, FST4 dan FST4W bersifat eksperimental.",
     "FEATX_MODES_SUB": "Submode dipilih di samping mode: JT9 B sampai H, JT9-2 yang lambat sampai JT9-30 dan yang E sampai H FAST; JT65 B2 dan C2; RTTY (ITA2, MTK-2, ASCII) dengan shift 85, 23 dan 450 Hz; THOR dan DominoEX dari MICRO ke atas; lebih banyak pengaturan Olivia, Contestia, dan MFSK. Gambar juga bisa dikirim sebagai faks amatir (eksperimental).",
     "FEATX_RADIOS_T": "Radio",
     "FEATX_RADIOS_D": "Plug and play lewat USB dengan 156 model radio: qFT8 mengenali radionya dan mengatur CAT serta audio sendiri. Radio lain bekerja lewat kabel audio VOX atau DigiRig.",

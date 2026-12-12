@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Kawalan jauh daripada mana-mana pelayar",
     "FEAT2_LANGS": "63 bahasa",
     "FEATX_MODES_T": "Mod",
-    "FEATX_MODES_D": "Mod digital isyarat lemah, sembang papan kekunci, Morse, teleprinter, gambar dan suara. Q65, MSK144, FST4, FST4W dan JTTY adalah eksperimen.",
+    "FEATX_MODES_D": "Mod digital isyarat lemah, sembang papan kekunci, Morse, teleprinter, gambar dan suara. Q65, MSK144, FST4 dan FST4W adalah eksperimen.",
     "FEATX_MODES_SUB": "Sub-mod dipilih di sebelah mod: JT9 B hingga H, JT9-2 hingga JT9-30 yang perlahan dan E hingga H FAST; JT65 B2 dan C2; RTTY (ITA2, MTK-2, ASCII) pada anjakan 85, 23 dan 450 Hz; THOR dan DominoEX dari MICRO ke atas; lebih banyak tetapan Olivia, Contestia dan MFSK. Gambar juga boleh dihantar sebagai faks amatur (eksperimen).",
     "FEATX_RADIOS_T": "Radio",
     "FEATX_RADIOS_D": "Palam dan main melalui USB dengan 156 model radio: qFT8 mengecam radio dan menyediakan CAT serta audio sendiri. Mana-mana radio lain berfungsi melalui kabel audio VOX atau DigiRig.",

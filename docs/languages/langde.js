@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Fernsteuerung aus jedem Browser",
     "FEAT2_LANGS": "63 Sprachen",
     "FEATX_MODES_T": "Betriebsarten",
-    "FEATX_MODES_D": "Digitale Schwachsignal-Betriebsarten, Tastatur-Chat, Morsen, Fernschreiben, Bilder und Sprache. Q65, MSK144, FST4, FST4W und JTTY sind experimentell.",
+    "FEATX_MODES_D": "Digitale Schwachsignal-Betriebsarten, Tastatur-Chat, Morsen, Fernschreiben, Bilder und Sprache. Q65, MSK144, FST4 und FST4W sind experimentell.",
     "FEATX_MODES_SUB": "Untermodi wählst du neben dem Modus: JT9 B bis H, die langsamen JT9-2 bis JT9-30 und die E bis H FAST; JT65 B2 und C2; RTTY (ITA2, MTK-2, ASCII) mit 85, 23 und 450 Hz Shift; THOR und DominoEX ab MICRO; weitere Olivia-, Contestia- und MFSK-Einstellungen. Bilder gehen auch als Amateur-Fax hinaus (experimentell).",
     "FEATX_RADIOS_T": "Funkgeräte",
     "FEATX_RADIOS_D": "Plug and Play per USB mit 156 Funkgeräte-Modellen: qFT8 erkennt das Gerät und richtet CAT und Audio selbst ein. Jedes andere Funkgerät funktioniert über ein VOX-Audiokabel oder ein DigiRig.",

@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Urruneko kontrola edozein nabigatzailetatik",
     "FEAT2_LANGS": "63 hizkuntza",
     "FEATX_MODES_T": "Moduak",
-    "FEATX_MODES_D": "Seinale ahulentzako modu digitalak, teklatuko txata, Morse, teleimprimagailua, irudiak eta ahotsa. Q65, MSK144, FST4, FST4W eta JTTY esperimentalak dira.",
+    "FEATX_MODES_D": "Seinale ahulentzako modu digitalak, teklatuko txata, Morse, teleimprimagailua, irudiak eta ahotsa. Q65, MSK144, FST4 eta FST4W esperimentalak dira.",
     "FEATX_MODES_SUB": "Azpimoduak moduaren ondoan aukeratzen dira: JT9 B-tik H-ra, JT9-2tik JT9-30era bitarteko motelak eta E-tik H-ra FAST direnak; JT65 B2 eta C2; RTTY (ITA2, MTK-2, ASCII) 85, 23 eta 450 Hz-ko desplazamenduarekin; THOR eta DominoEX MICRO-tik gora; Olivia, Contestia eta MFSK-ren ezarpen gehiago. Irudiak irratizaleen fax gisa ere bidaltzen dira (esperimentala).",
     "FEATX_RADIOS_T": "Irratiak",
     "FEATX_RADIOS_D": "Konektatu eta erabili USB bidez 156 irrati-eredurekin: qFT8-k irratia ezagutzen du eta CAT eta audioa bere kabuz konfiguratzen ditu. Beste edozein irrati VOX audio-kable baten edo DigiRig baten bidez dabil.",

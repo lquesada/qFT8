@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Zdalne sterowanie z dowolnej przeglądarki",
     "FEAT2_LANGS": "63 języków",
     "FEATX_MODES_T": "Emisje",
-    "FEATX_MODES_D": "Cyfrowe emisje do słabych sygnałów, czat z klawiatury, telegrafia, dalekopis, obrazy i głos. Q65, MSK144, FST4, FST4W i JTTY są eksperymentalne.",
+    "FEATX_MODES_D": "Cyfrowe emisje do słabych sygnałów, czat z klawiatury, telegrafia, dalekopis, obrazy i głos. Q65, MSK144, FST4 i FST4W są eksperymentalne.",
     "FEATX_MODES_SUB": "Podtryby wybiera się obok trybu: JT9 od B do H, wolne JT9-2 do JT9-30 i warianty od E do H FAST; JT65 B2 i C2; RTTY (ITA2, MTK-2, ASCII) z przesuwem 85, 23 i 450 Hz; THOR i DominoEX od MICRO wzwyż; więcej ustawień Olivia, Contestia i MFSK. Obrazy można też wysyłać jako faks amatorski (eksperymentalny).",
     "FEATX_RADIOS_T": "Radia",
     "FEATX_RADIOS_D": "Podłącz i działaj przez USB z 156 modelami radiotelefonów: qFT8 rozpoznaje radio i samo ustawia CAT i audio. Każde inne radio działa przez kabel audio z VOX lub DigiRig.",

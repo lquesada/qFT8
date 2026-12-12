@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Fjarstýring úr hvaða vafra sem er",
     "FEAT2_LANGS": "63 tungumál",
     "FEATX_MODES_T": "Hamir",
-    "FEATX_MODES_D": "Stafrænir hamir fyrir veik merki, lyklaborðsspjall, Morse, fjarritari, myndir og rödd. Q65, MSK144, FST4, FST4W og JTTY eru á tilraunastigi.",
+    "FEATX_MODES_D": "Stafrænir hamir fyrir veik merki, lyklaborðsspjall, Morse, fjarritari, myndir og rödd. Q65, MSK144, FST4 og FST4W eru á tilraunastigi.",
     "FEATX_MODES_SUB": "Undirhamir eru valdir við hlið hamsins: JT9 B til H, hægu JT9-2 til JT9-30 og E til H FAST; JT65 B2 og C2; RTTY (ITA2, MTK-2, ASCII) með 85, 23 og 450 Hz tíðniskipti; THOR og DominoEX frá MICRO og upp; fleiri stillingar fyrir Olivia, Contestia og MFSK. Myndir fara líka út sem amatörfax (tilraun).",
     "FEATX_RADIOS_T": "Talstöðvar",
     "FEATX_RADIOS_D": "Stinga í samband og nota um USB með 156 talstöðvargerðum: qFT8 þekkir talstöðina og stillir CAT og hljóð sjálft. Hver önnur talstöð virkar með VOX-hljóðsnúru eða DigiRig.",

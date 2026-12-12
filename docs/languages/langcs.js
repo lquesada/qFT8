@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Dálkové ovládání z libovolného prohlížeče",
     "FEAT2_LANGS": "63 jazyků",
     "FEATX_MODES_T": "Provozy",
-    "FEATX_MODES_D": "Digitální provozy pro slabé signály, chat z klávesnice, morseovka, dálnopis, obrázky a hlas. Q65, MSK144, FST4, FST4W a JTTY jsou experimentální.",
+    "FEATX_MODES_D": "Digitální provozy pro slabé signály, chat z klávesnice, morseovka, dálnopis, obrázky a hlas. Q65, MSK144, FST4 a FST4W jsou experimentální.",
     "FEATX_MODES_SUB": "Podrežimy se volí vedle režimu: JT9 B až H, pomalé JT9-2 až JT9-30 a E až H FAST; JT65 B2 a C2; RTTY (ITA2, MTK-2, ASCII) s posuvem 85, 23 a 450 Hz; THOR a DominoEX od MICRO výše; další nastavení Olivia, Contestia a MFSK. Obrázky lze také vysílat jako amatérský fax (experimentální).",
     "FEATX_RADIOS_T": "Rádia",
     "FEATX_RADIOS_D": "Připojit a hotovo přes USB s 156 modely rádií: qFT8 rádio rozpozná a samo nastaví CAT a audio. Jakékoli jiné rádio funguje přes audio kabel s VOX nebo DigiRig.",

@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Tālvadība no jebkura pārlūka",
     "FEAT2_LANGS": "63 valodas",
     "FEATX_MODES_T": "Režīmi",
-    "FEATX_MODES_D": "Vāju signālu digitālie režīmi, tastatūras tērzēšana, Morze, teletaips, attēli un balss. Q65, MSK144, FST4, FST4W un JTTY ir eksperimentāli.",
+    "FEATX_MODES_D": "Vāju signālu digitālie režīmi, tastatūras tērzēšana, Morze, teletaips, attēli un balss. Q65, MSK144, FST4 un FST4W ir eksperimentāli.",
     "FEATX_MODES_SUB": "Apakšrežīmus izvēlas līdzās režīmam: JT9 no B līdz H, lēnie JT9-2 līdz JT9-30 un E līdz H FAST; JT65 B2 un C2; RTTY (ITA2, MTK-2, ASCII) ar 85, 23 un 450 Hz nobīdi; THOR un DominoEX no MICRO uz augšu; vairāk Olivia, Contestia un MFSK iestatījumu. Attēlus var sūtīt arī kā amatieru faksu (eksperimentāli).",
     "FEATX_RADIOS_T": "Radio",
     "FEATX_RADIOS_D": "Pieslēdz un strādā pa USB ar 156 radio modeļiem: qFT8 atpazīst radio un pats iestata CAT un audio. Jebkurš cits radio darbojas ar VOX audio kabeli vai DigiRig.",

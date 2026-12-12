@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Fora regado el ajna retumilo",
     "FEAT2_LANGS": "63 lingvoj",
     "FEATX_MODES_T": "Reĝimoj",
-    "FEATX_MODES_D": "Ciferecaj reĝimoj por malfortaj signaloj, klavaro-babilado, Morse, teleskribilo, bildoj kaj voĉo. Q65, MSK144, FST4, FST4W kaj JTTY estas eksperimentaj.",
+    "FEATX_MODES_D": "Ciferecaj reĝimoj por malfortaj signaloj, klavaro-babilado, Morse, teleskribilo, bildoj kaj voĉo. Q65, MSK144, FST4 kaj FST4W estas eksperimentaj.",
     "FEATX_MODES_SUB": "Subreĝimoj estas elektataj apud la reĝimo: JT9 B ĝis H, la malrapidaj JT9-2 ĝis JT9-30 kaj la E ĝis H FAST; JT65 B2 kaj C2; RTTY (ITA2, MTK-2, ASCII) kun ŝanĝo de 85, 23 kaj 450 Hz; THOR kaj DominoEX ekde MICRO; pli da agordoj de Olivia, Contestia kaj MFSK. Bildoj ankaŭ iras kiel amatora faksimilo (eksperimenta).",
     "FEATX_RADIOS_T": "Radioj",
     "FEATX_RADIOS_D": "Konektu kaj uzu per USB kun 156 radiomodeloj: qFT8 rekonas la radion kaj mem agordas CAT kaj sonon. Ajna alia radio funkcias per VOX-sonkablo aŭ DigiRig.",

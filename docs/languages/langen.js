@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Remote control from any browser",
     "FEAT2_LANGS": "63 languages",
     "FEATX_MODES_T": "Modes",
-    "FEATX_MODES_D": "Weak-signal digital modes, keyboard chat, Morse, teletype, pictures and voice. Q65, MSK144, FST4, FST4W and JTTY are experimental.",
+    "FEATX_MODES_D": "Weak-signal digital modes, keyboard chat, Morse, teletype, pictures and voice. Q65, MSK144, FST4 and FST4W are experimental.",
     "FEATX_MODES_SUB": "Sub-modes are picked beside the mode: JT9 B to H, the slow JT9-2 to JT9-30 and the E to H FAST ones; JT65 B2 and C2; RTTY (ITA2, MTK-2, ASCII) at 85, 23 and 450 Hz shift; THOR and DominoEX from MICRO up; more Olivia, Contestia and MFSK settings. Pictures also go out as amateur fax (experimental).",
     "FEATX_RADIOS_T": "Radios",
     "FEATX_RADIOS_D": "Plug and play over USB with 156 radio models: qFT8 recognises the radio and sets up CAT and audio by itself. Any other radio works through a VOX audio cable or a DigiRig.",

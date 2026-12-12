@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "Nuotolinis valdymas iš bet kurios naršyklės",
     "FEAT2_LANGS": "63 kalbos",
     "FEATX_MODES_T": "Režimai",
-    "FEATX_MODES_D": "Silpnų signalų skaitmeniniai režimai, klaviatūros pokalbiai, Morzė, teletaipas, paveikslėliai ir balsas. Q65, MSK144, FST4, FST4W ir JTTY yra eksperimentiniai.",
+    "FEATX_MODES_D": "Silpnų signalų skaitmeniniai režimai, klaviatūros pokalbiai, Morzė, teletaipas, paveikslėliai ir balsas. Q65, MSK144, FST4 ir FST4W yra eksperimentiniai.",
     "FEATX_MODES_SUB": "Požymiai renkami šalia veikos režimo: JT9 nuo B iki H, lėti JT9-2 iki JT9-30 ir E iki H FAST; JT65 B2 ir C2; RTTY (ITA2, MTK-2, ASCII) su 85, 23 ir 450 Hz poslinkiu; THOR ir DominoEX nuo MICRO aukštyn; daugiau Olivia, Contestia ir MFSK nustatymų. Paveikslėliai siunčiami ir kaip mėgėjiškas faksas (eksperimentinis).",
     "FEATX_RADIOS_T": "Radijai",
     "FEATX_RADIOS_D": "Prijunk ir naudok per USB su 156 radijų modelių: qFT8 atpažįsta radiją ir pati nustato CAT bei garsą. Bet kuris kitas radijas veikia per VOX garso kabelį arba DigiRig.",

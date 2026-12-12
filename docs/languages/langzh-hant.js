@@ -71,7 +71,7 @@ const langData = {
     "FEAT2_REMOTE": "可從任意瀏覽器遠端控制",
     "FEAT2_LANGS": "63 種語言",
     "FEATX_MODES_T": "模式",
-    "FEATX_MODES_D": "弱訊號數位模式、鍵盤聊天、摩斯電碼、電傳打字、圖片和語音。Q65、MSK144、FST4、FST4W 和 JTTY 為實驗性。",
+    "FEATX_MODES_D": "弱訊號數位模式、鍵盤聊天、摩斯電碼、電傳打字、圖片和語音。Q65、MSK144、FST4 和 FST4W 為實驗性。",
     "FEATX_MODES_SUB": "子模式在模式旁選擇：JT9 的 B 到 H、較慢的 JT9-2 到 JT9-30 以及 E 到 H FAST；JT65 的 B2 和 C2；85, 23 和 450 Hz 頻移的 RTTY (ITA2, MTK-2, ASCII)；從 MICRO 起的 THOR 和 DominoEX；更多 Olivia、Contestia 和 MFSK 設定。圖片也可作為業餘傳真傳送（實驗性）。",
     "FEATX_RADIOS_T": "無線電機",
     "FEATX_RADIOS_D": "透過 USB 隨插即用，支援 156 款無線電機：qFT8 自動辨識電台，並自行設定 CAT 與音訊。其他任何無線電機可透過 VOX 音訊線或 DigiRig 使用。",
