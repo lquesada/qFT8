@@ -134,6 +134,55 @@
     padding-bottom: 36px;
 }
 
+/* WEB-DOWNLOAD-COMPACT-1212 (user 2026-12-12, "wow this chunk looks huge. can you make it more condensed when not
+   expanded??"): the closed section is about half as tall: less padding, a smaller heading with the version and the date as
+   one small muted line beside it (under it when the line is too narrow), "More downloads" right under the row. The
+   expanded list keeps its layout. The two parts are inline blocks centred by the box's text-align, each with half the gap
+   on both sides, so a wrapped line stays centred. */
+.download-box.features {
+    padding: 16px 22px 8px 22px;
+    margin-top: 16px;   /* the hero text above it; the User Manual and Telegram buttons below it */
+    margin-bottom: 22px;
+}
+.download-box > h2 {
+    display: inline-block;
+    vertical-align: baseline;
+    margin: 0 7px;
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+.download-box > .download-meta {
+    display: inline-flex;
+    vertical-align: baseline;
+    gap: 0;
+    margin: 0 7px;
+}
+.download-box .meta-badge {
+    background: none;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+.download-box .meta-badge strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+.download-box .meta-badge + .meta-badge::before {
+    content: "\00B7";
+    margin: 0 8px;
+    color: var(--text-muted);
+}
+.download-box ul.dl-mine-list:not([hidden]) {
+    margin-top: 10px;
+}
+@media (max-width: 520px) {
+    .download-box.features {
+        padding: 14px 12px 6px 12px;
+    }
+}
+
 .download-box h3 {
     font-size: 1.15rem;
     font-weight: 700;
@@ -141,9 +190,6 @@
     margin: 22px 0 12px 0;
 }
 
-.download-box .download-meta {
-    margin-bottom: 8px;
-}
 
 .download-box ul.dl-list {
     list-style: none;
@@ -162,7 +208,9 @@
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    justify-content: space-between;
+    /* (user 2026-12-12) packed from the start: the buttons keep the far end through their own auto margin, and a "For this
+       device" tag that wraps stays under the platform name instead of being pushed to the other end */
+    justify-content: flex-start;
     gap: 8px 16px;
     margin: 0;
     padding: 10px 14px;
@@ -234,10 +282,14 @@
     color: var(--text-muted);
 }
 
-/* WEB-DL-ONE-TABLE-1: the visitor's own versions on top, tagged and highlighted; the others greyed out */
+/* WEB-DL-ONE-TABLE-1: the visitor's own versions on top, tagged and highlighted; the others greyed out.
+   (user 2026-12-12, "too wide"): the tag is exactly as wide as its text, on the platform name's line when it fits, on a line
+   of its own (still text-wide) only when the row is too narrow; the row's gap spaces it from the name on either side */
 .dl-mine-tag {
     display: none;
-    margin-left: 10px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    margin: 0;
     padding: 2px 8px;
     border-radius: 999px;
     font-size: 0.75rem;
@@ -249,7 +301,9 @@
 
 .download-box li.dl-row.dl-mine {
     border-color: rgba(125, 211, 252, 0.55);
-    box-shadow: 0 10px 24px -8px rgba(2, 132, 199, 0.6);
+    /* (user 2026-12-12: "that blue halo touches the more downloads button"): a tighter glow (reaches ~4px below the row
+       instead of ~26px), so it ends where the toggle starts */
+    box-shadow: 0 2px 8px -6px rgba(2, 132, 199, 0.6);
 }
 
 .dl-mine .dl-mine-tag {
@@ -290,12 +344,68 @@
     margin-top: 10px;
 }
 
-.dl-note {
+/* WEB-CONTRIB-FEATURES-1212 (user 2026-12-12, like level102.com): the visitor's own download alone (#dl-mine), every other one
+   in "More downloads" below it (a <details>: closed by pc_downloads.js once it has picked a row; open without JavaScript) */
+.download-box ul.dl-list[hidden] {
+    display: none;
+}
+.download-box ul.dl-mine-list {
+    margin-bottom: 0;
+}
+.download-box details.dl-more {
     max-width: 760px;
-    margin: 14px auto 0 auto;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    line-height: 1.6;
+    margin: 4px auto 0 auto;
+}
+.download-box ul.dl-mine-list:not([hidden]) + details.dl-more[open] > ul.dl-list {
+    margin-top: 6px;
+}
+/* (user 2026-12-12, "align the more downloads thing to the right"): the toggle sits at the right, its chevron in line with the
+   right edge of the download buttons (a row's 14px padding + 1px border, less the toggle's own 6px padding); the list below
+   keeps its layout */
+.download-box summary.dl-more-sum {
+    display: flex;
+    width: fit-content;
+    margin-inline-start: auto;   /* right-to-left pages: at the left, where their download buttons are */
+    margin-inline-end: 9px;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;   /* WEB-DOWNLOAD-COMPACT-1212: was 44px; still a comfortable tap target */
+    padding: 0 6px;
+    margin-bottom: 0;
+    list-style: none;
+    cursor: pointer;
+    color: var(--accent-color);
+    font-weight: 600;
+    border-radius: 8px;
+}
+.download-box summary.dl-more-sum::-webkit-details-marker {
+    display: none;
+}
+.download-box summary.dl-more-sum > span {
+    border-bottom: 1px dashed rgba(56, 189, 248, 0.55);
+}
+.download-box summary.dl-more-sum:hover {
+    color: var(--link-hover);
+}
+.download-box summary.dl-more-sum:hover > span {
+    border-bottom-style: solid;
+}
+.download-box summary.dl-more-sum:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+.download-box .dl-more-chev {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+}
+.download-box details.dl-more[open] .dl-more-chev {
+    transform: rotate(180deg);
 }
 
 .dl-manual {
@@ -309,11 +419,13 @@
 }
 
 @media (max-width: 520px) {
+    /* (user 2026-12-12): the row wraps instead of stacking every part as a full-width column: the platform name and its
+       "For this device" tag share the first line when they fit, the buttons take a full line of their own below */
     .download-box li.dl-row {
-        flex-direction: column;
-        align-items: stretch;
+        flex-wrap: wrap;
     }
     .dl-actions {
+        flex: 1 0 100%;
         justify-content: flex-start;
         margin-left: 0;
     }
@@ -420,10 +532,11 @@
     text-decoration: none;
 }
 
-/* WEB-BUTTONS-TOP-1: Download, User Manual and Telegram on one line above the computer, with room above and below */
+/* WEB-BUTTONS-TOP-1: User Manual and Telegram on one line; since WEB-DOWNLOAD-COMPACT-1212 (user 2026-12-12) right below the
+   download box (its margin-bottom spaces them), with the usual room before the computer below */
 .buttons.buttons-top {
     align-items: center;
-    margin: 30px 0 34px 0;
+    margin: 0 0 34px 0;
 }
 
 .buttons-top .btn-telegram {
@@ -514,21 +627,6 @@
     flex: none;
     padding: 36px 28px 28px 28px;
 }
-.feature-catalog ul.fc-pills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin: 0 0 26px 0;
-}
-.feature-catalog ul.fc-pills li {
-    border-radius: 999px;
-    padding: 6px 16px;
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.28);
-    font-size: 0.95rem;
-}
-.feature-catalog ul.fc-pills li::before,
 .feature-catalog ul.fc-chips li::before {
     content: none;
     display: none;
@@ -676,32 +774,168 @@
     }
 }
 
-/* SEO-LLM-1 (user 2026-10-30): questions and answers, one <details> per question */
-.features.faq .faq-item {
+/* WEB-CONTRIB-FEATURES-1212 (user 2026-12-12): the feature cards are one line each (icon, title, a one-line summary, a
+   chevron); the line opens a modal <dialog> holding the area's full card (same .fc-card styles). Native <dialog>: Esc, the
+   close button, a click outside the card or the browser's Back closes it; focus stays inside and returns to the line. */
+.feature-catalog .fc-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+.feature-catalog .fc-open {
+    display: grid;
+    grid-template-columns: 26px minmax(9em, 17em) minmax(0, 1fr) 18px;
+    grid-template-areas: "icon title desc chev";
+    align-items: center;
+    column-gap: 14px;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    text-align: start;
+    font: inherit;
+    color: inherit;
     background: var(--card-item-bg);
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 14px;
-    padding: 0;
-    margin: 0 0 10px 0;
-}
-.features.faq .faq-item:last-child {
-    margin-bottom: 0;
-}
-.features.faq summary {
     cursor: pointer;
-    padding: 14px 18px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.feature-catalog .fc-open:hover {
+    border-color: var(--surface-border-hover);
+    background: var(--card-item-hover);
+}
+.feature-catalog .fc-open:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+.feature-catalog .fc-open .fc-icon {
+    grid-area: icon;
+}
+.feature-catalog .fc-open-t {
+    grid-area: title;
+    font-size: 1.04rem;
     font-weight: 700;
     color: #ffffff;
-    line-height: 1.4;
+    line-height: 1.3;
 }
-.features.faq summary:hover {
-    color: var(--accent-color);
-}
-.features.faq .faq-item p {
-    margin: 0;
-    padding: 0 18px 16px 18px;
+.feature-catalog .fc-open-d {
+    grid-area: desc;
+    font-size: 0.93rem;
+    line-height: 1.45;
     color: var(--text-secondary);
-    line-height: 1.6;
+}
+.feature-catalog .fc-chev {
+    grid-area: chev;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--text-muted);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.2s ease, transform 0.2s ease;
+}
+.feature-catalog .fc-open:hover .fc-chev,
+.feature-catalog .fc-open:focus-visible .fc-chev {
+    stroke: var(--accent-color);
+    transform: translateX(2px);
+}
+[dir="rtl"] .feature-catalog .fc-chev {
+    transform: scaleX(-1);
+}
+[dir="rtl"] .feature-catalog .fc-open:hover .fc-chev,
+[dir="rtl"] .feature-catalog .fc-open:focus-visible .fc-chev {
+    transform: scaleX(-1) translateX(2px);
+}
+html.fc-dlg-open {
+    overflow: hidden;
+}
+.feature-catalog .fc-dialog {
+    width: min(900px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    padding: 0;
+    color: var(--text-color);
+    background: #111827;
+    border: 1px solid var(--surface-border);
+    border-radius: 20px;
+    box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.8);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.feature-catalog .fc-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+.feature-catalog .fc-dialog::backdrop {
+    background: rgba(2, 6, 15, 0.78);
+}
+.feature-catalog .fc-dialog .fc-card,
+.feature-catalog .fc-dialog .fc-card:hover {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 22px 26px 26px 26px;
+}
+.feature-catalog .fc-dialog .fc-card h3 {
+    font-size: 1.3rem;
+    padding-inline-end: 52px;
+    min-height: 44px;
+}
+.feature-catalog .fc-dlg-close {
+    position: sticky;
+    top: 10px;
+    z-index: 2;
+    align-self: flex-end;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin-block: 10px -54px;
+    margin-inline-end: 10px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.92);
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.feature-catalog .fc-dlg-close:hover {
+    border-color: var(--accent-color);
+}
+.feature-catalog .fc-dlg-close:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+@media (max-width: 760px) {
+    .feature-catalog .fc-open {
+        grid-template-columns: 26px minmax(0, 1fr) 18px;
+        grid-template-areas: "icon title chev" "icon desc chev";
+        row-gap: 2px;
+        padding: 12px 14px;
+    }
+    .feature-catalog .fc-open .fc-icon {
+        align-self: start;
+        margin-top: 1px;
+    }
+}
+@media (max-width: 600px) {
+    .feature-catalog .fc-dialog {
+        width: 100vw;
+        max-height: 100vh;
+        max-height: 100dvh;
+        height: 100vh;
+        height: 100dvh;
+        border: none;
+        border-radius: 0;
+    }
+    .feature-catalog .fc-dialog .fc-card,
+    .feature-catalog .fc-dialog .fc-card:hover {
+        padding: 16px 16px 28px 16px;
+    }
 }
 
 .feature-catalog .fc-zoom {
@@ -921,5 +1155,126 @@ html.fc-lb-open {
 @media (max-width: 520px) {
     .dl-alt-store {
         text-align: left;
+    }
+}
+
+/* WEB-CONTRIB-FEATURES-1212 (user 2026-12-12): "User Manual" in its own capitals (like "Join qFT8 Telegram Group"), not upper case */
+.buttons-top .btn {
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* WEB-CONTRIB-FEATURES-1212: qFT8 Research, one card per paper: the first page as a picture, title, authors, one line, link */
+.research-box ul.rs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+/* (user 2026-12-12, "make the thumbnail stretch to take same height as text"): the picture column is as wide as the
+   picture needs to be exactly as tall as the text beside it (title, authors, summary, link): the grid row takes the text's
+   height, the thumbnail stretches to it and its width follows from the page's own proportions (aspect-ratio, never
+   distorted, no box around it). A browser that cannot size the column that way still shows it at least 96px wide; a very
+   long translation cannot push it past 220px (it would then be cropped a little at the sides, never stretched). */
+.research-box li.rs-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+    padding: 16px;
+    background: var(--card-item-bg);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    font-weight: 400;
+}
+.research-box li.rs-item::before {
+    content: none;
+    display: none;
+}
+.research-box .rs-thumb {
+    display: block;
+    align-self: stretch;
+    position: relative;
+    aspect-ratio: 400 / 566;
+    min-width: 96px;
+    max-width: 220px;
+    line-height: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.research-box .rs-thumb:hover,
+.research-box .rs-thumb:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 2px var(--accent-color);
+    outline: none;
+}
+.research-box .rs-thumb img {
+    /* out of the flow, so the picture's own 400px width never widens the column: the box's size comes only from the text's
+       height and the aspect ratio (measured: in the flow, a loaded picture pushed the column to its 220px cap) */
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.research-box .rs-title {
+    margin: 0 0 6px 0;
+    font-size: 1.08rem;
+    line-height: 1.4;
+}
+.research-box .rs-title a {
+    color: #ffffff;
+    text-decoration: none;
+}
+.research-box .rs-title a:hover {
+    color: var(--link-hover);
+}
+.research-box .rs-meta {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+.research-box .rs-sum {
+    margin: 0 0 12px 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+.research-box .rs-link {
+    margin: 0;
+}
+.research-box .rs-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+.research-box .rs-ext {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* a phone or a narrow window (measured: below ~680px the text column gets so narrow that the picture beside it would grow
+   wider than the text): the card stacks, the picture on top, centred, 200px tall */
+@media (max-width: 700px) {
+    .research-box li.rs-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 14px;
+    }
+    .research-box .rs-thumb {
+        justify-self: center;
+        align-self: start;
+        height: 200px;
+        min-width: 0;
+        max-width: none;
     }
 }

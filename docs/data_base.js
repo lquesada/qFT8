@@ -34,15 +34,27 @@ function initPageMetadata() {
     const targetFilename = `qFT8-v${LATEST_VERSION}.apk`;
     if (filenameEl && filenameEl.textContent !== targetFilename) filenameEl.textContent = targetFilename;
 
-    const currentYear = (typeof window !== 'undefined' && window.FORCED_YEAR !== undefined) ? window.FORCED_YEAR : new Date().getFullYear();
-    if (currentYear > 2026) {
-        const yearStr = `2026-${currentYear}`;
-        document.querySelectorAll('.footer p, [data-i18n="FOOTER_COPYRIGHT"]').forEach(p => {
-            if (p.innerHTML.includes('Luis Quesada Torres')) {
-                p.innerHTML = p.innerHTML.replace(/((?:&copy;|©)\s*)2026(-\d+)?/gi, `$1${yearStr}`);   // any language's word for Copyright
-            }
-        });
-    }
+    applyCopyrightYears(document, (typeof window !== 'undefined' && window.FORCED_YEAR !== undefined) ? window.FORCED_YEAR : new Date().getFullYear());
+}
+
+// WEB-COPYRIGHT-YEARS (user 2026-12-12): every page's footer says "Copyright (c) 2026" in its HTML (also what a browser without
+// JavaScript shows); from 2027 on this ONE shared script (data.js, loaded by every home, manual and privacy page) shows
+// "2026-<this year>". tools/test_copyright_years.py checks it with a fake clock.
+function copyrightYears(year) {
+    return (year > 2026) ? `2026-${year}` : '2026';
+}
+
+function applyCopyrightYears(root, year) {
+    const years = copyrightYears(year);
+    let n = 0;
+    root.querySelectorAll('.footer p, [data-i18n="FOOTER_COPYRIGHT"]').forEach(p => {
+        if (p.innerHTML.includes('Luis Quesada Torres')) {
+            const html = p.innerHTML.replace(/((?:&copy;|©)\s*)2026(-\d+)?/gi, `$1${years}`);   // any language's word for Copyright
+            if (html !== p.innerHTML) p.innerHTML = html;
+            n++;
+        }
+    });
+    return n;
 }
 
 if (typeof document !== 'undefined') {
@@ -56,6 +68,8 @@ if (typeof module !== 'undefined' && module.exports) {
         LATEST_SIZE,
         supportedLanguages,
         manualLanguages,
-        siteLanguageFor
+        siteLanguageFor,
+        copyrightYears,
+        applyCopyrightYears
     };
 }

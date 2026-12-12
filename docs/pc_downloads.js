@@ -1,5 +1,6 @@
-// WEB-PC-1 / WEB-DOWNLOADS-OSDETECT / WEB-DL-ONE-TABLE-1: the visitor's own downloads go to the top of the one list,
-// tagged "For this device", the others greyed out. Without JavaScript (or for a system we do not build for) the plain list.
+// WEB-PC-1 / WEB-DOWNLOADS-OSDETECT / WEB-DL-ONE-TABLE-1 / WEB-CONTRIB-FEATURES-1212: the visitor's own download is shown
+// alone, tagged "For this device"; every other one is in the closed "More downloads" list below it. Without JavaScript (or
+// for a system we do not build for) the plain list, open.
 //
 // pickDownloads(info) -> the ids (data-dl of the list items, or "android") to put first, in order:
 //   ONE row only (user 2026-10-02: the visitor must see at once which one is theirs):
@@ -87,7 +88,8 @@ function isOldWindows(info) {
 function markOldWindows(old) {
     const table = document.getElementById('dl-table');
     if (!table) return;
-    table.querySelectorAll('.dl-row[data-dl="win64"], .dl-row[data-dl="win32"]').forEach(el => {
+    // the Windows row may be in #dl-mine (the visitor's own) or in the list
+    document.querySelectorAll('.download-box .dl-row[data-dl="win64"], .download-box .dl-row[data-dl="win32"]').forEach(el => {
         el.classList.toggle('dl-old-win', !!old);
         const note = el.querySelector('.dl-old-win-note');
         if (note) note.hidden = !old;
@@ -96,13 +98,19 @@ function markOldWindows(old) {
 
 let dlOriginalOrder = null;   // the list as the page wrote it, so a second (refined) pick starts from it again
 let dlApplied = '';
+let dlClosedOnce = false;     // "More downloads" is closed once, at the first pick; after that it is the visitor's
 
 function showDownloadsFirst(ids) {
-    // WEB-DL-ONE-TABLE-1: one list; the visitor's rows go to the top, tagged "For this device"; the others are greyed out.
+    // WEB-DL-ONE-TABLE-1 + WEB-CONTRIB-FEATURES-1212 (user 2026-12-12, like level102.com): the visitor's own row(s) go into
+    // #dl-mine above the list, tagged "For this device"; every other row stays in the "More downloads" list (#dl-more), which
+    // is closed. Nothing picked (a system we do not build for): #dl-mine stays hidden and the list stays open.
+    // Pages without #dl-mine (an older page): the old way, the visitor's rows on top of the one list, the others greyed out.
     const table = document.getElementById('dl-table');
     if (!table) return false;
     const key = ids.join(',');
     if (key === dlApplied) return true;
+    const mineList = document.getElementById('dl-mine');
+    const more = document.getElementById('dl-more');
     if (!dlOriginalOrder) dlOriginalOrder = Array.from(table.children);
     dlOriginalOrder.forEach(el => { el.classList.remove('dl-mine'); table.appendChild(el); });
     table.classList.remove('dl-has-mine');
@@ -112,10 +120,31 @@ function showDownloadsFirst(ids) {
         const el = table.querySelector('.dl-row[data-dl="' + id + '"]');
         if (el) mine.push(el);
     });
+    if (mineList) {
+        mineList.hidden = !mine.length;
+        mine.forEach(el => { el.classList.add('dl-mine'); mineList.appendChild(el); });
+        if (mine.length && more && !dlClosedOnce && !dlHashInList()) { more.open = false; dlClosedOnce = true; }
+        return true;
+    }
     if (!mine.length) return true;
     mine.slice().reverse().forEach(el => { el.classList.add('dl-mine'); table.insertBefore(el, table.firstChild); });
     table.classList.add('dl-has-mine');
     return true;
+}
+
+// a link to one row of the list (#dl-ios-ipa, ...) keeps "More downloads" open
+function dlHashInList() {
+    const id = (typeof location !== 'undefined' && location.hash || '').slice(1);
+    const more = document.getElementById('dl-more');
+    const el = id && document.getElementById(id);
+    return !!(el && more && more.contains(el));
+}
+
+if (typeof window !== 'undefined') {
+    window.addEventListener('hashchange', () => {
+        const more = document.getElementById('dl-more');
+        if (more && dlHashInList()) { more.open = true; document.getElementById(location.hash.slice(1)).scrollIntoView(); }
+    });
 }
 
 // WEB-DL-FIRST-PAINT-1 (user 2026-10-02: "when the page first loads, those greyed out ones don't look greyed out, it happens
