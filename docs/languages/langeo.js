@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; Ampleksaj beta-testoj kaj esenca helpo solvante malsimplajn aferojn pri spektrograma bildigo, cifereca signal-prilaborado, SNR-precizeco kaj plibonigo de kapabloj SOTA kaj POTA.",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; Kreinto kaj programisto de la projektoj <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> kaj <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a>. Decida por ebligi al qFT8 subteni plurajn transricevilojn kaj diversajn Android-aparatojn, provizante profundan teknikan konsilon kaj testadon.",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; Monatoj da senlaca testado en reala uzo de la plej altnivelaj funkcioj de qFT8 kaj diligenta helpo trovi kaj ripari multajn problemojn.",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; Zorgema testado de qFT8 en kompleksaj stacioj kaj atenta helpo diagnozi kaj ripari multajn malfacilajn problemojn.",
     "EG_POTA_REF": "ekz. K-1234",
     "EG_SOTA_REF": "ekz. W6/NC-001",
     "TELEGRAM_TITLE": "Telegram-grupo",

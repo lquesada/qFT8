@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; Gwaje-gwajen beta masu faɗi da taimako mai mahimmanci wajen warware matsaloli masu sarƙaƙiya game da nuna spectrogram, sarrafa siginar dijital, daidaiton SNR, gami da haɓaka ƙarfin SOTA da POTA.",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; Mahalicci kuma mai haɓaka ayyukan <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> da <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a>. Ya taka muhimmiyar rawa wajen sa qFT8 ya goyi bayan transceiver da yawa da na'urorin Android daban-daban, yana ba da shawarwari na fasaha da gwaje-gwaje na musamman.",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; Watanni na gwaji mara gajiya a zahiri na manyan fasalolin qFT8, da taimako na musamman wajen gano da gyara matsaloli da yawa.",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; Gwaji mai zurfi na qFT8 a cikin hadaddun saitin tasha, da taimako mai kyau wajen gano da gyara matsaloli masu wuya da yawa.",
     "EG_POTA_REF": "misali, K-1234",
     "EG_SOTA_REF": "misali, W6/NC-001",
     "TELEGRAM_TITLE": "Rukunin Telegram",

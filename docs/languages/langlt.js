@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; Platus beta testavimas ir gyvybiškai svarbi pagalba sprendžiant sudėtingas problemas, susijusias su spektrogramos atvaizdavimu, skaitmeniniu signalų apdorojimu, SNR tikslumu, taip pat tobulinant SOTA ir POTA galimybes.",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> ir <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a> projektų kūrėjas ir vystytojas. Svariai prisidėjo, kad qFT8 palaikytų daug siųstuvų-imtuvų ir įvairius Android įrenginius, teikė gilias technines konsultacijas ir atidų testavimą.",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; Mėnesius trukęs nuolatinis realus qFT8 pažangiausių funkcijų testavimas ir atsidavusi pagalba ieškant bei taisant daug klaidų.",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; Kruopštus qFT8 testavimas sudėtingose stoties konfigūracijose ir rūpestinga pagalba diagnozuojant bei taisant daug painių klaidų.",
     "EG_POTA_REF": "pvz., K-1234",
     "EG_SOTA_REF": "pvz., W6/NC-001",
     "TELEGRAM_TITLE": "Telegram grupė",

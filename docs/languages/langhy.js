@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; Լայնածավալ բետա փորձարկում և կենսական օգնություն սպեկտրոգրամի պատկերման, թվային ազդանշանների մշակման, SNR-ի ճշգրտության բարդ խնդիրների լուծման, ինչպես նաև SOTA և POTA հնարավորությունների զարգացման հարցում։",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> և <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a> նախագծերի հեղինակ և մշակող։ Վճռորոշ դեր է խաղացել qFT8-ի՝ մի քանի տրանսիվերների և տարբեր Android սարքերի աջակցության գործում՝ տրամադրելով խորը տեխնիկական խորհրդատվություն և նվիրված փորձարկում։",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; qFT8-ի ամենառաջադեմ գործառույթների՝ ամիսներ տևած անդադար իրական փորձարկում և նվիրված օգնություն բազմաթիվ խնդիրների հայտնաբերման և շտկման հարցում։",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; qFT8-ի մանրակրկիտ փորձարկում բարդ կայանային կարգավորումներում և զգույշ օգնություն բազմաթիվ դժվար խնդիրների հայտնաբերման և շտկման հարցում։",
     "EG_POTA_REF": "օր․՝ K-1234",
     "EG_SOTA_REF": "օր․՝ W6/NC-001",
     "TELEGRAM_TITLE": "Telegram խումբ",

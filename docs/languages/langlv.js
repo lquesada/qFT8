@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; Plaša beta testēšana un svarīga palīdzība sarežģītu problēmu risināšanā saistībā ar spektrogrammas attēlošanu, digitālo signālu apstrādi, SNR precizitāti, kā arī SOTA un POTA iespēju attīstīšanu.",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> un <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a> projektu radītājs un izstrādātājs. Nozīmīgs ieguldījums, lai qFT8 atbalstītu vairākus raiduztvērējus un dažādas Android ierīces, sniedzot dziļu tehnisko konsultāciju un uzticīgu testēšanu.",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; Mēnešiem ilga neatlaidīga qFT8 vismodernāko funkciju testēšana reālos apstākļos un nesavtīga palīdzība daudzu problēmu atrašanā un novēršanā.",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; Rūpīga qFT8 testēšana sarežģītās staciju konfigurācijās un uzmanīga palīdzība daudzu sarežģītu problēmu diagnosticēšanā un novēršanā.",
     "EG_POTA_REF": "piem. K-1234",
     "EG_SOTA_REF": "piem. W6/NC-001",
     "TELEGRAM_TITLE": "Telegram grupa",

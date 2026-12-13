@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; Кең ауқымды бета-тестілеу және спектрограмманы көрсету, сандық сигналды өңдеу, SNR дәлдігі мәселелерін шешуде, сондай-ақ SOTA және POTA мүмкіндіктерін дамытуда маңызды көмек.",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> және <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a> жобаларының авторы және әзірлеушісі. qFT8-тің бірнеше трансиверді және әртүрлі Android құрылғыларын қолдауына терең техникалық кеңес пен адал тестілеу арқылы шешуші үлес қосты.",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; qFT8-тің ең озық мүмкіндіктерін бірнеше ай бойы шаршамай нақты жағдайда сынау және көптеген мәселелерді табуға және түзетуге берілген көмек.",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; qFT8-ті күрделі станция орнатуларында мұқият сынау және көптеген қиын мәселелерді анықтау мен түзетуге ұқыпты көмек.",
     "EG_POTA_REF": "мыс. K-1234",
     "EG_SOTA_REF": "мыс. W6/NC-001",
     "TELEGRAM_TITLE": "Telegram тобы",

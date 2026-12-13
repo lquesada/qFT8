@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; व्यापक बिटा परीक्षण र स्पेक्ट्रोग्राम रेन्डरिङ, डिजिटल सिग्नल प्रशोधन, SNR सटीकता सम्बन्धी जटिल समस्या सुल्झाउन तथा SOTA र POTA क्षमता अघि बढाउन महत्त्वपूर्ण सहयोग।",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> र <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a> परियोजनाका सर्जक र विकासकर्ता। qFT8 ले धेरै ट्रान्सिभर र विविध Android उपकरण समर्थन गर्न सक्ने बनाउन निर्णायक, गहिरो प्राविधिक परामर्श र समर्पित परीक्षण प्रदान गर्नुभयो।",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; qFT8 का सबैभन्दा उन्नत सुविधाहरूको महिनौंसम्म निरन्तर वास्तविक परीक्षण, र धेरै समस्या खोज्न र समाधान गर्न समर्पित सहयोग।",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; जटिल स्टेशन सेटअपमा qFT8 को सूक्ष्म परीक्षण, र धेरै कठिन समस्याको निदान र समाधानमा सावधानीपूर्वक सहयोग।",
     "EG_POTA_REF": "जस्तै K-1234",
     "EG_SOTA_REF": "जस्तै W6/NC-001",
     "TELEGRAM_TITLE": "Telegram समूह",

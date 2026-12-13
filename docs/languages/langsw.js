@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; Majaribio mengi ya beta na msaada muhimu katika kutatua matatizo tata kuhusu uonyeshaji wa spektrogramu, usindikaji wa mawimbi ya kidijitali, usahihi wa SNR, pamoja na kuendeleza uwezo wa SOTA na POTA.",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; Muundaji na msanidi wa miradi ya <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> na <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a>. Mchango muhimu katika kufanya qFT8 iunge mkono vipitisha-redio vingi na vifaa mbalimbali vya Android, akitoa ushauri wa kina wa kiufundi na majaribio ya kujitolea.",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; Miezi ya majaribio makini ya vipengele vya hali ya juu zaidi vya qFT8 katika matumizi halisi, na msaada wa kujitolea wa kutatua na kurekebisha matatizo mengi njiani.",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; Majaribio makini ya qFT8 katika mipangilio changamano ya vituo, na msaada wa uangalifu wa kutambua na kurekebisha matatizo mengi magumu.",
     "EG_POTA_REF": "k.m. K-1234",
     "EG_SOTA_REF": "k.m. W6/NC-001",
     "TELEGRAM_TITLE": "Kikundi cha Telegram",

@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; Malawakang beta testing at mahalagang tulong sa pag-aayos ng masalimuot na isyu tungkol sa spectrogram rendering, digital signal processing, katumpakan ng SNR, pati na rin sa pagpapaunlad ng mga kakayahan sa SOTA at POTA.",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; Lumikha at developer ng mga proyektong <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> at <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a>. Mahalaga sa pagpapasuporta ng qFT8 sa maraming transceiver at iba't ibang Android device, na nagbigay ng malalim na teknikal na payo at dedikadong pagsubok.",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; Ilang buwan ng walang sawang totoong pagsubok sa pinakamahuhusay na feature ng qFT8, at dedikadong tulong sa pag-troubleshoot at pag-aayos ng maraming isyu.",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; Masusing pagsubok ng qFT8 sa masalimuot na setup ng istasyon, at maingat na tulong sa pag-diagnose at pag-ayos ng maraming mahirap na isyu.",
     "EG_POTA_REF": "hal. K-1234",
     "EG_SOTA_REF": "hal. W6/NC-001",
     "TELEGRAM_TITLE": "Telegram Group",

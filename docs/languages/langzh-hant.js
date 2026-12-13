@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets（<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>）</strong> &mdash; 廣泛的測試，以及在解決頻譜圖繪製、數位訊號處理、SNR 準確度等複雜問題，並推進 SOTA 和 POTA 功能方面提供的關鍵協助。",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough（<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>）</strong> &mdash; <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> 與 <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a> 專案的創建者與開發者。透過提供深入的技術指導和測試，對使 qFT8 支援多種電台和多樣化 Android 裝置起到了關鍵作用。",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; 數月不懈地在真實環境中測試 qFT8 最進階的功能，並全心協助排查和修正沿途的許多問題。",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; 在複雜的電台配置中細緻測試 qFT8，並仔細協助診斷和修正許多棘手的問題。",
     "EG_POTA_REF": "例如 K-1234",
     "EG_SOTA_REF": "例如 W6/NC-001",
     "TELEGRAM_TITLE": "Telegram 群組",

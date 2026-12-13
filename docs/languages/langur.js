@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; وسیع پیمانے پر بیٹا ٹیسٹنگ اور اسپیکٹروگرام رینڈرنگ، ڈیجیٹل سگنل پروسیسنگ، SNR درستگی، اور SOTA و POTA صلاحیتوں کو آگے بڑھانے کے پیچیدہ مسائل کو حل کرنے میں اہم مدد۔",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> اور <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a> پروجیکٹس کے بانی اور ڈویلپر۔ گہری تکنیکی مشاورت اور وقف ٹیسٹنگ فراہم کر کے qFT8 کو متعدد ٹرانسیورز اور مختلف اینڈرائیڈ ڈیوائسز کو سپورٹ کرنے کے قابل بنانے میں کلیدی کردار ادا کیا۔",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; qFT8 کی سب سے جدید خصوصیات کی مہینوں تک انتھک حقیقی دنیا میں جانچ، اور راستے میں بہت سے مسائل کی نشاندہی اور حل میں لگن سے مدد۔",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; پیچیدہ اسٹیشن سیٹ اپس میں qFT8 کی باریک بینی سے جانچ، اور بہت سے مشکل مسائل کی تشخیص اور حل میں احتیاط سے مدد۔",
     "EG_POTA_REF": "مثال کے طور پر K-1234",
     "EG_SOTA_REF": "مثال کے طور پر W6/NC-001",
     "TELEGRAM_TITLE": "ٹیلیگرام گروپ",

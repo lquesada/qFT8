@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; Umfangsmiklar prófanir og lífsnauðsynleg hjálp við að leysa flókin vandamál varðandi litrófsritun, stafræna merkjavinnslu, nákvæmni SNR, auk þess að efla SOTA- og POTA-getu.",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; Höfundur og þróunaraðili verkefnanna <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> og <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a>. Lykilmaður í að láta qFT8 styðja margar talstöðvar og ólík Android-tæki, með djúpri tæknilegri ráðgjöf og eljusömum prófunum.",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; Mánuðir af óþreytandi prófunum við raunverulegar aðstæður á fullkomnustu eiginleikum qFT8 og óeigingjörn hjálp við að finna og laga mörg vandamál.",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; Nákvæmar prófanir á qFT8 í flóknum stöðvaruppsetningum og vönduð hjálp við að greina og laga mörg erfið vandamál.",
     "EG_POTA_REF": "t.d. K-1234",
     "EG_SOTA_REF": "t.d. W6/NC-001",
     "TELEGRAM_TITLE": "Telegram-hópur",

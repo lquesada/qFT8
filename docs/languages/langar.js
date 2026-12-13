@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; اختبارات تجريبية مكثفة ومساعدة حيوية في حل المشكلات المعقدة المتعلقة برسم المخطط الطيفي، ومعالجة الإشارات الرقمية، ودقة SNR، بالإضافة إلى تطوير إمكانيات SOTA و POTA.",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; منشئ ومطور مشروعي <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> و<a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a>. كان له دور أساسي في جعل qFT8 يدعم أجهزة إرسال واستقبال متعددة وأجهزة Android متنوعة، مع تقديم استشارات تقنية عميقة واختبارات مخصصة.",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; شهور من الاختبار الميداني المتواصل لأكثر ميزات qFT8 تقدمًا، ومساعدة مخلصة في تتبّع كثير من المشكلات وإصلاحها على طول الطريق.",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; اختبار دقيق لـ qFT8 في إعدادات محطات معقدة، ومساعدة متأنية في تشخيص كثير من المشكلات الصعبة وإصلاحها.",
     "EG_POTA_REF": "مثال: K-1234",
     "EG_SOTA_REF": "مثال: W6/NC-001",
     "TELEGRAM_TITLE": "مجموعة تيليجرام",

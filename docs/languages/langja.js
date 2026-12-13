@@ -48,6 +48,7 @@ const langData = {
     "CONTRIBUTOR_UR4LBR": "<strong>Andriy Dinets (<a href=\"https://www.qrz.com/db/UR4LBR\" target=\"_blank\">UR4LBR</a>)</strong> &mdash; 広範なベータテストと、スペクトログラム描画、デジタル信号処理、SNR精度に関する複雑な課題の解決、ならびにSOTA/POTA機能の向上に対する多大なご支援。",
     "CONTRIBUTOR_GW8RDI": "<strong>Rob Colclough (<a href=\"https://www.qrz.com/db/GW8RDI\" target=\"_blank\">GW8RDI</a>)</strong> &mdash; <a href=\"https://quantumsdr.com\" target=\"_blank\">QuantumSDR</a> および <a href=\"https://www.facebook.com/groups/219627530721541\" target=\"_blank\">uSDX Open</a> プロジェクトの創設者兼開発者。深い技術的助言と献身的なテストを提供し、qFT8が複数の無線機や多様なAndroid端末をサポートする上で極めて重要な役割を果たしました。",
     "CONTRIBUTOR_R3ICU": "<strong>Yura Semyonov (<a href=\"https://www.qrz.com/db/R3ICU\" target=\"_blank\">R3ICU</a>)</strong> &mdash; qFT8 の最先端機能を実運用で何か月も粘り強くテストし、多くの問題の切り分けと修正にも力を尽くしてくれました。",
+    "CONTRIBUTOR_R6ZL": "<strong>Pavel Goncharov (<a href=\"https://www.qrz.com/db/R6ZL\" target=\"_blank\">R6ZL</a>)</strong> &mdash; 複雑な局設備で qFT8 を丹念にテストし、多くの厄介な問題の診断と修正にも丁寧に協力してくれました。",
     "EG_POTA_REF": "例 K-1234",
     "EG_SOTA_REF": "例 W6/NC-001",
     "TELEGRAM_TITLE": "Telegram グループ",
