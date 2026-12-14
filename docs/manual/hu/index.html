@@ -183,6 +183,7 @@
                         <li><a href="#remote-control">Távirányító webszerver</a></li>
                         <li><a href="#webserver-headless">A qFT8 futtatása képernyő nélkül (webes távirányító szerver)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
+                        <li><a href="#info-server">qFT8 csak olvasható infószerver</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
                         <li><a href="#qft8-log">qFT8log</a></li>
                         <li><a href="#qft8-log-protocol">A qFT8log protokoll</a></li>
@@ -562,7 +563,8 @@
                     <strong>állítja elő maga a qFT8</strong> az adott hangot (az FT8, FT4, WSPR, JS8 és LQ8 hangjait, a
                     TUNE hangját), 0-tól 100 %-ig. Adás közben is változtatható: az eredményt ugyanabban az
                     adásban hallja és látja. 100 %-ról indul. Minden rádió megjegyzi a hang saját hangerejét.
-                    A <a href="#remote-control">távirányító webszerver</a> ugyanezt a csúszkát mutatja, és ezt mozgatja.</li>
+                    A <a href="#remote-control">távirányító webszerver</a> ugyanezt a csúszkát mutatja, és ezt mozgatja.
+                    A sávja egyben szintmérő is: balról telik meg a rádióból érkező hang szintjével, a gomb állásától függetlenül. A rövid zöld kitöltés jó szint, a sárga nagyjából a közepéig azt jelenti, hogy a bemenet túl erős, a piros a jobb végéig azt, hogy eléri a teljes skálát (túlvezérlés: csökkentse a rádió USB-hangszintjét vagy az SDR-programja vételi szintjét); a színek azt jelentik, amit a RÁDIÓ HIBAELHÁRÍTÁS bemeneti ellenőrzései mondanak. Adás közben helyette a rádió ALC-jét mutatja azoknál a rádióknál, amelyek jelentik (piros: az ALC a határán van, csökkentse a hang hangerejét); a többinél üres marad. Ha nem érkezik hang, egyszerű szürke sáv.</li>
             </ul>
 
             <p><strong>Hogyan viselkedik az eszközcsúszka.</strong></p>
@@ -1533,9 +1535,13 @@
                         <li><strong>Jelerősség</strong>: a legerősebb jelű (<span translate="no">SNR</span>) állomások élveznek elsőbbséget.
                         </li>
                         <li><strong>CQ hívás</strong>: csak CQ-t hív, és válaszol minden állomásnak, amely Önt hívja.</li>
-                        <li><strong>POTA vadász</strong>: a <span translate="no">Parks on the Air</span> állomások élveznek elsőbbséget.</li>
-                        <li><strong>SOTA vadász</strong>: a <span translate="no">Summits on the Air</span> állomások élveznek elsőbbséget.</li>
-                        <li><strong>POTA + SOTA vadász</strong>: a <span translate="no">Parks on the Air</span> és a <span translate="no">Summits on the Air</span> állomások élveznek elsőbbséget, utánuk jönnek a többiek, <span translate="no">SNR</span> szerint rendezve.</li>
+                        <li><strong>POTA aktivátorok előnyben</strong>: a <span translate="no">Parks on the Air</span> állomások élveznek elsőbbséget.</li>
+                        <li><strong>Csak POTA aktivátorok</strong>: Mint a fenti sor, de az AUTO csak ezeket az állomásokat hívja, és csak azokat, amelyekkel még nem forgalmazott; ha nincs ilyen, vár: nincs CQ, és senki más.</li>
+                        <li><strong>SOTA aktivátorok előnyben</strong>: a <span translate="no">Summits on the Air</span> állomások élveznek elsőbbséget.</li>
+                        <li><strong>Csak SOTA aktivátorok</strong>: Mint a fenti sor, de az AUTO csak ezeket az állomásokat hívja, és csak azokat, amelyekkel még nem forgalmazott; ha nincs ilyen, vár: nincs CQ, és senki más.</li>
+                        <li><strong>POTA + SOTA aktivátorok előnyben</strong>: a <span translate="no">Parks on the Air</span> és a <span translate="no">Summits on the Air</span> állomások élveznek elsőbbséget, utánuk jönnek a többiek, <span translate="no">SNR</span> szerint rendezve.</li>
+                        <li><strong>Csak POTA + SOTA aktivátorok</strong>: Mint a fenti sor, de az AUTO csak ezeket az állomásokat hívja, és csak azokat, amelyekkel még nem forgalmazott; ha nincs ilyen, vár: nincs CQ, és senki más.</li>
+                        <li>Minden, a beállításokban bekapcsolt diplomaprogramhoz (WWFF, IOTA, ...) ugyanez a pár: <strong>WWFF aktivátorok előnyben</strong> és <strong>Csak WWFF aktivátorok</strong>.</li>
                         <li><strong><span translate="no">DXCC</span></strong>: az új országok/entitások élveznek elsőbbséget.</li>
                         <li><strong>Lokátor</strong>: az új <span translate="no">Maidenhead</span>-lokátornégyzetek élveznek elsőbbséget.
                         </li>
@@ -2014,7 +2020,7 @@
                     connection's rows are shown, right under it; the <strong>USB eszköz</strong> row only for Direct.
                     Changing it closes the old connection and connects the radio the new way; it never turns
                     <span translate="no">TX</span> on. The web remote's settings page has the same choice.</li>
-            <li><strong>Hangbeállítások</strong>: az <strong>Hangrendszer</strong>, a <strong>Teljes duplex</strong>, az <strong>Hangbemeneti forrás</strong> (ahol a telefon kínálja, gyenge jelekhez az <em>Unprocessed</em> a legjobb, a rádió AGC-jét kikapcsolva), a rádió hangeszközei (<strong>Audio bemenet a rádióból</strong>, <strong>Audio kimenet a rádió felé</strong>) és a pufferméretük, a <strong>Hang előállítása hangerővel</strong> (az adási hang szintje), az eszköz hangereje a rádió és a hangszóró használatakor, valamint a <strong>Hangpuffer hibák figyelmeztetéseinek megjelenítése</strong>. Hagyja őket <span translate="no">AUTO</span> állásban, hacsak valami nem működik.</li>
+            <li><strong>Hangbeállítások</strong>: az <strong>Hangrendszer</strong>, a <strong>Teljes duplex</strong>, az <strong>Hangbemeneti forrás</strong> (ahol a telefon kínálja, gyenge jelekhez az <em>Unprocessed</em> a legjobb, a rádió AGC-jét kikapcsolva), a rádió hangeszközei (<strong>Audio bemenet a rádióból</strong>, <strong>Audio kimenet a rádió felé</strong>) és a pufferméretük, a <strong>Hang előállítása hangerővel</strong> (az adási hang szintje; az alatta lévő sáv az érkező hang szintmérője: zöld jó, sárga túl erős nagyjából a közepéig, piros a végéig túlvezérléskor; adás közben a rádió ALC-je azoknál a rádióknál, amelyek jelentik), az eszköz hangereje a rádió és a hangszóró használatakor, valamint a <strong>Hangpuffer hibák figyelmeztetéseinek megjelenítése</strong>. Hagyja őket <span translate="no">AUTO</span> állásban, hacsak valami nem működik.</li>
             <li><strong>Eszközbeállítások</strong> az USB-n csatlakoztatott rádiókhoz: az <strong>Beállítások felülbírálásának engedélyezése</strong> feloldja az <strong>USB eszköz</strong>, <strong>Baudsebesség</strong>, <strong>Adatbitek</strong>, <strong>Stopbitek</strong>, <strong>Paritás</strong> beállításokat és a rádió adásra kapcsolásának módját (<strong>PTT</strong>: CAT-paranccsal, vagy az RTS- vagy DTR-vonallal), az adás előtti PTT-késleltetéssel. A RTS vagy DTR esetén a <strong>PTT port</strong> választja ki, hol van az a vonal: <strong>Ugyanaz, mint a CAT</strong> (a rádió saját kábele) vagy egy második soros port, olyan állomáshoz, ahol a CAT az egyik kábelen, a PTT pedig egy másik interfészen van (telefonon mindkét adapter USB-hubon át; iPhone-on nem).
                     <strong>Adó-vevő üzemmód beállítása inicializáláskor és minden ciklusban</strong> a rádiót a megfelelő üzemmódban tartja. A főoldalon egy megjegyzés jelzi, ha ennek az eszköznek felülbírált beállításai vannak.</li>
             <li id="cm108-ptt"><span translate="no">CM108</span> (a PTT módban, CM108-típusú USB hangchipre épülő interfészhez: DigiRig Lite, minden-egyben kábelek, CM108 / CM119 dobozok): a qFT8 maga állítja a chip egy GPIO tűjét, soros port nélkül. A <strong>CM108 GPIO-tű</strong> választja ki a tűt (a legtöbb interfészen GPIO3). A tű csak adás közben aktív. Linuxon a chip <code>/dev/hidraw</code> eszközének írási jog kell (egy udev szabály). iPhone-on nem. <strong>Invertálás (PTT alacsony szinten aktív)</strong>: Csak olyan interfészhez, amely alacsony lábszintnél adásba kapcsolja a rádiót. A legtöbb interfésznél kikapcsolva.</li>
@@ -2679,7 +2685,7 @@
             </p>
             <ul>
                 <li><strong>QSO szinkronizálás</strong> (a QSO-i kimennek): <a href="#qrz-integration"><span translate="no">QRZ</span></a>, <a href="#lotw-integration"><span translate="no">LoTW</span></a>, <a href="#eqsl"><span translate="no">eQSL</span></a>, <a href="#wavelog"><span translate="no">Wavelog</span></a>, <a href="#cloudlog"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log">qFT8log</a> (egy másik qFT8-nak), <a href="#online-logbooks"><span translate="no">HRDLog</span>, <span translate="no">HamQTH</span>, <span translate="no">World Radio League</span> és <span translate="no">Club Log</span></a>, valamint a hálózatán lévő naplóprogramok (<a href="#lan-loggers"><span translate="no">FT8 network log</span> és <span translate="no">ADIF over UDP</span></a>).</li>
-                <li><strong>Szerverek</strong> (További beállítások &gt; SZERVEREK; más programok csatlakoznak ehhez a qFT8-hoz): a <a href="#remote-control">Távirányító webszerver</a>, a <a href="#bridge">qFT8 bridge</a>, a <a href="#wavelog-server"><span translate="no">Wavelog</span></a>- és a <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>-szerver, a <a href="#qft8-log-server">qFT8log szerver</a>, valamint a <a href="#lan-loggers">hálózatán lévő naplóprogramok vevői</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, az <span translate="no">AC Log</span> és a <span translate="no">DXLab</span> interfész).</li>
+                <li><strong>Szerverek</strong> (További beállítások &gt; SZERVEREK; más programok csatlakoznak ehhez a qFT8-hoz): a <a href="#remote-control">Távirányító webszerver</a>, a <a href="#bridge">qFT8 bridge</a>, a <a href="#wavelog-server"><span translate="no">Wavelog</span></a>- és a <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>-szerver, a <a href="#qft8-log-server">qFT8log szerver</a>, a <a href="#info-server">qFT8 csak olvasható infószerver</a>, valamint a <a href="#lan-loggers">hálózatán lévő naplóprogramok vevői</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, az <span translate="no">AC Log</span> és a <span translate="no">DXLab</span> interfész).</li>
                 <li><strong>Jelentések</strong> (amit hall, kimegy): <a href="#pskreporter"><span translate="no">PSKReporter</span></a>, <a href="#wspr-reports"><span translate="no">WSPRnet</span></a> és az <a href="#lq8-announce"><span translate="no">LQ8</span>-aktivitás az élő térképen</a>.</li>
                 <li><strong>Események</strong>: <a href="#activation"><span translate="no">POTA</span>- és <span translate="no">SOTA</span>-aktiválások</a> és <a href="#event-counter">a QSO-számláló</a>.</li>
             </ul>
@@ -2856,8 +2862,9 @@
             <ul>
                 <li>A <strong><span translate="no">HamQTH</span></strong>, a <strong><span translate="no">QRZCQ</span></strong> és az <strong><span translate="no">eQSL.cc</span></strong> alapból be van jelölve itt: <strong>Beállítások</strong>, <strong>Adatforrások</strong>, <strong><span translate="no">QSO</span>-mezők</strong>, így a nevek mindenkinél kitöltődnek, <span translate="no">QRZ</span> fiók nélkül is. Mindegyiknek saját mezője van: <strong>Legfeljebb egy név ennyi időnként: ... s</strong> (alapból 15, 15 és 20 másodperc; soha nem kevesebb, mint 5, 5 és 10).</li>
                 <li>Folyamatosan kitöltik a név nélküli <span translate="no">QSOs</span>-kat, a legújabbakkal kezdve, minden forrás a saját tempójában, és egyszerre más-más hívójelen. Egy hívójelet minden oldaltól csak egyszer kérdeznek meg (újraindítás után is), és egy válasz minden olyan <span translate="no">QSO</span>-t kitölt, amelyben az a hívójel szerepel.</li>
-                <li>Az <strong>Állam</strong> mező: minden forrás súgósora megmondja, mit tölt ki. A <span translate="no">QRZ</span>, a <span translate="no">HamQTH</span> és a <span translate="no">QRZCQ</span> a <strong>Név, Állam</strong> mezőt tölti ki (ha a válaszukban van állam: a <span translate="no">QRZ</span> az USA-ra adja meg), az <span translate="no">eQSL.cc</span> csak a <strong>Név</strong> mezőt. Az állam ugyanabból a lekérdezésből jön, mint a név, soha nem külön lekérdezésből: az a <span translate="no">QSO</span>, amelynek már van neve, az államot a hívójeléhez az eszközön tárolt válaszból kapja. Az Ön által beírt vagy egy <span translate="no">ADIF</span> fájlból beolvasott állam soha nem cserélődik le, és egy "/" jelet tartalmazó hívójel (hordozható, vagy külföldről) soha nem kapja meg a lakcím államát.</li>
-                <li>A <strong><span translate="no">QTH</span></strong> mező ugyanígy érkezik: a <span translate="no">QRZ</span> (a címe szerinti város), a <span translate="no">HamQTH</span> (a település az oldalán), a <span translate="no">QRZCQ</span> (a "QTH" sora, nem minden hívójelnél látszik) és az <span translate="no">eQSL.cc</span> (a címsorában szereplő település) kitölti, ha a válaszuk tartalmaz ilyet. Az a <span translate="no">QSO</span>, amelynek már van neve, az eszközön tárolt válaszból kapja a <span translate="no">QTH</span>-ját; ha egyik válasz sem tartalmazott ilyet, egy másik bejelölt forrás, amely még nem kérdezett rá arra a hívójelre, egyszer megkérdeződik. A beírt vagy <span translate="no">ADIF</span>-fájlból beolvasott <span translate="no">QTH</span>-t semmi nem írja felül, és a "/" jelet tartalmazó hívójel soha nem kapja meg a lakcím <span translate="no">QTH</span>-ját.</li>
+                <li>Az <strong>Állam</strong> mező: minden forrás súgósora megmondja, mit tölt ki. A <span translate="no">QRZ</span>, a <span translate="no">HamQTH</span>, a <span translate="no">QRZCQ</span> és az <span translate="no">eQSL.cc</span> a <strong>Név, Állam</strong> mezőt tölti ki (ha a válaszukban van állam: a <span translate="no">QRZ</span> és az <span translate="no">eQSL.cc</span> az USA-ra adja meg). Az a válasz, amelynek állama nem a <span translate="no">QSO</span> lokátora alatt fekszik, régi cím (elköltözött állomás, másnak kiadott hívójel): az államát és a települését nem használja, a következő forrást kérdezi meg, és ahol a lokátornégyzet csak egy államban fekszik, a nevét sem használja. Az állam ugyanabból a lekérdezésből jön, mint a név, soha nem külön lekérdezésből: az a <span translate="no">QSO</span>, amelynek már van neve, az államot a hívójeléhez az eszközön tárolt válaszból kapja. Az Ön által beírt vagy egy <span translate="no">ADIF</span> fájlból beolvasott állam soha nem cserélődik le, és egy "/" jelet tartalmazó hívójel (hordozható, vagy külföldről) soha nem kapja meg a lakcím államát.</li>
+                <li>A <strong><span translate="no">QTH</span></strong> mező ugyanígy érkezik: a <span translate="no">QRZ</span> (a címe szerinti város), a <span translate="no">HamQTH</span> (a település az oldalán), a <span translate="no">QRZCQ</span> (a "QTH" sora, illetve egy amerikai állomásnál a címében szereplő település) és az <span translate="no">eQSL.cc</span> (a címsorában szereplő település) kitölti, ha a válaszuk tartalmaz ilyet. Az a <span translate="no">QSO</span>, amelynek már van neve, az eszközön tárolt válaszból kapja a <span translate="no">QTH</span>-ját; ha egyik válasz sem tartalmazott ilyet, egy másik bejelölt forrás, amely még nem kérdezett rá arra a hívójelre, egyszer megkérdeződik. A beírt vagy <span translate="no">ADIF</span>-fájlból beolvasott <span translate="no">QTH</span>-t semmi nem írja felül, és a "/" jelet tartalmazó hívójel soha nem kapja meg a lakcím <span translate="no">QTH</span>-ját.</li>
+                <li>A <strong>Megye</strong> (egy amerikai állomás megyéje, <span translate="no">ADIF CNTY</span> formában írva, például "GA,Lowndes") ugyanígy érkezik a <span translate="no">QRZ</span>-ből (XML-előfizetés válasza), az <span translate="no">eQSL.cc</span>-ből (annak megyesora) és a <span translate="no">LoTW</span> visszaigazolásaiból; a beírt vagy importált megyét soha nem cseréli le.</li>
                 <li>Ha két forrás eltérő nevet ad, a <span translate="no">QRZ</span> neve nyer; az Ön által beírt név soha nem cserélődik le. Az az oldal, amely nem válaszol, vagy megváltoztatja az oldalait, csendben szünetel, és később újra próbálkozik; hálózat nélkül a források egyszerűen várnak. Csak a keresett hívójelet küldi el.</li>
             </ul>
             <h3>Beállítás</h3>
@@ -2881,7 +2888,7 @@
             <ul>
                 <li>A <a href="#qso-editor"><span translate="no">QSO</span>-szerkesztő</a> a hívójel alatt mutatja a <strong>Név</strong> mezőt. Koppintson rá: a <strong>SZERKESZTÉS</strong> lehetővé teszi a név beírását; a <strong>LEKÉRÉS A QRZ-RŐL</strong> azonnal kikeresi. Ha a név a <span translate="no">QRZ</span>-ról jött, a koppintás egyenesen a szövegmezőbe visz. Az üres „Név” sor „várakozás a <span translate="no">QRZ</span>-re” vagy „nincs a <span translate="no">QRZ</span>-n” szöveget mutat.</li>
                 <li>A <a href="#qso-editor"><span translate="no">QSO</span>-szerkesztő</a> a név alatt mutatja a <strong><span translate="no">QTH</span></strong> mezőt; koppintson rá a beíráshoz vagy javításhoz.</li>
-                <li>A QSO-napló a <strong>DXCC</strong>, <strong>Név</strong>, <strong><span translate="no">QTH</span></strong>, <strong>POTA ref.</strong> és <strong>SOTA ref.</strong> oszlopot bármilyen kombinációban mutathatja; a megjelenítettek osztoznak a szabad szélességen. Ezeket a <strong>Beállítások</strong>, <strong>Alkalmazás</strong> részben (Mezők megjelenítése az állomások és <span translate="no">QSO</span> napló panelen) vagy a napló <span translate="no">QSO</span> / <span translate="no">SWL</span> menüjében, a <strong>Naplófájlok</strong> alatt választhatja ki: mindkettő ugyanaz a beállítás.</li>
+                <li>A QSO-napló a <strong>DXCC</strong>, <strong>Név</strong>, <strong><span translate="no">QTH</span></strong>, <strong>Megye</strong>, <strong>POTA ref.</strong> és <strong>SOTA ref.</strong> oszlopot bármilyen kombinációban mutathatja; a megjelenítettek osztoznak a szabad szélességen. Ezeket a <strong>Beállítások</strong>, <strong>Alkalmazás</strong> részben (Mezők megjelenítése az állomások és <span translate="no">QSO</span> napló panelen) vagy a napló <span translate="no">QSO</span> / <span translate="no">SWL</span> menüjében, a <strong>Naplófájlok</strong> alatt választhatja ki: mindkettő ugyanaz a beállítás.</li>
                 <li>Ha a <strong>LEKÉRÉS A QRZ-RŐL</strong> lehetőséget vagy a <strong>Név</strong> oszlopot akkor választja, amikor egyetlen névforrás sem tud válaszolni (a <span translate="no">QRZ</span> nincs beállítva, és a bejelentkezés nélküli források nincsenek bejelölve), a qFT8 felajánlja a <strong>BEÁLLÍTÁS</strong> gombot, amely közvetlenül megnyitja az <strong>Adatforrások</strong> részt, akkor is, ha a speciális beállítások rejtve vannak.</li>
                 <li>A <span translate="no">QTH</span> minden exportban <span translate="no">ADIF QTH</span> formában íródik ki, és visszaolvasódik az <span translate="no">ADIF</span>-fájlokból (egy importált <span translate="no">QTH</span> kitölti azt a <span translate="no">QSO</span>-t, amelyiknek nincs).</li>
                 <li>A név <span translate="no">ADIF NAME</span> mezőként kerül minden exportba és mindabba, amit a qFT8 a naplószolgáltatásoknak és a hálózatán lévő naplóprogramoknak küld; egy <span translate="no">QSO</span> feltöltése után lekért név nem tölti fel újra azt a <span translate="no">QSO</span>-t.</li>
@@ -3200,7 +3207,7 @@
                 Csúcsokat aktiváló állomások vadászatához:
             </p>
             <ol>
-                <li>Az <strong>Állomások</strong> lapon állítsa a célprioritás legördülő menüjét <strong>SOTA vadász</strong> (vagy <strong>POTA + SOTA vadász</strong>) értékre.</li>
+                <li>Az <strong>Állomások</strong> lapon állítsa a célprioritás legördülő menüjét <strong>SOTA aktivátorok előnyben</strong> (vagy <strong>POTA + SOTA aktivátorok előnyben</strong>) értékre.</li>
                 <li><strong>Jelvények és referenciaoszlop</strong>: az aktív SOTA-állomásokat (akár online spotjuk van, akár <code><span translate="no">CQ SOTA</span></code>-t adnak) a 2. sorban <strong><span translate="no">SOTA</span></strong> jelvény jelöli. Emellett a DXCC oszlop fejléce <strong>SOTA referencia</strong> feliratra vált, és közvetlenül a csúcs kódját mutatja.</li>
                 <li><strong>A ledolgozott és a még hiányzó csúcsok kiemelése</strong>:
                     <ul>
@@ -3283,7 +3290,7 @@
                 Parkokat aktiváló állomások vadászatához:
             </p>
             <ol>
-                <li>Az <strong>Állomások</strong> lapon állítsa a célprioritás legördülő menüjét <strong>POTA vadász</strong> (vagy <strong>POTA + SOTA vadász</strong>) értékre.</li>
+                <li>Az <strong>Állomások</strong> lapon állítsa a célprioritás legördülő menüjét <strong>POTA aktivátorok előnyben</strong> (vagy <strong>POTA + SOTA aktivátorok előnyben</strong>) értékre.</li>
                 <li><strong>Jelvények és referenciaoszlop</strong>: az aktív POTA-állomásokat a 2. sorban <strong><span translate="no">POTA</span></strong> jelvény jelöli, a DXCC fejléc pedig <strong>POTA referencia</strong> feliratra vált, hogy a park kódját mutassa.</li>
                 <li><strong>A ledolgozott és a még hiányzó parkok kiemelése</strong>:
                     <ul>
@@ -5859,7 +5866,7 @@
                     <dd><span class="row-label">Eszközsor</span> <span dir="ltr" translate="no">SDR: RTL-SDR (USB)</span></dd>
                     <dd><span class="row-label">Frekvenciák</span> 0,5 MHz - 1,7 GHz (a V4-en HF is, külön kiegészítő nélkül; V3: közvetlen mintavétel)</dd>
                     <dd><span class="row-label">Telefon</span> igen (USB OTG)</dd>
-                    <dd><span class="row-label">Számítógép</span> Linux</dd>
+                    <dd><span class="row-label">Számítógép</span> Linux, Windows</dd>
                     <dd><span class="row-label">iPhone / iPad</span> nem</dd>
                 </div>
                 <div>
@@ -5911,10 +5918,10 @@
                     <dd><span class="row-label">iPhone / iPad</span> igen</dd>
                 </div>
                 <div>
-                    <dt><span translate="no">USB</span>-n csatlakoztatott <span translate="no">Airspy HF+</span> (kísérleti)</dt>
+                    <dt><span translate="no">USB</span>-n csatlakoztatott <span translate="no">Airspy HF+</span></dt>
                     <dd><span class="row-label">Eszközsor</span> <span dir="ltr" translate="no">SDR: Airspy HF+ (USB)</span></dd>
                     <dd><span class="row-label">Frekvenciák</span> amit a vevő lefed</dd>
-                    <dd><span class="row-label">Telefon</span> igen (USB OTG)</dd>
+                    <dd><span class="row-label">Telefon</span> igen (USB OTG, kísérleti)</dd>
                     <dd><span class="row-label">Számítógép</span> Linux</dd>
                     <dd><span class="row-label">iPhone / iPad</span> nem</dd>
                 </div>
@@ -6202,7 +6209,7 @@
                 <li>Exportálja a hallottak naplóját, amikor jelentéseket szeretne küldeni.</li>
             </ol>
             <p>
-                <strong>Telefon</strong>: <span translate="no">USB</span> kulcs vagy bármely hálózati vevő. <strong>Számítógép</strong>: a(z) <span translate="no">USB</span> kulcs Linuxon, hálózati vevők mindenhol. <strong>iPhone / iPad</strong>: hálózati vevők, vagy egy <a href="#bridge">qFT8-híd</a> által kiszolgált vevő (az iPhone-nak nincs <span translate="no">USB</span> gazdája a kulcshoz). <strong>Webes távirányító</strong>: mutatja a vevő <span translate="no">NO TX</span> / <span translate="no">SDR</span> állapotát és a(z) <span translate="no">SWL</span> naplót.
+                <strong>Telefon</strong>: <span translate="no">USB</span> kulcs vagy bármely hálózati vevő. <strong>Számítógép</strong>: a(z) <span translate="no">USB</span> kulcs Linuxon és Windowson, hálózati vevők mindenhol. <strong>iPhone / iPad</strong>: hálózati vevők, vagy egy <a href="#bridge">qFT8-híd</a> által kiszolgált vevő (az iPhone-nak nincs <span translate="no">USB</span> gazdája a kulcshoz). <strong>Webes távirányító</strong>: mutatja a vevő <span translate="no">NO TX</span> / <span translate="no">SDR</span> állapotát és a(z) <span translate="no">SWL</span> naplót.
             </p>
 
             <h3 id="awards">Awards (experimental)</h3>
@@ -6814,6 +6821,619 @@ cd qFT8
                     <li>Az a rádió is adásba kapcsol a bridge-en át, amelyet parancs helyett vezérlővonal (RTS vagy
                         DTR) kapcsol adásra.</li>
                 </ul>
+            </section>
+
+            <section id="info-server">
+                <h3>qFT8 csak olvasható infószerver</h3>
+                <p>A qFT8 csak olvasható infószerver egy kis JSON-pillanatképet ad erről az állomásról: a rádióról, a hangról, az óráról, a bridge-ről, arról, hogy mit csinál a qFT8, és hogy mi romlott el az utóbbi időben. Irányítson rá egy monitort, egy irányítópultot vagy egy saját szkriptet, és egy pillantással láthatja, hogy egy távoli állomás rendben van-e. Csak olvasható: semmi, amit kiszolgál, nem tud semmit megváltoztatni a qFT8-ban, a rádióban vagy az adóban.</p>
+                <h4>Bekapcsolás</h4>
+                <p>A Beállításokban nyissa meg a További beállítások &gt; <strong>SZERVEREK</strong> részt, és nyomja meg a(z) <strong>qFT8 csak olvasható infószerver</strong> fogaskerekét. A sor jelölőnégyzete be- és kikapcsolja, ugyanúgy, mint a webszerver és a bridge sorainál. Ki van kapcsolva, amíg be nem kapcsolja. Androidon, a számítógépen, valamint iPhone-on és iPaden fut (ott csak akkor, amikor a qFT8 nyitva van). A webes távvezérlőben nincs ilyen beállítás: az a qFT8 kliense, nem ennek a pillanatképnek a szervere.</p>
+                <ul>
+                    <li><strong>Infószerver megnyitása ezen a porton</strong> és a portja (13502, hacsak meg nem változtatja) kapcsolja be. A mellette lévő mező mutatja, hogy fut-e: <strong>Nem fut</strong>, a cím, amelyen fut, vagy pirossal az, hogy miért nem tud futni, például <strong>Nem fut: az internetes funkciók ki vannak kapcsolva</strong>.</li>
+                    <li><strong>Ki olvashatja</strong>: <strong>Csak ez az eszköz</strong>, <strong>Helyi hálózat</strong> (az alapértelmezés: a Wi-Fi- vagy Ethernet-hálózatán lévő eszközök és ez az eszköz) vagy <strong>Bárhonnan (internet, VPN, mobilnet)</strong>. A választott körön kívüli eszköz semmilyen választ nem kap. A Bárhonnan piros figyelmeztetést mutat, legalább 8 karakteres olvasási kulcsot kér (különben az állapot: <strong>Nem fut: a Bárhonnan legalább 8 karakteres olvasási kulcsot igényel</strong>), és kiveszi a pipát az Állomásom megadása elől. Ahhoz, hogy az internetről olvassa, az útválasztójának is továbbítania kell a portot erre az eszközre.</li>
+                    <li><strong>Biztonságos cím (https)</strong>: a port ekkor csak https-en válaszol, ennek az eszköznek a saját tanúsítványával. Egy programnak egyszer el kell fogadnia ezt a tanúsítványt, mivel nem nyilvános hitelesítésszolgáltató írta alá. Kikapcsolva: sima http.</li>
+                    <li><strong>Olvasási kulcs</strong>: minden kérésben meg kell adni, <code>Authorization: Bearer KEY</code> fejlécként vagy a cím végén <code>?key=KEY</code> formában. Üresen: nincs kulcs.</li>
+                    <li><strong>Állomásom megadása (hívójel és lokátor)</strong>: kikapcsolva a <code>station.callsign</code> és a <code>station.locator</code> értéke <code>null</code>.</li>
+                    <li>Futás közben egy sor mutatja, hol olvasható, például: Olvasd itt: http://192.168.1.20:13502/status (és http://192.168.1.20:13502/health).</li>
+                    <li>Az <strong>ALAPÉRTELMEZÉSEK VISSZAÁLLÍTÁSA</strong> visszaállítja a portot, azt, hogy ki olvashatja, a https-t és az Állomásom megadása beállítást. A szervert soha nem kapcsolja be vagy ki, és az olvasási kulcsot soha nem változtatja meg.</li>
+                </ul>
+                <h4>A qFT8 bridge mellett</h4>
+                <p>Az infószerver független a <a href="#bridge">qFT8 bridge</a>-től, és vele egy időben fut. Egy qFT8 bridge-ként futó eszközön (bridge mód a Beállításokban) kapcsolja be az infószervert, MIELŐTT bekapcsolja a bridge módot: bridge módban a képernyő csak a bridge-et mutatja. Ettől kezdve a bridge saját állapotát jelenti (a portját, a csatlakoztatott qFT8-at, a soros portot, a hangeszközöket, a hibáit), és hozzáadja azt, amit a csatlakoztatott qFT8 5 másodpercenként küld neki: a rádiót, a frekvenciát, az üzemmódot, az utolsó dekódolást és így tovább. Egy régebbi qFT8 semmit nem küld, és ezeknek a mezőknek az értéke <code>null</code>.</p>
+                <h4>Képernyő nélküli bridge-en</h4>
+                <p>A parancssorból indított bridge (<code>qFT8 --bridge</code>, lásd: <a href="#bridge-headless">Parancssorból</a>) ezekkel a kapcsolókkal nyitja meg:</p>
+                <ul>
+                    <li><code>--info-port N</code>: megnyitja az infószervert az N porton (például 13502). Nélküle az infószerver zárva marad. Különböznie kell a bridge saját portjától.</li>
+                    <li><code>--info-access device|local|anywhere</code>: ki olvashatja (ha nincs megadva: <code>local</code>).</li>
+                    <li><code>--info-key KEY</code> vagy a <code>QFT8_INFO_KEY</code> környezeti változó (biztonságosabb: a számítógép többi felhasználója láthatja a parancssort): az olvasási kulcs; az <code>anywhere</code> esetén kötelező, legalább 8 karakterrel.</li>
+                    <li><code>--info-https</code>: csak https, a számítógép saját tanúsítványával, amelyet a bridge jelszava mellett tárol.</li>
+                </ul>
+                <pre><code>QFT8_INFO_KEY=choose-a-long-read-key ./qFT8 --bridge --tx-volume 70 --info-port 13502 --info-access anywhere</code></pre>
+                <p>Ha a port nem nyitható meg, a terminál kiírja, és a bridge infószerver nélkül fut tovább.</p>
+                <h4>Olvasás</h4>
+                <p>Két cím válaszol, mindkettő csak <code>GET</code> kérésre: a <code>/status</code>, a teljes pillanatkép, és a <code>/health</code>, egysoros ítélet. Behúzott JSON-hoz fűzze hozzá: <code>?pretty=1</code>. Egy másik számítógépről ugyanazon a hálózaton, olvasási kulccsal:</p>
+                <pre><code>curl -H "Authorization: Bearer KEY" http://192.168.1.20:13502/status?pretty=1</code></pre>
+                <p>A pillanatkép legfeljebb másodpercenként egyszer készül abból, amit a qFT8 már tud: az olvasása nem küld parancsot a rádiónak, és nem ad többletmunkát a hangfeldolgozásnak, akármilyen gyakran olvassák.</p>
+                <h4>Egy teljes /status példa</h4>
+                <p>Egy bridge a rádió mellett, hozzá csatlakozva egy qFT8, amely elküldi az állapotát. Minden mező mindig megvan, ebben a sorrendben; egy ismeretlen mező értéke <code>null</code>.</p>
+                <pre><code>{
+  "api_version": 1,
+  "app": "qFT8",
+  "app_version": "3.47",
+  "platform": "Linux aarch64",
+  "served_by": "bridge",
+  "time_utc": 1797167416330,
+  "uptime_s": 15234,
+  "clock": {
+    "synced": true,
+    "offset_ms": -42,
+    "source": "internet",
+    "last_sync_utc": 1797167175804
+  },
+  "station": {
+    "callsign": "Q1TST",
+    "locator": "JN47pm"
+  },
+  "bridge": {
+    "enabled": true,
+    "role": "server",
+    "listening": true,
+    "port": 13498,
+    "encryption": "on",
+    "clients_connected": 1,
+    "client_connected_since_utc": 1797163215456,
+    "client_address": "192.168.1.x",
+    "client_app_version": "3.47",
+    "client_pushes_status": true,
+    "last_client_error": null
+  },
+  "radio": {
+    "model": "QRP Labs QMX",
+    "link": "bridge",
+    "port_name": "/dev/ttyACM0",
+    "port_open": true,
+    "last_serial_rx_utc": 1797167415980,
+    "cat": {
+      "state": "ok",
+      "last_ok_utc": 1797167415004,
+      "last_error": null
+    },
+    "frequency_hz": 14074000,
+    "band": "20m",
+    "radio_mode": "USB-D",
+    "ptt_method": "CAT",
+    "keyed": false,
+    "power_w": null,
+    "swr": null
+  },
+  "audio": {
+    "input": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null,
+      "sample_rate": 48000,
+      "level_dbfs": -31.5,
+      "silent_s": 0,
+      "clipping": false
+    },
+    "output": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null
+    }
+  },
+  "activity": {
+    "mode": "FT8",
+    "state": "receiving",
+    "tx_armed": true,
+    "auto": true,
+    "rx_offset_hz": 1500,
+    "tx_offset_hz": 1500,
+    "slot": "even",
+    "last_decode_utc": 1797167412704,
+    "decodes_last_slot": 14,
+    "decodes_last_10min": 212,
+    "last_tx_utc": 1797167400004,
+    "qso": {
+      "partner": "Q2TST",
+      "step": "rpt"
+    },
+    "last_logged": {
+      "call": "Q3TST",
+      "time_utc": 1797166815804,
+      "band": "20m",
+      "mode": "FT8"
+    }
+  },
+  "sync": [
+    {
+      "service": "QRZ",
+      "pending": 0,
+      "last_ok_utc": 1797163815804,
+      "last_error": null
+    },
+    {
+      "service": "LoTW",
+      "pending": 2,
+      "last_ok_utc": 1797160215804,
+      "last_error": null
+    }
+  ],
+  "faults": [
+    {
+      "code": "NO_CAT",
+      "component": "radio",
+      "message": "No CAT",
+      "first_utc": 1797164415804,
+      "last_utc": 1797164425804,
+      "active": false,
+      "recovered_utc": 1797164435804
+    }
+  ],
+  "internet": {
+    "online": true
+  }
+}</code></pre>
+                <h4>A mezők</h4>
+                <p>Mértékegységek: a <code>_utc</code> végű név időpont ezredmásodpercben 1970. január 1. óta, UTC; a <code>_s</code> másodperc, a <code>_ms</code> ezredmásodperc, a <code>_hz</code> hertz. Bármely mező értéke <code>null</code>, ha nem ismert. A <code>served_by</code> megmondja, ki válaszol: <code>app</code> (maga a qFT8) vagy <code>bridge</code> (egy qFT8 bridge). A <em>Forrás</em> alatt az <em>alkalmazás</em> olyan mezőt jelent, amelyet a qFT8 maga tölt ki; bridge-en ugyanez a mező abból jön, amit a csatlakoztatott qFT8 küld. A <em>bridge</em> olyan mezőt jelent, amelyet a bridge abból tölt ki, amit maga lát.</p>
+                <dl class="rows">
+                    <div>
+                        <dt><code>api_version</code></dt>
+                        <dd><span class="row-label">Típus</span> szám</dd>
+                        <dd><span class="row-label">Jelentés</span> Ennek a szerkezetnek a verziója: <code>1</code>. Ugyanazon szám alatt mezők legfeljebb hozzáadódnak.</dd>
+                        <dd><span class="row-label">Forrás</span> mindig</dd>
+                    </div>
+                    <div>
+                        <dt><code>app</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Mindig <code>"qFT8"</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> mindig</dd>
+                    </div>
+                    <div>
+                        <dt><code>app_version</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> A válaszoló qFT8 (vagy bridge) verziója.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás és bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>platform</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> <code>Android</code>, <code>iOS</code>, <code>Windows</code>, <code>macOS</code> vagy <code>Linux</code>; a parancssorból indított bridge a rendszerét és a processzorát adja meg, például <code>Linux aarch64</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás és bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>served_by</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> <code>app</code> vagy <code>bridge</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> mindig</dd>
+                    </div>
+                    <div>
+                        <dt><code>time_utc</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, ezredmásodperc 1970 óta, UTC</dd>
+                        <dd><span class="row-label">Jelentés</span> Mikor készült ez a pillanatkép.</dd>
+                        <dd><span class="row-label">Forrás</span> mindig</dd>
+                    </div>
+                    <div>
+                        <dt><code>uptime_s</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, másodperc</dd>
+                        <dd><span class="row-label">Jelentés</span> Mióta fut a qFT8 (vagy a bridge).</dd>
+                        <dd><span class="row-label">Forrás</span> mindig</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.synced</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> Szinkronban van-e az óra az internetes idővel.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.offset_ms</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, ezredmásodperc</dd>
+                        <dd><span class="row-label">Jelentés</span> A korrekció, amelyet a qFT8 ennek az eszköznek az órájára alkalmaz.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.source</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> <code>internet</code>, vagy <code>manual</code>, amikor kézzel beállított korrekció van használatban, és az óra nincs szinkronban.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.last_sync_utc</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, ezredmásodperc 1970 óta, UTC</dd>
+                        <dd><span class="row-label">Jelentés</span> Az utolsó sikeres szinkronizálás.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.callsign</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Az Ön hívójele, csak ha az Állomásom megadása be van jelölve.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.locator</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Az Ön lokátora, csak ha az Állomásom megadása be van jelölve.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.enabled</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> alkalmazás: használ-e ez a qFT8 bridge-et a rádiójához; bridge: <code>true</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás és bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.role</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> <code>off</code>, <code>client</code> (ez a qFT8 bridge-et használ) vagy <code>server</code> (ez az eszköz a bridge).</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás és bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.listening</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> Nyitva van-e a bridge portja.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.port</code></dt>
+                        <dd><span class="row-label">Típus</span> szám</dd>
+                        <dd><span class="row-label">Jelentés</span> A bridge portja.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.encryption</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> <code>on</code> vagy <code>off</code>: A bridge kapcsolatok titkosítása.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.clients_connected</code></dt>
+                        <dd><span class="row-label">Típus</span> szám</dd>
+                        <dd><span class="row-label">Jelentés</span> <code>0</code> vagy <code>1</code>: a bridge egyszerre egy qFT8-at szolgál ki.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_connected_since_utc</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, ezredmásodperc 1970 óta, UTC</dd>
+                        <dd><span class="row-label">Jelentés</span> Mikor csatlakozott a csatlakoztatott qFT8.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_address</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> A címe, az utolsó részét elrejtve: <code>192.168.1.x</code>, <code>2001:db8:1:x</code> vagy <code>loopback</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_app_version</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> A csatlakoztatott qFT8 verziója.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_pushes_status</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> Küldi-e az állapotát a csatlakoztatott qFT8 (egy régebbi nem küldi).</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.last_client_error</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Miért utasították el vagy bontották az utolsó qFT8 kapcsolatát (a címe nélkül).</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.model</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> A rádió, ahogy a qFT8 nevezi.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.link</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Hogyan csatlakozik a rádió: <code>usb serial</code>, <code>bridge</code>, <code>network</code>, <code>bluetooth</code>, <code>vox</code> vagy <code>none</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_name</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> A soros port, például <code>/dev/ttyUSB0</code> vagy <code>COM3</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás (csak számítógépen) és bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_open</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> alkalmazás: nyitva van-e a kapcsolat a rádióval; bridge: nyitva van-e a soros port.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás és bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.last_serial_rx_utc</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, ezredmásodperc 1970 óta, UTC</dd>
+                        <dd><span class="row-label">Jelentés</span> Mikor küldött utoljára valamit a rádió soros portja.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.state</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Mit mutatnak a rádió válaszai a qFT8 parancsaira: <code>ok</code>, <code>checking</code>, <code>not responding</code>, <code>echo</code>, <code>garbled</code>, <code>no access</code>, <code>off</code> vagy <code>vox only</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_ok_utc</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, ezredmásodperc 1970 óta, UTC</dd>
+                        <dd><span class="row-label">Jelentés</span> Mikor válaszolt utoljára a rádió CAT-parancsra; <code>null</code>, ha ezen a kapcsolaton még nem válaszolt.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_error</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> A rádióvezérlés utolsó hibája.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás (csak számítógépen)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.frequency_hz</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, hertz</dd>
+                        <dd><span class="row-label">Jelentés</span> A beállított (dial) frekvencia: ahogy utoljára kiolvasták a rádióból, különben a sáv frekvenciája.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.band</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> A sáv, például <code>20m</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.radio_mode</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Az üzemmód, amelyben a qFT8 a rádiót tartja: <code>USB-D</code> (a rádió USB adatüzemmódja, minden digitális üzemmódhoz), <code>USB</code> vagy <code>LSB</code> (SSB beszéd). <code>null</code>, ha a qFT8 nem állítja a rádió üzemmódját (VOX, nincs rádió, vagy ki van kapcsolva az „Adó-vevő üzemmód beállítása inicializáláskor és minden ciklusban” beállítás).</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.ptt_method</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Hogyan kapcsolják adásra a rádiót, például <code>CAT</code>, <code>RTS</code>, <code>DTR</code> vagy <code>VOX</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.keyed</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> Ad-e most a rádió.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás és bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.power_w</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, watt</dd>
+                        <dd><span class="row-label">Jelentés</span> A rádióból utoljára kiolvasott teljesítmény, csak adás közben. Csak kiolvasva, soha nem beállítva.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás (csak számítógépen)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.swr</code></dt>
+                        <dd><span class="row-label">Típus</span> szám</dd>
+                        <dd><span class="row-label">Jelentés</span> A rádióból utoljára kiolvasott SWR, csak adás közben.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás (csak számítógépen)</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.device</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> alkalmazás: a Beállításokban választott vételi hangeszköz; bridge: az, amelyet megnyitott.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás és bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.open</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> Nyitva van-e.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.error</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Miért nem lehetett megnyitni.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.sample_rate</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, hertz</dd>
+                        <dd><span class="row-label">Jelentés</span> A mintavételi frekvenciája.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás és bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.level_dbfs</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, dBFS</dd>
+                        <dd><span class="row-label">Jelentés</span> A legutóbbi hangblokk vételi szintje (RMS), egy tizedesjeggyel, például <code>-31.5</code>. A qFT8 által amúgy is vett hangon mérjük: Android rendszeren minden blokkot, a számítógépen és iPhone-on 250 ms-onként egy blokkot. <code>null</code>, ha az utolsó 5 másodpercben nem érkezett hang.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.silent_s</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, másodperc</dd>
+                        <dd><span class="row-label">Jelentés</span> <code>0</code>, amíg hang érkezik; <code>6</code>, amíg a qFT8 „nincs hang” figyelmeztetése be van kapcsolva.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.clipping</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> <code>true</code>, ha a vételi hang az utolsó 10 másodpercben elérte a teljes kivezérlést (99 % vagy több); <code>null</code>, ha nem érkezik hang.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.device</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> alkalmazás: a Beállításokban választott adási hangeszköz; bridge: az, amelyet megnyitott.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás és bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.open</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> Nyitva van-e.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.error</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Miért nem lehetett megnyitni.</dd>
+                        <dd><span class="row-label">Forrás</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.mode</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Az üzemmód, például <code>FT8</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.state</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> <code>receiving</code> vagy <code>transmitting</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_armed</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> Be van-e kapcsolva a TX.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.auto</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> Be van-e kapcsolva az AUTO.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.rx_offset_hz</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, hertz</dd>
+                        <dd><span class="row-label">Jelentés</span> A hangfrekvenciás eltolás, amelyen a qFT8 figyel.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_offset_hz</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, hertz</dd>
+                        <dd><span class="row-label">Jelentés</span> A hangfrekvenciás eltolás, amelyen a qFT8 ad.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.slot</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> <code>even</code> vagy <code>odd</code>: az adási periódus.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_decode_utc</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, ezredmásodperc 1970 óta, UTC</dd>
+                        <dd><span class="row-label">Jelentés</span> Mikor fejeződött be az utolsó dekódolás.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_slot</code></dt>
+                        <dd><span class="row-label">Típus</span> szám</dd>
+                        <dd><span class="row-label">Jelentés</span> Az utolsó 16 másodpercben dekódolt üzenetek.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_10min</code></dt>
+                        <dd><span class="row-label">Típus</span> szám</dd>
+                        <dd><span class="row-label">Jelentés</span> Az utolsó 10 percben dekódolt üzenetek.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_tx_utc</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, ezredmásodperc 1970 óta, UTC</dd>
+                        <dd><span class="row-label">Jelentés</span> Mikor kezdődött az utolsó adás.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.partner</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Az állomás, amellyel éppen forgalmaz: az AUTO célpontja vagy az, amelyet Ön hívott.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.step</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Annak az állomásnak az állapota az állomáslistában: <code>cq</code>, <code>call</code>, <code>rpt</code>, <code>rrpt</code>, <code>rr73</code>, <code>done</code>, <code>busy</code>, <code>direct</code> vagy <code>unknown</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.call</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> A napló utolsó QSO-jának hívójele.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.time_utc</code></dt>
+                        <dd><span class="row-label">Típus</span> szám, ezredmásodperc 1970 óta, UTC</dd>
+                        <dd><span class="row-label">Jelentés</span> Az időpontja.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.band</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> A sávja.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.mode</code></dt>
+                        <dd><span class="row-label">Típus</span> szöveg</dd>
+                        <dd><span class="row-label">Jelentés</span> Az üzemmódja.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>sync</code></dt>
+                        <dd><span class="row-label">Típus</span> lista</dd>
+                        <dd><span class="row-label">Jelentés</span> Bekapcsolt QSO-feltöltő szolgáltatásonként (QRZ és LoTW) egy sor: <code>service</code> (<code>QRZ</code> vagy <code>LoTW</code>), <code>pending</code> (a még feltöltendő QSO-k a „Napló szinkronizálás” oldal szabályai szerint, legfeljebb percenként egyszer számolva; az első számolásig <code>null</code>), <code>last_ok_utc</code> (az utolsó sikeres feltöltés) és <code>last_error</code> (<code>null</code>). Üres lista, ha egyik sincs bekapcsolva.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                    <div>
+                        <dt><code>faults</code></dt>
+                        <dd><span class="row-label">Típus</span> lista</dd>
+                        <dd><span class="row-label">Jelentés</span> Az utolsó 10 dolog, ami elromlott (a qFT8 által mutatott figyelmeztetések; bridge-en ezenkívül <code>SERIAL_LOST</code>, <code>AUDIO_OPEN_FAILED</code>, <code>FAILSAFE</code> és <code>LINK_LOST</code>), mindegyik ezekkel: <code>code</code>, <code>component</code> (<code>radio</code>, <code>audio</code>, <code>bridge</code>, <code>clock</code>, <code>sync</code> vagy <code>app</code>), <code>message</code>, <code>first_utc</code>, <code>last_utc</code>, <code>active</code> és <code>recovered_utc</code>.</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás és bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>internet.online</code></dt>
+                        <dd><span class="row-label">Típus</span> true / false</dd>
+                        <dd><span class="row-label">Jelentés</span> Be vannak-e kapcsolva a qFT8 internetes funkciói (ez nem a kapcsolat tesztje).</dd>
+                        <dd><span class="row-label">Forrás</span> alkalmazás</dd>
+                    </div>
+                </dl>
+                <h4 id="info-server-health">/health</h4>
+                <p>A <code>state</code> értéke <code>fault</code>, ha a rádió, a hang vagy a bridge valamelyik hibája aktív, vagy a rádió nem válaszol a qFT8 parancsaira; <code>degraded</code>, ha más hiba aktív, vagy az óra nincs szinkronban; egyébként <code>ok</code>. A <code>reason</code> megmondja, miért (ok esetén <code>null</code>):</p>
+                <pre><code>{"state":"ok","reason":null,"time_utc":1797167416330}
+{"state":"fault","reason":"No CAT","time_utc":1797164416330}</code></pre>
+                <h4>Válaszok és hibák</h4>
+                <dl class="rows">
+                    <div>
+                        <dt><span class="row-label">Kód</span> 200</dt>
+                        <dd><span class="row-label">Mikor</span> A JSON.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 400</dt>
+                        <dd><span class="row-label">Mikor</span> Nem sima HTTP-kérés.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 401</dt>
+                        <dd><span class="row-label">Mikor</span> Nincs olvasási kulcs, vagy hibás (<code>WWW-Authenticate: Bearer</code> fejléccel).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 403</dt>
+                        <dd><span class="row-label">Mikor</span> Gépnév a címben, miközben nincs olvasási kulcs beállítva. Kulcs nélkül a címnek IP-címnek vagy helyi névnek kell lennie (<code>.local</code>, <code>.lan</code>, <code>.home.arpa</code> vagy pont nélküli név): ez megakadályozza, hogy weboldalak egy saját nevükön keresztül olvassák.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 404</dt>
+                        <dd><span class="row-label">Mikor</span> Bármely más útvonal; a válasz felsorolja a két létezőt.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 405</dt>
+                        <dd><span class="row-label">Mikor</span> Bármely, <code>GET</code>-től eltérő metódus (<code>Allow: GET</code> fejléccel).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 429</dt>
+                        <dd><span class="row-label">Mikor</span> Túl sok kérés: egy címről másodpercenként több mint 5. Egy címről 10 hibás kulcs 10 percre kizárja azt a címet; egy perc alatt az összes címről érkező 30 hibás kulcs 60 másodpercre szünetelteti az összes kulcsellenőrzést. A <code>Retry-After</code> megmondja, hány másodpercet kell várni.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 500</dt>
+                        <dd><span class="row-label">Mikor</span> Valami elromlott a qFT8-on belül.</dd>
+                    </div>
+                </dl>
+                <p>A hibák válasza <code>{"error": "..."}</code>. A választott hozzáférési körön kívüli eszköz semmilyen választ nem kap, és egyszerre legfeljebb 8 kapcsolatot szolgál ki.</p>
+                <div class="highlight">
+                    <p><strong>Felépítéséből adódóan csak olvasható:</strong> az infószerver két címen <code>GET</code> kérésre válaszol, semmi másra. Semmi, amit kiszolgál, nem tud beállítást, a rádiót vagy az adót módosítani: nem tudja bekapcsolni a TX-et, adásba kapcsolni a rádiót, sem megváltoztatni a teljesítményét. Nem tárol jelszót, kulcsot, QSO-listát vagy dekódolási listát, és a címeket az utolsó részük elrejtésével mutatja. Hagyja a Helyi hálózat beállításon, hacsak nincs szüksége többre; Bárhonnan esetén használjon hosszú olvasási kulcsot és a biztonságos címet (https).</p>
+                </div>
             </section>
 
             <!-- QFT8-HIDDEN id=modem -->

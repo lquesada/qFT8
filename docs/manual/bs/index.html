@@ -185,6 +185,7 @@
                         <li><a href="#remote-control">Web server za daljinsko upravljanje</a></li>
                         <li><a href="#webserver-headless">Rad qFT8 bez ekrana (web server daljinskog upravljanja)</a></li>
                         <li><a href="#bridge">qFT8 most</a></li>
+                        <li><a href="#info-server">qFT8 informacijski server samo za čitanje</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
                         <li><a href="#qft8-log">qFT8log</a></li>
                         <li><a href="#qft8-log-protocol">Protokol qFT8log</a></li>
@@ -503,7 +504,8 @@
                     <strong>zvučnog uređaja preko kojeg qFT8 šalje</strong>: USB zvučne kartice radija, ili zvučnika ili slušalica ako tamo šaljete zvuk. To je isti nivo koji prikazuje sistemska kontrola glasnoće za taj uređaj, i ako promijenite jedan, drugi ga prati (klizač u roku od nekoliko sekundi).</li>
                 <li><strong>Donji klizač, sa slikom talasa: glasnoća tona.</strong> To je koliko glasno
                     <strong>qFT8 sam generiše</strong> zvuk za slanje (tonove FT8, FT4, WSPR, JS8, LQ8, Q65, FST4 i FST4W, zvuk TUNE), od 0 do 100 %. Mijenja se dok šaljete: rezultat čujete i vidite u istom slanju. Počinje na 100 %. Svaki radio pamti vlastitu glasnoću tona.
-                    <a href="#remote-control">Web daljinski upravljač</a> prikazuje isti klizač i pomjera ovaj.</li>
+                    <a href="#remote-control">Web daljinski upravljač</a> prikazuje isti klizač i pomjera ovaj.
+                    Njegova traka je i mjerač nivoa: puni se slijeva nivoom zvuka koji dolazi iz radija, bez obzira na položaj dugmeta. Kratko zeleno punjenje je dobar nivo, žuto do otprilike sredine znači da je ulaz prejak, crveno do desnog kraja znači da dostiže punu skalu (rezanje: smanjite USB audio nivo radija ili nivo prijema u svom SDR programu); boje znače isto što i provjere ulaza u RIJEŠI PROBLEME S RADIOM. Dok šaljete, umjesto toga prikazuje ALC radija, kod radija koji ga javljaju (crveno: ALC je na granici, smanjite glasnoću tona); kod ostalih ostaje prazna. Kad ne dolazi zvuk, to je obična siva traka.</li>
             </ul>
 
             <p><strong>Kako se ponaša klizač uređaja.</strong></p>
@@ -1448,12 +1450,16 @@
                         <li><strong>Jačina signala</strong>: Prioritet imaju stanice s najjačim signalom (<span translate="no">SNR</span>).
                         </li>
                         <li><strong>Zovi CQ</strong>: Samo poziva CQ i odgovara na svaku stanicu koja zove vašu stanicu.</li>
-                        <li><strong>POTA lovac</strong>: Prioritet imaju
+                        <li><strong>Prednost POTA aktivatorima</strong>: Prioritet imaju
                             <span translate="no">Parks on the Air</span> stanice.</li>
-                        <li><strong>SOTA lovac</strong>: Prioritet imaju
+                        <li><strong>Samo POTA aktivatori</strong>: Kao red iznad, ali AUTO poziva samo te stanice, s kojima još niste radili; ako ih nema, čeka: bez CQ i bez drugih stanica.</li>
+                        <li><strong>Prednost SOTA aktivatorima</strong>: Prioritet imaju
                             <span translate="no">Summits on the Air</span> stanice.</li>
-                        <li><strong>POTA + SOTA lovac</strong>: Prioritet imaju obje vrste:
+                        <li><strong>Samo SOTA aktivatori</strong>: Kao red iznad, ali AUTO poziva samo te stanice, s kojima još niste radili; ako ih nema, čeka: bez CQ i bez drugih stanica.</li>
+                        <li><strong>Prednost POTA + SOTA aktivatorima</strong>: Prioritet imaju obje vrste:
                             <span translate="no">Parks on the Air</span> i <span translate="no">Summits on the Air</span> stanice, zatim stanice koje nisu ni jedne ni druge, poredane prema <span translate="no">SNR</span>.</li>
+                        <li><strong>Samo POTA + SOTA aktivatori</strong>: Kao red iznad, ali AUTO poziva samo te stanice, s kojima još niste radili; ako ih nema, čeka: bez CQ i bez drugih stanica.</li>
+                        <li>Za svaki program diploma uključen u postavkama (WWFF, IOTA, ...) isti par: <strong>Prednost WWFF aktivatorima</strong> i <strong>Samo WWFF aktivatori</strong>.</li>
                         <li><strong><span translate="no">DXCC</span></strong>: Prioritet imaju nove zemlje/entiteti.</li>
                         <li><strong><span translate="no">Lokator</span></strong>: Prioritet imaju nova
                             <span translate="no">Maidenhead</span> grid polja.
@@ -2004,7 +2010,7 @@
                     <strong>Izvor audio ulaza</strong> (na telefonima koji to nude, <em>Unprocessed</em> je najbolji za
                     slabe signale, uz isključen AGC radija), zvučni uređaji radija (<strong>Ulaz s radio uređaja</strong>,
                     <strong>Izlaz na radio uređaj</strong>) i veličine njihovih međuspremnika, <strong>Proizvedi ton jačinom</strong>
-                    (nivo TX zvuka), jačina zvuka uređaja pri korištenju radija i pri korištenju zvučnika, te
+                    (nivo TX zvuka; traka ispod njega je mjerač nivoa dolaznog zvuka: zeleno dobro, žuto prejako do otprilike sredine, crveno do kraja kad dolazi do rezanja; pri slanju ALC radija kod radija koji ga javljaju), jačina zvuka uređaja pri korištenju radija i pri korištenju zvučnika, te
                     <strong>Prikaži upozorenje o smetnjama audio međuspremnika</strong>. Ostavite ih na <span translate="no">AUTO</span> osim
                     ako nešto ne radi.</li>
                 <li><strong>Postavke uređaja</strong>, za radije spojene preko USB-a: <strong>Dozvoli nadjačavanje postavki</strong>
@@ -2886,7 +2892,7 @@
             </p>
             <ul>
                 <li><strong>QSO sinhronizacija</strong> (vaši QSO-i odlaze): <a href="#qrz-integration"><span translate="no">QRZ</span></a>, <a href="#lotw-integration"><span translate="no">LoTW</span></a>, <a href="#eqsl"><span translate="no">eQSL</span></a>, <a href="#wavelog"><span translate="no">Wavelog</span></a>, <a href="#cloudlog"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log">qFT8log</a> (na drugi qFT8), <a href="#online-logbooks"><span translate="no">HRDLog</span>, <span translate="no">HamQTH</span>, <span translate="no">World Radio League</span> i <span translate="no">Club Log</span></a>, <a href="#hamlog-online"><span translate="no">HAMLOG.online</span></a>, te programi za logiranje na vašoj mreži (<a href="#lan-loggers"><span translate="no">FT8 network log</span> i <span translate="no">ADIF over UDP</span></a>).</li>
-                <li><strong>Serveri</strong> (Više postavki &gt; SERVERI; drugi programi se povezuju na ovaj qFT8): <a href="#remote-control">Web server za daljinsko upravljanje</a>, <a href="#bridge">qFT8 bridge</a>, <a href="#wavelog-server"><span translate="no">Wavelog</span></a> i <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a> serveri, <a href="#qft8-log-server">qFT8log server</a>, te <a href="#lan-loggers">prijemnici za programe za logiranje na vašoj mreži</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, sučelja <span translate="no">AC Log</span> i <span translate="no">DXLab</span>).</li>
+                <li><strong>Serveri</strong> (Više postavki &gt; SERVERI; drugi programi se povezuju na ovaj qFT8): <a href="#remote-control">Web server za daljinsko upravljanje</a>, <a href="#bridge">qFT8 bridge</a>, <a href="#wavelog-server"><span translate="no">Wavelog</span></a> i <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a> serveri, <a href="#qft8-log-server">qFT8log server</a>, <a href="#info-server">qFT8 informacijski server samo za čitanje</a>, te <a href="#lan-loggers">prijemnici za programe za logiranje na vašoj mreži</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, sučelja <span translate="no">AC Log</span> i <span translate="no">DXLab</span>).</li>
                 <li><strong>Izvještavanje</strong> (ono što čujete odlazi): <a href="#pskreporter"><span translate="no">PSKReporter</span></a>, <a href="#wspr-reports"><span translate="no">WSPRnet</span></a> i <a href="#lq8-announce">aktivnost <span translate="no">LQ8</span> na živoj karti</a>.</li>
                 <li><strong>Događaji</strong>: <a href="#activation"><span translate="no">POTA</span> i <span translate="no">SOTA</span> aktivacije</a> i <a href="#event-counter">brojač QSO-a</a>.</li>
             </ul>
@@ -3114,8 +3120,9 @@
             <ul>
                 <li><strong><span translate="no">HamQTH</span></strong>, <strong><span translate="no">QRZCQ</span></strong> i <strong><span translate="no">eQSL.cc</span></strong> su po zadanom označeni u <strong>Postavke</strong>, <strong>Izvori podataka</strong>, <strong>Polja QSO-a</strong>, pa se imena popunjavaju i bez <span translate="no">QRZ</span> računa. Svaki ima svoje polje <strong>Najviše jedno ime svakih ... s</strong> (po zadanom 15, 15 i 20 sekundi; najmanje 5, 5 i 10).</li>
                 <li>Stalno popunjavaju <span translate="no">QSOs</span> bez imena, najprije najnovije, svaki izvor svojim tempom i istovremeno s drugim pozivnim znakom. Svaka stranica se za pozivni znak pita samo jednom (i nakon ponovnog pokretanja), a jedan odgovor popunjava svaki <span translate="no">QSO</span> s tim pozivnim znakom.</li>
-                <li>Polje <strong>Država</strong>: red pomoći svakog izvora kaže šta on popunjava. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span> i <span translate="no">QRZCQ</span> popunjavaju <strong>Ime, Država</strong> (kada njihov odgovor sadrži državu: <span translate="no">QRZ</span> je daje za SAD), <span translate="no">eQSL.cc</span> samo <strong>Ime</strong>. Država dolazi iz iste pretrage kao i ime, nikad iz posebne: <span translate="no">QSO</span> koji već ima ime dobija državu iz odgovora sačuvanog na uređaju za njegov pozivni znak. Država koju ste upisali, ili ona pročitana iz <span translate="no">ADIF</span> datoteke, nikad se ne zamjenjuje, a pozivni znak sa "/" (portabl ili iz inostranstva) nikad ne dobija državu kućne adrese.</li>
-                <li>Polje <strong><span translate="no">QTH</span></strong> dolazi na isti način: <span translate="no">QRZ</span> (grad iz njegove adrese), <span translate="no">HamQTH</span> (mjesto na njegovoj stranici), <span translate="no">QRZCQ</span> (njegov red "QTH", ne za svaki pozivni znak) i <span translate="no">eQSL.cc</span> (mjesto iz njegovog reda adrese) popunjavaju ga kad ga njihov odgovor ima. <span translate="no">QSO</span> koji već ima ime dobija svoj <span translate="no">QTH</span> iz odgovora sačuvanog na uređaju; kad ga nijedan odgovor nije imao, jednom se pita drugi označeni izvor koji još nije pitao za taj pozivni znak. <span translate="no">QTH</span> koji ste sami upisali ili koji je pročitan iz <span translate="no">ADIF</span> datoteke nikad se ne zamjenjuje, a pozivni znak sa "/" nikad ne dobija <span translate="no">QTH</span> kućne adrese.</li>
+                <li>Polje <strong>Država</strong>: red pomoći svakog izvora kaže šta on popunjava. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span>, <span translate="no">QRZCQ</span> i <span translate="no">eQSL.cc</span> popunjavaju <strong>Ime, Država</strong> (kada njihov odgovor sadrži državu: <span translate="no">QRZ</span> i <span translate="no">eQSL.cc</span> je daju za SAD). Odgovor čija država ne leži pod lokatorom <span translate="no">QSO</span>-a je stara adresa (stanica koja se preselila, pozivni znak dodijeljen nekom drugom): njegova država i grad se ne koriste, pita se sljedeći izvor, a gdje kvadrat lokatora leži samo u jednoj državi, ne koristi se ni njegovo ime. Država dolazi iz iste pretrage kao i ime, nikad iz posebne: <span translate="no">QSO</span> koji već ima ime dobija državu iz odgovora sačuvanog na uređaju za njegov pozivni znak. Država koju ste upisali, ili ona pročitana iz <span translate="no">ADIF</span> datoteke, nikad se ne zamjenjuje, a pozivni znak sa "/" (portabl ili iz inostranstva) nikad ne dobija državu kućne adrese.</li>
+                <li>Polje <strong><span translate="no">QTH</span></strong> dolazi na isti način: <span translate="no">QRZ</span> (grad iz njegove adrese), <span translate="no">HamQTH</span> (mjesto na njegovoj stranici), <span translate="no">QRZCQ</span> (njegov red "QTH", ili za stanicu iz SAD grad iz njene adrese) i <span translate="no">eQSL.cc</span> (mjesto iz njegovog reda adrese) popunjavaju ga kad ga njihov odgovor ima. <span translate="no">QSO</span> koji već ima ime dobija svoj <span translate="no">QTH</span> iz odgovora sačuvanog na uređaju; kad ga nijedan odgovor nije imao, jednom se pita drugi označeni izvor koji još nije pitao za taj pozivni znak. <span translate="no">QTH</span> koji ste sami upisali ili koji je pročitan iz <span translate="no">ADIF</span> datoteke nikad se ne zamjenjuje, a pozivni znak sa "/" nikad ne dobija <span translate="no">QTH</span> kućne adrese.</li>
+                <li><strong>Okrug</strong> (okrug stanice iz SAD, zapisan kao <span translate="no">ADIF CNTY</span>, na primjer "GA,Lowndes") dolazi na isti način iz <span translate="no">QRZ</span> (odgovor uz XML pretplatu), <span translate="no">eQSL.cc</span> (njegov red okruga) i potvrda s <span translate="no">LoTW</span>; okrug koji ste upisali ili uvezli nikada se ne zamjenjuje.</li>
                 <li>Kada dva izvora daju različita imena, pobjeđuje <span translate="no">QRZ</span>; ime koje ste upisali nikad se ne zamjenjuje. Stranica koja prestane odgovarati ili promijeni svoje stranice tiho pauzira i pokušava se ponovo kasnije; bez mreže izvori jednostavno čekaju. Šalje se samo traženi pozivni znak.</li>
             </ul>
             <h3>Podešavanje</h3>
@@ -3139,7 +3146,7 @@
             <ul>
                 <li><a href="#qso-editor">Uređivač <span translate="no">QSO</span>-a</a> prikazuje <strong>Ime</strong> odmah ispod pozivnog znaka. Dodirnite ga: <strong>UREDI</strong> omogućava upis imena; <strong>PREUZMI S QRZ-A</strong> ga odmah traži. Kad je ime došlo sa <span translate="no">QRZ</span>-a, dodir vodi pravo u tekstualno polje. Prazan red „Ime” kaže „čeka se <span translate="no">QRZ</span>” ili „nije na <span translate="no">QRZ</span>-u”.</li>
                 <li><a href="#qso-editor">Uređivač <span translate="no">QSO</span>-a</a> prikazuje <strong><span translate="no">QTH</span></strong> odmah ispod imena; dodirnite ga da ga upišete ili ispravite.</li>
-                <li>Dnevnik QSO-a može prikazivati kolone <strong>DXCC</strong>, <strong>Ime</strong>, <strong><span translate="no">QTH</span></strong>, <strong>POTA ref.</strong> i <strong>SOTA ref.</strong> u bilo kojoj kombinaciji; prikazane dijele slobodnu širinu. Izaberite ih u <strong>Postavke</strong>, <strong>Aplikacija</strong> (Prikaži polja u panelu stanica i <span translate="no">QSO</span> dnevnika) ili u meniju <span translate="no">QSO</span> / <span translate="no">SWL</span> dnevnika, ispod <strong>Datoteke dnevnika</strong>: oboje je ista postavka.</li>
+                <li>Dnevnik QSO-a može prikazivati kolone <strong>DXCC</strong>, <strong>Ime</strong>, <strong><span translate="no">QTH</span></strong>, <strong>Okrug</strong>, <strong>POTA ref.</strong> i <strong>SOTA ref.</strong> u bilo kojoj kombinaciji; prikazane dijele slobodnu širinu. Izaberite ih u <strong>Postavke</strong>, <strong>Aplikacija</strong> (Prikaži polja u panelu stanica i <span translate="no">QSO</span> dnevnika) ili u meniju <span translate="no">QSO</span> / <span translate="no">SWL</span> dnevnika, ispod <strong>Datoteke dnevnika</strong>: oboje je ista postavka.</li>
                 <li>Ako izaberete <strong>PREUZMI S QRZ-A</strong> ili kolonu <strong>Ime</strong> dok nijedan izvor imena ne može odgovoriti (<span translate="no">QRZ</span> nije podešen, a izvori bez prijave nisu označeni), qFT8 nudi <strong>PODESI</strong>, što direktno otvara <strong>Izvori podataka</strong>, čak i kad su napredne postavke skrivene.</li>
                 <li><span translate="no">QTH</span> se upisuje kao <span translate="no">ADIF QTH</span> u svakom izvozu i čita nazad iz <span translate="no">ADIF</span> datoteka (uvezeni <span translate="no">QTH</span> popunjava <span translate="no">QSO</span> koji ga nema).</li>
                 <li>Ime se zapisuje kao <span translate="no">ADIF NAME</span> u svaki izvoz i u ono što qFT8 šalje uslugama dnevnika i programima za vođenje dnevnika u vašoj mreži; ime preuzeto nakon što je <span translate="no">QSO</span> otpremljen ne otprema taj <span translate="no">QSO</span> ponovo.</li>
@@ -3531,7 +3538,7 @@
                 Za lov na stanice koje aktiviraju vrhove:
             </p>
             <ol>
-                <li>Na kartici <strong>Stanice</strong> postavite padajući izbornik prioriteta cilja na <strong>SOTA lovac</strong> (ili <strong>POTA + SOTA lovac</strong>).</li>
+                <li>Na kartici <strong>Stanice</strong> postavite padajući izbornik prioriteta cilja na <strong>Prednost SOTA aktivatorima</strong> (ili <strong>Prednost POTA + SOTA aktivatorima</strong>).</li>
                 <li><strong>Vizualne oznake i kolona reference</strong>: Aktivne SOTA stanice (spotirane na mreži ili koje predaju <code><span translate="no">CQ SOTA</span></code>) označene su značkom <strong><span translate="no">SOTA</span></strong> u redu 2. Osim toga, zaglavlje kolone DXCC prelazi na <strong>SOTA referenca</strong>, prikazujući kôd vrha izravno.</li>
                 <li><strong>Isticanje odrađenih i potrebnih vrhova</strong>:
                     <ul>
@@ -3614,7 +3621,7 @@
                 Za lov na stanice koje aktiviraju parkove:
             </p>
             <ol>
-                <li>Na kartici <strong>Stanice</strong> postavite padajući izbornik prioriteta cilja na <strong>POTA lovac</strong> (ili <strong>POTA + SOTA lovac</strong>).</li>
+                <li>Na kartici <strong>Stanice</strong> postavite padajući izbornik prioriteta cilja na <strong>Prednost POTA aktivatorima</strong> (ili <strong>Prednost POTA + SOTA aktivatorima</strong>).</li>
                 <li><strong>Vizualne oznake i kolona reference</strong>: Aktivne POTA stanice označene su značkom <strong><span translate="no">POTA</span></strong> u redu 2, a zaglavlje DXCC prelazi na <strong>POTA referenca</strong> da prikaže kôd parka.</li>
                 <li><strong>Isticanje odrađenih i potrebnih parkova</strong>:
                     <ul>
@@ -6765,7 +6772,7 @@
                     <dd><span class="row-label">Red uređaja</span> <span dir="ltr" translate="no">SDR: RTL-SDR (USB)</span></dd>
                     <dd><span class="row-label">Frekvencije</span> 0,5 MHz - 1,7 GHz (HF na V4 samostalno; V3: direktno uzorkovanje)</dd>
                     <dd><span class="row-label">Telefon</span> da (USB OTG)</dd>
-                    <dd><span class="row-label">Računar</span> Linux</dd>
+                    <dd><span class="row-label">Računar</span> Linux, Windows</dd>
                     <dd><span class="row-label">iPhone / iPad</span> ne</dd>
                 </div>
                 <div>
@@ -6817,10 +6824,10 @@
                     <dd><span class="row-label">iPhone / iPad</span> da</dd>
                 </div>
                 <div>
-                    <dt><span translate="no">Airspy HF+</span> priključen preko <span translate="no">USB</span>-a (eksperimentalno)</dt>
+                    <dt><span translate="no">Airspy HF+</span> priključen preko <span translate="no">USB</span>-a</dt>
                     <dd><span class="row-label">Red uređaja</span> <span dir="ltr" translate="no">SDR: Airspy HF+ (USB)</span></dd>
                     <dd><span class="row-label">Frekvencije</span> ono što prijemnik pokriva</dd>
-                    <dd><span class="row-label">Telefon</span> da (USB OTG)</dd>
+                    <dd><span class="row-label">Telefon</span> da (USB OTG, eksperimentalno)</dd>
                     <dd><span class="row-label">Računar</span> Linux</dd>
                     <dd><span class="row-label">iPhone / iPad</span> ne</dd>
                 </div>
@@ -7114,7 +7121,7 @@
                 <li>Izvezite dnevnik čutih kada želite poslati izvještaje.</li>
             </ol>
             <p>
-                <strong>Telefon</strong>: ključ <span translate="no">USB</span> ili bilo koji mrežni prijemnik. <strong>Računar</strong>: ključ <span translate="no">USB</span> na Linuxu, mrežni prijemnici svugdje. <strong>iPhone / iPad</strong>: mrežni prijemnici, ili prijemnik koji poslužuje <a href="#bridge">qFT8 most</a> (iPhone nema host <span translate="no">USB</span> za ključ). <strong>Web daljinsko</strong>: prikazuje stanje <span translate="no">NO TX</span> / <span translate="no">SDR</span> prijemnika i dnevnik <span translate="no">SWL</span>.
+                <strong>Telefon</strong>: ključ <span translate="no">USB</span> ili bilo koji mrežni prijemnik. <strong>Računar</strong>: ključ <span translate="no">USB</span> na Linuxu i Windowsu, mrežni prijemnici svugdje. <strong>iPhone / iPad</strong>: mrežni prijemnici, ili prijemnik koji poslužuje <a href="#bridge">qFT8 most</a> (iPhone nema host <span translate="no">USB</span> za ključ). <strong>Web daljinsko</strong>: prikazuje stanje <span translate="no">NO TX</span> / <span translate="no">SDR</span> prijemnika i dnevnik <span translate="no">SWL</span>.
             </p>
 
             <h3 id="awards">Awards (experimental)</h3>
@@ -7799,6 +7806,619 @@ cd qFT8
                     <li>Radio koji se prebacuje na predaju kontrolnom linijom (RTS ili DTR) umjesto naredbom
                         također se okida preko mosta.</li>
                 </ul>
+            </section>
+
+            <section id="info-server">
+                <h3>qFT8 informacijski server samo za čitanje</h3>
+                <p>qFT8 informacijski server samo za čitanje odgovara malim snimkom stanja ove stanice u obliku JSON: radio, zvuk, sat, most, šta qFT8 radi i šta je u posljednje vrijeme pošlo naopako. Usmjerite na njega monitor, nadzornu ploču ili vlastitu skriptu i na prvi pogled ćete vidjeti da li je udaljena stanica u redu. Samo je za čitanje: ništa što pruža ne može ništa promijeniti u qFT8, radiju ili predajniku.</p>
+                <h4>Uključivanje</h4>
+                <p>U Postavkama otvorite Više postavki &gt; <strong>SERVERI</strong> i pritisnite zupčanik pored <strong>qFT8 informacijski server samo za čitanje</strong>. Kućica reda ga uključuje i isključuje, kao kod redova web servera i mosta. Isključen je dok ga ne uključite. Radi na Androidu, na računaru te na iPhoneu i iPadu (tamo samo dok je qFT8 otvoren). Web daljinski upravljač nema takvu postavku: on je klijent qFT8, a ne server ovog snimka.</p>
+                <ul>
+                    <li><strong>Otvori informacijski server na portu</strong> zajedno s portom (13502 ako ga ne promijenite) ga uključuje. Polje pored njega kaže da li radi: <strong>Ne radi</strong>, adresu na kojoj radi ili crveno zašto ne može raditi, na primjer <strong>Ne radi: internetske funkcije su isključene</strong>.</li>
+                    <li><strong>Ko ga može čitati</strong>: <strong>Samo ovaj uređaj</strong>, <strong>Lokalna mreža</strong> (zadano: uređaji na vašem Wi-Fi-ju ili Ethernetu i ovaj uređaj) ili <strong>Bilo odakle (internet, VPN, mobilni podaci)</strong>. Uređaj izvan odabrane grupe ne dobija nikakav odgovor. Bilo odakle prikazuje crveno upozorenje, traži ključ za čitanje od najmanje 8 znakova (inače stanje glasi <strong>Ne radi: za Bilo odakle potreban je ključ za čitanje od najmanje 8 znakova</strong>) i isključuje „Uključi moju stanicu“. Da biste ga čitali s interneta, vaš ruter mora i proslijediti port na ovaj uređaj.</li>
+                    <li><strong>Sigurna adresa (https)</strong>: port tada odgovara samo preko https-a, s vlastitim certifikatom ovog uređaja. Program mora jednom prihvatiti taj certifikat jer ga nije potpisalo javno certifikacijsko tijelo. Isključeno: obični http.</li>
+                    <li><strong>Ključ za čitanje</strong>: traži se u svakom zahtjevu, kao zaglavlje <code>Authorization: Bearer KEY</code> ili kao <code>?key=KEY</code> na kraju adrese. Prazno: bez ključa.</li>
+                    <li><strong>Uključi moju stanicu (pozivni znak i lokator)</strong>: kad je isključeno, <code>station.callsign</code> i <code>station.locator</code> imaju vrijednost <code>null</code>.</li>
+                    <li>Dok radi, red pokazuje gdje ga čitati, na primjer: Čitajte na http://192.168.1.20:13502/status (i http://192.168.1.20:13502/health).</li>
+                    <li><strong>VRATI NA ZADANO</strong> vraća port, ko ga može čitati, https i „Uključi moju stanicu“. Nikad ne uključuje niti isključuje server i nikad ne mijenja ključ za čitanje.</li>
+                </ul>
+                <h4>Zajedno s qFT8 mostom</h4>
+                <p>Informacijski server je nezavisan od <a href="#bridge">qFT8 mosta</a> i radi istovremeno s njim. Na uređaju koji radi kao qFT8 most (mod mosta u Postavkama) uključite informacijski server PRIJE nego što uključite mod mosta: u modu mosta ekran prikazuje samo most. Od tada javlja vlastito stanje mosta (njegov port, povezani qFT8, serijski port, zvučne uređaje, njegove greške) i dodaje ono što mu povezani qFT8 šalje svakih 5 sekundi: radio, frekvenciju, mod, posljednje dekodiranje i tako dalje. Stariji qFT8 ne šalje ništa i ta polja imaju vrijednost <code>null</code>.</p>
+                <h4>Na mostu bez ekrana</h4>
+                <p>Most pokrenut iz komandne linije (<code>qFT8 --bridge</code>, vidi <a href="#bridge-headless">Iz komandne linije</a>) otvara ga s ovim opcijama:</p>
+                <ul>
+                    <li><code>--info-port N</code>: otvara informacijski server na portu N (na primjer 13502). Bez nje informacijski server ostaje zatvoren. Port se mora razlikovati od vlastitog porta mosta.</li>
+                    <li><code>--info-access device|local|anywhere</code>: ko ga može čitati (<code>local</code> ako nije zadano).</li>
+                    <li><code>--info-key KEY</code> ili varijabla okruženja <code>QFT8_INFO_KEY</code> (sigurnije: drugi korisnici računara mogu vidjeti komandnu liniju): ključ za čitanje; obavezan, s najmanje 8 znakova, za <code>anywhere</code>.</li>
+                    <li><code>--info-https</code>: samo https, s vlastitim certifikatom računara, sačuvanim pored lozinke mosta.</li>
+                </ul>
+                <pre><code>QFT8_INFO_KEY=choose-a-long-read-key ./qFT8 --bridge --tx-volume 70 --info-port 13502 --info-access anywhere</code></pre>
+                <p>Ako se port ne može otvoriti, terminal to javlja, a most radi dalje bez informacijskog servera.</p>
+                <h4>Čitanje</h4>
+                <p>Odgovaraju dvije adrese, obje samo na <code>GET</code>: <code>/status</code>, cijeli snimak, i <code>/health</code>, ocjena u jednom redu. Dodajte <code>?pretty=1</code> za uvučeni JSON. S drugog računara na istoj mreži, s ključem za čitanje:</p>
+                <pre><code>curl -H "Authorization: Bearer KEY" http://192.168.1.20:13502/status?pretty=1</code></pre>
+                <p>Snimak se pravi najviše jednom u sekundi iz onoga što qFT8 već zna: čitanje ne šalje radiju nikakvu komandu i ne dodaje nikakav posao sa zvukom, koliko god se često čitao.</p>
+                <h4>Potpuni primjer /status</h4>
+                <p>Most pored radija, s povezanim qFT8 koji šalje svoje stanje. Svako polje uvijek postoji, ovim redoslijedom; polje koje nije poznato ima vrijednost <code>null</code>.</p>
+                <pre><code>{
+  "api_version": 1,
+  "app": "qFT8",
+  "app_version": "3.47",
+  "platform": "Linux aarch64",
+  "served_by": "bridge",
+  "time_utc": 1797167416330,
+  "uptime_s": 15234,
+  "clock": {
+    "synced": true,
+    "offset_ms": -42,
+    "source": "internet",
+    "last_sync_utc": 1797167175804
+  },
+  "station": {
+    "callsign": "Q1TST",
+    "locator": "JN47pm"
+  },
+  "bridge": {
+    "enabled": true,
+    "role": "server",
+    "listening": true,
+    "port": 13498,
+    "encryption": "on",
+    "clients_connected": 1,
+    "client_connected_since_utc": 1797163215456,
+    "client_address": "192.168.1.x",
+    "client_app_version": "3.47",
+    "client_pushes_status": true,
+    "last_client_error": null
+  },
+  "radio": {
+    "model": "QRP Labs QMX",
+    "link": "bridge",
+    "port_name": "/dev/ttyACM0",
+    "port_open": true,
+    "last_serial_rx_utc": 1797167415980,
+    "cat": {
+      "state": "ok",
+      "last_ok_utc": 1797167415004,
+      "last_error": null
+    },
+    "frequency_hz": 14074000,
+    "band": "20m",
+    "radio_mode": "USB-D",
+    "ptt_method": "CAT",
+    "keyed": false,
+    "power_w": null,
+    "swr": null
+  },
+  "audio": {
+    "input": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null,
+      "sample_rate": 48000,
+      "level_dbfs": -31.5,
+      "silent_s": 0,
+      "clipping": false
+    },
+    "output": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null
+    }
+  },
+  "activity": {
+    "mode": "FT8",
+    "state": "receiving",
+    "tx_armed": true,
+    "auto": true,
+    "rx_offset_hz": 1500,
+    "tx_offset_hz": 1500,
+    "slot": "even",
+    "last_decode_utc": 1797167412704,
+    "decodes_last_slot": 14,
+    "decodes_last_10min": 212,
+    "last_tx_utc": 1797167400004,
+    "qso": {
+      "partner": "Q2TST",
+      "step": "rpt"
+    },
+    "last_logged": {
+      "call": "Q3TST",
+      "time_utc": 1797166815804,
+      "band": "20m",
+      "mode": "FT8"
+    }
+  },
+  "sync": [
+    {
+      "service": "QRZ",
+      "pending": 0,
+      "last_ok_utc": 1797163815804,
+      "last_error": null
+    },
+    {
+      "service": "LoTW",
+      "pending": 2,
+      "last_ok_utc": 1797160215804,
+      "last_error": null
+    }
+  ],
+  "faults": [
+    {
+      "code": "NO_CAT",
+      "component": "radio",
+      "message": "No CAT",
+      "first_utc": 1797164415804,
+      "last_utc": 1797164425804,
+      "active": false,
+      "recovered_utc": 1797164435804
+    }
+  ],
+  "internet": {
+    "online": true
+  }
+}</code></pre>
+                <h4>Polja</h4>
+                <p>Jedinice: naziv koji završava na <code>_utc</code> je vrijeme u milisekundama od 1. januara 1970., UTC; <code>_s</code> su sekunde, <code>_ms</code> milisekunde, <code>_hz</code> herci. Svako polje ima vrijednost <code>null</code> kad nije poznato. <code>served_by</code> kaže ko odgovara: <code>app</code> (sam qFT8) ili <code>bridge</code> (qFT8 most). Pod <em>Izvor</em>, <em>aplikacija</em> znači polje koje qFT8 popunjava sam; na mostu isto polje dolazi iz onoga što šalje povezani qFT8. <em>most</em> znači polje koje most popunjava iz onoga što sam vidi.</p>
+                <dl class="rows">
+                    <div>
+                        <dt><code>api_version</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj</dd>
+                        <dd><span class="row-label">Značenje</span> Verzija ovog oblika: <code>1</code>. Pod istim brojem se polja samo dodaju.</dd>
+                        <dd><span class="row-label">Izvor</span> uvijek</dd>
+                    </div>
+                    <div>
+                        <dt><code>app</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Uvijek <code>"qFT8"</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> uvijek</dd>
+                    </div>
+                    <div>
+                        <dt><code>app_version</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Verzija qFT8 (ili mosta) koji odgovara.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija i most</dd>
+                    </div>
+                    <div>
+                        <dt><code>platform</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> <code>Android</code>, <code>iOS</code>, <code>Windows</code>, <code>macOS</code> ili <code>Linux</code>; most pokrenut iz komandne linije navodi svoj sistem i procesor, na primjer <code>Linux aarch64</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija i most</dd>
+                    </div>
+                    <div>
+                        <dt><code>served_by</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> <code>app</code> ili <code>bridge</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> uvijek</dd>
+                    </div>
+                    <div>
+                        <dt><code>time_utc</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, milisekunde od 1970., UTC</dd>
+                        <dd><span class="row-label">Značenje</span> Kad je ovaj snimak napravljen.</dd>
+                        <dd><span class="row-label">Izvor</span> uvijek</dd>
+                    </div>
+                    <div>
+                        <dt><code>uptime_s</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, sekunde</dd>
+                        <dd><span class="row-label">Značenje</span> Koliko dugo qFT8 (ili most) radi.</dd>
+                        <dd><span class="row-label">Izvor</span> uvijek</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.synced</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> Da li je sat sinhroniziran s internetskim vremenom.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.offset_ms</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, milisekunde</dd>
+                        <dd><span class="row-label">Značenje</span> Korekcija koju qFT8 primjenjuje na sat ovog uređaja.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.source</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> <code>internet</code> ili <code>manual</code> kad se koristi ručno postavljena korekcija, a sat nije sinhroniziran.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.last_sync_utc</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, milisekunde od 1970., UTC</dd>
+                        <dd><span class="row-label">Značenje</span> Posljednja uspješna sinhronizacija.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.callsign</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Vaš pozivni znak, samo kad je označeno „Uključi moju stanicu“.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.locator</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Vaš lokator, samo kad je označeno „Uključi moju stanicu“.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.enabled</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> aplikacija: da li ovaj qFT8 koristi most za svoj radio; most: <code>true</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija i most</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.role</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> <code>off</code>, <code>client</code> (ovaj qFT8 koristi most) ili <code>server</code> (ovaj uređaj je most).</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija i most</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.listening</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> Da li je port mosta otvoren.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.port</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj</dd>
+                        <dd><span class="row-label">Značenje</span> Port mosta.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.encryption</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> <code>on</code> ili <code>off</code>: „Šifriraj veze mosta“.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.clients_connected</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj</dd>
+                        <dd><span class="row-label">Značenje</span> <code>0</code> ili <code>1</code>: most poslužuje jedan po jedan qFT8.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_connected_since_utc</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, milisekunde od 1970., UTC</dd>
+                        <dd><span class="row-label">Značenje</span> Kad se povezani qFT8 spojio.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_address</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Njegova adresa sa skrivenim zadnjim dijelom: <code>192.168.1.x</code>, <code>2001:db8:1:x</code> ili <code>loopback</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_app_version</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Verzija povezanog qFT8.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_pushes_status</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> Da li povezani qFT8 šalje svoje stanje (stariji ne šalje).</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.last_client_error</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Zašto je posljednji qFT8 odbijen ili prekinut (bez njegove adrese).</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.model</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Radio, kako ga naziva qFT8.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.link</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Kako je radio spojen: <code>usb serial</code>, <code>bridge</code>, <code>network</code>, <code>bluetooth</code>, <code>vox</code> ili <code>none</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_name</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Serijski port, na primjer <code>/dev/ttyUSB0</code> ili <code>COM3</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija (samo računar) i most</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_open</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> aplikacija: da li je veza s radijem otvorena; most: da li je serijski port otvoren.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija i most</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.last_serial_rx_utc</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, milisekunde od 1970., UTC</dd>
+                        <dd><span class="row-label">Značenje</span> Kad je serijski port radija posljednji put nešto poslao.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.state</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Šta kažu odgovori radija na komande qFT8: <code>ok</code>, <code>checking</code>, <code>not responding</code>, <code>echo</code>, <code>garbled</code>, <code>no access</code>, <code>off</code> ili <code>vox only</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_ok_utc</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, milisekunde od 1970., UTC</dd>
+                        <dd><span class="row-label">Značenje</span> Kad je radio posljednji put odgovorio na CAT komandu; <code>null</code> ako na ovoj vezi još nije odgovorio.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_error</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Posljednja greška upravljanja radijem.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija (samo računar)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.frequency_hz</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, herci</dd>
+                        <dd><span class="row-label">Značenje</span> Frekvencija na skali: posljednja pročitana s radija, inače frekvencija opsega.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.band</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Opseg, na primjer <code>20m</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.radio_mode</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Mod u kojem qFT8 drži radio: <code>USB-D</code> (USB mod za podatke radija, za svaki digitalni mod), <code>USB</code> ili <code>LSB</code> (SSB govor). <code>null</code> kad qFT8 ne postavlja mod radija (VOX, nema radija ili je isključena opcija „Postavi mod transivera pri inicijalizaciji i u svakom ciklusu“).</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.ptt_method</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Kako se radio prebacuje na predaju, na primjer <code>CAT</code>, <code>RTS</code>, <code>DTR</code> ili <code>VOX</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.keyed</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> Da li je radio upravo na predaji.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija i most</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.power_w</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, vati</dd>
+                        <dd><span class="row-label">Značenje</span> Snaga posljednji put pročitana s radija, samo tokom predaje. Samo se čita, nikad ne postavlja.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija (samo računar)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.swr</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj</dd>
+                        <dd><span class="row-label">Značenje</span> SWR posljednji put pročitan s radija, samo tokom predaje.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija (samo računar)</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.device</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> aplikacija: zvučni uređaj za prijem odabran u Postavkama; most: onaj koji je otvorio.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija i most</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.open</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> Da li je otvoren.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.error</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Zašto ga nije bilo moguće otvoriti.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.sample_rate</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, herci</dd>
+                        <dd><span class="row-label">Značenje</span> Njegova frekvencija uzorkovanja.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija i most</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.level_dbfs</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, dBFS</dd>
+                        <dd><span class="row-label">Značenje</span> Nivo prijema (RMS) posljednjeg bloka zvuka, s jednom decimalom, npr. <code>-31.5</code>. Mjeri se na zvuku koji qFT8 ionako prima: svaki blok na sistemu Android, jedan blok svakih 250 ms na računaru i na iPhone uređaju. <code>null</code> ako u posljednjih 5 sekundi nije stigao zvuk.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.silent_s</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, sekunde</dd>
+                        <dd><span class="row-label">Značenje</span> <code>0</code> dok zvuk stiže; <code>6</code> dok je uključeno upozorenje qFT8 da nema zvuka.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.clipping</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> <code>true</code> kad je primljeni zvuk u posljednjih 10 sekundi dostigao punu skalu (99 % ili više); <code>null</code> kad zvuk ne dolazi.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.device</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> aplikacija: zvučni uređaj za predaju odabran u Postavkama; most: onaj koji je otvorio.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija i most</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.open</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> Da li je otvoren.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.error</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Zašto ga nije bilo moguće otvoriti.</dd>
+                        <dd><span class="row-label">Izvor</span> most</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.mode</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Mod, na primjer <code>FT8</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.state</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> <code>receiving</code> ili <code>transmitting</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_armed</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> Da li je TX uključen (TX ON).</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.auto</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> Da li je AUTO uključen.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.rx_offset_hz</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, herci</dd>
+                        <dd><span class="row-label">Značenje</span> Zvučni pomak na kojem qFT8 sluša.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_offset_hz</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, herci</dd>
+                        <dd><span class="row-label">Značenje</span> Zvučni pomak na kojem qFT8 predaje.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.slot</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> <code>even</code> ili <code>odd</code>: redoslijed predaje.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_decode_utc</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, milisekunde od 1970., UTC</dd>
+                        <dd><span class="row-label">Značenje</span> Kad je završilo posljednje dekodiranje.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_slot</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj</dd>
+                        <dd><span class="row-label">Značenje</span> Poruke dekodirane u posljednjih 16 sekundi.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_10min</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj</dd>
+                        <dd><span class="row-label">Značenje</span> Poruke dekodirane u posljednjih 10 minuta.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_tx_utc</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, milisekunde od 1970., UTC</dd>
+                        <dd><span class="row-label">Značenje</span> Kad je počela posljednja predaja.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.partner</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Stanica s kojom radite: cilj AUTO-a ili ona koju ste pozvali.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.step</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Stanje te stanice na listi stanica: <code>cq</code>, <code>call</code>, <code>rpt</code>, <code>rrpt</code>, <code>rr73</code>, <code>done</code>, <code>busy</code>, <code>direct</code> ili <code>unknown</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.call</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Pozivni znak posljednjeg QSO-a u dnevniku.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.time_utc</code></dt>
+                        <dd><span class="row-label">Vrsta</span> broj, milisekunde od 1970., UTC</dd>
+                        <dd><span class="row-label">Značenje</span> Njegovo vrijeme.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.band</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Njegov opseg.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.mode</code></dt>
+                        <dd><span class="row-label">Vrsta</span> tekst</dd>
+                        <dd><span class="row-label">Značenje</span> Njegov mod.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>sync</code></dt>
+                        <dd><span class="row-label">Vrsta</span> lista</dd>
+                        <dd><span class="row-label">Značenje</span> Jedan red po svakom uključenom servisu za slanje QSO-a, QRZ i LoTW: <code>service</code> (<code>QRZ</code> ili <code>LoTW</code>), <code>pending</code> (QSO-i koje još treba poslati prema pravilima stranice „Sinhronizacija dnevnika“, broje se najviše jednom u minuti; <code>null</code> do prvog brojanja), <code>last_ok_utc</code> (posljednje uspješno slanje) i <code>last_error</code> (<code>null</code>). Prazna lista kad nijedan nije uključen.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                    <div>
+                        <dt><code>faults</code></dt>
+                        <dd><span class="row-label">Vrsta</span> lista</dd>
+                        <dd><span class="row-label">Značenje</span> Posljednjih 10 stvari koje su pošle naopako (upozorenja koja qFT8 prikazuje; na mostu i <code>SERIAL_LOST</code>, <code>AUDIO_OPEN_FAILED</code>, <code>FAILSAFE</code> i <code>LINK_LOST</code>), svaka s <code>code</code>, <code>component</code> (<code>radio</code>, <code>audio</code>, <code>bridge</code>, <code>clock</code>, <code>sync</code> ili <code>app</code>), <code>message</code>, <code>first_utc</code>, <code>last_utc</code>, <code>active</code> i <code>recovered_utc</code>.</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija i most</dd>
+                    </div>
+                    <div>
+                        <dt><code>internet.online</code></dt>
+                        <dd><span class="row-label">Vrsta</span> true / false</dd>
+                        <dd><span class="row-label">Značenje</span> Da li su internetske funkcije qFT8 uključene (to nije provjera veze).</dd>
+                        <dd><span class="row-label">Izvor</span> aplikacija</dd>
+                    </div>
+                </dl>
+                <h4 id="info-server-health">/health</h4>
+                <p><code>state</code> je <code>fault</code> kad je aktivna greška radija, zvuka ili mosta, ili radio ne odgovara na komande qFT8; <code>degraded</code> kad je aktivna druga greška ili sat nije sinhroniziran; inače <code>ok</code>. <code>reason</code> kaže zašto (<code>null</code> kad je sve u redu):</p>
+                <pre><code>{"state":"ok","reason":null,"time_utc":1797167416330}
+{"state":"fault","reason":"No CAT","time_utc":1797164416330}</code></pre>
+                <h4>Odgovori i greške</h4>
+                <dl class="rows">
+                    <div>
+                        <dt><span class="row-label">Kod</span> 200</dt>
+                        <dd><span class="row-label">Kada</span> JSON.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 400</dt>
+                        <dd><span class="row-label">Kada</span> Zahtjev koji nije obični HTTP.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 401</dt>
+                        <dd><span class="row-label">Kada</span> Nema ključa za čitanje ili je pogrešan (uz <code>WWW-Authenticate: Bearer</code>).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 403</dt>
+                        <dd><span class="row-label">Kada</span> Naziv hosta u adresi dok ključ za čitanje nije postavljen. Bez ključa adresa mora biti IP adresa ili lokalni naziv (<code>.local</code>, <code>.lan</code>, <code>.home.arpa</code> ili naziv bez tačaka): to sprječava web stranice da ga čitaju preko vlastitog naziva.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 404</dt>
+                        <dd><span class="row-label">Kada</span> Bilo koja druga putanja; odgovor navodi dvije koje postoje.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 405</dt>
+                        <dd><span class="row-label">Kada</span> Bilo koja metoda osim <code>GET</code> (uz <code>Allow: GET</code>).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 429</dt>
+                        <dd><span class="row-label">Kada</span> Previše zahtjeva: više od 5 u sekundi s jedne adrese. 10 pogrešnih ključeva s jedne adrese zaključava tu adresu na 10 minuta; 30 pogrešnih ključeva u minuti sa svih adresa zaustavlja svaku provjeru ključa na 60 sekundi. <code>Retry-After</code> kaže koliko sekundi treba čekati.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 500</dt>
+                        <dd><span class="row-label">Kada</span> Nešto je pošlo naopako unutar qFT8.</dd>
+                    </div>
+                </dl>
+                <p>Greške odgovaraju s <code>{"error": "..."}</code>. Uređaj izvan odabranog pristupa ne dobija nikakav odgovor, a istovremeno se poslužuje najviše 8 veza.</p>
+                <div class="highlight">
+                    <p><strong>Samo za čitanje po samom dizajnu:</strong> informacijski server odgovara na <code>GET</code> na dvije adrese i ni na šta drugo. Ništa što pruža ne može promijeniti postavku, radio ili predajnik: ne može uključiti TX, pokrenuti predaju radija niti promijeniti njegovu snagu. Ne sadrži lozinke, ključeve, listu QSO-a niti listu dekodiranja, a adrese prikazuje sa skrivenim zadnjim dijelom. Ostavite ga na Lokalna mreža osim ako vam treba više; uz Bilo odakle koristite dugačak ključ za čitanje i sigurnu adresu (https).</p>
+                </div>
             </section>
 
             <!-- QFT8-HIDDEN id=modem -->

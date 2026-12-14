@@ -177,6 +177,7 @@
                         <li><a href="#remote-control">リモートコントロール Webサーバー</a></li>
                         <li><a href="#webserver-headless">画面なしで qFT8 を実行する（Web リモートサーバー）</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
+                        <li><a href="#info-server">qFT8 読み取り専用情報サーバー</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
                         <li><a href="#qft8-log">qFT8log</a></li>
                         <li><a href="#qft8-log-protocol">qFT8log プロトコル</a></li>
@@ -477,7 +478,7 @@
 
             <ul>
                 <li><strong>上のスライダー（スピーカーの絵）: デバイスの音量。</strong>これは<strong>qFT8 が送信に使うサウンドデバイス</strong>の音量です。無線機の USB サウンドカード、または音声をそこに送っているならスピーカーやヘッドホンです。システム自身の音量コントロールがそのデバイスについて示すのと同じレベルで、どちらかを変えるともう一方も追従します（スライダーは数秒以内に）。</li>
-                <li><strong>下のスライダー（波の絵）: トーン音量。</strong>これは<strong>qFT8 自身が生成する</strong>送信音声（FT8、FT4、WSPR、JS8、LQ8 のトーンや TUNE の音）の大きさで、0 から 100 % です。送信中にも変えられ、同じ送信の中で結果を聞いて確かめられます。初期値は 100 % です。トーン音量は無線機ごとに記憶されます。<a href="#remote-control">Web リモコン</a>にも同じスライダーがあり、こちらを動かします。</li>
+                <li><strong>下のスライダー（波の絵）: トーン音量。</strong>これは<strong>qFT8 自身が生成する</strong>送信音声（FT8、FT4、WSPR、JS8、LQ8 のトーンや TUNE の音）の大きさで、0 から 100 % です。送信中にも変えられ、同じ送信の中で結果を聞いて確かめられます。初期値は 100 % です。トーン音量は無線機ごとに記憶されます。<a href="#remote-control">Web リモコン</a>にも同じスライダーがあり、こちらを動かします。このバーはレベルメーターも兼ねています。つまみの位置に関係なく、無線機から入ってくる音のレベルで左から埋まります。短い緑は良いレベル、真ん中あたりまでの黄色は入力が強すぎること、右端までの赤はフルスケールに達していること（クリッピング：無線機の USB オーディオレベル、または SDR ソフトの受信レベルを下げてください）を示します。色の意味は 無線機を診断 の入力チェックと同じです。送信中は、ALC を報告する無線機では代わりに無線機の ALC を表示します（赤：ALC が限界に達しています。トーン音量を下げてください）。それ以外の無線機では空のままです。音が入ってこないときは、ただの灰色のバーです。</li>
             </ul>
 
             <p><strong>デバイススライダーの動作。</strong></p>
@@ -1331,9 +1332,13 @@
                         <li><strong><span translate="no">信号強度</span></strong>: 信号（<span translate="no">SNR</span>）がもっとも強い局を優先します。
                         </li>
                         <li><strong><span translate="no">CQ呼び出し</span></strong>: CQ を出すだけで、自局を呼んできた局に応答します。</li>
-                        <li><strong><span translate="no">POTAハンター</span></strong>: <span translate="no">Parks on the Air</span> の局を優先します。</li>
-                        <li><strong><span translate="no">SOTAハンター</span></strong>: <span translate="no">Summits on the Air</span> の局を優先します。</li>
-                        <li><strong><span translate="no">POTA + SOTAハンター</span></strong>: <span translate="no">Parks on the Air</span> と <span translate="no">Summits on the Air</span> の両方の局を優先し、そのあとにどちらでもない局を <span translate="no">SNR</span> の順に並べます。</li>
+                        <li><strong><span translate="no">POTAアクティベーター優先</span></strong>: <span translate="no">Parks on the Air</span> の局を優先します。</li>
+                        <li><strong><span translate="no">POTAアクティベーターのみ</span></strong>: 上の行と同じですが、AUTO はこれらの局だけを、しかもまだ交信していない局だけを呼びます。いなければ待機します（CQ も他局の呼び出しもしません）。</li>
+                        <li><strong><span translate="no">SOTAアクティベーター優先</span></strong>: <span translate="no">Summits on the Air</span> の局を優先します。</li>
+                        <li><strong><span translate="no">SOTAアクティベーターのみ</span></strong>: 上の行と同じですが、AUTO はこれらの局だけを、しかもまだ交信していない局だけを呼びます。いなければ待機します（CQ も他局の呼び出しもしません）。</li>
+                        <li><strong><span translate="no">POTA + SOTAアクティベーター優先</span></strong>: <span translate="no">Parks on the Air</span> と <span translate="no">Summits on the Air</span> の両方の局を優先し、そのあとにどちらでもない局を <span translate="no">SNR</span> の順に並べます。</li>
+                        <li><strong><span translate="no">POTA + SOTAアクティベーターのみ</span></strong>: 上の行と同じですが、AUTO はこれらの局だけを、しかもまだ交信していない局だけを呼びます。いなければ待機します（CQ も他局の呼び出しもしません）。</li>
+                        <li>設定でオンにしたアワードプログラム（WWFF、IOTA など）ごとに同じ組：<strong>WWFFアクティベーター優先</strong> と <strong>WWFFアクティベーターのみ</strong>。</li>
                         <li><strong><span translate="no">DXCC</span></strong>: 新しい国・エンティティを優先します。</li>
                         <li><strong><span translate="no">グリッド</span></strong>: 新しい <span translate="no">Maidenhead</span> グリッドスクエアを優先します。
                         </li>
@@ -1822,7 +1827,7 @@
                     <strong>音声入力ソース</strong>（対応する端末では、無線機の AGC をオフにした状態で、微弱な信号には<em>未加工</em>が最適です）、
                     無線機のサウンドデバイス（<strong>無線機デバイスからの入力</strong>、
                     <strong>無線機デバイスへの出力</strong>）とそのバッファーサイズ、<strong>トーン出力音量</strong>
-                    （送信オーディオのレベル）、無線機使用時とスピーカー使用時のデバイス音量、そして
+                    （送信オーディオのレベル。その下のバーは入力音のレベルメーター：緑は良好、真ん中あたりまでの黄色は強すぎ、端までの赤はクリッピング。送信中は、ALC を報告する無線機ではその ALC）、無線機使用時とスピーカー使用時のデバイス音量、そして
                     <strong>音声バッファグリッチ警告を表示</strong>です。うまく動かないとき以外は <span translate="no">AUTO</span> のままにしてください。</li>
                 <li>USB 接続の無線機用の<strong>デバイス設定</strong>: <strong>設定のオーバーライドを許可</strong>
                     をオンにすると、<strong>USBデバイス</strong>、<strong>ボーレート</strong>、<strong>データビット</strong>、
@@ -2538,7 +2543,7 @@
             </p>
             <ul>
                 <li><strong>QSO同期</strong>（QSO が外へ出ます）: <a href="#qrz-integration"><span translate="no">QRZ</span></a>、<a href="#lotw-integration"><span translate="no">LoTW</span></a>、<a href="#eqsl"><span translate="no">eQSL</span></a>、<a href="#wavelog"><span translate="no">Wavelog</span></a>、<a href="#cloudlog"><span translate="no">Cloudlog</span></a>、<a href="#qft8-log">qFT8log</a>（別の qFT8 へ）、<a href="#online-logbooks"><span translate="no">HRDLog</span>、<span translate="no">HamQTH</span>、<span translate="no">World Radio League</span>、<span translate="no">Club Log</span></a>、そしてネットワーク上のログプログラム（<a href="#lan-loggers"><span translate="no">FT8 network log</span> と <span translate="no">ADIF over UDP</span></a>）。</li>
-                <li><strong>サーバー</strong>（その他の設定 &gt; サーバー。ほかのプログラムがこの qFT8 に接続します）: <a href="#remote-control">リモートコントロール Web サーバー</a>、<a href="#bridge">qFT8 bridge</a>、<a href="#wavelog-server"><span translate="no">Wavelog</span></a>サーバーと<a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>サーバー、<a href="#qft8-log-server">qFT8log サーバー</a>、そして<a href="#lan-loggers">ネットワーク上のログプログラム用の受信機</a>（<span translate="no">FT8 network log</span>、<span translate="no">ADIF over UDP</span>、<span translate="no">AC Log</span> と <span translate="no">DXLab</span> のインターフェース）。</li>
+                <li><strong>サーバー</strong>（その他の設定 &gt; サーバー。ほかのプログラムがこの qFT8 に接続します）: <a href="#remote-control">リモートコントロール Web サーバー</a>、<a href="#bridge">qFT8 bridge</a>、<a href="#wavelog-server"><span translate="no">Wavelog</span></a>サーバーと<a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>サーバー、<a href="#qft8-log-server">qFT8log サーバー</a>、<a href="#info-server">qFT8 読み取り専用情報サーバー</a>、そして<a href="#lan-loggers">ネットワーク上のログプログラム用の受信機</a>（<span translate="no">FT8 network log</span>、<span translate="no">ADIF over UDP</span>、<span translate="no">AC Log</span> と <span translate="no">DXLab</span> のインターフェース）。</li>
                 <li><strong>レポート送信</strong>（受信した内容が外へ出ます）: <a href="#pskreporter"><span translate="no">PSKReporter</span></a>、<a href="#wspr-reports"><span translate="no">WSPRnet</span></a>、そして<a href="#lq8-announce">ライブマップでの <span translate="no">LQ8</span> のアクティビティ</a>。</li>
                 <li><strong>イベント</strong>: <a href="#activation"><span translate="no">POTA</span> と <span translate="no">SOTA</span> のアクティベーション</a>と<a href="#event-counter">QSO カウンター</a>。</li>
             </ul>
@@ -2715,8 +2720,9 @@
             <ul>
                 <li><strong><span translate="no">HamQTH</span></strong>、<strong><span translate="no">QRZCQ</span></strong>、<strong><span translate="no">eQSL.cc</span></strong> は既定で <strong>設定</strong>、<strong>データソース</strong>、<strong><span translate="no">QSO</span>の項目</strong> にチェックが入っているため、<span translate="no">QRZ</span> アカウントがなくても、誰でも名前が入ります。それぞれに専用の欄 <strong>名前1件あたりの最短間隔 ... s</strong> があります（既定は 15、15、20 秒。5、5、10 秒より短くはなりません）。</li>
                 <li>これらは名前のない <span translate="no">QSOs</span> を常に、新しいものから順に埋めていきます。各ソースは自分のペースで、同時にそれぞれ別のコールサインを調べます。1 つのコールサインを各サイトに問い合わせるのは 1 回だけで（再起動後も同じ）、1 つの回答でそのコールサインのすべての <span translate="no">QSO</span> が埋まります。</li>
-                <li><strong>州</strong> 欄: 各ソースのヘルプ行に、何を埋めるかが書かれています。<span translate="no">QRZ</span>、<span translate="no">HamQTH</span>、<span translate="no">QRZCQ</span> は <strong>名前, 州</strong> を埋め（回答に州が含まれる場合。<span translate="no">QRZ</span> は米国について州を返します）、<span translate="no">eQSL.cc</span> は <strong>名前</strong> だけです。州は名前と同じ検索から得られ、州だけを別に検索することはありません。すでに名前のある <span translate="no">QSO</span> は、そのコールサインについて端末に保存されている回答から州を受け取ります。自分で入力した州や <span translate="no">ADIF</span> ファイルから読み込んだ州が置き換えられることはなく、「/」の付いたコール（移動運用や国外）に自宅住所の州が入ることもありません。</li>
-                <li><strong><span translate="no">QTH</span></strong> の項目も同じ方法で入ります。<span translate="no">QRZ</span>（住所の市）、<span translate="no">HamQTH</span>（そのページの町）、<span translate="no">QRZCQ</span>（"QTH" の行。すべてのコールサインに表示されるわけではありません）、<span translate="no">eQSL.cc</span>（住所行の町）が、応答に含まれているときに入力します。すでに名前がある <span translate="no">QSO</span> は、デバイスに保存された応答から <span translate="no">QTH</span> を受け取ります。どの応答にも含まれていなかったときは、そのコールサインをまだ問い合わせていない、チェックの入った別のソースに一度だけ問い合わせます。自分で入力した <span translate="no">QTH</span> や <span translate="no">ADIF</span> ファイルから読み込んだ <span translate="no">QTH</span> が置き換えられることはなく、"/" の付いたコールサインが自宅住所の <span translate="no">QTH</span> を受け取ることもありません。</li>
+                <li><strong>州</strong> 欄: 各ソースのヘルプ行に、何を埋めるかが書かれています。<span translate="no">QRZ</span>、<span translate="no">HamQTH</span>、<span translate="no">QRZCQ</span>、<span translate="no">eQSL.cc</span> は <strong>名前, 州</strong> を埋めます（回答に州が含まれる場合。<span translate="no">QRZ</span> と <span translate="no">eQSL.cc</span> は米国について州を返します）。州が <span translate="no">QSO</span> のロケーターの範囲内にない回答は古い住所です（移転した局、別の人に割り当てられたコールサイン）。その州と町は使われず、次のソースに問い合わせます。ロケーターのマス目が 1 つの州だけにある場合は、その名前も使われません。州は名前と同じ検索から得られ、州だけを別に検索することはありません。すでに名前のある <span translate="no">QSO</span> は、そのコールサインについて端末に保存されている回答から州を受け取ります。自分で入力した州や <span translate="no">ADIF</span> ファイルから読み込んだ州が置き換えられることはなく、「/」の付いたコール（移動運用や国外）に自宅住所の州が入ることもありません。</li>
+                <li><strong><span translate="no">QTH</span></strong> の項目も同じ方法で入ります。<span translate="no">QRZ</span>（住所の市）、<span translate="no">HamQTH</span>（そのページの町）、<span translate="no">QRZCQ</span>（"QTH" の行、または米国の局では住所の町）、<span translate="no">eQSL.cc</span>（住所行の町）が、応答に含まれているときに入力します。すでに名前がある <span translate="no">QSO</span> は、デバイスに保存された応答から <span translate="no">QTH</span> を受け取ります。どの応答にも含まれていなかったときは、そのコールサインをまだ問い合わせていない、チェックの入った別のソースに一度だけ問い合わせます。自分で入力した <span translate="no">QTH</span> や <span translate="no">ADIF</span> ファイルから読み込んだ <span translate="no">QTH</span> が置き換えられることはなく、"/" の付いたコールサインが自宅住所の <span translate="no">QTH</span> を受け取ることもありません。</li>
+                <li><strong>郡</strong>（米国の局の郡。<span translate="no">ADIF CNTY</span> として書かれ、例えば "GA,Lowndes"）も同じように <span translate="no">QRZ</span>（XML 購読の回答）、<span translate="no">eQSL.cc</span>（郡の行）、<span translate="no">LoTW</span> の確認から入ります。入力またはインポートした郡は置き換えられません。</li>
                 <li>2 つのソースの名前が異なる場合は <span translate="no">QRZ</span> の名前が優先され、自分で入力した名前が置き換えられることはありません。応答しなくなったサイトやページを変更したサイトは静かに休止し、後で再試行されます。ネットワークがないときは単に待ちます。送信されるのは検索するコールサインだけです。</li>
             </ul>
             <h3>設定方法</h3>
@@ -2740,7 +2746,7 @@
             <ul>
                 <li><a href="#qso-editor"><span translate="no">QSO</span> エディター</a> では、コールサインのすぐ下に <strong>名前</strong> が表示されます。タップすると、<strong>編集</strong> で名前を入力でき、<strong>QRZから取得</strong> ですぐに検索できます。名前が <span translate="no">QRZ</span> から来たものなら、タップすると直接テキスト入力欄が開きます。空の「名前」行には「<span translate="no">QRZ</span>待ち」または「<span translate="no">QRZ</span>に未登録」と表示されます。</li>
                 <li><a href="#qso-editor"><span translate="no">QSO</span> エディター</a> では名前のすぐ下に <strong><span translate="no">QTH</span></strong> が表示されます。タップすると入力や修正ができます。</li>
-                <li>QSO ログには <strong>DXCC</strong>、<strong>名前</strong>、<strong><span translate="no">QTH</span></strong>、<strong>POTA番号</strong>、<strong>SOTA番号</strong> の列を自由な組み合わせで表示でき、表示した列で空いている幅を分け合います。<strong>設定</strong> の <strong>アプリケーション</strong>（ステーションおよびQSOログパネルに表示する項目）か、ログの <span translate="no">QSO</span> / <span translate="no">SWL</span> メニューの <strong>ログファイル</strong> の下で選びます。どちらも同じ設定です。</li>
+                <li>QSO ログには <strong>DXCC</strong>、<strong>名前</strong>、<strong><span translate="no">QTH</span></strong>、<strong>郡</strong>、<strong>POTA番号</strong>、<strong>SOTA番号</strong> の列を自由な組み合わせで表示でき、表示した列で空いている幅を分け合います。<strong>設定</strong> の <strong>アプリケーション</strong>（ステーションおよびQSOログパネルに表示する項目）か、ログの <span translate="no">QSO</span> / <span translate="no">SWL</span> メニューの <strong>ログファイル</strong> の下で選びます。どちらも同じ設定です。</li>
                 <li>名前を取得できるソースが 1 つもないとき（<span translate="no">QRZ</span> が未設定で、ログイン不要のソースのチェックも外れているとき）に <strong>QRZから取得</strong> や <strong>名前</strong> 列を選ぶと、qFT8 は <strong>設定する</strong> を表示します。これは詳細設定が非表示のときでも <strong>データソース</strong> を直接開きます。</li>
                 <li><span translate="no">QTH</span> はすべてのエクスポートで <span translate="no">ADIF QTH</span> として書き出され、<span translate="no">ADIF</span> ファイルから読み戻されます（インポートした <span translate="no">QTH</span> は、<span translate="no">QTH</span> のない <span translate="no">QSO</span> を埋めます）。</li>
                 <li>名前はすべてのエクスポートと、qFT8 がログブックサービスやネットワーク上のログソフトに送るデータに <span translate="no">ADIF NAME</span> として書き込まれます。<span translate="no">QSO</span> のアップロード後に取得した名前によって、その <span translate="no">QSO</span> が再アップロードされることはありません。</li>
@@ -2992,7 +2998,7 @@
                 山頂をアクティベーション中の局を追いかけるには:
             </p>
             <ol>
-                <li>「<strong>ステーション</strong>」タブで、ターゲットのドロップダウンを <strong><span translate="no">SOTAハンター</span></strong>（または <strong><span translate="no">POTA + SOTAハンター</span></strong>）にします。</li>
+                <li>「<strong>ステーション</strong>」タブで、ターゲットのドロップダウンを <strong><span translate="no">SOTAアクティベーター優先</span></strong>（または <strong><span translate="no">POTA + SOTAアクティベーター優先</span></strong>）にします。</li>
                 <li><strong>バッジとリファレンスの列</strong>: 運用中の SOTA 局（オンラインでスポットされた局、または <code><span translate="no">CQ SOTA</span></code> を送信している局）には、2 行目に <strong><span translate="no">SOTA</span></strong> バッジが付きます。さらに、DXCC の列の見出しが <strong><span translate="no">SOTAリファレンス</span></strong> に変わり、山頂のコードがそのまま表示されます。</li>
                 <li><strong>交信済みの山頂と未交信の山頂の区別</strong>:
                     <ul>
@@ -3075,7 +3081,7 @@
                 公園をアクティベーション中の局を追いかけるには:
             </p>
             <ol>
-                <li>「<strong>ステーション</strong>」タブで、ターゲットのドロップダウンを <strong><span translate="no">POTAハンター</span></strong>（または <strong><span translate="no">POTA + SOTAハンター</span></strong>）にします。</li>
+                <li>「<strong>ステーション</strong>」タブで、ターゲットのドロップダウンを <strong><span translate="no">POTAアクティベーター優先</span></strong>（または <strong><span translate="no">POTA + SOTAアクティベーター優先</span></strong>）にします。</li>
                 <li><strong>バッジとリファレンスの列</strong>: 運用中の POTA 局には 2 行目に <strong><span translate="no">POTA</span></strong> バッジが付き、DXCC の見出しが <strong><span translate="no">POTAリファレンス</span></strong> に変わって、公園のコードが表示されます。</li>
                 <li><strong>交信済みの公園と未交信の公園の区別</strong>:
                     <ul>
@@ -5600,7 +5606,7 @@
                     <dd><span class="row-label">デバイス項目</span> <span dir="ltr" translate="no">SDR: RTL-SDR (USB)</span></dd>
                     <dd><span class="row-label">周波数</span> 0.5 MHz - 1.7 GHz（V4 なら HF もそのまま。V3 はダイレクトサンプリング）</dd>
                     <dd><span class="row-label">スマートフォン</span> 可（USB OTG）</dd>
-                    <dd><span class="row-label">パソコン</span> Linux</dd>
+                    <dd><span class="row-label">パソコン</span> Linux、Windows</dd>
                     <dd><span class="row-label">iPhone / iPad</span> 不可</dd>
                 </div>
                 <div>
@@ -5652,10 +5658,10 @@
                     <dd><span class="row-label">iPhone / iPad</span> 可</dd>
                 </div>
                 <div>
-                    <dt><span translate="no">USB</span> で接続する <span translate="no">Airspy HF+</span>（実験的）</dt>
+                    <dt><span translate="no">USB</span> で接続する <span translate="no">Airspy HF+</span></dt>
                     <dd><span class="row-label">デバイス項目</span> <span dir="ltr" translate="no">SDR: Airspy HF+ (USB)</span></dd>
                     <dd><span class="row-label">周波数</span> 受信機がカバーする範囲</dd>
-                    <dd><span class="row-label">スマートフォン</span> 可（USB OTG）</dd>
+                    <dd><span class="row-label">スマートフォン</span> 可（USB OTG、実験的）</dd>
                     <dd><span class="row-label">パソコン</span> Linux</dd>
                     <dd><span class="row-label">iPhone / iPad</span> 不可</dd>
                 </div>
@@ -5941,7 +5947,7 @@
                 <li>レポートを送りたいときは、受信記録をエクスポートします。</li>
             </ol>
             <p>
-                <strong>電話</strong>：<span translate="no">USB</span> ドングルまたは任意のネットワーク受信機。<strong>コンピューター</strong>：Linux では <span translate="no">USB</span> ドングル、どこでもネットワーク受信機。<strong>iPhone / iPad</strong>：ネットワーク受信機、または <a href="#bridge">qFT8 bridge</a> が提供する受信機（iPhone にはドングル用の <span translate="no">USB</span> ホストがありません）。<strong>Web リモート</strong>：受信機の <span translate="no">NO TX</span> / <span translate="no">SDR</span> 状態と <span translate="no">SWL</span> ログを表示します。
+                <strong>電話</strong>：<span translate="no">USB</span> ドングルまたは任意のネットワーク受信機。<strong>コンピューター</strong>：Linux と Windows では <span translate="no">USB</span> ドングル、どこでもネットワーク受信機。<strong>iPhone / iPad</strong>：ネットワーク受信機、または <a href="#bridge">qFT8 bridge</a> が提供する受信機（iPhone にはドングル用の <span translate="no">USB</span> ホストがありません）。<strong>Web リモート</strong>：受信機の <span translate="no">NO TX</span> / <span translate="no">SDR</span> 状態と <span translate="no">SWL</span> ログを表示します。
             </p>
 
             <h3 id="awards">Awards (experimental)</h3>
@@ -6473,6 +6479,619 @@ cd qFT8
                         <span translate="no">FT8</span>、<span translate="no">FT4</span>、<span translate="no">FT2</span>、<span translate="no">JS8</span>、<span translate="no">WSPR</span>、<span translate="no">LQ8</span>、<span translate="no">SSB</span>、<span translate="no">CW</span>、<span translate="no">RTTY</span>、<span translate="no">SSTV</span>、<span translate="no">TUNE</span>。スピーカーとマイクは目の前の端末のものが使われ、ネットワークを通るのは無線機の音声だけです。</li>
                     <li>コマンドではなく制御線（RTS または DTR）で送信に切り替わる無線機も、bridge 経由で送信に切り替えられます。</li>
                 </ul>
+            </section>
+
+            <section id="info-server">
+                <h3>qFT8 読み取り専用情報サーバー</h3>
+                <p>qFT8 読み取り専用情報サーバーは、この局の小さな JSON スナップショットを返します。無線機、音声、時計、bridge、qFT8 がいま何をしているか、最近何がうまくいかなかったかです。モニターやダッシュボード、自作のスクリプトをここに向ければ、遠隔地の局が正常かどうかがひと目でわかります。読み取り専用です。ここで提供されるものは、qFT8、無線機、送信機のどれも変更できません。</p>
+                <h4>オンにする</h4>
+                <p>設定で その他の設定 &gt; <strong>サーバー</strong> を開き、<strong>qFT8 読み取り専用情報サーバー</strong>の歯車を押します。行のチェックボックスでオン・オフを切り替えます。リモートコントロール Web サーバーや bridge の行と同じです。オンにするまではオフのままです。Android、コンピューター、iPhone と iPad で動作します（iPhone と iPad では qFT8 を開いている間だけ）。Web リモートにはこの設定はありません。Web リモートは qFT8 のクライアントであり、このスナップショットのサーバーではないからです。</p>
+                <ul>
+                    <li><strong>情報サーバーを開くポート</strong>（変更しない限り 13502）にチェックを入れるとオンになります。その横の欄に動作状態が表示されます。<strong>停止中</strong>、動作しているアドレス、または動作できない理由（赤字。例:<strong>停止中：インターネット機能がオフです</strong>）です。</li>
+                    <li><strong>読み取りできる範囲</strong>: <strong>この端末のみ</strong>、<strong>ローカルネットワーク</strong>（初期設定。Wi-Fi や Ethernet 上の端末と、この端末）、または<strong>どこからでも（インターネット、VPN、モバイルデータ）</strong>。選んだ範囲の外にある端末には一切応答しません。「どこからでも」を選ぶと赤い警告が表示され、8 文字以上の読み取りキーが必要になり（ないと状態は<strong>停止中：「どこからでも」には 8 文字以上の読み取りキーが必要です</strong>になります）、「自局の情報を含める」のチェックが外れます。インターネットから読み取るには、ルーターでこの端末へのポート転送も必要です。</li>
+                    <li><strong>安全なアドレス (https)</strong>: ポートは https だけで応答し、この端末自身の証明書を使います。公的な認証局の署名がないため、プログラム側で一度その証明書を受け入れる必要があります。オフ: 通常の http。</li>
+                    <li><strong>読み取りキー</strong>: すべてのリクエストで必要です。ヘッダー <code>Authorization: Bearer KEY</code> で送るか、アドレスの末尾に <code>?key=KEY</code> を付けます。空欄: キーなし。</li>
+                    <li><strong>自局の情報を含める（コールサインとロケーター）</strong>: オフのときは <code>station.callsign</code> と <code>station.locator</code> が <code>null</code> になります。</li>
+                    <li>動作中は、読み取り先を示す行が表示されます。例: http://192.168.1.20:13502/status（および http://192.168.1.20:13502/health）で読み取れます。</li>
+                    <li><strong>デフォルトにリセット</strong>は、ポート、読み取りできる範囲、https、「自局の情報を含める」を元に戻します。サーバーのオン・オフは切り替えず、読み取りキーも変更しません。</li>
+                </ul>
+                <h4>qFT8 bridge と組み合わせる</h4>
+                <p>情報サーバーは <a href="#bridge">qFT8 bridge</a> とは独立していて、同時に動作します。qFT8 bridge として動かす端末（設定の bridge モード）では、bridge モードをオンにする前に、必ず情報サーバーをオンにしてください。bridge モードでは画面に bridge しか表示されないからです。その後は bridge 自身の状態（ポート、接続中の qFT8、シリアルポート、サウンドデバイス、障害）を報告し、接続中の qFT8 が 5 秒ごとに送ってくる内容（無線機、周波数、モード、最後のデコードなど）を加えます。古い qFT8 は何も送らないため、それらのフィールドは <code>null</code> になります。</p>
+                <h4>画面のない bridge で</h4>
+                <p>コマンドラインから起動した bridge（<code>qFT8 --bridge</code>。<a href="#bridge-headless">コマンドラインから</a>を参照）では、次のオプションで開きます:</p>
+                <ul>
+                    <li><code>--info-port N</code>: ポート N で情報サーバーを開きます（例: 13502）。指定しなければ情報サーバーは閉じたままです。bridge 自身のポートとは別の番号にしてください。</li>
+                    <li><code>--info-access device|local|anywhere</code>: 読み取りできる範囲（指定しなければ <code>local</code>）。</li>
+                    <li><code>--info-key KEY</code>、または環境変数 <code>QFT8_INFO_KEY</code>（こちらが安全です。コマンドラインはコンピューターの他のユーザーから見えます）: 読み取りキー。<code>anywhere</code> では 8 文字以上で必須です。</li>
+                    <li><code>--info-https</code>: https のみ。コンピューター自身の証明書を使い、bridge のパスワードと同じ場所に保存されます。</li>
+                </ul>
+                <pre><code>QFT8_INFO_KEY=choose-a-long-read-key ./qFT8 --bridge --tx-volume 70 --info-port 13502 --info-access anywhere</code></pre>
+                <p>ポートを開けない場合はターミナルにそう表示され、bridge は情報サーバーなしで動作を続けます。</p>
+                <h4>読み取る</h4>
+                <p>応答するアドレスは 2 つで、どちらも <code>GET</code> のみです。<code>/status</code> はスナップショット全体、<code>/health</code> は 1 行の判定です。<code>?pretty=1</code> を付けるとインデント付きの JSON になります。同じネットワークの別のコンピューターから、読み取りキーを使う例:</p>
+                <pre><code>curl -H "Authorization: Bearer KEY" http://192.168.1.20:13502/status?pretty=1</code></pre>
+                <p>スナップショットは、qFT8 がすでに把握している情報から最大で 1 秒に 1 回作られます。どれだけ頻繁に読み取っても、無線機にコマンドを送ることも、音声処理を増やすこともありません。</p>
+                <h4>/status の完全な例</h4>
+                <p>無線機のそばの bridge に、状態を送る qFT8 が接続されている例です。フィールドは常にすべて、この順序で含まれます。わからないフィールドは <code>null</code> になります。</p>
+                <pre><code>{
+  "api_version": 1,
+  "app": "qFT8",
+  "app_version": "3.47",
+  "platform": "Linux aarch64",
+  "served_by": "bridge",
+  "time_utc": 1797167416330,
+  "uptime_s": 15234,
+  "clock": {
+    "synced": true,
+    "offset_ms": -42,
+    "source": "internet",
+    "last_sync_utc": 1797167175804
+  },
+  "station": {
+    "callsign": "Q1TST",
+    "locator": "JN47pm"
+  },
+  "bridge": {
+    "enabled": true,
+    "role": "server",
+    "listening": true,
+    "port": 13498,
+    "encryption": "on",
+    "clients_connected": 1,
+    "client_connected_since_utc": 1797163215456,
+    "client_address": "192.168.1.x",
+    "client_app_version": "3.47",
+    "client_pushes_status": true,
+    "last_client_error": null
+  },
+  "radio": {
+    "model": "QRP Labs QMX",
+    "link": "bridge",
+    "port_name": "/dev/ttyACM0",
+    "port_open": true,
+    "last_serial_rx_utc": 1797167415980,
+    "cat": {
+      "state": "ok",
+      "last_ok_utc": 1797167415004,
+      "last_error": null
+    },
+    "frequency_hz": 14074000,
+    "band": "20m",
+    "radio_mode": "USB-D",
+    "ptt_method": "CAT",
+    "keyed": false,
+    "power_w": null,
+    "swr": null
+  },
+  "audio": {
+    "input": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null,
+      "sample_rate": 48000,
+      "level_dbfs": -31.5,
+      "silent_s": 0,
+      "clipping": false
+    },
+    "output": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null
+    }
+  },
+  "activity": {
+    "mode": "FT8",
+    "state": "receiving",
+    "tx_armed": true,
+    "auto": true,
+    "rx_offset_hz": 1500,
+    "tx_offset_hz": 1500,
+    "slot": "even",
+    "last_decode_utc": 1797167412704,
+    "decodes_last_slot": 14,
+    "decodes_last_10min": 212,
+    "last_tx_utc": 1797167400004,
+    "qso": {
+      "partner": "Q2TST",
+      "step": "rpt"
+    },
+    "last_logged": {
+      "call": "Q3TST",
+      "time_utc": 1797166815804,
+      "band": "20m",
+      "mode": "FT8"
+    }
+  },
+  "sync": [
+    {
+      "service": "QRZ",
+      "pending": 0,
+      "last_ok_utc": 1797163815804,
+      "last_error": null
+    },
+    {
+      "service": "LoTW",
+      "pending": 2,
+      "last_ok_utc": 1797160215804,
+      "last_error": null
+    }
+  ],
+  "faults": [
+    {
+      "code": "NO_CAT",
+      "component": "radio",
+      "message": "No CAT",
+      "first_utc": 1797164415804,
+      "last_utc": 1797164425804,
+      "active": false,
+      "recovered_utc": 1797164435804
+    }
+  ],
+  "internet": {
+    "online": true
+  }
+}</code></pre>
+                <h4>フィールド</h4>
+                <p>単位: 名前が <code>_utc</code> で終わるものは 1970 年 1 月 1 日 UTC からのミリ秒、<code>_s</code> は秒、<code>_ms</code> はミリ秒、<code>_hz</code> はヘルツです。どのフィールドも、わからないときは <code>null</code> になります。<code>served_by</code> は応答している側を示します。<code>app</code>（qFT8 自身）または <code>bridge</code>（qFT8 bridge）です。<em>提供元</em>の欄の<em>アプリ</em>は qFT8 自身が埋めるフィールドで、bridge では同じフィールドが接続中の qFT8 から送られた内容になります。<em>bridge</em>は bridge が自分で見たものから埋めるフィールドです。</p>
+                <dl class="rows">
+                    <div>
+                        <dt><code>api_version</code></dt>
+                        <dd><span class="row-label">型</span> 数値</dd>
+                        <dd><span class="row-label">意味</span> この形式のバージョン: <code>1</code>。同じ番号のままではフィールドが追加されるだけです。</dd>
+                        <dd><span class="row-label">提供元</span> 常に</dd>
+                    </div>
+                    <div>
+                        <dt><code>app</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 常に <code>"qFT8"</code>。</dd>
+                        <dd><span class="row-label">提供元</span> 常に</dd>
+                    </div>
+                    <div>
+                        <dt><code>app_version</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 応答している qFT8（または bridge）のバージョン。</dd>
+                        <dd><span class="row-label">提供元</span> アプリと bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>platform</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> <code>Android</code>、<code>iOS</code>、<code>Windows</code>、<code>macOS</code>、<code>Linux</code> のいずれか。コマンドラインから起動した bridge はシステムとプロセッサーを返します（例: <code>Linux aarch64</code>）。</dd>
+                        <dd><span class="row-label">提供元</span> アプリと bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>served_by</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> <code>app</code> または <code>bridge</code>。</dd>
+                        <dd><span class="row-label">提供元</span> 常に</dd>
+                    </div>
+                    <div>
+                        <dt><code>time_utc</code></dt>
+                        <dd><span class="row-label">型</span> 数値、1970 年からのミリ秒、UTC</dd>
+                        <dd><span class="row-label">意味</span> このスナップショットが作られた時刻。</dd>
+                        <dd><span class="row-label">提供元</span> 常に</dd>
+                    </div>
+                    <div>
+                        <dt><code>uptime_s</code></dt>
+                        <dd><span class="row-label">型</span> 数値、秒</dd>
+                        <dd><span class="row-label">意味</span> qFT8（または bridge）が動作している時間。</dd>
+                        <dd><span class="row-label">提供元</span> 常に</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.synced</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> 時計がインターネット時刻と同期しているかどうか。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.offset_ms</code></dt>
+                        <dd><span class="row-label">型</span> 数値、ミリ秒</dd>
+                        <dd><span class="row-label">意味</span> qFT8 がこの端末の時計に加えている補正。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.source</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> <code>internet</code>、または手動で設定した補正を使っていて時計が同期していないときは <code>manual</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.last_sync_utc</code></dt>
+                        <dd><span class="row-label">型</span> 数値、1970 年からのミリ秒、UTC</dd>
+                        <dd><span class="row-label">意味</span> 最後に同期に成功した時刻。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.callsign</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> あなたのコールサイン。「自局の情報を含める」にチェックがあるときだけ。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.locator</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> あなたのロケーター。「自局の情報を含める」にチェックがあるときだけ。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.enabled</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> アプリ: この qFT8 が無線機に bridge を使っているかどうか。bridge: <code>true</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリと bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.role</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> <code>off</code>、<code>client</code>（この qFT8 が bridge を使う）、<code>server</code>（この端末が bridge）。</dd>
+                        <dd><span class="row-label">提供元</span> アプリと bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.listening</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> bridge のポートが開いているかどうか。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.port</code></dt>
+                        <dd><span class="row-label">型</span> 数値</dd>
+                        <dd><span class="row-label">意味</span> bridge のポート。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.encryption</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> <code>on</code> または <code>off</code>: bridge の接続を暗号化。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.clients_connected</code></dt>
+                        <dd><span class="row-label">型</span> 数値</dd>
+                        <dd><span class="row-label">意味</span> <code>0</code> または <code>1</code>: bridge が同時に扱う qFT8 は 1 台です。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_connected_since_utc</code></dt>
+                        <dd><span class="row-label">型</span> 数値、1970 年からのミリ秒、UTC</dd>
+                        <dd><span class="row-label">意味</span> 接続中の qFT8 が接続した時刻。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_address</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> そのアドレス（最後の部分は伏せられます）: <code>192.168.1.x</code>、<code>2001:db8:1:x</code>、<code>loopback</code>。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_app_version</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 接続中の qFT8 のバージョン。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_pushes_status</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> 接続中の qFT8 が状態を送っているかどうか（古いものは送りません）。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.last_client_error</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 最後の qFT8 が拒否または切断された理由（アドレスは含みません）。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.model</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 無線機（qFT8 での呼び名）。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.link</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 無線機の接続方法: <code>usb serial</code>、<code>bridge</code>、<code>network</code>、<code>bluetooth</code>、<code>vox</code>、<code>none</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_name</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> シリアルポート。例: <code>/dev/ttyUSB0</code>、<code>COM3</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ（コンピューターのみ）と bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_open</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> アプリ: 無線機との接続が開いているかどうか。bridge: シリアルポートが開いているかどうか。</dd>
+                        <dd><span class="row-label">提供元</span> アプリと bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.last_serial_rx_utc</code></dt>
+                        <dd><span class="row-label">型</span> 数値、1970 年からのミリ秒、UTC</dd>
+                        <dd><span class="row-label">意味</span> 無線機のシリアルポートから最後に何かが届いた時刻。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.state</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> qFT8 のコマンドに対する無線機の応答が示す状態: <code>ok</code>、<code>checking</code>、<code>not responding</code>、<code>echo</code>、<code>garbled</code>、<code>no access</code>、<code>off</code>、<code>vox only</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_ok_utc</code></dt>
+                        <dd><span class="row-label">型</span> 数値、1970 年からのミリ秒、UTC</dd>
+                        <dd><span class="row-label">意味</span> 無線機が最後に CAT コマンドに応答した時刻。この接続でまだ応答していない場合は <code>null</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_error</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 無線機制御の最後のエラー。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ（コンピューターのみ）</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.frequency_hz</code></dt>
+                        <dd><span class="row-label">型</span> 数値、ヘルツ</dd>
+                        <dd><span class="row-label">意味</span> ダイヤル周波数: 最後に無線機から読み取った値。なければバンドの周波数。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.band</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> バンド。例: <code>20m</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.radio_mode</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> qFT8 が無線機を保つモード: <code>USB-D</code>（無線機の USB データモード、すべてのデジタルモード用）、<code>USB</code> または <code>LSB</code>（SSB 音声）。qFT8 が無線機のモードを設定しない場合（VOX、無線機なし、または「初期化時および各サイクルでトランシーバーモードを設定」がオフ）は <code>null</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.ptt_method</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 無線機を送信に切り替える方法。例: <code>CAT</code>、<code>RTS</code>、<code>DTR</code>、<code>VOX</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.keyed</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> 無線機がいま送信中かどうか。</dd>
+                        <dd><span class="row-label">提供元</span> アプリと bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.power_w</code></dt>
+                        <dd><span class="row-label">型</span> 数値、ワット</dd>
+                        <dd><span class="row-label">意味</span> 最後に無線機から読み取った出力。送信中のみ。読み取るだけで、設定はしません。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ（コンピューターのみ）</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.swr</code></dt>
+                        <dd><span class="row-label">型</span> 数値</dd>
+                        <dd><span class="row-label">意味</span> 最後に無線機から読み取った SWR。送信中のみ。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ（コンピューターのみ）</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.device</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> アプリ: 設定で選んだ受信用サウンドデバイス。bridge: 開いたデバイス。</dd>
+                        <dd><span class="row-label">提供元</span> アプリと bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.open</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> 開いているかどうか。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.error</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 開けなかった理由。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.sample_rate</code></dt>
+                        <dd><span class="row-label">型</span> 数値、ヘルツ</dd>
+                        <dd><span class="row-label">意味</span> サンプリングレート。</dd>
+                        <dd><span class="row-label">提供元</span> アプリと bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.level_dbfs</code></dt>
+                        <dd><span class="row-label">型</span> 数値、dBFS</dd>
+                        <dd><span class="row-label">意味</span> 最新の音声ブロックの受信レベル（RMS）。小数点以下 1 桁で、例: <code>-31.5</code>。qFT8 がすでに受信している音声で測定します: Android ではすべてのブロック、コンピューターと iPhone では 250 ms ごとに 1 ブロック。直近 5 秒間に音声が入ってこなかった場合は <code>null</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.silent_s</code></dt>
+                        <dd><span class="row-label">型</span> 数値、秒</dd>
+                        <dd><span class="row-label">意味</span> 音声が届いている間は <code>0</code>、qFT8 の「音声なし」警告が出ている間は <code>6</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.clipping</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> 直近 10 秒間に受信音声がフルスケール（99 % 以上）に達した場合は <code>true</code>。音声が流れていない場合は <code>null</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.device</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> アプリ: 設定で選んだ送信用サウンドデバイス。bridge: 開いたデバイス。</dd>
+                        <dd><span class="row-label">提供元</span> アプリと bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.open</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> 開いているかどうか。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.error</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 開けなかった理由。</dd>
+                        <dd><span class="row-label">提供元</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.mode</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> モード。例: <code>FT8</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.state</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> <code>receiving</code> または <code>transmitting</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_armed</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> TX が ON かどうか。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.auto</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> AUTO がオンかどうか。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.rx_offset_hz</code></dt>
+                        <dd><span class="row-label">型</span> 数値、ヘルツ</dd>
+                        <dd><span class="row-label">意味</span> qFT8 が受信している音声オフセット。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_offset_hz</code></dt>
+                        <dd><span class="row-label">型</span> 数値、ヘルツ</dd>
+                        <dd><span class="row-label">意味</span> qFT8 が送信する音声オフセット。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.slot</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> <code>even</code> または <code>odd</code>: 送信シーケンス。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_decode_utc</code></dt>
+                        <dd><span class="row-label">型</span> 数値、1970 年からのミリ秒、UTC</dd>
+                        <dd><span class="row-label">意味</span> 最後のデコードが終わった時刻。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_slot</code></dt>
+                        <dd><span class="row-label">型</span> 数値</dd>
+                        <dd><span class="row-label">意味</span> 直近 16 秒にデコードしたメッセージ数。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_10min</code></dt>
+                        <dd><span class="row-label">型</span> 数値</dd>
+                        <dd><span class="row-label">意味</span> 直近 10 分間にデコードしたメッセージ数。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_tx_utc</code></dt>
+                        <dd><span class="row-label">型</span> 数値、1970 年からのミリ秒、UTC</dd>
+                        <dd><span class="row-label">意味</span> 最後の送信が始まった時刻。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.partner</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 交信中の局: AUTO の相手局、またはあなたが呼んだ局。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.step</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> 局リストでのその局の状態: <code>cq</code>、<code>call</code>、<code>rpt</code>、<code>rrpt</code>、<code>rr73</code>、<code>done</code>、<code>busy</code>、<code>direct</code>、<code>unknown</code>。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.call</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> ログの最後の QSO のコールサイン。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.time_utc</code></dt>
+                        <dd><span class="row-label">型</span> 数値、1970 年からのミリ秒、UTC</dd>
+                        <dd><span class="row-label">意味</span> その時刻。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.band</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> そのバンド。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.mode</code></dt>
+                        <dd><span class="row-label">型</span> テキスト</dd>
+                        <dd><span class="row-label">意味</span> そのモード。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>sync</code></dt>
+                        <dd><span class="row-label">型</span> リスト</dd>
+                        <dd><span class="row-label">意味</span> オンになっている QSO アップロードサービス（QRZ と LoTW）ごとに 1 行: <code>service</code>（<code>QRZ</code> または <code>LoTW</code>）、<code>pending</code>（「ログ同期」ページのルールに従ってまだアップロードする QSO。最大で 1 分に 1 回カウント。最初のカウントまでは <code>null</code>）、<code>last_ok_utc</code>（最後に成功したアップロード）、<code>last_error</code>（<code>null</code>）。どちらもオンでない場合は空のリスト。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                    <div>
+                        <dt><code>faults</code></dt>
+                        <dd><span class="row-label">型</span> リスト</dd>
+                        <dd><span class="row-label">意味</span> 最近うまくいかなかった 10 件（qFT8 が表示する警告。bridge では <code>SERIAL_LOST</code>、<code>AUDIO_OPEN_FAILED</code>、<code>FAILSAFE</code>、<code>LINK_LOST</code> も）。それぞれ <code>code</code>、<code>component</code>（<code>radio</code>、<code>audio</code>、<code>bridge</code>、<code>clock</code>、<code>sync</code>、<code>app</code>）、<code>message</code>、<code>first_utc</code>、<code>last_utc</code>、<code>active</code>、<code>recovered_utc</code> を持ちます。</dd>
+                        <dd><span class="row-label">提供元</span> アプリと bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>internet.online</code></dt>
+                        <dd><span class="row-label">型</span> true / false</dd>
+                        <dd><span class="row-label">意味</span> qFT8 のインターネット機能がオンかどうか（接続のテストではありません）。</dd>
+                        <dd><span class="row-label">提供元</span> アプリ</dd>
+                    </div>
+                </dl>
+                <h4 id="info-server-health">/health</h4>
+                <p>無線機、音声、bridge の障害が発生中のとき、または無線機が qFT8 のコマンドに応答しないとき、<code>state</code> は <code>fault</code> です。ほかの障害が発生中のとき、または時計が同期していないときは <code>degraded</code>、それ以外は <code>ok</code> です。<code>reason</code> が理由を示します（ok のときは <code>null</code>）:</p>
+                <pre><code>{"state":"ok","reason":null,"time_utc":1797167416330}
+{"state":"fault","reason":"No CAT","time_utc":1797164416330}</code></pre>
+                <h4>応答とエラー</h4>
+                <dl class="rows">
+                    <div>
+                        <dt><span class="row-label">コード</span> 200</dt>
+                        <dd><span class="row-label">条件</span> JSON。</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">コード</span> 400</dt>
+                        <dd><span class="row-label">条件</span> 通常の HTTP ではないリクエスト。</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">コード</span> 401</dt>
+                        <dd><span class="row-label">条件</span> 読み取りキーがない、または間違っている（<code>WWW-Authenticate: Bearer</code> 付き）。</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">コード</span> 403</dt>
+                        <dd><span class="row-label">条件</span> 読み取りキーが設定されていないのに、アドレスにホスト名が使われた。キーがないときは、アドレスは IP アドレスかローカル名（<code>.local</code>、<code>.lan</code>、<code>.home.arpa</code>、またはドットのない名前）でなければなりません。これで、Web ページが独自の名前を通して読み取るのを防ぎます。</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">コード</span> 404</dt>
+                        <dd><span class="row-label">条件</span> それ以外のパス。応答には存在する 2 つが示されます。</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">コード</span> 405</dt>
+                        <dd><span class="row-label">条件</span> <code>GET</code> 以外のメソッド（<code>Allow: GET</code> 付き）。</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">コード</span> 429</dt>
+                        <dd><span class="row-label">条件</span> リクエストが多すぎる: 1 つのアドレスから 1 秒に 5 回を超えた。1 つのアドレスから 10 回キーを間違えると、そのアドレスは 10 分間締め出されます。全アドレス合計で 1 分間に 30 回キーを間違えると、すべてのキー確認が 60 秒間止まります。<code>Retry-After</code> が待つべき秒数を示します。</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">コード</span> 500</dt>
+                        <dd><span class="row-label">条件</span> qFT8 の内部で問題が起きた。</dd>
+                    </div>
+                </dl>
+                <p>エラーは <code>{"error": "..."}</code> で応答します。選んだアクセス範囲の外にある端末には一切応答せず、同時に扱う接続は最大 8 です。</p>
+                <div class="highlight">
+                    <p><strong>設計上、読み取り専用:</strong> 情報サーバーは 2 つのアドレスへの <code>GET</code> にだけ応答し、それ以外には応答しません。ここで提供されるものは設定、無線機、送信機のどれも変更できません。TX をオンにすることも、無線機を送信させることも、出力を変えることもできません。パスワード、キー、QSO の一覧、デコードの一覧は持たず、アドレスは最後の部分を伏せて表示します。必要がなければローカルネットワークのままにしてください。どこからでもを使う場合は、長い読み取りキーと安全なアドレス (https) を使ってください。</p>
+                </div>
             </section>
 
             <!-- QFT8-HIDDEN id=modem -->

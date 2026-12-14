@@ -183,6 +183,7 @@
                         <li><a href="#remote-control">Webbserver för fjärrstyrning</a></li>
                         <li><a href="#webserver-headless">Köra qFT8 utan skärm (webbserver)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
+                        <li><a href="#info-server">qFT8:s infoserver (endast läsning)</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
                         <li><a href="#qft8-log">qFT8log</a></li>
                         <li><a href="#qft8-log-protocol">qFT8log-protokollet</a></li>
@@ -563,7 +564,8 @@
                     <strong>qFT8 självt skapar</strong> sändningsljudet (tonerna i FT8, FT4, WSPR, JS8 och LQ8, ljudet
                     från TUNE), från 0 till 100 %. Den ändras medan du sänder: du hör och ser resultatet i
                     samma sändning. Den börjar på 100 %. Varje radio minns sin egen tonvolym. Den
-                    <a href="#remote-control">webbservern för fjärrstyrning</a> visar samma reglage och flyttar detta.</li>
+                    <a href="#remote-control">webbservern för fjärrstyrning</a> visar samma reglage och flyttar detta.
+                    Dess stapel är också en nivåmätare: den fylls från vänster med nivån på ljudet som kommer in från radion, oavsett var knappen står. En kort grön fyllning är en bra nivå, gult till ungefär mitten betyder att ingången är för het, rött ända till högra änden betyder att den når full skala (klippning: sänk radions USB-ljudnivå, eller mottagningsnivån i ditt SDR-program); färgerna betyder det som ingångskontrollerna i FELSÖK RADION säger. Medan du sänder visar den i stället radions ALC, på radioapparater som rapporterar den (rött: ALC är vid sin gräns, sänk tonvolymen); på de andra förblir den tom. Utan inkommande ljud är det den vanliga grå stapeln.</li>
             </ul>
 
             <p><strong>Hur enhetsreglaget beter sig.</strong></p>
@@ -1531,9 +1533,13 @@
                         <li><strong><span translate="no">Signalstyrka</span></strong>: Prioritera stationerna med starkast signal (<span translate="no">SNR</span>).
                         </li>
                         <li><strong><span translate="no">Anropa CQ</span></strong>: Anropar bara CQ och svarar varje station som anropar din station.</li>
-                        <li><strong><span translate="no">POTA-jägare</span></strong>: Prioritera <span translate="no">Parks on the Air</span>-stationer.</li>
-                        <li><strong><span translate="no">SOTA-jägare</span></strong>: Prioritera <span translate="no">Summits on the Air</span>-stationer.</li>
-                        <li><strong><span translate="no">POTA + SOTA-jägare</span></strong>: Prioritera både <span translate="no">Parks on the Air</span>- och <span translate="no">Summits on the Air</span>-stationer, därefter stationer som inte är någotdera, sorterade efter <span translate="no">SNR</span>.</li>
+                        <li><strong><span translate="no">Föredra POTA-aktiverare</span></strong>: Prioritera <span translate="no">Parks on the Air</span>-stationer.</li>
+                        <li><strong><span translate="no">Endast POTA-aktiverare</span></strong>: Som raden ovanför, men AUTO anropar bara dessa stationer, och bara dem du inte har kört ännu; finns ingen väntar den: inget CQ och ingen annan.</li>
+                        <li><strong><span translate="no">Föredra SOTA-aktiverare</span></strong>: Prioritera <span translate="no">Summits on the Air</span>-stationer.</li>
+                        <li><strong><span translate="no">Endast SOTA-aktiverare</span></strong>: Som raden ovanför, men AUTO anropar bara dessa stationer, och bara dem du inte har kört ännu; finns ingen väntar den: inget CQ och ingen annan.</li>
+                        <li><strong><span translate="no">Föredra POTA + SOTA-aktiverare</span></strong>: Prioritera både <span translate="no">Parks on the Air</span>- och <span translate="no">Summits on the Air</span>-stationer, därefter stationer som inte är någotdera, sorterade efter <span translate="no">SNR</span>.</li>
+                        <li><strong><span translate="no">Endast POTA + SOTA-aktiverare</span></strong>: Som raden ovanför, men AUTO anropar bara dessa stationer, och bara dem du inte har kört ännu; finns ingen väntar den: inget CQ och ingen annan.</li>
+                        <li>För varje diplomprogram som är påslaget i inställningarna (WWFF, IOTA, ...) samma par: <strong>Föredra WWFF-aktiverare</strong> och <strong>Endast WWFF-aktiverare</strong>.</li>
                         <li><strong><span translate="no">DXCC</span></strong>: Prioritera nya länder/DXCC-enheter.</li>
                         <li><strong><span translate="no">Ruta</span></strong>: Prioritera nya <span translate="no">Maidenhead</span>-rutor.
                         </li>
@@ -2014,7 +2020,7 @@
                 <li><strong>Ljudinställningar</strong>: <strong>Ljudsystem</strong>, <strong>Full duplex</strong>,
                     <strong>Ljudingångskälla</strong> (på telefoner som erbjuder den är <em>Unprocessed</em> bäst för svaga signaler, med radions AGC avstängd), radions ljudenheter (<strong>Ljudingång från radioenhet</strong>,
                     <strong>Ljudutgång till radioenhet</strong>) och deras buffertstorlekar, <strong>Generera ton med volym</strong>
-                    (TX-ljudnivån), enhetens volym när du använder radion och när du använder högtalaren, och
+                    (TX-ljudnivån; stapeln under den är en nivåmätare för det inkommande ljudet: grönt bra, gult för hett till ungefär mitten, rött ända till slutet när det klipper; under sändning radions ALC på radioapparater som rapporterar den), enhetens volym när du använder radion och när du använder högtalaren, och
                     <strong>Visa varning för buffertstörning i ljudet</strong>. Låt dem stå på <span translate="no">AUTO</span> om inte något fungerar dåligt.</li>
                 <li><strong>Enhetsinställningar</strong>, för radior anslutna via USB: <strong>Tillåt åsidosättande av inställningar</strong>
                     låser upp <strong>USB-enhet</strong>, <strong>Baudhastighet</strong>, <strong>Databitar</strong>,
@@ -2760,7 +2766,7 @@
             </p>
             <ul>
                 <li><strong>QSO-synkronisering</strong> (dina QSO:er skickas ut): <a href="#qrz-integration"><span translate="no">QRZ</span></a>, <a href="#lotw-integration"><span translate="no">LoTW</span></a>, <a href="#eqsl"><span translate="no">eQSL</span></a>, <a href="#wavelog"><span translate="no">Wavelog</span></a>, <a href="#cloudlog"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log">qFT8log</a> (till en annan qFT8), <a href="#online-logbooks"><span translate="no">HRDLog</span>, <span translate="no">HamQTH</span>, <span translate="no">World Radio League</span> och <span translate="no">Club Log</span></a> samt loggprogrammen i ditt nätverk (<a href="#lan-loggers"><span translate="no">FT8 network log</span> och <span translate="no">ADIF over UDP</span></a>).</li>
-                <li><strong>Servrar</strong> (Fler inställningar &gt; SERVRAR; andra program ansluter till den här qFT8): <a href="#remote-control">webbservern för fjärrstyrning</a>, <a href="#bridge">qFT8 bridge</a>, servrarna för <a href="#wavelog-server"><span translate="no">Wavelog</span></a> och <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log-server">qFT8log-servern</a> och <a href="#lan-loggers">mottagarna för loggprogram i ditt nätverk</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span> samt gränssnitten för <span translate="no">AC Log</span> och <span translate="no">DXLab</span>).</li>
+                <li><strong>Servrar</strong> (Fler inställningar &gt; SERVRAR; andra program ansluter till den här qFT8): <a href="#remote-control">webbservern för fjärrstyrning</a>, <a href="#bridge">qFT8 bridge</a>, servrarna för <a href="#wavelog-server"><span translate="no">Wavelog</span></a> och <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log-server">qFT8log-servern</a>, <a href="#info-server">qFT8:s infoserver (endast läsning)</a> och <a href="#lan-loggers">mottagarna för loggprogram i ditt nätverk</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span> samt gränssnitten för <span translate="no">AC Log</span> och <span translate="no">DXLab</span>).</li>
                 <li><strong>Rapportering</strong> (det du hör skickas ut): <a href="#pskreporter"><span translate="no">PSKReporter</span></a>, <a href="#wspr-reports"><span translate="no">WSPRnet</span></a> och <a href="#lq8-announce"><span translate="no">LQ8</span>-aktivitet på livekartan</a>.</li>
                 <li><strong>Evenemang</strong>: <a href="#activation"><span translate="no">POTA</span>- och <span translate="no">SOTA</span>-aktiveringar</a> och <a href="#event-counter">QSO-räknaren</a>.</li>
             </ul>
@@ -2939,8 +2945,9 @@
             <ul>
                 <li><strong><span translate="no">HamQTH</span></strong>, <strong><span translate="no">QRZCQ</span></strong> och <strong><span translate="no">eQSL.cc</span></strong> är förvalda i <strong>Inställningar</strong>, <strong>Datakällor</strong>, <strong><span translate="no">QSO</span>-fält</strong>, så namn fylls i även utan <span translate="no">QRZ</span>-konto. Var och en har sin egen ruta <strong>Högst ett namn var ... s</strong> (som standard 15, 15 och 20 sekunder; minst 5, 5 och 10).</li>
                 <li>De fyller hela tiden i <span translate="no">QSOs</span> utan namn, nyaste först, varje källa i sin egen takt och med en annan anropssignal samtidigt. Varje webbplats tillfrågas om en anropssignal bara en gång (även efter omstart), och ett svar fyller varje <span translate="no">QSO</span> med den anropssignalen.</li>
-                <li>Fältet <strong>Delstat</strong>: varje källas hjälprad säger vad den fyller i. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span> och <span translate="no">QRZCQ</span> fyller i <strong>Namn, Delstat</strong> (när deras svar har en delstat: <span translate="no">QRZ</span> ger den för USA), <span translate="no">eQSL.cc</span> bara <strong>Namn</strong>. Delstaten kommer från samma uppslag som namnet, aldrig från ett eget uppslag: en <span translate="no">QSO</span> som redan har ett namn får sin delstat från ett svar som sparats på enheten för dess anropssignal. En delstat du har skrivit, eller en som lästs från en <span translate="no">ADIF</span>-fil, ersätts aldrig, och en anropssignal med "/" (portabel, eller utomlands) får aldrig hemadressens delstat.</li>
-                <li>Fältet <strong><span translate="no">QTH</span></strong> kommer på samma sätt: <span translate="no">QRZ</span> (staden i dess adress), <span translate="no">HamQTH</span> (orten på dess sida), <span translate="no">QRZCQ</span> (dess rad "QTH", som inte visas för alla anropssignaler) och <span translate="no">eQSL.cc</span> (orten i dess adressrad) fyller i det när deras svar har ett. Ett <span translate="no">QSO</span> som redan har ett namn får sitt <span translate="no">QTH</span> från ett svar som sparats på enheten; när inget svar hade något frågas en annan ikryssad källa, som ännu inte frågat om den anropssignalen, en gång. Ett <span translate="no">QTH</span> som du själv skrev, eller som lästes från en <span translate="no">ADIF</span>-fil, ersätts aldrig, och en anropssignal med "/" får aldrig hemadressens <span translate="no">QTH</span>.</li>
+                <li>Fältet <strong>Delstat</strong>: varje källas hjälprad säger vad den fyller i. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span>, <span translate="no">QRZCQ</span> och <span translate="no">eQSL.cc</span> fyller i <strong>Namn, Delstat</strong> (när deras svar har en delstat: <span translate="no">QRZ</span> och <span translate="no">eQSL.cc</span> ger den för USA). Ett svar vars delstat inte ligger under <span translate="no">QSO</span>:ets lokator är en gammal adress (en station som har flyttat, en anropssignal som getts till någon annan): dess delstat och ort används inte, nästa källa tillfrågas, och där lokatorrutan ligger i bara en delstat används inte heller dess namn. Delstaten kommer från samma uppslag som namnet, aldrig från ett eget uppslag: en <span translate="no">QSO</span> som redan har ett namn får sin delstat från ett svar som sparats på enheten för dess anropssignal. En delstat du har skrivit, eller en som lästs från en <span translate="no">ADIF</span>-fil, ersätts aldrig, och en anropssignal med "/" (portabel, eller utomlands) får aldrig hemadressens delstat.</li>
+                <li>Fältet <strong><span translate="no">QTH</span></strong> kommer på samma sätt: <span translate="no">QRZ</span> (staden i dess adress), <span translate="no">HamQTH</span> (orten på dess sida), <span translate="no">QRZCQ</span> (dess rad "QTH", eller för en amerikansk station orten i dess adress) och <span translate="no">eQSL.cc</span> (orten i dess adressrad) fyller i det när deras svar har ett. Ett <span translate="no">QSO</span> som redan har ett namn får sitt <span translate="no">QTH</span> från ett svar som sparats på enheten; när inget svar hade något frågas en annan ikryssad källa, som ännu inte frågat om den anropssignalen, en gång. Ett <span translate="no">QTH</span> som du själv skrev, eller som lästes från en <span translate="no">ADIF</span>-fil, ersätts aldrig, och en anropssignal med "/" får aldrig hemadressens <span translate="no">QTH</span>.</li>
+                <li><strong>Län</strong> (en amerikansk stations county, skrivet som <span translate="no">ADIF CNTY</span>, till exempel "GA,Lowndes") kommer på samma sätt från <span translate="no">QRZ</span> (svaret med ett XML-abonnemang), <span translate="no">eQSL.cc</span> (dess county-rad) och <span translate="no">LoTW</span>-bekräftelser; ett län du har skrivit in eller importerat ersätts aldrig.</li>
                 <li>När två källor ger olika namn gäller det från <span translate="no">QRZ</span>; ett namn du har skrivit ersätts aldrig. En webbplats som slutar svara eller ändrar sina sidor pausar i tysthet och provas igen senare; utan nätverk väntar de helt enkelt. Bara den sökta anropssignalen skickas.</li>
             </ul>
             <h3>Inställning</h3>
@@ -2964,7 +2971,7 @@
             <ul>
                 <li><a href="#qso-editor"><span translate="no">QSO</span>-redigeraren</a> visar <strong>Namn</strong> direkt under anropssignalen. Tryck på det: <strong>REDIGERA</strong> låter dig skriva namnet; <strong>HÄMTA FRÅN QRZ</strong> slår upp det direkt. När namnet kom från <span translate="no">QRZ</span> går ett tryck direkt till textrutan. En tom rad ”Namn” visar ”väntar på <span translate="no">QRZ</span>” eller ”inte på <span translate="no">QRZ</span>”.</li>
                 <li><a href="#qso-editor"><span translate="no">QSO</span>-redigeraren</a> visar <strong><span translate="no">QTH</span></strong> direkt under namnet; tryck på det för att skriva eller rätta det.</li>
-                <li>QSO-loggen kan visa kolumnerna <strong>DXCC</strong>, <strong>Namn</strong>, <strong><span translate="no">QTH</span></strong>, <strong>POTA-ref.</strong> och <strong>SOTA-ref.</strong> i valfri kombination; de som visas delar på den lediga bredden. Välj dem under <strong>Inställningar</strong>, <strong>Applikation</strong> (Visa fält i stationer och <span translate="no">QSO</span>-logg-paneler) eller i loggens <span translate="no">QSO</span> / <span translate="no">SWL</span>-meny under <strong>Loggfiler</strong>: båda är samma inställning.</li>
+                <li>QSO-loggen kan visa kolumnerna <strong>DXCC</strong>, <strong>Namn</strong>, <strong><span translate="no">QTH</span></strong>, <strong>Län</strong>, <strong>POTA-ref.</strong> och <strong>SOTA-ref.</strong> i valfri kombination; de som visas delar på den lediga bredden. Välj dem under <strong>Inställningar</strong>, <strong>Applikation</strong> (Visa fält i stationer och <span translate="no">QSO</span>-logg-paneler) eller i loggens <span translate="no">QSO</span> / <span translate="no">SWL</span>-meny under <strong>Loggfiler</strong>: båda är samma inställning.</li>
                 <li>Väljer du <strong>HÄMTA FRÅN QRZ</strong> eller kolumnen <strong>Namn</strong> medan ingen namnkälla kan svara (<span translate="no">QRZ</span> är inte inställt och källorna utan inloggning är avbockade) erbjuder qFT8 <strong>STÄLL IN</strong>, som öppnar <strong>Datakällor</strong> direkt, även när de avancerade inställningarna är dolda.</li>
                 <li><span translate="no">QTH</span> skrivs som <span translate="no">ADIF QTH</span> i varje export och läses tillbaka från <span translate="no">ADIF</span>-filer (ett importerat <span translate="no">QTH</span> fyller i ett <span translate="no">QSO</span> som saknar det).</li>
                 <li>Namnet skrivs som <span translate="no">ADIF NAME</span> i varje export och i det som qFT8 skickar till loggbokstjänsterna och loggprogrammen i ditt nätverk; ett namn som hämtas efter att ett <span translate="no">QSO</span> laddats upp gör inte att det <span translate="no">QSO</span>:t laddas upp igen.</li>
@@ -3218,7 +3225,7 @@
                 Så jagar du stationer som aktiverar toppar:
             </p>
             <ol>
-                <li>På fliken <strong>Stationer</strong> ställer du rullgardinsmenyn för målprioritet på <strong><span translate="no">SOTA-jägare</span></strong> (eller <strong><span translate="no">POTA + SOTA-jägare</span></strong>).</li>
+                <li>På fliken <strong>Stationer</strong> ställer du rullgardinsmenyn för målprioritet på <strong><span translate="no">Föredra SOTA-aktiverare</span></strong> (eller <strong><span translate="no">Föredra POTA + SOTA-aktiverare</span></strong>).</li>
                 <li><strong>Märken och referenskolumn</strong>: Aktiva SOTA-stationer (spottade online eller som sänder <code><span translate="no">CQ SOTA</span></code>) får märket <strong><span translate="no">SOTA</span></strong> på rad 2. Dessutom byter rubriken på DXCC-kolumnen till <strong><span translate="no">SOTA-referens</span></strong> och visar toppens kod direkt.</li>
                 <li><strong>Körda och saknade toppar markeras</strong>:
                     <ul>
@@ -3301,7 +3308,7 @@
                 Så jagar du stationer som aktiverar parker:
             </p>
             <ol>
-                <li>På fliken <strong>Stationer</strong> ställer du rullgardinsmenyn för målprioritet på <strong><span translate="no">POTA-jägare</span></strong> (eller <strong><span translate="no">POTA + SOTA-jägare</span></strong>).</li>
+                <li>På fliken <strong>Stationer</strong> ställer du rullgardinsmenyn för målprioritet på <strong><span translate="no">Föredra POTA-aktiverare</span></strong> (eller <strong><span translate="no">Föredra POTA + SOTA-aktiverare</span></strong>).</li>
                 <li><strong>Märken och referenskolumn</strong>: Aktiva POTA-stationer får märket <strong><span translate="no">POTA</span></strong> på rad 2, och DXCC-rubriken byter till <strong><span translate="no">POTA-referens</span></strong> för att visa parkkoden.</li>
                 <li><strong>Körda och saknade parker markeras</strong>:
                     <ul>
@@ -5908,7 +5915,7 @@
                     <dd><span class="row-label">Enhetsrad</span> <span dir="ltr" translate="no">SDR: RTL-SDR (USB)</span></dd>
                     <dd><span class="row-label">Frekvenser</span> 0,5 MHz - 1,7 GHz (HF på V4 av sig själv; V3: direktsampling)</dd>
                     <dd><span class="row-label">Telefon</span> ja (USB OTG)</dd>
-                    <dd><span class="row-label">Dator</span> Linux</dd>
+                    <dd><span class="row-label">Dator</span> Linux, Windows</dd>
                     <dd><span class="row-label">iPhone / iPad</span> nej</dd>
                 </div>
                 <div>
@@ -5960,10 +5967,10 @@
                     <dd><span class="row-label">iPhone / iPad</span> ja</dd>
                 </div>
                 <div>
-                    <dt><span translate="no">Airspy HF+</span> ansluten via <span translate="no">USB</span> (experimentellt)</dt>
+                    <dt><span translate="no">Airspy HF+</span> ansluten via <span translate="no">USB</span></dt>
                     <dd><span class="row-label">Enhetsrad</span> <span dir="ltr" translate="no">SDR: Airspy HF+ (USB)</span></dd>
                     <dd><span class="row-label">Frekvenser</span> det mottagaren täcker</dd>
-                    <dd><span class="row-label">Telefon</span> ja (USB OTG)</dd>
+                    <dd><span class="row-label">Telefon</span> ja (USB OTG, experimentellt)</dd>
                     <dd><span class="row-label">Dator</span> Linux</dd>
                     <dd><span class="row-label">iPhone / iPad</span> nej</dd>
                 </div>
@@ -6169,7 +6176,7 @@
                 <li>Exportera loggen över hörda när du vill skicka rapporter.</li>
             </ol>
             <p>
-                <strong>Telefon</strong>: <span translate="no">USB</span>-dongel eller vilken nätverksmottagare som helst. <strong>Dator</strong>: <span translate="no">USB</span>-donglen på Linux, nätverksmottagare överallt. <strong>iPhone / iPad</strong>: nätverksmottagare, eller en mottagare som serveras av en <a href="#bridge">qFT8 bridge</a> (iPhone har ingen <span translate="no">USB</span>-värd för en dongel). <strong>Webbfjärrkontroll</strong>: visar mottagarens <span translate="no">NO TX</span> / <span translate="no">SDR</span>-status och <span translate="no">SWL</span>-loggen.
+                <strong>Telefon</strong>: <span translate="no">USB</span>-dongel eller vilken nätverksmottagare som helst. <strong>Dator</strong>: <span translate="no">USB</span>-donglen på Linux och Windows, nätverksmottagare överallt. <strong>iPhone / iPad</strong>: nätverksmottagare, eller en mottagare som serveras av en <a href="#bridge">qFT8 bridge</a> (iPhone har ingen <span translate="no">USB</span>-värd för en dongel). <strong>Webbfjärrkontroll</strong>: visar mottagarens <span translate="no">NO TX</span> / <span translate="no">SDR</span>-status och <span translate="no">SWL</span>-loggen.
             </p>
 
             <h3 id="awards">Awards (experimental)</h3>
@@ -6783,6 +6790,619 @@ cd qFT8
                     <li>En radio som slås om till sändning med en styrledning (RTS eller DTR) i stället för ett
                         kommando nycklas också via bridgen.</li>
                 </ul>
+            </section>
+
+            <section id="info-server">
+                <h3>qFT8:s infoserver (endast läsning)</h3>
+                <p>qFT8:s infoserver (endast läsning) svarar med en liten JSON-ögonblicksbild av den här stationen: radion, ljudet, klockan, bridgen, vad qFT8 håller på med och vad som har gått fel på sistone. Rikta en monitor, en instrumentpanel eller ett eget skript mot den för att med en blick se att en fjärrstation mår bra. Den är skrivskyddad: inget den levererar kan ändra något i qFT8, radion eller sändaren.</p>
+                <h4>Slå på den</h4>
+                <p>I Inställningar öppnar du Fler inställningar &gt; <strong>SERVRAR</strong> och trycker på kugghjulet för <strong>qFT8:s infoserver (endast läsning)</strong>. Radens kryssruta slår på och av den, precis som raderna för webbservern och bridgen. Den är avstängd tills du slår på den. Den körs på Android, på datorn och på iPhone och iPad (där bara medan qFT8 är öppen). Fjärrstyrningen i webbläsaren har ingen sådan inställning: den är en klient till qFT8, inte en server för den här ögonblicksbilden.</p>
+                <ul>
+                    <li><strong>Öppna infoservern på port</strong> och dess port (13502 om du inte ändrar den) slår på den. Rutan bredvid visar om den körs: <strong>Körs inte</strong>, adressen den körs på, eller i rött varför den inte kan köras, till exempel <strong>Körs inte: internetfunktionerna är avstängda</strong>.</li>
+                    <li><strong>Vem kan läsa den</strong>: <strong>Bara den här enheten</strong>, <strong>Lokalt nätverk</strong> (standard: enheterna på ditt wifi eller Ethernet, och den här enheten) eller <strong>Var som helst (internet, VPN, mobildata)</strong>. En enhet utanför den grupp du valde får inget svar alls. Var som helst visar en röd varning, kräver en läsnyckel på minst 8 tecken (annars står det <strong>Körs inte: Var som helst kräver en läsnyckel på minst 8 tecken</strong> i statusrutan) och bockar av Ta med min station. För att läsa den från internet måste din router också vidarebefordra porten till den här enheten.</li>
+                    <li><strong>Säker adress (https)</strong>: porten svarar då bara på https, med den här enhetens eget certifikat. Ett program måste godkänna certifikatet en gång, eftersom det inte är signerat av en offentlig utfärdare. Av: vanlig http.</li>
+                    <li><strong>Läsnyckel</strong>: krävs i varje förfrågan, som headern <code>Authorization: Bearer KEY</code> eller som <code>?key=KEY</code> i slutet av adressen. Tom: ingen nyckel.</li>
+                    <li><strong>Ta med min station (anropssignal och lokator)</strong>: av, då visar <code>station.callsign</code> och <code>station.locator</code> <code>null</code>.</li>
+                    <li>Medan den körs visar en rad var du kan läsa den, till exempel: Läs den på http://192.168.1.20:13502/status (och http://192.168.1.20:13502/health).</li>
+                    <li><strong>ÅTERSTÄLL TILL STANDARD</strong> återställer porten, vem som kan läsa den, https och Ta med min station. Den slår aldrig på eller av servern och ändrar aldrig läsnyckeln.</li>
+                </ul>
+                <h4>Tillsammans med qFT8 bridge</h4>
+                <p>Infoservern är oberoende av <a href="#bridge">qFT8 bridge</a> och körs samtidigt med den. På en enhet som körs som qFT8 bridge (bridge-läge i Inställningar) slår du på infoservern INNAN du slår på bridge-läget: i bridge-läge visar skärmen bara bridgen. Därefter rapporterar den bridgens eget tillstånd (dess port, den anslutna qFT8, serieporten, ljudenheterna, dess fel) och lägger till det som den anslutna qFT8 skickar var 5:e sekund: radion, frekvensen, moden, den senaste avkodningen och så vidare. En äldre qFT8 skickar ingenting, och de fälten visar då <code>null</code>.</p>
+                <h4>På en bridge utan skärm</h4>
+                <p>En bridge som startats från kommandoraden (<code>qFT8 --bridge</code>, se <a href="#bridge-headless">Från kommandoraden</a>) öppnar den med de här flaggorna:</p>
+                <ul>
+                    <li><code>--info-port N</code>: öppna infoservern på port N (till exempel 13502). Utan den förblir infoservern stängd. Porten måste skilja sig från bridgens egen port.</li>
+                    <li><code>--info-access device|local|anywhere</code>: vem som kan läsa den (<code>local</code> om inget anges).</li>
+                    <li><code>--info-key KEY</code>, eller miljövariabeln <code>QFT8_INFO_KEY</code> (säkrare: andra användare av datorn kan se en kommandorad): läsnyckeln; krävs, med minst 8 tecken, för <code>anywhere</code>.</li>
+                    <li><code>--info-https</code>: bara https, med datorns eget certifikat, som sparas bredvid bridgens lösenord.</li>
+                </ul>
+                <pre><code>QFT8_INFO_KEY=choose-a-long-read-key ./qFT8 --bridge --tx-volume 70 --info-port 13502 --info-access anywhere</code></pre>
+                <p>Om porten inte kan öppnas säger terminalen det, och bridgen fortsätter utan infoservern.</p>
+                <h4>Läsa den</h4>
+                <p>Två adresser svarar, båda bara på <code>GET</code>: <code>/status</code>, hela ögonblicksbilden, och <code>/health</code>, ett omdöme på en rad. Lägg till <code>?pretty=1</code> för indenterad JSON. Från en annan dator i samma nätverk, med en läsnyckel:</p>
+                <pre><code>curl -H "Authorization: Bearer KEY" http://192.168.1.20:13502/status?pretty=1</code></pre>
+                <p>Ögonblicksbilden görs högst en gång i sekunden av det qFT8 redan vet: att läsa den skickar inget kommando till radion och ger inget extra ljudarbete, hur ofta den än läses.</p>
+                <h4>Ett fullständigt /status-exempel</h4>
+                <p>En bridge bredvid radion, med en ansluten qFT8 som skickar sin status. Varje fält finns alltid med, i den här ordningen; ett fält som inte är känt visar <code>null</code>.</p>
+                <pre><code>{
+  "api_version": 1,
+  "app": "qFT8",
+  "app_version": "3.47",
+  "platform": "Linux aarch64",
+  "served_by": "bridge",
+  "time_utc": 1797167416330,
+  "uptime_s": 15234,
+  "clock": {
+    "synced": true,
+    "offset_ms": -42,
+    "source": "internet",
+    "last_sync_utc": 1797167175804
+  },
+  "station": {
+    "callsign": "Q1TST",
+    "locator": "JN47pm"
+  },
+  "bridge": {
+    "enabled": true,
+    "role": "server",
+    "listening": true,
+    "port": 13498,
+    "encryption": "on",
+    "clients_connected": 1,
+    "client_connected_since_utc": 1797163215456,
+    "client_address": "192.168.1.x",
+    "client_app_version": "3.47",
+    "client_pushes_status": true,
+    "last_client_error": null
+  },
+  "radio": {
+    "model": "QRP Labs QMX",
+    "link": "bridge",
+    "port_name": "/dev/ttyACM0",
+    "port_open": true,
+    "last_serial_rx_utc": 1797167415980,
+    "cat": {
+      "state": "ok",
+      "last_ok_utc": 1797167415004,
+      "last_error": null
+    },
+    "frequency_hz": 14074000,
+    "band": "20m",
+    "radio_mode": "USB-D",
+    "ptt_method": "CAT",
+    "keyed": false,
+    "power_w": null,
+    "swr": null
+  },
+  "audio": {
+    "input": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null,
+      "sample_rate": 48000,
+      "level_dbfs": -31.5,
+      "silent_s": 0,
+      "clipping": false
+    },
+    "output": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null
+    }
+  },
+  "activity": {
+    "mode": "FT8",
+    "state": "receiving",
+    "tx_armed": true,
+    "auto": true,
+    "rx_offset_hz": 1500,
+    "tx_offset_hz": 1500,
+    "slot": "even",
+    "last_decode_utc": 1797167412704,
+    "decodes_last_slot": 14,
+    "decodes_last_10min": 212,
+    "last_tx_utc": 1797167400004,
+    "qso": {
+      "partner": "Q2TST",
+      "step": "rpt"
+    },
+    "last_logged": {
+      "call": "Q3TST",
+      "time_utc": 1797166815804,
+      "band": "20m",
+      "mode": "FT8"
+    }
+  },
+  "sync": [
+    {
+      "service": "QRZ",
+      "pending": 0,
+      "last_ok_utc": 1797163815804,
+      "last_error": null
+    },
+    {
+      "service": "LoTW",
+      "pending": 2,
+      "last_ok_utc": 1797160215804,
+      "last_error": null
+    }
+  ],
+  "faults": [
+    {
+      "code": "NO_CAT",
+      "component": "radio",
+      "message": "No CAT",
+      "first_utc": 1797164415804,
+      "last_utc": 1797164425804,
+      "active": false,
+      "recovered_utc": 1797164435804
+    }
+  ],
+  "internet": {
+    "online": true
+  }
+}</code></pre>
+                <h4>Fälten</h4>
+                <p>Enheter: ett namn som slutar på <code>_utc</code> är en tid i millisekunder sedan 1 januari 1970, UTC; <code>_s</code> är sekunder, <code>_ms</code> millisekunder, <code>_hz</code> hertz. Varje fält visar <code>null</code> när det inte är känt. <code>served_by</code> anger vem som svarar: <code>app</code> (qFT8 själv) eller <code>bridge</code> (en qFT8 bridge). Under <em>Källa</em> betyder <em>app</em> ett fält som qFT8 fyller i själv; på en bridge kommer samma fält från det som den anslutna qFT8 skickar. <em>bridge</em> betyder ett fält som bridgen fyller i utifrån det den själv ser.</p>
+                <dl class="rows">
+                    <div>
+                        <dt><code>api_version</code></dt>
+                        <dd><span class="row-label">Typ</span> tal</dd>
+                        <dd><span class="row-label">Betydelse</span> Versionen av den här strukturen: <code>1</code>. Fält läggs bara till under samma nummer.</dd>
+                        <dd><span class="row-label">Källa</span> alltid</dd>
+                    </div>
+                    <div>
+                        <dt><code>app</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Alltid <code>"qFT8"</code>.</dd>
+                        <dd><span class="row-label">Källa</span> alltid</dd>
+                    </div>
+                    <div>
+                        <dt><code>app_version</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Versionen av den qFT8 (eller bridge) som svarar.</dd>
+                        <dd><span class="row-label">Källa</span> app och bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>platform</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> <code>Android</code>, <code>iOS</code>, <code>Windows</code>, <code>macOS</code> eller <code>Linux</code>; en bridge som startats från kommandoraden anger sitt system och sin processor, till exempel <code>Linux aarch64</code>.</dd>
+                        <dd><span class="row-label">Källa</span> app och bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>served_by</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> <code>app</code> eller <code>bridge</code>.</dd>
+                        <dd><span class="row-label">Källa</span> alltid</dd>
+                    </div>
+                    <div>
+                        <dt><code>time_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, millisekunder sedan 1970, UTC</dd>
+                        <dd><span class="row-label">Betydelse</span> När den här ögonblicksbilden gjordes.</dd>
+                        <dd><span class="row-label">Källa</span> alltid</dd>
+                    </div>
+                    <div>
+                        <dt><code>uptime_s</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, sekunder</dd>
+                        <dd><span class="row-label">Betydelse</span> Hur länge qFT8 (eller bridgen) har varit igång.</dd>
+                        <dd><span class="row-label">Källa</span> alltid</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.synced</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> Om klockan är synkroniserad med internettid.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.offset_ms</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, millisekunder</dd>
+                        <dd><span class="row-label">Betydelse</span> Korrigeringen som qFT8 tillämpar på den här enhetens klocka.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.source</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> <code>internet</code>, eller <code>manual</code> när en handinställd korrigering används och klockan inte är synkroniserad.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.last_sync_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, millisekunder sedan 1970, UTC</dd>
+                        <dd><span class="row-label">Betydelse</span> Den senaste lyckade synkroniseringen.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.callsign</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Din anropssignal, bara med Ta med min station ikryssad.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.locator</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Din lokator, bara med Ta med min station ikryssad.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.enabled</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> app: om den här qFT8 använder en bridge för sin radio; bridge: <code>true</code>.</dd>
+                        <dd><span class="row-label">Källa</span> app och bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.role</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> <code>off</code>, <code>client</code> (den här qFT8 använder en bridge) eller <code>server</code> (den här enheten är bridgen).</dd>
+                        <dd><span class="row-label">Källa</span> app och bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.listening</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> Om bridgens port är öppen.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.port</code></dt>
+                        <dd><span class="row-label">Typ</span> tal</dd>
+                        <dd><span class="row-label">Betydelse</span> Bridgens port.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.encryption</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> <code>on</code> eller <code>off</code>: Kryptera bridge-anslutningar.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.clients_connected</code></dt>
+                        <dd><span class="row-label">Typ</span> tal</dd>
+                        <dd><span class="row-label">Betydelse</span> <code>0</code> eller <code>1</code>: bridgen betjänar en qFT8 åt gången.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_connected_since_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, millisekunder sedan 1970, UTC</dd>
+                        <dd><span class="row-label">Betydelse</span> När den anslutna qFT8 anslöt.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_address</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Dess adress, med sista delen dold: <code>192.168.1.x</code>, <code>2001:db8:1:x</code> eller <code>loopback</code>.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_app_version</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Versionen av den anslutna qFT8.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_pushes_status</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> Om den anslutna qFT8 skickar sin status (en äldre gör det inte).</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.last_client_error</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Varför den senaste qFT8 nekades eller kopplades bort (utan dess adress).</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.model</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Radion, som qFT8 benämner den.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.link</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Hur radion är ansluten: <code>usb serial</code>, <code>bridge</code>, <code>network</code>, <code>bluetooth</code>, <code>vox</code> eller <code>none</code>.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_name</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Serieporten, till exempel <code>/dev/ttyUSB0</code> eller <code>COM3</code>.</dd>
+                        <dd><span class="row-label">Källa</span> app (bara dator) och bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_open</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> app: om länken till radion är öppen; bridge: om serieporten är öppen.</dd>
+                        <dd><span class="row-label">Källa</span> app och bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.last_serial_rx_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, millisekunder sedan 1970, UTC</dd>
+                        <dd><span class="row-label">Betydelse</span> När radions serieport senast skickade något.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.state</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Vad radions svar på qFT8:s kommandon säger: <code>ok</code>, <code>checking</code>, <code>not responding</code>, <code>echo</code>, <code>garbled</code>, <code>no access</code>, <code>off</code> eller <code>vox only</code>.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_ok_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, millisekunder sedan 1970, UTC</dd>
+                        <dd><span class="row-label">Betydelse</span> När radion senast svarade på ett CAT-kommando; <code>null</code> när den inte har svarat på den här länken.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_error</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Radiostyrningens senaste fel.</dd>
+                        <dd><span class="row-label">Källa</span> app (bara dator)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.frequency_hz</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, hertz</dd>
+                        <dd><span class="row-label">Betydelse</span> Den inställda frekvensen: som den senast lästes från radion, annars bandets frekvens.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.band</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Bandet, till exempel <code>20m</code>.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.radio_mode</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Trafiksättet som qFT8 håller radion i: <code>USB-D</code> (radions USB-datatrafiksätt, för alla digitala trafiksätt), <code>USB</code> eller <code>LSB</code> (SSB-tal). <code>null</code> när qFT8 inte ställer in radions trafiksätt (VOX, ingen radio, eller ”Ställ in transceiverns trafiksätt vid initiering och varje cykel” av).</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.ptt_method</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Hur radion kopplas till sändning, till exempel <code>CAT</code>, <code>RTS</code>, <code>DTR</code> eller <code>VOX</code>.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.keyed</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> Om radion sänder just nu.</dd>
+                        <dd><span class="row-label">Källa</span> app och bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.power_w</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, watt</dd>
+                        <dd><span class="row-label">Betydelse</span> Effekten som senast lästes från radion, bara medan den sänder. Läses, ställs aldrig in.</dd>
+                        <dd><span class="row-label">Källa</span> app (bara dator)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.swr</code></dt>
+                        <dd><span class="row-label">Typ</span> tal</dd>
+                        <dd><span class="row-label">Betydelse</span> SWR som senast lästes från radion, bara medan den sänder.</dd>
+                        <dd><span class="row-label">Källa</span> app (bara dator)</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.device</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> app: mottagningsljudenheten som valts i Inställningar; bridge: den som den öppnade.</dd>
+                        <dd><span class="row-label">Källa</span> app och bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.open</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> Om den är öppen.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.error</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Varför den inte kunde öppnas.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.sample_rate</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, hertz</dd>
+                        <dd><span class="row-label">Betydelse</span> Dess samplingsfrekvens.</dd>
+                        <dd><span class="row-label">Källa</span> app och bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.level_dbfs</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, dBFS</dd>
+                        <dd><span class="row-label">Betydelse</span> Mottagningsnivån (RMS) för det senaste ljudblocket, med en decimal, till exempel <code>-31.5</code>. Den mäts på ljudet som qFT8 redan tar emot: varje block på Android, ett block per 250 ms på datorn och iPhone. <code>null</code> när inget ljud har kommit in de senaste 5 sekunderna.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.silent_s</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, sekunder</dd>
+                        <dd><span class="row-label">Betydelse</span> <code>0</code> medan ljud kommer in; <code>6</code> medan qFT8:s varning för inget ljud visas.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.clipping</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> <code>true</code> när mottagningsljudet nådde full skala (99 % eller mer) de senaste 10 sekunderna; <code>null</code> när inget ljud kommer in.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.device</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> app: sändningsljudenheten som valts i Inställningar; bridge: den som den öppnade.</dd>
+                        <dd><span class="row-label">Källa</span> app och bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.open</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> Om den är öppen.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.error</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Varför den inte kunde öppnas.</dd>
+                        <dd><span class="row-label">Källa</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.mode</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Moden, till exempel <code>FT8</code>.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.state</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> <code>receiving</code> eller <code>transmitting</code>.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_armed</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> Om TX är ON.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.auto</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> Om AUTO är på.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.rx_offset_hz</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, hertz</dd>
+                        <dd><span class="row-label">Betydelse</span> Ljudoffseten som qFT8 lyssnar på.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_offset_hz</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, hertz</dd>
+                        <dd><span class="row-label">Betydelse</span> Ljudoffseten som qFT8 sänder på.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.slot</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> <code>even</code> eller <code>odd</code>: sändningssekvensen.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_decode_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, millisekunder sedan 1970, UTC</dd>
+                        <dd><span class="row-label">Betydelse</span> När den senaste avkodningen blev klar.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_slot</code></dt>
+                        <dd><span class="row-label">Typ</span> tal</dd>
+                        <dd><span class="row-label">Betydelse</span> Meddelanden avkodade de senaste 16 sekunderna.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_10min</code></dt>
+                        <dd><span class="row-label">Typ</span> tal</dd>
+                        <dd><span class="row-label">Betydelse</span> Meddelanden avkodade de senaste 10 minuterna.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_tx_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, millisekunder sedan 1970, UTC</dd>
+                        <dd><span class="row-label">Betydelse</span> När den senaste sändningen började.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.partner</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Stationen du kör: AUTO:s mål eller den du anropade.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.step</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Den stationens tillstånd i stationslistan: <code>cq</code>, <code>call</code>, <code>rpt</code>, <code>rrpt</code>, <code>rr73</code>, <code>done</code>, <code>busy</code>, <code>direct</code> eller <code>unknown</code>.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.call</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Anropssignalen för det senaste QSO:t i loggen.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.time_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> tal, millisekunder sedan 1970, UTC</dd>
+                        <dd><span class="row-label">Betydelse</span> Dess tid.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.band</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Dess band.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.mode</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Betydelse</span> Dess mod.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>sync</code></dt>
+                        <dd><span class="row-label">Typ</span> lista</dd>
+                        <dd><span class="row-label">Betydelse</span> En rad per påslagen tjänst för QSO-uppladdning, QRZ och LoTW: <code>service</code> (<code>QRZ</code> eller <code>LoTW</code>), <code>pending</code> (QSO:n som återstår att ladda upp, enligt reglerna på sidan ”Loggsynkronisering”, räknade högst en gång i minuten; <code>null</code> fram till första räkningen), <code>last_ok_utc</code> (den senaste lyckade uppladdningen) och <code>last_error</code> (<code>null</code>). En tom lista när ingen av dem är påslagen.</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                    <div>
+                        <dt><code>faults</code></dt>
+                        <dd><span class="row-label">Typ</span> lista</dd>
+                        <dd><span class="row-label">Betydelse</span> De 10 senaste sakerna som gick fel (varningarna som qFT8 visar; på en bridge även <code>SERIAL_LOST</code>, <code>AUDIO_OPEN_FAILED</code>, <code>FAILSAFE</code> och <code>LINK_LOST</code>), var och en med <code>code</code>, <code>component</code> (<code>radio</code>, <code>audio</code>, <code>bridge</code>, <code>clock</code>, <code>sync</code> eller <code>app</code>), <code>message</code>, <code>first_utc</code>, <code>last_utc</code>, <code>active</code> och <code>recovered_utc</code>.</dd>
+                        <dd><span class="row-label">Källa</span> app och bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>internet.online</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Betydelse</span> Om qFT8:s internetfunktioner är påslagna (inget test av anslutningen).</dd>
+                        <dd><span class="row-label">Källa</span> app</dd>
+                    </div>
+                </dl>
+                <h4 id="info-server-health">/health</h4>
+                <p><code>state</code> är <code>fault</code> när ett fel i radion, ljudet eller bridgen är aktivt, eller när radion inte svarar på qFT8:s kommandon; <code>degraded</code> när ett annat fel är aktivt eller klockan inte är synkroniserad; annars <code>ok</code>. <code>reason</code> anger varför (<code>null</code> vid ok):</p>
+                <pre><code>{"state":"ok","reason":null,"time_utc":1797167416330}
+{"state":"fault","reason":"No CAT","time_utc":1797164416330}</code></pre>
+                <h4>Svar och fel</h4>
+                <dl class="rows">
+                    <div>
+                        <dt><span class="row-label">Kod</span> 200</dt>
+                        <dd><span class="row-label">När</span> JSON-svaret.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 400</dt>
+                        <dd><span class="row-label">När</span> En förfrågan som inte är vanlig HTTP.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 401</dt>
+                        <dd><span class="row-label">När</span> Ingen läsnyckel eller fel nyckel (med <code>WWW-Authenticate: Bearer</code>).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 403</dt>
+                        <dd><span class="row-label">När</span> Ett värdnamn i adressen när ingen läsnyckel är inställd. Utan nyckel måste adressen vara en IP-adress eller ett lokalt namn (<code>.local</code>, <code>.lan</code>, <code>.home.arpa</code> eller ett namn utan punkter): det hindrar webbsidor från att läsa den via ett eget namn.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 404</dt>
+                        <dd><span class="row-label">När</span> Alla andra sökvägar; svaret listar de två som finns.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 405</dt>
+                        <dd><span class="row-label">När</span> Alla andra metoder än <code>GET</code> (med <code>Allow: GET</code>).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 429</dt>
+                        <dd><span class="row-label">När</span> För många förfrågningar: fler än 5 per sekund från en adress. 10 felaktiga nycklar från en adress spärrar den adressen i 10 minuter; 30 felaktiga nycklar på en minut från alla adresser tillsammans pausar all nyckelkontroll i 60 sekunder. <code>Retry-After</code> anger hur många sekunder man ska vänta.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 500</dt>
+                        <dd><span class="row-label">När</span> Något gick fel inne i qFT8.</dd>
+                    </div>
+                </dl>
+                <p>Fel svarar med <code>{"error": "..."}</code>. En enhet utanför den valda åtkomsten får inget svar alls, och högst 8 anslutningar betjänas samtidigt.</p>
+                <div class="highlight">
+                    <p><strong>Skrivskyddad i grunden:</strong> infoservern svarar på <code>GET</code> på två adresser och inget annat. Inget den levererar kan ändra en inställning, radion eller sändaren: den kan inte slå på TX, nyckla radion eller ändra dess effekt. Den innehåller inga lösenord, nycklar, QSO-lista eller avkodningslista, och den visar adresser med sista delen dold. Låt den stå på Lokalt nätverk om du inte behöver mer; med Var som helst ska du använda en lång läsnyckel och den säkra adressen (https).</p>
+                </div>
             </section>
 
             <!-- QFT8-HIDDEN id=modem -->

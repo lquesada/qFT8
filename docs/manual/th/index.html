@@ -183,6 +183,7 @@
                         <li><a href="#remote-control">เว็บเซิร์ฟเวอร์ควบคุมระยะไกล</a></li>
                         <li><a href="#webserver-headless">เรียกใช้ qFT8 โดยไม่มีหน้าจอ (เว็บเซิร์ฟเวอร์)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
+                        <li><a href="#info-server">เซิร์ฟเวอร์ข้อมูลแบบอ่านอย่างเดียวของ qFT8</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
                         <li><a href="#qft8-log">qFT8log</a></li>
                         <li><a href="#qft8-log-protocol">โปรโตคอล qFT8log</a></li>
@@ -556,7 +557,8 @@
                     <strong>qFT8 สร้างเอง</strong> (โทนของ FT8, FT4, WSPR, JS8 และ LQ8 และ
                     เสียงของ TUNE) ตั้งแต่ 0 ถึง 100 % เปลี่ยนได้ขณะที่คุณส่ง: คุณได้ยินและเห็นผลใน
                     การส่งครั้งเดียวกัน ค่าเริ่มต้นคือ 100 % วิทยุแต่ละเครื่องจำระดับเสียงโทนของตัวเอง
-                    <a href="#remote-control">รีโมตผ่านเว็บ</a> แสดงแถบเลื่อนเดียวกันและเลื่อนอันนี้</li>
+                    <a href="#remote-control">รีโมตผ่านเว็บ</a> แสดงแถบเลื่อนเดียวกันและเลื่อนอันนี้
+                    แถบของมันยังเป็นมาตรวัดระดับด้วย: แถบจะเติมจากด้านซ้ายตามระดับเสียงที่เข้ามาจากวิทยุ ไม่ว่าปุ่มจะอยู่ตำแหน่งใด แถบสีเขียวสั้นๆ คือระดับที่ดี สีเหลืองถึงประมาณกึ่งกลางหมายถึงอินพุตแรงเกินไป สีแดงจนสุดปลายด้านขวาหมายถึงถึงระดับเต็มสเกล (คลิป: ลดระดับเสียง USB ของวิทยุ หรือระดับการรับในโปรแกรม SDR ของคุณ) สีต่างๆ มีความหมายเหมือนการตรวจสอบอินพุตของ แก้ปัญหาวิทยุ ขณะส่ง แถบจะแสดง ALC ของวิทยุแทน สำหรับวิทยุที่รายงานค่านี้ (สีแดง: ALC ถึงขีดจำกัดแล้ว ให้ลดระดับเสียงโทน) สำหรับวิทยุอื่นแถบจะว่างเปล่า เมื่อไม่มีเสียงเข้ามา จะเป็นแถบสีเทาธรรมดา</li>
             </ul>
 
             <p><strong>แถบเลื่อนของอุปกรณ์ทำงานอย่างไร</strong></p>
@@ -1521,9 +1523,13 @@
                         <li><strong><span translate="no">ความแรงสัญญาณ</span></strong>: ให้ความสำคัญกับสถานีที่สัญญาณแรงที่สุด (<span translate="no">SNR</span>)
                         </li>
                         <li><strong><span translate="no">เรียก CQ</span></strong>: เรียก CQ อย่างเดียว และตอบสถานีใดก็ตามที่เรียกสถานีของคุณ</li>
-                        <li><strong><span translate="no">นักล่า POTA</span></strong>: ให้ความสำคัญกับสถานี <span translate="no">Parks on the Air</span></li>
-                        <li><strong><span translate="no">นักล่า SOTA</span></strong>: ให้ความสำคัญกับสถานี <span translate="no">Summits on the Air</span></li>
-                        <li><strong><span translate="no">นักล่า POTA + SOTA</span></strong>: ให้ความสำคัญกับสถานีทั้ง <span translate="no">Parks on the Air</span> และ <span translate="no">Summits on the Air</span> ก่อน แล้วจึงเป็นสถานีที่ไม่ใช่ทั้งสองอย่าง เรียงตาม <span translate="no">SNR</span></li>
+                        <li><strong><span translate="no">เน้นผู้แอคทิเวต POTA</span></strong>: ให้ความสำคัญกับสถานี <span translate="no">Parks on the Air</span></li>
+                        <li><strong><span translate="no">เฉพาะผู้แอคทิเวต POTA</span></strong>: เหมือนแถวด้านบน แต่ AUTO จะเรียกเฉพาะสถานีเหล่านี้ที่คุณยังไม่เคยติดต่อเท่านั้น ถ้าไม่มีจะรอ: ไม่เรียก CQ และไม่เรียกสถานีอื่น</li>
+                        <li><strong><span translate="no">เน้นผู้แอคทิเวต SOTA</span></strong>: ให้ความสำคัญกับสถานี <span translate="no">Summits on the Air</span></li>
+                        <li><strong><span translate="no">เฉพาะผู้แอคทิเวต SOTA</span></strong>: เหมือนแถวด้านบน แต่ AUTO จะเรียกเฉพาะสถานีเหล่านี้ที่คุณยังไม่เคยติดต่อเท่านั้น ถ้าไม่มีจะรอ: ไม่เรียก CQ และไม่เรียกสถานีอื่น</li>
+                        <li><strong><span translate="no">เน้นผู้แอคทิเวต POTA + SOTA</span></strong>: ให้ความสำคัญกับสถานีทั้ง <span translate="no">Parks on the Air</span> และ <span translate="no">Summits on the Air</span> ก่อน แล้วจึงเป็นสถานีที่ไม่ใช่ทั้งสองอย่าง เรียงตาม <span translate="no">SNR</span></li>
+                        <li><strong><span translate="no">เฉพาะผู้แอคทิเวต POTA + SOTA</span></strong>: เหมือนแถวด้านบน แต่ AUTO จะเรียกเฉพาะสถานีเหล่านี้ที่คุณยังไม่เคยติดต่อเท่านั้น ถ้าไม่มีจะรอ: ไม่เรียก CQ และไม่เรียกสถานีอื่น</li>
+                        <li>สำหรับโปรแกรมรางวัลแต่ละโปรแกรมที่เปิดในการตั้งค่า (WWFF, IOTA, ...) จะมีคู่เดียวกัน: <strong>เน้นผู้แอคทิเวต WWFF</strong> และ <strong>เฉพาะผู้แอคทิเวต WWFF</strong></li>
                         <li><strong><span translate="no">DXCC</span></strong>: ให้ความสำคัญกับประเทศ/เอนทิตีใหม่</li>
                         <li><strong><span translate="no">กริด</span></strong>: ให้ความสำคัญกับกริดสแควร์ <span translate="no">Maidenhead</span> ใหม่
                         </li>
@@ -2004,7 +2010,7 @@
                 <li><strong>การตั้งค่าเสียง</strong>: <strong>ระบบเสียง</strong> <strong>ฟูลดูเพล็กซ์</strong>
                     <strong>แหล่งสัญญาณเสียงเข้า</strong> (บนโทรศัพท์ที่มีให้ <em>Unprocessed</em> ดีที่สุดสำหรับสัญญาณอ่อน โดยปิด AGC ของวิทยุ) อุปกรณ์เสียงของวิทยุ (<strong>อินพุตเสียงจากวิทยุ</strong>
                     <strong>เอาต์พุตเสียงไปยังวิทยุ</strong>) และขนาดบัฟเฟอร์ของอุปกรณ์เหล่านั้น <strong>สร้างเสียงด้วยระดับความดัง</strong>
-                    (ระดับเสียง TX) ระดับเสียงของอุปกรณ์เมื่อใช้วิทยุและเมื่อใช้ลำโพง และ
+                    (ระดับเสียง TX แถบด้านล่างเป็นมาตรวัดระดับของเสียงที่เข้ามา: สีเขียวดี สีเหลืองแรงเกินไปถึงประมาณกึ่งกลาง สีแดงจนสุดเมื่อคลิป ขณะส่งคือ ALC ของวิทยุสำหรับวิทยุที่รายงานค่านี้) ระดับเสียงของอุปกรณ์เมื่อใช้วิทยุและเมื่อใช้ลำโพง และ
                     <strong>แสดงคำเตือนบัฟเฟอร์เสียงสะดุด</strong> ปล่อยไว้ที่ <span translate="no">AUTO</span> เว้นแต่มีอะไรไม่ทำงาน</li>
                 <li><strong>การตั้งค่าอุปกรณ์</strong> สำหรับวิทยุที่เชื่อมต่อทาง USB: <strong>อนุญาตให้เขียนทับการตั้งค่า</strong>
                     ปลดล็อก <strong>อุปกรณ์ USB</strong> <strong>อัตราบอด</strong> <strong>บิตข้อมูล</strong>
@@ -2715,7 +2721,7 @@
             </p>
             <ul>
                 <li><strong>การซิงค์ข้อมูล QSO</strong> (QSO ของคุณถูกส่งออก): <a href="#qrz-integration"><span translate="no">QRZ</span></a>, <a href="#lotw-integration"><span translate="no">LoTW</span></a>, <a href="#eqsl"><span translate="no">eQSL</span></a>, <a href="#wavelog"><span translate="no">Wavelog</span></a>, <a href="#cloudlog"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log">qFT8log</a> (ไปยัง qFT8 อีกเครื่อง), <a href="#online-logbooks"><span translate="no">HRDLog</span>, <span translate="no">HamQTH</span>, <span translate="no">World Radio League</span> และ <span translate="no">Club Log</span></a> และโปรแกรมบันทึกในเครือข่ายของคุณ (<a href="#lan-loggers"><span translate="no">FT8 network log</span> และ <span translate="no">ADIF over UDP</span></a>)</li>
-                <li><strong>เซิร์ฟเวอร์</strong> (การตั้งค่าเพิ่มเติม &gt; เซิร์ฟเวอร์; โปรแกรมอื่นเชื่อมต่อเข้ามาที่ qFT8 นี้): <a href="#remote-control">เว็บเซิร์ฟเวอร์ควบคุมระยะไกล</a>, <a href="#bridge">qFT8 bridge</a>, เซิร์ฟเวอร์ <a href="#wavelog-server"><span translate="no">Wavelog</span></a> และ <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log-server">เซิร์ฟเวอร์ qFT8log</a> และ<a href="#lan-loggers">ตัวรับสำหรับโปรแกรมบันทึกในเครือข่ายของคุณ</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span> และอินเทอร์เฟซ <span translate="no">AC Log</span> กับ <span translate="no">DXLab</span>)</li>
+                <li><strong>เซิร์ฟเวอร์</strong> (การตั้งค่าเพิ่มเติม &gt; เซิร์ฟเวอร์; โปรแกรมอื่นเชื่อมต่อเข้ามาที่ qFT8 นี้): <a href="#remote-control">เว็บเซิร์ฟเวอร์ควบคุมระยะไกล</a>, <a href="#bridge">qFT8 bridge</a>, เซิร์ฟเวอร์ <a href="#wavelog-server"><span translate="no">Wavelog</span></a> และ <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log-server">เซิร์ฟเวอร์ qFT8log</a>, <a href="#info-server">เซิร์ฟเวอร์ข้อมูลแบบอ่านอย่างเดียวของ qFT8</a> และ<a href="#lan-loggers">ตัวรับสำหรับโปรแกรมบันทึกในเครือข่ายของคุณ</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span> และอินเทอร์เฟซ <span translate="no">AC Log</span> กับ <span translate="no">DXLab</span>)</li>
                 <li><strong>การรายงาน</strong> (สิ่งที่คุณได้ยินถูกส่งออก): <a href="#pskreporter"><span translate="no">PSKReporter</span></a>, <a href="#wspr-reports"><span translate="no">WSPRnet</span></a> และ<a href="#lq8-announce">กิจกรรม <span translate="no">LQ8</span> บนแผนที่สด</a></li>
                 <li><strong>กิจกรรม</strong>: <a href="#activation">การแอคทิเวต <span translate="no">POTA</span> และ <span translate="no">SOTA</span></a> และ<a href="#event-counter">ตัวนับ QSO</a></li>
             </ul>
@@ -2878,8 +2884,9 @@
             <ul>
                 <li><strong><span translate="no">HamQTH</span></strong>, <strong><span translate="no">QRZCQ</span></strong> และ <strong><span translate="no">eQSL.cc</span></strong> ถูกเลือกไว้ตามค่าเริ่มต้นใน <strong>การตั้งค่า</strong>, <strong>แหล่งข้อมูล</strong>, <strong>ช่องข้อมูล <span translate="no">QSO</span></strong> จึงได้ชื่อแม้ไม่มีบัญชี <span translate="no">QRZ</span> แต่ละแหล่งมีช่องของตัวเอง <strong>ไม่เกินหนึ่งชื่อทุก ... s</strong> (ค่าเริ่มต้น 15, 15 และ 20 วินาที; อย่างน้อย 5, 5 และ 10)</li>
                 <li>แหล่งเหล่านี้เติม <span translate="no">QSOs</span> ที่ยังไม่มีชื่ออยู่ตลอดเวลา ใหม่ล่าสุดก่อน แต่ละแหล่งตามจังหวะของตัวเองและกับสัญญาณเรียกขานคนละตัวในเวลาเดียวกัน แต่ละเว็บไซต์จะถูกถามถึงสัญญาณเรียกขานหนึ่งเพียงครั้งเดียว (แม้หลังรีสตาร์ต) และคำตอบเดียวจะเติมทุก <span translate="no">QSO</span> ที่มีสัญญาณเรียกขานนั้น</li>
-                <li>ช่อง <strong>รัฐ</strong>: บรรทัดช่วยเหลือของแต่ละแหล่งบอกว่าแหล่งนั้นเติมอะไร <span translate="no">QRZ</span>, <span translate="no">HamQTH</span> และ <span translate="no">QRZCQ</span> เติม <strong>ชื่อ, รัฐ</strong> (เมื่อคำตอบมีรัฐ: <span translate="no">QRZ</span> ให้รัฐสำหรับสหรัฐฯ) ส่วน <span translate="no">eQSL.cc</span> เติมเฉพาะ <strong>ชื่อ</strong> รัฐมาจากการค้นหาเดียวกับชื่อ ไม่เคยค้นหาแยกต่างหาก: <span translate="no">QSO</span> ที่มีชื่ออยู่แล้วจะได้รัฐจากคำตอบที่เก็บไว้ในอุปกรณ์สำหรับสัญญาณเรียกขานนั้น รัฐที่คุณพิมพ์เอง หรือที่อ่านจากไฟล์ <span translate="no">ADIF</span> จะไม่ถูกแทนที่ และสัญญาณเรียกขานที่มี "/" (พกพา หรืออยู่ต่างประเทศ) จะไม่ได้รัฐของที่อยู่บ้าน</li>
-                <li>ช่อง <strong><span translate="no">QTH</span></strong> ได้มาด้วยวิธีเดียวกัน: <span translate="no">QRZ</span> (เมืองในที่อยู่), <span translate="no">HamQTH</span> (เมืองบนหน้าของมัน), <span translate="no">QRZCQ</span> (แถว "QTH" ของมัน ซึ่งไม่ได้แสดงสำหรับทุกสัญญาณเรียกขาน) และ <span translate="no">eQSL.cc</span> (เมืองในบรรทัดที่อยู่) จะเติมให้เมื่อคำตอบของพวกมันมีข้อมูลนี้ <span translate="no">QSO</span> ที่มีชื่ออยู่แล้วจะได้ <span translate="no">QTH</span> จากคำตอบที่เก็บไว้ในอุปกรณ์ เมื่อไม่มีคำตอบใดมีข้อมูลนี้ จะถามแหล่งอื่นที่ติ๊กไว้ซึ่งยังไม่เคยถามถึงสัญญาณเรียกขานนั้นหนึ่งครั้ง <span translate="no">QTH</span> ที่คุณพิมพ์เอง หรือที่อ่านจากไฟล์ <span translate="no">ADIF</span> จะไม่ถูกแทนที่ และสัญญาณเรียกขานที่มี "/" จะไม่ได้ <span translate="no">QTH</span> ของที่อยู่บ้าน</li>
+                <li>ช่อง <strong>รัฐ</strong>: บรรทัดช่วยเหลือของแต่ละแหล่งบอกว่าแหล่งนั้นเติมอะไร <span translate="no">QRZ</span>, <span translate="no">HamQTH</span>, <span translate="no">QRZCQ</span> และ <span translate="no">eQSL.cc</span> เติม <strong>ชื่อ, รัฐ</strong> (เมื่อคำตอบมีรัฐ: <span translate="no">QRZ</span> และ <span translate="no">eQSL.cc</span> ให้รัฐสำหรับสหรัฐฯ) คำตอบที่รัฐไม่อยู่ใต้โลเคเตอร์ของ <span translate="no">QSO</span> คือที่อยู่เก่า (สถานีที่ย้ายไปแล้ว สัญญาณเรียกขานที่ให้ผู้อื่นไปแล้ว): จะไม่ใช้รัฐและเมืองของคำตอบนั้น จะถามแหล่งถัดไป และในที่ที่ช่องโลเคเตอร์อยู่ในรัฐเดียว จะไม่ใช้ชื่อของคำตอบนั้นด้วย รัฐมาจากการค้นหาเดียวกับชื่อ ไม่เคยค้นหาแยกต่างหาก: <span translate="no">QSO</span> ที่มีชื่ออยู่แล้วจะได้รัฐจากคำตอบที่เก็บไว้ในอุปกรณ์สำหรับสัญญาณเรียกขานนั้น รัฐที่คุณพิมพ์เอง หรือที่อ่านจากไฟล์ <span translate="no">ADIF</span> จะไม่ถูกแทนที่ และสัญญาณเรียกขานที่มี "/" (พกพา หรืออยู่ต่างประเทศ) จะไม่ได้รัฐของที่อยู่บ้าน</li>
+                <li>ช่อง <strong><span translate="no">QTH</span></strong> ได้มาด้วยวิธีเดียวกัน: <span translate="no">QRZ</span> (เมืองในที่อยู่), <span translate="no">HamQTH</span> (เมืองบนหน้าของมัน), <span translate="no">QRZCQ</span> (แถว "QTH" ของมัน หรือสำหรับสถานีในสหรัฐฯ คือเมืองในที่อยู่ของสถานี) และ <span translate="no">eQSL.cc</span> (เมืองในบรรทัดที่อยู่) จะเติมให้เมื่อคำตอบของพวกมันมีข้อมูลนี้ <span translate="no">QSO</span> ที่มีชื่ออยู่แล้วจะได้ <span translate="no">QTH</span> จากคำตอบที่เก็บไว้ในอุปกรณ์ เมื่อไม่มีคำตอบใดมีข้อมูลนี้ จะถามแหล่งอื่นที่ติ๊กไว้ซึ่งยังไม่เคยถามถึงสัญญาณเรียกขานนั้นหนึ่งครั้ง <span translate="no">QTH</span> ที่คุณพิมพ์เอง หรือที่อ่านจากไฟล์ <span translate="no">ADIF</span> จะไม่ถูกแทนที่ และสัญญาณเรียกขานที่มี "/" จะไม่ได้ <span translate="no">QTH</span> ของที่อยู่บ้าน</li>
+                <li><strong>เคาน์ตี</strong> (เคาน์ตีของสถานีในสหรัฐฯ เขียนเป็น <span translate="no">ADIF CNTY</span> เช่น "GA,Lowndes") มาด้วยวิธีเดียวกันจาก <span translate="no">QRZ</span> (คำตอบของการสมัคร XML), <span translate="no">eQSL.cc</span> (บรรทัดเคาน์ตีของมัน) และการยืนยันจาก <span translate="no">LoTW</span> เคาน์ตีที่คุณพิมพ์เองหรือนำเข้าจะไม่ถูกแทนที่</li>
                 <li>เมื่อสองแหล่งให้ชื่อต่างกัน ชื่อจาก <span translate="no">QRZ</span> ชนะ ชื่อที่คุณพิมพ์เองจะไม่ถูกแทนที่ เว็บไซต์ที่หยุดตอบหรือเปลี่ยนหน้าเว็บจะหยุดพักเงียบ ๆ และถูกลองใหม่ภายหลัง หากไม่มีเครือข่ายก็แค่รอ ส่งไปเฉพาะสัญญาณเรียกขานที่ค้นหาเท่านั้น</li>
             </ul>
             <h3>การตั้งค่า</h3>
@@ -2903,7 +2910,7 @@
             <ul>
                 <li><a href="#qso-editor">ตัวแก้ไข <span translate="no">QSO</span></a> แสดง <strong>ชื่อ</strong> อยู่ใต้นามเรียกขาน แตะที่นั่น: <strong>แก้ไข</strong> ให้คุณพิมพ์ชื่อ ส่วน <strong>ดึงจาก QRZ</strong> จะค้นหาทันที เมื่อชื่อมาจาก <span translate="no">QRZ</span> การแตะจะไปที่ช่องข้อความโดยตรง แถว “ชื่อ” ที่ว่างจะแสดง “รอ <span translate="no">QRZ</span>” หรือ “ไม่มีใน <span translate="no">QRZ</span>”</li>
                 <li><a href="#qso-editor">ตัวแก้ไข <span translate="no">QSO</span></a> แสดง <strong><span translate="no">QTH</span></strong> ใต้ชื่อทันที แตะเพื่อพิมพ์หรือแก้ไข</li>
-                <li>สมุดบันทึก QSO แสดงคอลัมน์ <strong>DXCC</strong>, <strong>ชื่อ</strong>, <strong><span translate="no">QTH</span></strong>, <strong>รหัส POTA</strong> และ <strong>รหัส SOTA</strong> ได้ทุกแบบผสม คอลัมน์ที่แสดงจะแบ่งความกว้างที่เหลือกัน เลือกได้ใน <strong>การตั้งค่า</strong>, <strong>แอปพลิเคชัน</strong> (แสดงฟิลด์ในแผงสถานีและสมุดบันทึก <span translate="no">QSO</span>) หรือในเมนู <span translate="no">QSO</span> / <span translate="no">SWL</span> ของสมุดบันทึก ใต้ <strong>ไฟล์สมุดบันทึก</strong>: ทั้งสองคือการตั้งค่าเดียวกัน</li>
+                <li>สมุดบันทึก QSO แสดงคอลัมน์ <strong>DXCC</strong>, <strong>ชื่อ</strong>, <strong><span translate="no">QTH</span></strong>, <strong>เคาน์ตี</strong>, <strong>รหัส POTA</strong> และ <strong>รหัส SOTA</strong> ได้ทุกแบบผสม คอลัมน์ที่แสดงจะแบ่งความกว้างที่เหลือกัน เลือกได้ใน <strong>การตั้งค่า</strong>, <strong>แอปพลิเคชัน</strong> (แสดงฟิลด์ในแผงสถานีและสมุดบันทึก <span translate="no">QSO</span>) หรือในเมนู <span translate="no">QSO</span> / <span translate="no">SWL</span> ของสมุดบันทึก ใต้ <strong>ไฟล์สมุดบันทึก</strong>: ทั้งสองคือการตั้งค่าเดียวกัน</li>
                 <li>หากคุณเลือก <strong>ดึงจาก QRZ</strong> หรือคอลัมน์ <strong>ชื่อ</strong> ขณะที่ไม่มีแหล่งชื่อใดตอบได้ (ยังไม่ได้ตั้งค่า <span translate="no">QRZ</span> และแหล่งที่ไม่ต้องล็อกอินถูกยกเลิกการติ๊ก) qFT8 จะเสนอ <strong>ตั้งค่า</strong> ซึ่งเปิด <strong>แหล่งข้อมูล</strong> โดยตรง แม้การตั้งค่าขั้นสูงจะถูกซ่อนอยู่</li>
                 <li><span translate="no">QTH</span> ถูกเขียนเป็น <span translate="no">ADIF QTH</span> ในการส่งออกทุกครั้งและอ่านกลับจากไฟล์ <span translate="no">ADIF</span> (<span translate="no">QTH</span> ที่นำเข้าจะเติมให้ <span translate="no">QSO</span> ที่ยังไม่มี)</li>
                 <li>ชื่อจะถูกเขียนเป็น <span translate="no">ADIF NAME</span> ในการส่งออกทุกครั้ง และในสิ่งที่ qFT8 ส่งไปยังบริการสมุดบันทึกและโปรแกรมบันทึกในเครือข่ายของคุณ ชื่อที่ดึงมาหลังจากอัปโหลด <span translate="no">QSO</span> แล้วจะไม่ทำให้ <span translate="no">QSO</span> นั้นถูกอัปโหลดซ้ำ</li>
@@ -3157,7 +3164,7 @@
                 ในการล่าสถานีที่กำลังแอคทิเวตยอดเขา:
             </p>
             <ol>
-                <li>ในแท็บ <strong>สถานี</strong> ตั้งรายการดรอปดาวน์ลำดับความสำคัญของเป้าหมายเป็น <strong><span translate="no">นักล่า SOTA</span></strong> (หรือ <strong><span translate="no">นักล่า POTA + SOTA</span></strong>)</li>
+                <li>ในแท็บ <strong>สถานี</strong> ตั้งรายการดรอปดาวน์ลำดับความสำคัญของเป้าหมายเป็น <strong><span translate="no">เน้นผู้แอคทิเวต SOTA</span></strong> (หรือ <strong><span translate="no">เน้นผู้แอคทิเวต POTA + SOTA</span></strong>)</li>
                 <li><strong>ป้ายและคอลัมน์รหัสอ้างอิง</strong>: สถานี SOTA ที่กำลังออกอากาศ (ที่มีสปอตออนไลน์หรือกำลังส่ง <code><span translate="no">CQ SOTA</span></code>) จะมีป้าย <strong><span translate="no">SOTA</span></strong> ในแถวที่ 2 นอกจากนี้ หัวคอลัมน์ DXCC จะเปลี่ยนเป็น <strong><span translate="no">รหัสอ้างอิง SOTA</span></strong> และแสดงรหัสยอดเขาโดยตรง</li>
                 <li><strong>การเน้นยอดเขาที่ติดต่อแล้วกับที่ยังต้องการ</strong>:
                     <ul>
@@ -3240,7 +3247,7 @@
                 ในการล่าสถานีที่กำลังแอคทิเวตอุทยาน:
             </p>
             <ol>
-                <li>ในแท็บ <strong>สถานี</strong> ตั้งรายการดรอปดาวน์ลำดับความสำคัญของเป้าหมายเป็น <strong><span translate="no">นักล่า POTA</span></strong> (หรือ <strong><span translate="no">นักล่า POTA + SOTA</span></strong>)</li>
+                <li>ในแท็บ <strong>สถานี</strong> ตั้งรายการดรอปดาวน์ลำดับความสำคัญของเป้าหมายเป็น <strong><span translate="no">เน้นผู้แอคทิเวต POTA</span></strong> (หรือ <strong><span translate="no">เน้นผู้แอคทิเวต POTA + SOTA</span></strong>)</li>
                 <li><strong>ป้ายและคอลัมน์รหัสอ้างอิง</strong>: สถานี POTA ที่กำลังออกอากาศจะมีป้าย <strong><span translate="no">POTA</span></strong> ในแถวที่ 2 และหัวคอลัมน์ DXCC จะเปลี่ยนเป็น <strong><span translate="no">รหัสอ้างอิง POTA</span></strong> เพื่อแสดงรหัสอุทยาน</li>
                 <li><strong>การเน้นอุทยานที่ติดต่อแล้วกับที่ยังต้องการ</strong>:
                     <ul>
@@ -5729,7 +5736,7 @@
                     <dd><span class="row-label">แถวอุปกรณ์</span> <span dir="ltr" translate="no">SDR: RTL-SDR (USB)</span></dd>
                     <dd><span class="row-label">ความถี่</span> 0.5 MHz - 1.7 GHz (HF บน V4 ได้เอง; V3: การสุ่มตัวอย่างโดยตรง)</dd>
                     <dd><span class="row-label">โทรศัพท์</span> ใช่ (USB OTG)</dd>
-                    <dd><span class="row-label">คอมพิวเตอร์</span> Linux</dd>
+                    <dd><span class="row-label">คอมพิวเตอร์</span> Linux, Windows</dd>
                     <dd><span class="row-label">iPhone / iPad</span> ไม่</dd>
                 </div>
                 <div>
@@ -5781,10 +5788,10 @@
                     <dd><span class="row-label">iPhone / iPad</span> ใช่</dd>
                 </div>
                 <div>
-                    <dt><span translate="no">Airspy HF+</span> เสียบผ่าน <span translate="no">USB</span> (ทดลอง)</dt>
+                    <dt><span translate="no">Airspy HF+</span> เสียบผ่าน <span translate="no">USB</span></dt>
                     <dd><span class="row-label">แถวอุปกรณ์</span> <span dir="ltr" translate="no">SDR: Airspy HF+ (USB)</span></dd>
                     <dd><span class="row-label">ความถี่</span> ตามที่เครื่องรับครอบคลุม</dd>
-                    <dd><span class="row-label">โทรศัพท์</span> ใช่ (USB OTG)</dd>
+                    <dd><span class="row-label">โทรศัพท์</span> ใช่ (USB OTG, ทดลอง)</dd>
                     <dd><span class="row-label">คอมพิวเตอร์</span> Linux</dd>
                     <dd><span class="row-label">iPhone / iPad</span> ไม่</dd>
                 </div>
@@ -5990,7 +5997,7 @@
                 <li>ส่งออกบันทึกสถานีที่ได้ยินเมื่อคุณต้องการส่งรายงาน</li>
             </ol>
             <p>
-                <strong>โทรศัพท์</strong>: ดองเกิล <span translate="no">USB</span> หรือเครื่องรับเครือข่ายใด ๆ <strong>คอมพิวเตอร์</strong>: ดองเกิล <span translate="no">USB</span> บน Linux เครื่องรับเครือข่ายทุกที่ <strong>iPhone / iPad</strong>: เครื่องรับเครือข่าย หรือเครื่องรับที่ให้บริการโดย <a href="#bridge">qFT8 bridge</a> (iPhone ไม่มีโฮสต์ <span translate="no">USB</span> สำหรับดองเกิล) <strong>เว็บรีโมต</strong>: แสดงสถานะ <span translate="no">NO TX</span> / <span translate="no">SDR</span> ของเครื่องรับและล็อก <span translate="no">SWL</span>
+                <strong>โทรศัพท์</strong>: ดองเกิล <span translate="no">USB</span> หรือเครื่องรับเครือข่ายใด ๆ <strong>คอมพิวเตอร์</strong>: ดองเกิล <span translate="no">USB</span> บน Linux และ Windows เครื่องรับเครือข่ายทุกที่ <strong>iPhone / iPad</strong>: เครื่องรับเครือข่าย หรือเครื่องรับที่ให้บริการโดย <a href="#bridge">qFT8 bridge</a> (iPhone ไม่มีโฮสต์ <span translate="no">USB</span> สำหรับดองเกิล) <strong>เว็บรีโมต</strong>: แสดงสถานะ <span translate="no">NO TX</span> / <span translate="no">SDR</span> ของเครื่องรับและล็อก <span translate="no">SWL</span>
             </p>
 
             <h3 id="awards">Awards (experimental)</h3>
@@ -6592,6 +6599,619 @@ cd qFT8
                         มีเพียงเสียงของวิทยุที่ผ่านเครือข่าย</li>
                     <li>วิทยุที่สลับไปส่งด้วยสายควบคุม (RTS หรือ DTR) แทนคำสั่ง ก็ถูกคีย์ผ่าน bridge ได้เช่นกัน</li>
                 </ul>
+            </section>
+
+            <section id="info-server">
+                <h3>เซิร์ฟเวอร์ข้อมูลแบบอ่านอย่างเดียวของ qFT8</h3>
+                <p>เซิร์ฟเวอร์ข้อมูลแบบอ่านอย่างเดียวของ qFT8 ตอบกลับด้วยสแนปช็อต JSON ขนาดเล็กของสถานีนี้ ได้แก่ วิทยุ เสียง นาฬิกา bridge สิ่งที่ qFT8 กำลังทำ และสิ่งที่ผิดพลาดเมื่อเร็ว ๆ นี้ ชี้จอมอนิเตอร์ แดชบอร์ด หรือสคริปต์ของคุณเองมาที่มัน เพื่อดูได้ทันทีว่าสถานีที่อยู่ไกลออกไปทำงานปกติหรือไม่ มันเป็นแบบอ่านอย่างเดียว: ไม่มีสิ่งใดที่มันให้บริการเปลี่ยนแปลงอะไรใน qFT8 วิทยุ หรือเครื่องส่งได้</p>
+                <h4>การเปิดใช้งาน</h4>
+                <p>ในการตั้งค่า เปิด การตั้งค่าเพิ่มเติม &gt; <strong>เซิร์ฟเวอร์</strong> แล้วกดรูปเฟืองของ <strong>เซิร์ฟเวอร์ข้อมูลแบบอ่านอย่างเดียวของ qFT8</strong> ช่องทำเครื่องหมายของแถวนั้นใช้เปิดและปิด เหมือนแถวของเว็บเซิร์ฟเวอร์และ bridge มันปิดอยู่จนกว่าคุณจะเปิด ทำงานบน Android บนคอมพิวเตอร์ และบน iPhone และ iPad (บนสองเครื่องหลังเฉพาะขณะที่ qFT8 เปิดอยู่) รีโมตผ่านเว็บไม่มีการตั้งค่านี้ เพราะเป็นไคลเอนต์ของ qFT8 ไม่ใช่เซิร์ฟเวอร์ของสแนปช็อตนี้</p>
+                <ul>
+                    <li>ทำเครื่องหมาย <strong>เปิดเซิร์ฟเวอร์ข้อมูลที่พอร์ต</strong> และพอร์ตของมัน (13502 หากคุณไม่เปลี่ยน) เพื่อเปิดใช้งาน ช่องข้าง ๆ บอกว่ามันทำงานอยู่หรือไม่: <strong>ไม่ได้ทำงาน</strong> ที่อยู่ที่มันทำงานอยู่ หรือเหตุผลที่ทำงานไม่ได้เป็นสีแดง เช่น <strong>ไม่ได้ทำงาน: ฟีเจอร์อินเทอร์เน็ตปิดอยู่</strong></li>
+                    <li><strong>ใครอ่านได้บ้าง</strong>: <strong>เฉพาะอุปกรณ์นี้</strong>, <strong>เครือข่ายท้องถิ่น</strong> (ค่าเริ่มต้น: อุปกรณ์บน Wi-Fi หรือ Ethernet ของคุณ และอุปกรณ์นี้) หรือ <strong>จากทุกที่ (อินเทอร์เน็ต, VPN, เน็ตมือถือ)</strong> อุปกรณ์ที่อยู่นอกกลุ่มที่คุณเลือกจะไม่ได้รับคำตอบใด ๆ เลย จากทุกที่จะแสดงคำเตือนสีแดง ต้องใช้คีย์อ่านอย่างน้อย 8 ตัวอักษร (ไม่เช่นนั้นสถานะจะเป็น <strong>ไม่ได้ทำงาน: ตัวเลือกจากทุกที่ต้องใช้คีย์อ่านอย่างน้อย 8 ตัวอักษร</strong>) และจะยกเลิกการเลือก รวมสถานีของฉัน หากต้องการอ่านจากอินเทอร์เน็ต เราเตอร์ของคุณต้องส่งต่อพอร์ตมายังอุปกรณ์นี้ด้วย</li>
+                    <li><strong>ที่อยู่ปลอดภัย (https)</strong>: จากนั้นพอร์ตจะตอบเฉพาะ https โดยใช้ใบรับรองของอุปกรณ์นี้เอง โปรแกรมต้องยอมรับใบรับรองนั้นหนึ่งครั้ง เพราะไม่ได้ลงนามโดยหน่วยงานสาธารณะ ปิด: http ธรรมดา</li>
+                    <li><strong>คีย์อ่าน</strong>: ต้องใส่ในทุกคำขอ เป็นเฮดเดอร์ <code>Authorization: Bearer KEY</code> หรือเป็น <code>?key=KEY</code> ต่อท้ายที่อยู่ ว่างไว้: ไม่ต้องใช้คีย์</li>
+                    <li><strong>รวมสถานีของฉัน (สัญญาณเรียกขานและโลเคเตอร์)</strong>: เมื่อปิด <code>station.callsign</code> และ <code>station.locator</code> จะเป็น <code>null</code></li>
+                    <li>ขณะทำงาน จะมีบรรทัดบอกว่าอ่านได้ที่ไหน เช่น: อ่านได้ที่ http://192.168.1.20:13502/status (และ http://192.168.1.20:13502/health)</li>
+                    <li><strong>รีเซ็ตเป็นค่าเริ่มต้น</strong> คืนค่าพอร์ต ใครอ่านได้บ้าง https และ รวมสถานีของฉัน แต่จะไม่เปิดหรือปิดเซิร์ฟเวอร์ และไม่เปลี่ยนคีย์อ่าน</li>
+                </ul>
+                <h4>ใช้ร่วมกับ qFT8 bridge</h4>
+                <p>เซิร์ฟเวอร์ข้อมูลแยกจาก <a href="#bridge">qFT8 bridge</a> และทำงานพร้อมกันได้ บนอุปกรณ์ที่ทำงานเป็น qFT8 bridge (โหมด bridge ในการตั้งค่า) ต้องเปิดเซิร์ฟเวอร์ข้อมูลให้เรียบร้อย "ก่อน" แล้วจึงเปิดโหมด bridge เพราะในโหมด bridge หน้าจอจะแสดงเฉพาะ bridge จากนั้นมันจะรายงานสถานะของ bridge เอง (พอร์ต qFT8 ที่เชื่อมต่ออยู่ พอร์ตอนุกรม อุปกรณ์เสียง ข้อผิดพลาดของมัน) และเพิ่มสิ่งที่ qFT8 ที่เชื่อมต่ออยู่ส่งมาทุก 5 วินาที ได้แก่ วิทยุ ความถี่ โหมด การถอดรหัสล่าสุด และอื่น ๆ qFT8 รุ่นเก่ากว่าจะไม่ส่งอะไรมา และฟิลด์เหล่านั้นจะเป็น <code>null</code></p>
+                <h4>บน bridge ที่ไม่มีหน้าจอ</h4>
+                <p>bridge ที่เริ่มจากบรรทัดคำสั่ง (<code>qFT8 --bridge</code> ดู <a href="#bridge-headless">จากบรรทัดคำสั่ง</a>) เปิดเซิร์ฟเวอร์ข้อมูลด้วยตัวเลือกเหล่านี้:</p>
+                <ul>
+                    <li><code>--info-port N</code>: เปิดเซิร์ฟเวอร์ข้อมูลที่พอร์ต N (เช่น 13502) หากไม่ระบุ เซิร์ฟเวอร์ข้อมูลจะยังปิดอยู่ ต้องไม่ใช่พอร์ตเดียวกับพอร์ตของ bridge เอง</li>
+                    <li><code>--info-access device|local|anywhere</code>: ใครอ่านได้บ้าง (<code>local</code> หากไม่ระบุ)</li>
+                    <li><code>--info-key KEY</code> หรือตัวแปรสภาพแวดล้อม <code>QFT8_INFO_KEY</code> (ปลอดภัยกว่า: ผู้ใช้อื่นของคอมพิวเตอร์มองเห็นบรรทัดคำสั่งได้): คีย์อ่าน จำเป็นสำหรับ <code>anywhere</code> และต้องยาวอย่างน้อย 8 ตัวอักษร</li>
+                    <li><code>--info-https</code>: https เท่านั้น ใช้ใบรับรองของคอมพิวเตอร์เอง ซึ่งเก็บไว้คู่กับรหัสผ่านของ bridge</li>
+                </ul>
+                <pre><code>QFT8_INFO_KEY=choose-a-long-read-key ./qFT8 --bridge --tx-volume 70 --info-port 13502 --info-access anywhere</code></pre>
+                <p>หากเปิดพอร์ตไม่ได้ เทอร์มินัลจะแจ้ง และ bridge จะทำงานต่อไปโดยไม่มีเซิร์ฟเวอร์ข้อมูล</p>
+                <h4>การอ่านข้อมูล</h4>
+                <p>มีสองที่อยู่ที่ตอบ ทั้งคู่รับเฉพาะ <code>GET</code>: <code>/status</code> คือสแนปช็อตทั้งหมด และ <code>/health</code> คือผลสรุปหนึ่งบรรทัด เติม <code>?pretty=1</code> เพื่อได้ JSON แบบย่อหน้า จากคอมพิวเตอร์อีกเครื่องในเครือข่ายเดียวกัน พร้อมคีย์อ่าน:</p>
+                <pre><code>curl -H "Authorization: Bearer KEY" http://192.168.1.20:13502/status?pretty=1</code></pre>
+                <p>สแนปช็อตถูกสร้างอย่างมากวินาทีละครั้งจากสิ่งที่ qFT8 รู้อยู่แล้ว: การอ่านไม่ส่งคำสั่งใดไปยังวิทยุ และไม่เพิ่มงานด้านเสียง ไม่ว่าจะอ่านบ่อยเพียงใด</p>
+                <h4>ตัวอย่าง /status ฉบับเต็ม</h4>
+                <p>bridge ข้างวิทยุ ที่มี qFT8 เชื่อมต่ออยู่และส่งสถานะของตนมา ทุกฟิลด์มีอยู่เสมอตามลำดับนี้ ฟิลด์ที่ไม่ทราบค่าจะเป็น <code>null</code></p>
+                <pre><code>{
+  "api_version": 1,
+  "app": "qFT8",
+  "app_version": "3.47",
+  "platform": "Linux aarch64",
+  "served_by": "bridge",
+  "time_utc": 1797167416330,
+  "uptime_s": 15234,
+  "clock": {
+    "synced": true,
+    "offset_ms": -42,
+    "source": "internet",
+    "last_sync_utc": 1797167175804
+  },
+  "station": {
+    "callsign": "Q1TST",
+    "locator": "JN47pm"
+  },
+  "bridge": {
+    "enabled": true,
+    "role": "server",
+    "listening": true,
+    "port": 13498,
+    "encryption": "on",
+    "clients_connected": 1,
+    "client_connected_since_utc": 1797163215456,
+    "client_address": "192.168.1.x",
+    "client_app_version": "3.47",
+    "client_pushes_status": true,
+    "last_client_error": null
+  },
+  "radio": {
+    "model": "QRP Labs QMX",
+    "link": "bridge",
+    "port_name": "/dev/ttyACM0",
+    "port_open": true,
+    "last_serial_rx_utc": 1797167415980,
+    "cat": {
+      "state": "ok",
+      "last_ok_utc": 1797167415004,
+      "last_error": null
+    },
+    "frequency_hz": 14074000,
+    "band": "20m",
+    "radio_mode": "USB-D",
+    "ptt_method": "CAT",
+    "keyed": false,
+    "power_w": null,
+    "swr": null
+  },
+  "audio": {
+    "input": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null,
+      "sample_rate": 48000,
+      "level_dbfs": -31.5,
+      "silent_s": 0,
+      "clipping": false
+    },
+    "output": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null
+    }
+  },
+  "activity": {
+    "mode": "FT8",
+    "state": "receiving",
+    "tx_armed": true,
+    "auto": true,
+    "rx_offset_hz": 1500,
+    "tx_offset_hz": 1500,
+    "slot": "even",
+    "last_decode_utc": 1797167412704,
+    "decodes_last_slot": 14,
+    "decodes_last_10min": 212,
+    "last_tx_utc": 1797167400004,
+    "qso": {
+      "partner": "Q2TST",
+      "step": "rpt"
+    },
+    "last_logged": {
+      "call": "Q3TST",
+      "time_utc": 1797166815804,
+      "band": "20m",
+      "mode": "FT8"
+    }
+  },
+  "sync": [
+    {
+      "service": "QRZ",
+      "pending": 0,
+      "last_ok_utc": 1797163815804,
+      "last_error": null
+    },
+    {
+      "service": "LoTW",
+      "pending": 2,
+      "last_ok_utc": 1797160215804,
+      "last_error": null
+    }
+  ],
+  "faults": [
+    {
+      "code": "NO_CAT",
+      "component": "radio",
+      "message": "No CAT",
+      "first_utc": 1797164415804,
+      "last_utc": 1797164425804,
+      "active": false,
+      "recovered_utc": 1797164435804
+    }
+  ],
+  "internet": {
+    "online": true
+  }
+}</code></pre>
+                <h4>ฟิลด์</h4>
+                <p>หน่วย: ชื่อที่ลงท้ายด้วย <code>_utc</code> คือเวลาเป็นมิลลิวินาทีนับตั้งแต่ 1 มกราคม 1970 UTC; <code>_s</code> คือวินาที <code>_ms</code> คือมิลลิวินาที <code>_hz</code> คือเฮิรตซ์ ฟิลด์ใดก็ตามจะเป็น <code>null</code> เมื่อไม่ทราบค่า <code>served_by</code> บอกว่าใครตอบ: <code>app</code> (qFT8 เอง) หรือ <code>bridge</code> (qFT8 bridge) ในคอลัมน์ <em>ที่มา</em> คำว่า <em>แอป</em> หมายถึงฟิลด์ที่ qFT8 กรอกเอง บน bridge ฟิลด์เดียวกันนั้นมาจากสิ่งที่ qFT8 ที่เชื่อมต่ออยู่ส่งมา ส่วน <em>bridge</em> หมายถึงฟิลด์ที่ bridge กรอกจากสิ่งที่มันเห็นเอง</p>
+                <dl class="rows">
+                    <div>
+                        <dt><code>api_version</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข</dd>
+                        <dd><span class="row-label">ความหมาย</span> เวอร์ชันของรูปแบบนี้: <code>1</code> ภายใต้หมายเลขเดียวกันจะมีแต่การเพิ่มฟิลด์เท่านั้น</dd>
+                        <dd><span class="row-label">ที่มา</span> เสมอ</dd>
+                    </div>
+                    <div>
+                        <dt><code>app</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> เป็น <code>"qFT8"</code> เสมอ</dd>
+                        <dd><span class="row-label">ที่มา</span> เสมอ</dd>
+                    </div>
+                    <div>
+                        <dt><code>app_version</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> เวอร์ชันของ qFT8 (หรือของ bridge) ที่ตอบ</dd>
+                        <dd><span class="row-label">ที่มา</span> แอปและ bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>platform</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> <code>Android</code>, <code>iOS</code>, <code>Windows</code>, <code>macOS</code> หรือ <code>Linux</code>; bridge ที่เริ่มจากบรรทัดคำสั่งจะให้ระบบและโปรเซสเซอร์ของมัน เช่น <code>Linux aarch64</code></dd>
+                        <dd><span class="row-label">ที่มา</span> แอปและ bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>served_by</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> <code>app</code> หรือ <code>bridge</code></dd>
+                        <dd><span class="row-label">ที่มา</span> เสมอ</dd>
+                    </div>
+                    <div>
+                        <dt><code>time_utc</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข มิลลิวินาทีนับตั้งแต่ 1970 UTC</dd>
+                        <dd><span class="row-label">ความหมาย</span> เวลาที่สร้างสแนปช็อตนี้</dd>
+                        <dd><span class="row-label">ที่มา</span> เสมอ</dd>
+                    </div>
+                    <div>
+                        <dt><code>uptime_s</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข วินาที</dd>
+                        <dd><span class="row-label">ความหมาย</span> qFT8 (หรือ bridge) ทำงานมานานเท่าใด</dd>
+                        <dd><span class="row-label">ที่มา</span> เสมอ</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.synced</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> นาฬิกาซิงค์กับเวลาอินเทอร์เน็ตแล้วหรือไม่</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.offset_ms</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข มิลลิวินาที</dd>
+                        <dd><span class="row-label">ความหมาย</span> ค่าแก้ไขที่ qFT8 ใช้กับนาฬิกาของอุปกรณ์นี้</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.source</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> <code>internet</code> หรือ <code>manual</code> เมื่อกำลังใช้ค่าแก้ไขที่ตั้งเองและนาฬิกาไม่ได้ซิงค์</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.last_sync_utc</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข มิลลิวินาทีนับตั้งแต่ 1970 UTC</dd>
+                        <dd><span class="row-label">ความหมาย</span> การซิงค์ที่สำเร็จครั้งล่าสุด</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.callsign</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> สัญญาณเรียกขานของคุณ เฉพาะเมื่อเลือก รวมสถานีของฉัน</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.locator</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> โลเคเตอร์ของคุณ เฉพาะเมื่อเลือก รวมสถานีของฉัน</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.enabled</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> แอป: qFT8 นี้ใช้ bridge สำหรับวิทยุหรือไม่; bridge: <code>true</code></dd>
+                        <dd><span class="row-label">ที่มา</span> แอปและ bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.role</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> <code>off</code>, <code>client</code> (qFT8 นี้ใช้ bridge) หรือ <code>server</code> (อุปกรณ์นี้คือ bridge)</dd>
+                        <dd><span class="row-label">ที่มา</span> แอปและ bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.listening</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> พอร์ตของ bridge เปิดอยู่หรือไม่</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.port</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข</dd>
+                        <dd><span class="row-label">ความหมาย</span> พอร์ตของ bridge</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.encryption</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> <code>on</code> หรือ <code>off</code>: เข้ารหัสการเชื่อมต่อ bridge</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.clients_connected</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข</dd>
+                        <dd><span class="row-label">ความหมาย</span> <code>0</code> หรือ <code>1</code>: bridge ให้บริการ qFT8 ได้ครั้งละหนึ่งเครื่อง</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_connected_since_utc</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข มิลลิวินาทีนับตั้งแต่ 1970 UTC</dd>
+                        <dd><span class="row-label">ความหมาย</span> เวลาที่ qFT8 ที่เชื่อมต่ออยู่เริ่มเชื่อมต่อ</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_address</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> ที่อยู่ของมัน โดยซ่อนส่วนสุดท้าย: <code>192.168.1.x</code>, <code>2001:db8:1:x</code> หรือ <code>loopback</code></dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_app_version</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> เวอร์ชันของ qFT8 ที่เชื่อมต่ออยู่</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_pushes_status</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> qFT8 ที่เชื่อมต่ออยู่ส่งสถานะของตนหรือไม่ (รุ่นเก่ากว่าไม่ส่ง)</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.last_client_error</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> เหตุผลที่ qFT8 เครื่องล่าสุดถูกปฏิเสธหรือถูกตัด (ไม่มีที่อยู่ของมัน)</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.model</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> วิทยุ ตามชื่อที่ qFT8 เรียก</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.link</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> วิธีที่วิทยุเชื่อมต่อ: <code>usb serial</code>, <code>bridge</code>, <code>network</code>, <code>bluetooth</code>, <code>vox</code> หรือ <code>none</code></dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_name</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> พอร์ตอนุกรม เช่น <code>/dev/ttyUSB0</code> หรือ <code>COM3</code></dd>
+                        <dd><span class="row-label">ที่มา</span> แอป (คอมพิวเตอร์เท่านั้น) และ bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_open</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> แอป: การเชื่อมต่อกับวิทยุเปิดอยู่หรือไม่; bridge: พอร์ตอนุกรมเปิดอยู่หรือไม่</dd>
+                        <dd><span class="row-label">ที่มา</span> แอปและ bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.last_serial_rx_utc</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข มิลลิวินาทีนับตั้งแต่ 1970 UTC</dd>
+                        <dd><span class="row-label">ความหมาย</span> เวลาล่าสุดที่พอร์ตอนุกรมของวิทยุส่งบางอย่างมา</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.state</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> สิ่งที่คำตอบของวิทยุต่อคำสั่งของ qFT8 บ่งบอก: <code>ok</code>, <code>checking</code>, <code>not responding</code>, <code>echo</code>, <code>garbled</code>, <code>no access</code>, <code>off</code> หรือ <code>vox only</code></dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_ok_utc</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข มิลลิวินาทีนับตั้งแต่ 1970 UTC</dd>
+                        <dd><span class="row-label">ความหมาย</span> เวลาล่าสุดที่วิทยุตอบคำสั่ง CAT; <code>null</code> เมื่อวิทยุยังไม่ได้ตอบบนการเชื่อมต่อนี้</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_error</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> ข้อผิดพลาดล่าสุดของการควบคุมวิทยุ</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป (คอมพิวเตอร์เท่านั้น)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.frequency_hz</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข เฮิรตซ์</dd>
+                        <dd><span class="row-label">ความหมาย</span> ความถี่หน้าปัด: ค่าที่อ่านจากวิทยุล่าสุด หากไม่มีจะเป็นความถี่ของย่าน</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.band</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> ย่านความถี่ เช่น <code>20m</code></dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.radio_mode</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> โหมดที่ qFT8 ให้วิทยุอยู่: <code>USB-D</code> (โหมดข้อมูล USB ของวิทยุ สำหรับทุกโหมดดิจิทัล), <code>USB</code> หรือ <code>LSB</code> (เสียงพูด SSB) เป็น <code>null</code> เมื่อ qFT8 ไม่ได้ตั้งโหมดของวิทยุ (VOX, ไม่มีวิทยุ หรือปิด "ตั้งค่าโหมดวิทยุรับส่งเมื่อเริ่มต้นและทุกรอบ")</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.ptt_method</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> วิธีที่สลับวิทยุไปส่ง เช่น <code>CAT</code>, <code>RTS</code>, <code>DTR</code> หรือ <code>VOX</code></dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.keyed</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> วิทยุกำลังส่งอยู่ตอนนี้หรือไม่</dd>
+                        <dd><span class="row-label">ที่มา</span> แอปและ bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.power_w</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข วัตต์</dd>
+                        <dd><span class="row-label">ความหมาย</span> กำลังส่งที่อ่านจากวิทยุล่าสุด เฉพาะขณะส่ง อ่านเท่านั้น ไม่เคยตั้งค่า</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป (คอมพิวเตอร์เท่านั้น)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.swr</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข</dd>
+                        <dd><span class="row-label">ความหมาย</span> SWR ที่อ่านจากวิทยุล่าสุด เฉพาะขณะส่ง</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป (คอมพิวเตอร์เท่านั้น)</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.device</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> แอป: อุปกรณ์เสียงรับที่เลือกในการตั้งค่า; bridge: อุปกรณ์ที่มันเปิด</dd>
+                        <dd><span class="row-label">ที่มา</span> แอปและ bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.open</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> เปิดอยู่หรือไม่</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.error</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> เหตุผลที่เปิดไม่ได้</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.sample_rate</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข เฮิรตซ์</dd>
+                        <dd><span class="row-label">ความหมาย</span> อัตราสุ่มตัวอย่างของมัน</dd>
+                        <dd><span class="row-label">ที่มา</span> แอปและ bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.level_dbfs</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข dBFS</dd>
+                        <dd><span class="row-label">ความหมาย</span> ระดับการรับ (RMS) ของบล็อกเสียงล่าสุด ทศนิยมหนึ่งตำแหน่ง เช่น <code>-31.5</code> วัดจากเสียงที่ qFT8 รับอยู่แล้ว: ทุกบล็อกบน Android และหนึ่งบล็อกทุก 250 ms บนคอมพิวเตอร์และ iPhone เป็น <code>null</code> เมื่อไม่มีเสียงเข้ามาใน 5 วินาทีที่ผ่านมา</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.silent_s</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข วินาที</dd>
+                        <dd><span class="row-label">ความหมาย</span> <code>0</code> ขณะที่มีเสียงเข้ามา; <code>6</code> ขณะที่คำเตือนไม่มีเสียงของ qFT8 แสดงอยู่</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.clipping</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> <code>true</code> เมื่อเสียงรับถึงระดับเต็มสเกล (99 % ขึ้นไป) ใน 10 วินาทีที่ผ่านมา; <code>null</code> เมื่อไม่มีเสียงไหลเข้า</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.device</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> แอป: อุปกรณ์เสียงส่งที่เลือกในการตั้งค่า; bridge: อุปกรณ์ที่มันเปิด</dd>
+                        <dd><span class="row-label">ที่มา</span> แอปและ bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.open</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> เปิดอยู่หรือไม่</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.error</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> เหตุผลที่เปิดไม่ได้</dd>
+                        <dd><span class="row-label">ที่มา</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.mode</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> โหมด เช่น <code>FT8</code></dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.state</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> <code>receiving</code> หรือ <code>transmitting</code></dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_armed</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> TX เป็น ON หรือไม่</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.auto</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> AUTO เปิดอยู่หรือไม่</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.rx_offset_hz</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข เฮิรตซ์</dd>
+                        <dd><span class="row-label">ความหมาย</span> ออฟเซ็ตเสียงที่ qFT8 ฟังอยู่</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_offset_hz</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข เฮิรตซ์</dd>
+                        <dd><span class="row-label">ความหมาย</span> ออฟเซ็ตเสียงที่ qFT8 ใช้ส่ง</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.slot</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> <code>even</code> หรือ <code>odd</code>: ลำดับการส่ง</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_decode_utc</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข มิลลิวินาทีนับตั้งแต่ 1970 UTC</dd>
+                        <dd><span class="row-label">ความหมาย</span> เวลาที่การถอดรหัสครั้งล่าสุดเสร็จ</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_slot</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข</dd>
+                        <dd><span class="row-label">ความหมาย</span> จำนวนข้อความที่ถอดรหัสได้ใน 16 วินาทีล่าสุด</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_10min</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข</dd>
+                        <dd><span class="row-label">ความหมาย</span> จำนวนข้อความที่ถอดรหัสได้ใน 10 นาทีล่าสุด</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_tx_utc</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข มิลลิวินาทีนับตั้งแต่ 1970 UTC</dd>
+                        <dd><span class="row-label">ความหมาย</span> เวลาที่การส่งครั้งล่าสุดเริ่มต้น</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.partner</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> สถานีที่คุณกำลังติดต่อ: เป้าหมายของ AUTO หรือสถานีที่คุณเรียก</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.step</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> สถานะของสถานีนั้นในรายการสถานี: <code>cq</code>, <code>call</code>, <code>rpt</code>, <code>rrpt</code>, <code>rr73</code>, <code>done</code>, <code>busy</code>, <code>direct</code> หรือ <code>unknown</code></dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.call</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> สัญญาณเรียกขานของ QSO ล่าสุดในล็อก</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.time_utc</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ตัวเลข มิลลิวินาทีนับตั้งแต่ 1970 UTC</dd>
+                        <dd><span class="row-label">ความหมาย</span> เวลาของมัน</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.band</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> ย่านความถี่ของมัน</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.mode</code></dt>
+                        <dd><span class="row-label">ชนิด</span> ข้อความ</dd>
+                        <dd><span class="row-label">ความหมาย</span> โหมดของมัน</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>sync</code></dt>
+                        <dd><span class="row-label">ชนิด</span> รายการ</dd>
+                        <dd><span class="row-label">ความหมาย</span> หนึ่งแถวต่อบริการอัปโหลด QSO ที่เปิดอยู่ คือ QRZ และ LoTW: <code>service</code> (<code>QRZ</code> หรือ <code>LoTW</code>), <code>pending</code> (QSO ที่ยังต้องอัปโหลดตามกฎของหน้า "การซิงก์ล็อก" นับไม่เกินนาทีละครั้ง; <code>null</code> จนกว่าจะนับครั้งแรก), <code>last_ok_utc</code> (การอัปโหลดที่สำเร็จครั้งล่าสุด) และ <code>last_error</code> (<code>null</code>) เป็นรายการว่างเมื่อไม่ได้เปิดทั้งสองบริการ</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                    <div>
+                        <dt><code>faults</code></dt>
+                        <dd><span class="row-label">ชนิด</span> รายการ</dd>
+                        <dd><span class="row-label">ความหมาย</span> สิ่งที่ผิดพลาด 10 รายการล่าสุด (คำเตือนที่ qFT8 แสดง; บน bridge มี <code>SERIAL_LOST</code>, <code>AUDIO_OPEN_FAILED</code>, <code>FAILSAFE</code> และ <code>LINK_LOST</code> ด้วย) แต่ละรายการมี <code>code</code>, <code>component</code> (<code>radio</code>, <code>audio</code>, <code>bridge</code>, <code>clock</code>, <code>sync</code> หรือ <code>app</code>), <code>message</code>, <code>first_utc</code>, <code>last_utc</code>, <code>active</code> และ <code>recovered_utc</code></dd>
+                        <dd><span class="row-label">ที่มา</span> แอปและ bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>internet.online</code></dt>
+                        <dd><span class="row-label">ชนิด</span> true / false</dd>
+                        <dd><span class="row-label">ความหมาย</span> ฟีเจอร์อินเทอร์เน็ตของ qFT8 เปิดอยู่หรือไม่ (ไม่ใช่การทดสอบการเชื่อมต่อ)</dd>
+                        <dd><span class="row-label">ที่มา</span> แอป</dd>
+                    </div>
+                </dl>
+                <h4 id="info-server-health">/health</h4>
+                <p><code>state</code> เป็น <code>fault</code> เมื่อมีข้อผิดพลาดของวิทยุ เสียง หรือ bridge ที่ยังเกิดอยู่ หรือวิทยุไม่ตอบคำสั่งของ qFT8; เป็น <code>degraded</code> เมื่อมีข้อผิดพลาดอื่นที่ยังเกิดอยู่ หรือนาฬิกาไม่ได้ซิงค์; นอกนั้นเป็น <code>ok</code> ส่วน <code>reason</code> บอกเหตุผล (<code>null</code> เมื่อปกติ):</p>
+                <pre><code>{"state":"ok","reason":null,"time_utc":1797167416330}
+{"state":"fault","reason":"No CAT","time_utc":1797164416330}</code></pre>
+                <h4>คำตอบและข้อผิดพลาด</h4>
+                <dl class="rows">
+                    <div>
+                        <dt><span class="row-label">รหัส</span> 200</dt>
+                        <dd><span class="row-label">เมื่อใด</span> JSON</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">รหัส</span> 400</dt>
+                        <dd><span class="row-label">เมื่อใด</span> คำขอที่ไม่ใช่ HTTP ธรรมดา</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">รหัส</span> 401</dt>
+                        <dd><span class="row-label">เมื่อใด</span> ไม่มีคีย์อ่านหรือคีย์ไม่ถูกต้อง (พร้อม <code>WWW-Authenticate: Bearer</code>)</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">รหัส</span> 403</dt>
+                        <dd><span class="row-label">เมื่อใด</span> มีชื่อโฮสต์ในที่อยู่ขณะที่ไม่ได้ตั้งคีย์อ่าน เมื่อไม่มีคีย์ ที่อยู่ต้องเป็นที่อยู่ IP หรือชื่อท้องถิ่น (<code>.local</code>, <code>.lan</code>, <code>.home.arpa</code> หรือชื่อที่ไม่มีจุด): วิธีนี้ป้องกันไม่ให้หน้าเว็บอ่านผ่านชื่อของตัวเอง</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">รหัส</span> 404</dt>
+                        <dd><span class="row-label">เมื่อใด</span> พาธอื่นใด คำตอบจะแสดงรายการสองพาธที่มีอยู่</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">รหัส</span> 405</dt>
+                        <dd><span class="row-label">เมื่อใด</span> เมธอดใดก็ตามที่ไม่ใช่ <code>GET</code> (พร้อม <code>Allow: GET</code>)</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">รหัส</span> 429</dt>
+                        <dd><span class="row-label">เมื่อใด</span> คำขอมากเกินไป: มากกว่า 5 ครั้งต่อวินาทีจากที่อยู่เดียว คีย์ผิด 10 ครั้งจากที่อยู่เดียวจะล็อกที่อยู่นั้นไว้ 10 นาที คีย์ผิด 30 ครั้งในหนึ่งนาทีจากทุกที่อยู่รวมกันจะหยุดการตรวจคีย์ทั้งหมดไว้ 60 วินาที <code>Retry-After</code> บอกว่าต้องรอกี่วินาที</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">รหัส</span> 500</dt>
+                        <dd><span class="row-label">เมื่อใด</span> เกิดข้อผิดพลาดภายใน qFT8</dd>
+                    </div>
+                </dl>
+                <p>ข้อผิดพลาดจะตอบเป็น <code>{"error": "..."}</code> อุปกรณ์ที่อยู่นอกขอบเขตการเข้าถึงที่เลือกจะไม่ได้รับคำตอบใด ๆ เลย และให้บริการได้พร้อมกันไม่เกิน 8 การเชื่อมต่อ</p>
+                <div class="highlight">
+                    <p><strong>อ่านอย่างเดียวโดยการออกแบบ:</strong> เซิร์ฟเวอร์ข้อมูลตอบเฉพาะ <code>GET</code> ที่สองที่อยู่ และไม่มีอย่างอื่น ไม่มีสิ่งใดที่มันให้บริการเปลี่ยนการตั้งค่า วิทยุ หรือเครื่องส่งได้: มันเปิด TX ไม่ได้ สั่งวิทยุส่งไม่ได้ และเปลี่ยนกำลังส่งไม่ได้ มันไม่เก็บรหัสผ่าน คีย์ รายการ QSO หรือรายการการถอดรหัส และแสดงที่อยู่โดยซ่อนส่วนสุดท้าย ให้ใช้ เครือข่ายท้องถิ่น ไว้เว้นแต่คุณต้องการมากกว่านั้น เมื่อใช้ จากทุกที่ ให้ใช้คีย์อ่านที่ยาวและที่อยู่ปลอดภัย (https)</p>
+                </div>
             </section>
 
             <!-- QFT8-HIDDEN id=modem -->

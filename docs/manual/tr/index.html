@@ -183,6 +183,7 @@
                         <li><a href="#remote-control">Uzaktan Kontrol Web Sunucusu</a></li>
                         <li><a href="#webserver-headless">qFT8'i ekransız çalıştırma (web sunucusu)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
+                        <li><a href="#info-server">qFT8 salt okunur bilgi sunucusu</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
                         <li><a href="#qft8-log">qFT8log</a></li>
                         <li><a href="#qft8-log-protocol">qFT8log protokolü</a></li>
@@ -470,7 +471,7 @@
 
             <ul>
                 <li><strong>Üstteki kaydırıcı, hoparlör resimli: cihaz ses düzeyi.</strong> qFT8'in <strong>üzerinden gönderim yaptığı ses cihazının</strong> ses düzeyidir: telsizin USB ses kartı ya da sesi oraya gönderiyorsanız hoparlör veya kulaklık. Sisteminizin o cihaz için gösterdiği kendi ses denetimiyle aynı düzeydir; birini değiştirirseniz öbürü onu izler (kaydırıcı birkaç saniye içinde).</li>
-                <li><strong>Alttaki kaydırıcı, dalga resimli: ton ses düzeyi.</strong> Gönderim sesinin (FT8, FT4, WSPR, JS8 ve LQ8 tonları, TUNE sesi) <strong>qFT8'in kendisi tarafından</strong> ne kadar yüksek üretileceğidir, 0 ile %100 arası. Siz gönderirken değiştirilir: sonucu aynı gönderimde duyar ve görürsünüz. %100'de başlar. Her telsiz kendi ton ses düzeyini hatırlar. <a href="#remote-control">Web uzaktan kumanda</a> aynı kaydırıcıyı gösterir ve bunu hareket ettirir.</li>
+                <li><strong>Alttaki kaydırıcı, dalga resimli: ton ses düzeyi.</strong> Gönderim sesinin (FT8, FT4, WSPR, JS8 ve LQ8 tonları, TUNE sesi) <strong>qFT8'in kendisi tarafından</strong> ne kadar yüksek üretileceğidir, 0 ile %100 arası. Siz gönderirken değiştirilir: sonucu aynı gönderimde duyar ve görürsünüz. %100'de başlar. Her telsiz kendi ton ses düzeyini hatırlar. <a href="#remote-control">Web uzaktan kumanda</a> aynı kaydırıcıyı gösterir ve bunu hareket ettirir. Çubuğu aynı zamanda bir seviye göstergesidir: düğmenin konumu ne olursa olsun, telsizden gelen sesin seviyesiyle soldan dolar. Kısa yeşil dolgu iyi bir seviyedir, yaklaşık ortaya kadar sarı girişin fazla yüksek olduğunu, sağ uca kadar kırmızı tam ölçeğe ulaştığını gösterir (kırpılma: telsizin USB ses seviyesini veya SDR programınızdaki alış seviyesini düşürün); renkler TELSİZ SORUN GİDER giriş denetimlerinin söylediği anlama gelir. Gönderirken bunun yerine, bunu bildiren telsizlerde telsizin ALC değerini gösterir (kırmızı: ALC sınırında, ton ses düzeyini düşürün); diğerlerinde boş kalır. Ses gelmiyorsa düz gri çubuktur.</li>
             </ul>
 
             <p><strong>Cihaz kaydırıcısı nasıl davranır.</strong></p>
@@ -1303,9 +1304,13 @@
                         <li><strong><span translate="no">Sinyal Gücü</span></strong>: sinyali en güçlü (<span translate="no">SNR</span>) istasyonlara öncelik verir.
                         </li>
                         <li><strong><span translate="no">CQ Çağrısı</span></strong>: yalnızca CQ çağırır ve sizi çağıran her istasyona yanıt verir.</li>
-                        <li><strong><span translate="no">POTA Avcısı</span></strong>: <span translate="no">Parks on the Air</span> istasyonlarına öncelik verir.</li>
-                        <li><strong><span translate="no">SOTA Avcısı</span></strong>: <span translate="no">Summits on the Air</span> istasyonlarına öncelik verir.</li>
-                        <li><strong><span translate="no">POTA + SOTA Avcısı</span></strong>: hem <span translate="no">Parks on the Air</span> hem de <span translate="no">Summits on the Air</span> istasyonlarına, sonra da ikisi de olmayan istasyonlara <span translate="no">SNR</span> sırasıyla öncelik verir.</li>
+                        <li><strong><span translate="no">POTA aktivatörleri öncelikli</span></strong>: <span translate="no">Parks on the Air</span> istasyonlarına öncelik verir.</li>
+                        <li><strong><span translate="no">Yalnızca POTA aktivatörleri</span></strong>: Üstteki satır gibi, ancak AUTO yalnızca bu istasyonları, üstelik henüz görüşmediklerinizi çağırır; yoksa bekler: ne CQ ne başka bir istasyon.</li>
+                        <li><strong><span translate="no">SOTA aktivatörleri öncelikli</span></strong>: <span translate="no">Summits on the Air</span> istasyonlarına öncelik verir.</li>
+                        <li><strong><span translate="no">Yalnızca SOTA aktivatörleri</span></strong>: Üstteki satır gibi, ancak AUTO yalnızca bu istasyonları, üstelik henüz görüşmediklerinizi çağırır; yoksa bekler: ne CQ ne başka bir istasyon.</li>
+                        <li><strong><span translate="no">POTA + SOTA aktivatörleri öncelikli</span></strong>: hem <span translate="no">Parks on the Air</span> hem de <span translate="no">Summits on the Air</span> istasyonlarına, sonra da ikisi de olmayan istasyonlara <span translate="no">SNR</span> sırasıyla öncelik verir.</li>
+                        <li><strong><span translate="no">Yalnızca POTA + SOTA aktivatörleri</span></strong>: Üstteki satır gibi, ancak AUTO yalnızca bu istasyonları, üstelik henüz görüşmediklerinizi çağırır; yoksa bekler: ne CQ ne başka bir istasyon.</li>
+                        <li>Ayarlarda açılan her ödül programı için (WWFF, IOTA, ...) aynı çift: <strong>WWFF aktivatörleri öncelikli</strong> ve <strong>Yalnızca WWFF aktivatörleri</strong>.</li>
                         <li><strong><span translate="no">DXCC</span></strong>: yeni ülkelere/varlıklara öncelik verir.</li>
                         <li><strong><span translate="no">Lokatör</span></strong>: yeni <span translate="no">Maidenhead</span> lokatör karelerine öncelik verir.
                         </li>
@@ -1806,7 +1811,7 @@
                     <strong>Ses giriş kaynağı</strong> (sunan telefonlarda zayıf sinyaller için en iyisi,
                     telsizin AGC'si kapalıyken, <em>İşlenmemiş</em>'tir), telsizin ses cihazları (<strong>Telsiz Cihazından Giriş</strong>,
                     <strong>Telsiz Cihazına Çıkış</strong>) ve arabellek boyutları, <strong>Ses seviyesi ile ton üret</strong>
-                    (TX ses düzeyi), telsizi ve hoparlörü kullanırken cihaz ses düzeyi ve
+                    (TX ses düzeyi; altındaki çubuk gelen sesin seviye göstergesidir: yeşil iyi, yaklaşık ortaya kadar sarı fazla yüksek, kırpılınca sona kadar kırmızı; gönderirken, bunu bildiren telsizlerde telsizin ALC değeri), telsizi ve hoparlörü kullanırken cihaz ses düzeyi ve
                     <strong>Ses arabelleği aksaklık uyarılarını göster</strong>. Bir şey çalışmıyorsa dışında <span translate="no">AUTO</span>
                     üzerinde bırakın.</li>
                 <li><strong>Cihaz ayarları</strong>, USB ile bağlı telsizler için: <strong>Ayarların geçersiz kılınmasına izin ver</strong>
@@ -2533,7 +2538,7 @@
             </p>
             <ul>
                 <li><strong>QSO senkronizasyonu</strong> (QSO'larınız dışarı gider): <a href="#qrz-integration"><span translate="no">QRZ</span></a>, <a href="#lotw-integration"><span translate="no">LoTW</span></a>, <a href="#eqsl"><span translate="no">eQSL</span></a>, <a href="#wavelog"><span translate="no">Wavelog</span></a>, <a href="#cloudlog"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log">qFT8log</a> (başka bir qFT8'e), <a href="#online-logbooks"><span translate="no">HRDLog</span>, <span translate="no">HamQTH</span>, <span translate="no">World Radio League</span> ve <span translate="no">Club Log</span></a> ile ağınızdaki kayıt programları (<a href="#lan-loggers"><span translate="no">FT8 network log</span> ve <span translate="no">ADIF over UDP</span></a>).</li>
-                <li><strong>Sunucular</strong> (Diğer ayarlar &gt; SUNUCULAR; diğer programlar bu qFT8'e bağlanır): <a href="#remote-control">Uzaktan Kontrol Web Sunucusu</a>, <a href="#bridge">qFT8 bridge</a>, <a href="#wavelog-server"><span translate="no">Wavelog</span></a> ve <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a> sunucuları, <a href="#qft8-log-server">qFT8log sunucusu</a> ve <a href="#lan-loggers">ağınızdaki kayıt programları için alıcılar</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, <span translate="no">AC Log</span> ve <span translate="no">DXLab</span> arayüzleri).</li>
+                <li><strong>Sunucular</strong> (Diğer ayarlar &gt; SUNUCULAR; diğer programlar bu qFT8'e bağlanır): <a href="#remote-control">Uzaktan Kontrol Web Sunucusu</a>, <a href="#bridge">qFT8 bridge</a>, <a href="#wavelog-server"><span translate="no">Wavelog</span></a> ve <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a> sunucuları, <a href="#qft8-log-server">qFT8log sunucusu</a>, <a href="#info-server">qFT8 salt okunur bilgi sunucusu</a> ve <a href="#lan-loggers">ağınızdaki kayıt programları için alıcılar</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, <span translate="no">AC Log</span> ve <span translate="no">DXLab</span> arayüzleri).</li>
                 <li><strong>Raporlama</strong> (duyduklarınız dışarı gider): <a href="#pskreporter"><span translate="no">PSKReporter</span></a>, <a href="#wspr-reports"><span translate="no">WSPRnet</span></a> ve <a href="#lq8-announce">canlı haritadaki <span translate="no">LQ8</span> etkinliği</a>.</li>
                 <li><strong>Etkinlikler</strong>: <a href="#activation"><span translate="no">POTA</span> ve <span translate="no">SOTA</span> aktivasyonları</a> ile <a href="#event-counter">QSO sayacı</a>.</li>
             </ul>
@@ -2713,8 +2718,9 @@
             <ul>
                 <li><strong><span translate="no">HamQTH</span></strong>, <strong><span translate="no">QRZCQ</span></strong> ve <strong><span translate="no">eQSL.cc</span></strong> varsayılan olarak <strong>Ayarlar</strong>, <strong>Veri kaynakları</strong>, <strong><span translate="no">QSO</span> alanları</strong> altında işaretlidir; böylece <span translate="no">QRZ</span> hesabı olmadan da adlar doldurulur. Her birinin kendi kutusu vardır: <strong>En fazla bir ad, her ... s</strong> (varsayılan 15, 15 ve 20 saniye; en az 5, 5 ve 10).</li>
                 <li>Adı olmayan <span translate="no">QSOs</span> kayıtlarını sürekli doldururlar: önce en yenileri, her kaynak kendi hızında ve aynı anda farklı bir çağrı işaretiyle. Her siteye bir çağrı işareti yalnızca bir kez sorulur (yeniden başlatmadan sonra da) ve tek bir yanıt o çağrı işaretine sahip her <span translate="no">QSO</span> kaydını doldurur.</li>
-                <li><strong>Eyalet</strong> alanı: her kaynağın yardım satırı neyi doldurduğunu söyler. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span> ve <span translate="no">QRZCQ</span> <strong>Ad, Eyalet</strong> doldurur (yanıtlarında eyalet olduğunda: <span translate="no">QRZ</span> bunu ABD için verir), <span translate="no">eQSL.cc</span> yalnızca <strong>Ad</strong>. Eyalet, adla aynı sorgudan gelir, asla kendine ait bir sorgudan değil: zaten adı olan bir <span translate="no">QSO</span>, eyaletini çağrı işareti için cihazda saklanan bir yanıttan alır. Sizin yazdığınız ya da bir <span translate="no">ADIF</span> dosyasından okunan eyalet asla değiştirilmez ve "/" içeren bir çağrı işareti (portatif veya yurt dışı) asla ev adresinin eyaletini almaz.</li>
-                <li><strong><span translate="no">QTH</span></strong> alanı da aynı yoldan gelir: <span translate="no">QRZ</span> (adresindeki şehir), <span translate="no">HamQTH</span> (sayfasındaki yer), <span translate="no">QRZCQ</span> ("QTH" satırı, her çağrı işareti için gösterilmez) ve <span translate="no">eQSL.cc</span> (adres satırındaki yer), yanıtlarında varsa onu doldurur. Zaten adı olan bir <span translate="no">QSO</span>, <span translate="no">QTH</span>'sini cihazda saklanan bir yanıttan alır; hiçbir yanıtta yoksa, o çağrı işaretini henüz sormamış başka bir işaretli kaynağa bir kez sorulur. Sizin yazdığınız ya da bir <span translate="no">ADIF</span> dosyasından okunan bir <span translate="no">QTH</span> asla değiştirilmez ve "/" içeren bir çağrı işareti asla ev adresinin <span translate="no">QTH</span>'sini almaz.</li>
+                <li><strong>Eyalet</strong> alanı: her kaynağın yardım satırı neyi doldurduğunu söyler. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span>, <span translate="no">QRZCQ</span> ve <span translate="no">eQSL.cc</span> <strong>Ad, Eyalet</strong> doldurur (yanıtlarında eyalet olduğunda: <span translate="no">QRZ</span> ve <span translate="no">eQSL.cc</span> bunu ABD için verir). Eyaleti <span translate="no">QSO</span>'nun lokatörünün altında kalmayan bir yanıt eski bir adrestir (taşınmış bir istasyon, başka birine verilmiş bir çağrı işareti): eyaleti ve şehri kullanılmaz, sıradaki kaynağa sorulur ve lokatör karesinin tek bir eyalette kaldığı yerde adı da kullanılmaz. Eyalet, adla aynı sorgudan gelir, asla kendine ait bir sorgudan değil: zaten adı olan bir <span translate="no">QSO</span>, eyaletini çağrı işareti için cihazda saklanan bir yanıttan alır. Sizin yazdığınız ya da bir <span translate="no">ADIF</span> dosyasından okunan eyalet asla değiştirilmez ve "/" içeren bir çağrı işareti (portatif veya yurt dışı) asla ev adresinin eyaletini almaz.</li>
+                <li><strong><span translate="no">QTH</span></strong> alanı da aynı yoldan gelir: <span translate="no">QRZ</span> (adresindeki şehir), <span translate="no">HamQTH</span> (sayfasındaki yer), <span translate="no">QRZCQ</span> ("QTH" satırı ya da bir ABD istasyonu için adresindeki şehir) ve <span translate="no">eQSL.cc</span> (adres satırındaki yer), yanıtlarında varsa onu doldurur. Zaten adı olan bir <span translate="no">QSO</span>, <span translate="no">QTH</span>'sini cihazda saklanan bir yanıttan alır; hiçbir yanıtta yoksa, o çağrı işaretini henüz sormamış başka bir işaretli kaynağa bir kez sorulur. Sizin yazdığınız ya da bir <span translate="no">ADIF</span> dosyasından okunan bir <span translate="no">QTH</span> asla değiştirilmez ve "/" içeren bir çağrı işareti asla ev adresinin <span translate="no">QTH</span>'sini almaz.</li>
+                <li><strong>İlçe</strong> (bir ABD istasyonunun county'si, <span translate="no">ADIF CNTY</span> olarak yazılır, örneğin "GA,Lowndes") aynı şekilde <span translate="no">QRZ</span> (bir XML aboneliğinin yanıtı), <span translate="no">eQSL.cc</span> (county satırı) ve <span translate="no">LoTW</span> onaylarından gelir; yazdığınız veya içe aktardığınız bir ilçe asla değiştirilmez.</li>
                 <li>İki kaynak farklı adlar verdiğinde <span translate="no">QRZ</span>'nin verdiği geçerlidir; sizin yazdığınız bir ad asla değiştirilmez. Yanıt vermeyi bırakan veya sayfalarını değiştiren bir site sessizce duraklar ve daha sonra yeniden denenir; ağ yoksa kaynaklar yalnızca bekler. Yalnızca aranan çağrı işareti gönderilir.</li>
             </ul>
             <h3>Kurulum</h3>
@@ -2738,7 +2744,7 @@
             <ul>
                 <li><a href="#qso-editor"><span translate="no">QSO</span> düzenleyici</a>, çağrı işaretinin hemen altında <strong>Ad</strong> alanını gösterir. Ona dokunun: <strong>DÜZENLE</strong> adı yazmanızı sağlar; <strong>QRZ'DEN GETİR</strong> onu hemen arar. Ad <span translate="no">QRZ</span>'dan geldiyse, dokunuş doğrudan metin kutusuna götürür. Boş bir „Ad” satırı „<span translate="no">QRZ</span> bekleniyor” veya „<span translate="no">QRZ</span>'de yok” yazar.</li>
                 <li><a href="#qso-editor"><span translate="no">QSO</span> düzenleyici</a>, adın hemen altında <strong><span translate="no">QTH</span></strong> gösterir; yazmak ya da düzeltmek için ona dokunun.</li>
-                <li>QSO günlüğü <strong>DXCC</strong>, <strong>Ad</strong>, <strong><span translate="no">QTH</span></strong>, <strong>POTA ref.</strong> ve <strong>SOTA ref.</strong> sütunlarını herhangi bir birleşimde gösterebilir; gösterilenler boş genişliği paylaşır. Bunları <strong>Ayarlar</strong>, <strong>Uygulama</strong> (İstasyonlar ve <span translate="no">QSO</span> günlüğü panelinde gösterilecek alanlar) bölümünde ya da günlüğün <span translate="no">QSO</span> / <span translate="no">SWL</span> menüsünde, <strong>Günlük dosyaları</strong> altında seçin: ikisi de aynı ayardır.</li>
+                <li>QSO günlüğü <strong>DXCC</strong>, <strong>Ad</strong>, <strong><span translate="no">QTH</span></strong>, <strong>İlçe</strong>, <strong>POTA ref.</strong> ve <strong>SOTA ref.</strong> sütunlarını herhangi bir birleşimde gösterebilir; gösterilenler boş genişliği paylaşır. Bunları <strong>Ayarlar</strong>, <strong>Uygulama</strong> (İstasyonlar ve <span translate="no">QSO</span> günlüğü panelinde gösterilecek alanlar) bölümünde ya da günlüğün <span translate="no">QSO</span> / <span translate="no">SWL</span> menüsünde, <strong>Günlük dosyaları</strong> altında seçin: ikisi de aynı ayardır.</li>
                 <li>Hiçbir ad kaynağı yanıt veremezken (<span translate="no">QRZ</span> kurulmamış ve girişsiz kaynakların işareti kaldırılmışken) <strong>QRZ'DEN GETİR</strong> seçeneğini veya <strong>Ad</strong> sütununu seçerseniz, qFT8 <strong>AYARLA</strong> seçeneğini sunar; bu, gelişmiş ayarlar gizli olsa bile doğrudan <strong>Veri kaynakları</strong> bölümünü açar.</li>
                 <li><span translate="no">QTH</span>, her dışa aktarımda <span translate="no">ADIF QTH</span> olarak yazılır ve <span translate="no">ADIF</span> dosyalarından geri okunur (içe aktarılan bir <span translate="no">QTH</span>, <span translate="no">QTH</span>'si olmayan bir <span translate="no">QSO</span>'yu doldurur).</li>
                 <li>Ad her dışa aktarımda ve qFT8'in günlük hizmetlerine ve ağınızdaki günlük programlarına gönderdiği her şeyde <span translate="no">ADIF NAME</span> olarak yazılır; bir <span translate="no">QSO</span> yüklendikten sonra alınan bir ad o <span translate="no">QSO</span>'nun yeniden yüklenmesine yol açmaz.</li>
@@ -2993,7 +2999,7 @@
                 Zirve aktivasyonu yapan istasyonları avlamak için:
             </p>
             <ol>
-                <li><strong>İstasyonlar</strong> sekmesinde hedef önceliği açılır menüsünü <strong><span translate="no">SOTA Avcısı</span></strong> (veya <strong><span translate="no">POTA + SOTA Avcısı</span></strong>) olarak ayarlayın.</li>
+                <li><strong>İstasyonlar</strong> sekmesinde hedef önceliği açılır menüsünü <strong><span translate="no">SOTA aktivatörleri öncelikli</span></strong> (veya <strong><span translate="no">POTA + SOTA aktivatörleri öncelikli</span></strong>) olarak ayarlayın.</li>
                 <li><strong>Rozetler ve referans sütunu</strong>: etkin SOTA istasyonları (çevrimiçi spotu olan veya <code><span translate="no">CQ SOTA</span></code> gönderen) 2. satırda bir <strong><span translate="no">SOTA</span></strong> rozetiyle işaretlenir. Ayrıca DXCC sütun başlığı <strong><span translate="no">SOTA Referansı</span></strong> olur ve doğrudan zirve kodunu gösterir.</li>
                 <li><strong>Çalışılmış ve gereken zirvelerin vurgulanması</strong>:
                     <ul>
@@ -3076,7 +3082,7 @@
                 Park aktivasyonu yapan istasyonları avlamak için:
             </p>
             <ol>
-                <li><strong>İstasyonlar</strong> sekmesinde hedef önceliği açılır menüsünü <strong><span translate="no">POTA Avcısı</span></strong> (veya <strong><span translate="no">POTA + SOTA Avcısı</span></strong>) olarak ayarlayın.</li>
+                <li><strong>İstasyonlar</strong> sekmesinde hedef önceliği açılır menüsünü <strong><span translate="no">POTA aktivatörleri öncelikli</span></strong> (veya <strong><span translate="no">POTA + SOTA aktivatörleri öncelikli</span></strong>) olarak ayarlayın.</li>
                 <li><strong>Rozetler ve referans sütunu</strong>: etkin POTA istasyonları 2. satırda bir <strong><span translate="no">POTA</span></strong> rozetiyle işaretlenir ve DXCC başlığı park kodunu göstermek üzere <strong><span translate="no">POTA Referansı</span></strong> olur.</li>
                 <li><strong>Çalışılmış ve gereken parkların vurgulanması</strong>:
                     <ul>
@@ -5644,7 +5650,7 @@
                     <dd><span class="row-label">Cihaz satırı</span> <span dir="ltr" translate="no">SDR: RTL-SDR (USB)</span></dd>
                     <dd><span class="row-label">Frekanslar</span> 0,5 MHz - 1,7 GHz (V4'te HF kendiliğinden; V3: doğrudan örnekleme)</dd>
                     <dd><span class="row-label">Telefon</span> evet (USB OTG)</dd>
-                    <dd><span class="row-label">Bilgisayar</span> Linux</dd>
+                    <dd><span class="row-label">Bilgisayar</span> Linux, Windows</dd>
                     <dd><span class="row-label">iPhone / iPad</span> hayır</dd>
                 </div>
                 <div>
@@ -5696,10 +5702,10 @@
                     <dd><span class="row-label">iPhone / iPad</span> evet</dd>
                 </div>
                 <div>
-                    <dt><span translate="no">USB</span> ile takılan <span translate="no">Airspy HF+</span> (deneysel)</dt>
+                    <dt><span translate="no">USB</span> ile takılan <span translate="no">Airspy HF+</span></dt>
                     <dd><span class="row-label">Cihaz satırı</span> <span dir="ltr" translate="no">SDR: Airspy HF+ (USB)</span></dd>
                     <dd><span class="row-label">Frekanslar</span> alıcının kapsadığı aralık</dd>
-                    <dd><span class="row-label">Telefon</span> evet (USB OTG)</dd>
+                    <dd><span class="row-label">Telefon</span> evet (USB OTG, deneysel)</dd>
                     <dd><span class="row-label">Bilgisayar</span> Linux</dd>
                     <dd><span class="row-label">iPhone / iPad</span> hayır</dd>
                 </div>
@@ -5925,7 +5931,7 @@
                 <li>Rapor göndermek istediğinizde duyulanlar kaydını dışa aktarın.</li>
             </ol>
             <p>
-                <strong>Telefon</strong>: <span translate="no">USB</span> dongle veya herhangi bir ağ alıcısı. <strong>Bilgisayar</strong>: Linux'ta <span translate="no">USB</span> dongle, her yerde ağ alıcıları. <strong>iPhone / iPad</strong>: ağ alıcıları veya bir <a href="#bridge">qFT8 bridge</a> tarafından sunulan alıcı (iPhone'da dongle için <span translate="no">USB</span> ana bilgisayarı yoktur). <strong>Web uzaktan kumanda</strong>: alıcının <span translate="no">NO TX</span> / <span translate="no">SDR</span> durumunu ve <span translate="no">SWL</span> günlüğünü gösterir.
+                <strong>Telefon</strong>: <span translate="no">USB</span> dongle veya herhangi bir ağ alıcısı. <strong>Bilgisayar</strong>: Linux ve Windows'ta <span translate="no">USB</span> dongle, her yerde ağ alıcıları. <strong>iPhone / iPad</strong>: ağ alıcıları veya bir <a href="#bridge">qFT8 bridge</a> tarafından sunulan alıcı (iPhone'da dongle için <span translate="no">USB</span> ana bilgisayarı yoktur). <strong>Web uzaktan kumanda</strong>: alıcının <span translate="no">NO TX</span> / <span translate="no">SDR</span> durumunu ve <span translate="no">SWL</span> günlüğünü gösterir.
             </p>
 
             <h3 id="awards">Awards (experimental)</h3>
@@ -6539,6 +6545,619 @@ cd qFT8
                     <li>Bir komut yerine bir kontrol hattıyla (RTS veya DTR) göndermeye geçirilen bir telsiz de bridge
                         üzerinden anahtarlanır.</li>
                 </ul>
+            </section>
+
+            <section id="info-server">
+                <h3>qFT8 salt okunur bilgi sunucusu</h3>
+                <p>qFT8 salt okunur bilgi sunucusu, bu istasyonun küçük bir JSON anlık görüntüsünü verir: telsiz, ses, saat, bridge, qFT8'in ne yaptığı ve son zamanlarda neyin ters gittiği. Uzaktaki bir istasyonun sağlıklı olduğunu bir bakışta görmek için bir monitörü, bir gösterge panelini veya kendi betiğinizi ona yöneltin. Salt okunurdur: sunduğu hiçbir şey qFT8'de, telsizde veya vericide hiçbir şeyi değiştiremez.</p>
+                <h4>Açmak</h4>
+                <p>Ayarlar'da Diğer ayarlar &gt; <strong>SUNUCULAR</strong> bölümünü açın ve <strong>qFT8 salt okunur bilgi sunucusu</strong> satırının dişli simgesine basın. Satırın onay kutusu, web sunucusu ve bridge satırlarında olduğu gibi onu açar ve kapatır. Siz açana kadar kapalıdır. Android'de, bilgisayarda ve iPhone ile iPad'de (orada yalnızca qFT8 açıkken) çalışır. Web uzaktan kontrolünde böyle bir ayar yoktur: o, qFT8'in bir istemcisidir, bu anlık görüntünün sunucusu değildir.</p>
+                <ul>
+                    <li><strong>Bilgi sunucusunu şu portta aç</strong> ve portu (siz değiştirmedikçe 13502) onu açar. Yanındaki kutu çalışıp çalışmadığını söyler: <strong>Çalışmıyor</strong>, çalıştığı adres ya da kırmızıyla neden çalışamadığı, örneğin <strong>Çalışmıyor: İnternet özellikleri kapalı</strong>.</li>
+                    <li><strong>Kim okuyabilir</strong>: <strong>Yalnızca bu cihaz</strong>, <strong>Yerel ağ</strong> (varsayılan: Wi-Fi veya Ethernet ağınızdaki cihazlar ve bu cihaz) ya da <strong>Her yerden (internet, VPN, mobil veri)</strong>. Seçtiğiniz grubun dışındaki bir cihaz hiç yanıt almaz. Her yerden seçeneği kırmızı bir uyarı gösterir, en az 8 karakterlik bir okuma anahtarı ister (yoksa durum <strong>Çalışmıyor: Her yerden seçeneği en az 8 karakterlik bir okuma anahtarı gerektirir</strong> olur) ve İstasyonumu dahil et işaretini kaldırır. İnternetten okumak için yönlendiricinizin de portu bu cihaza yönlendirmesi gerekir.</li>
+                    <li><strong>Güvenli adres (https)</strong>: port o zaman yalnızca https ile, bu cihazın kendi sertifikasıyla yanıt verir. Genel bir sertifika yetkilisi tarafından imzalanmadığı için bir programın bu sertifikayı bir kez kabul etmesi gerekir. Kapalı: düz http.</li>
+                    <li><strong>Okuma anahtarı</strong>: her istekte, <code>Authorization: Bearer KEY</code> başlığı olarak ya da adresin sonunda <code>?key=KEY</code> olarak istenir. Boş: anahtar yok.</li>
+                    <li><strong>İstasyonumu dahil et (çağrı işareti ve lokatör)</strong>: kapalıyken <code>station.callsign</code> ve <code>station.locator</code> <code>null</code> olur.</li>
+                    <li>Çalışırken bir satır onu nereden okuyacağınızı gösterir, örneğin: Şuradan okuyun: http://192.168.1.20:13502/status (ve http://192.168.1.20:13502/health).</li>
+                    <li><strong>VARSAYILANLARA SIFIRLA</strong> portu, kimin okuyabileceğini, https'i ve İstasyonumu dahil et seçeneğini geri getirir. Sunucuyu asla açmaz veya kapatmaz ve okuma anahtarını asla değiştirmez.</li>
+                </ul>
+                <h4>qFT8 bridge ile birlikte</h4>
+                <p>Bilgi sunucusu <a href="#bridge">qFT8 bridge</a>'den bağımsızdır ve onunla aynı anda çalışır. qFT8 bridge olarak çalışan bir cihazda (Ayarlar'daki bridge modu), bilgi sunucusunu bridge modunu açmadan ÖNCE açın: bridge modunda ekran yalnızca bridge'i gösterir. O andan itibaren bridge'in kendi durumunu bildirir (portu, bağlı qFT8, seri port, ses cihazları, arızaları) ve bağlı qFT8'in ona her 5 saniyede bir gönderdiklerini ekler: telsiz, frekans, mod, son kod çözme vb. Daha eski bir qFT8 hiçbir şey göndermez ve bu alanlar <code>null</code> olur.</p>
+                <h4>Ekransız bir bridge'de</h4>
+                <p>Komut satırından başlatılan bridge (<code>qFT8 --bridge</code>, bkz. <a href="#bridge-headless">Komut satırından</a>) onu şu seçeneklerle açar:</p>
+                <ul>
+                    <li><code>--info-port N</code>: bilgi sunucusunu N portunda açar (örneğin 13502). Bu seçenek olmadan bilgi sunucusu kapalı kalır. Bridge'in kendi portundan farklı olmalıdır.</li>
+                    <li><code>--info-access device|local|anywhere</code>: kimin okuyabileceği (verilmezse <code>local</code>).</li>
+                    <li><code>--info-key KEY</code> ya da <code>QFT8_INFO_KEY</code> ortam değişkeni (daha güvenli: bilgisayarın diğer kullanıcıları bir komut satırını görebilir): okuma anahtarı; <code>anywhere</code> için en az 8 karakterle zorunludur.</li>
+                    <li><code>--info-https</code>: yalnızca https, bilgisayarın bridge parolasının yanında saklanan kendi sertifikasıyla.</li>
+                </ul>
+                <pre><code>QFT8_INFO_KEY=choose-a-long-read-key ./qFT8 --bridge --tx-volume 70 --info-port 13502 --info-access anywhere</code></pre>
+                <p>Port açılamazsa terminal bunu söyler ve bridge bilgi sunucusu olmadan çalışmaya devam eder.</p>
+                <h4>Okumak</h4>
+                <p>İki adres yanıt verir, ikisi de yalnızca <code>GET</code> ile: <code>/status</code>, tüm anlık görüntü, ve <code>/health</code>, tek satırlık bir karar. Girintili JSON için <code>?pretty=1</code> ekleyin. Aynı ağdaki başka bir bilgisayardan, okuma anahtarıyla:</p>
+                <pre><code>curl -H "Authorization: Bearer KEY" http://192.168.1.20:13502/status?pretty=1</code></pre>
+                <p>Anlık görüntü, qFT8'in zaten bildiklerinden en fazla saniyede bir kez oluşturulur: onu okumak telsize hiçbir komut göndermez ve ne kadar sık okunursa okunsun ek ses işi getirmez.</p>
+                <h4>Eksiksiz bir /status örneği</h4>
+                <p>Telsizin yanında bir bridge ve ona bağlı, durumunu gönderen bir qFT8. Her alan her zaman bu sırayla vardır; bilinmeyen bir alan <code>null</code> olur.</p>
+                <pre><code>{
+  "api_version": 1,
+  "app": "qFT8",
+  "app_version": "3.47",
+  "platform": "Linux aarch64",
+  "served_by": "bridge",
+  "time_utc": 1797167416330,
+  "uptime_s": 15234,
+  "clock": {
+    "synced": true,
+    "offset_ms": -42,
+    "source": "internet",
+    "last_sync_utc": 1797167175804
+  },
+  "station": {
+    "callsign": "Q1TST",
+    "locator": "JN47pm"
+  },
+  "bridge": {
+    "enabled": true,
+    "role": "server",
+    "listening": true,
+    "port": 13498,
+    "encryption": "on",
+    "clients_connected": 1,
+    "client_connected_since_utc": 1797163215456,
+    "client_address": "192.168.1.x",
+    "client_app_version": "3.47",
+    "client_pushes_status": true,
+    "last_client_error": null
+  },
+  "radio": {
+    "model": "QRP Labs QMX",
+    "link": "bridge",
+    "port_name": "/dev/ttyACM0",
+    "port_open": true,
+    "last_serial_rx_utc": 1797167415980,
+    "cat": {
+      "state": "ok",
+      "last_ok_utc": 1797167415004,
+      "last_error": null
+    },
+    "frequency_hz": 14074000,
+    "band": "20m",
+    "radio_mode": "USB-D",
+    "ptt_method": "CAT",
+    "keyed": false,
+    "power_w": null,
+    "swr": null
+  },
+  "audio": {
+    "input": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null,
+      "sample_rate": 48000,
+      "level_dbfs": -31.5,
+      "silent_s": 0,
+      "clipping": false
+    },
+    "output": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null
+    }
+  },
+  "activity": {
+    "mode": "FT8",
+    "state": "receiving",
+    "tx_armed": true,
+    "auto": true,
+    "rx_offset_hz": 1500,
+    "tx_offset_hz": 1500,
+    "slot": "even",
+    "last_decode_utc": 1797167412704,
+    "decodes_last_slot": 14,
+    "decodes_last_10min": 212,
+    "last_tx_utc": 1797167400004,
+    "qso": {
+      "partner": "Q2TST",
+      "step": "rpt"
+    },
+    "last_logged": {
+      "call": "Q3TST",
+      "time_utc": 1797166815804,
+      "band": "20m",
+      "mode": "FT8"
+    }
+  },
+  "sync": [
+    {
+      "service": "QRZ",
+      "pending": 0,
+      "last_ok_utc": 1797163815804,
+      "last_error": null
+    },
+    {
+      "service": "LoTW",
+      "pending": 2,
+      "last_ok_utc": 1797160215804,
+      "last_error": null
+    }
+  ],
+  "faults": [
+    {
+      "code": "NO_CAT",
+      "component": "radio",
+      "message": "No CAT",
+      "first_utc": 1797164415804,
+      "last_utc": 1797164425804,
+      "active": false,
+      "recovered_utc": 1797164435804
+    }
+  ],
+  "internet": {
+    "online": true
+  }
+}</code></pre>
+                <h4>Alanlar</h4>
+                <p>Birimler: <code>_utc</code> ile biten bir ad, 1 Ocak 1970'ten bu yana milisaniye cinsinden bir zamandır, UTC; <code>_s</code> saniye, <code>_ms</code> milisaniye, <code>_hz</code> hertz demektir. Bilinmeyen her alan <code>null</code> olur. <code>served_by</code> kimin yanıt verdiğini söyler: <code>app</code> (qFT8'in kendisi) veya <code>bridge</code> (bir qFT8 bridge). <em>Kaynak</em> altında <em>uygulama</em>, qFT8'in kendisinin doldurduğu bir alan demektir; bir bridge'de aynı alan, bağlı qFT8'in gönderdiklerinden gelir. <em>bridge</em>, bridge'in kendi gördüklerinden doldurduğu bir alan demektir.</p>
+                <dl class="rows">
+                    <div>
+                        <dt><code>api_version</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı</dd>
+                        <dd><span class="row-label">Anlamı</span> Bu yapının sürümü: <code>1</code>. Aynı numara altında alanlar yalnızca eklenir.</dd>
+                        <dd><span class="row-label">Kaynak</span> her zaman</dd>
+                    </div>
+                    <div>
+                        <dt><code>app</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Her zaman <code>"qFT8"</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> her zaman</dd>
+                    </div>
+                    <div>
+                        <dt><code>app_version</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Yanıt veren qFT8'in (veya bridge'in) sürümü.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama ve bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>platform</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> <code>Android</code>, <code>iOS</code>, <code>Windows</code>, <code>macOS</code> veya <code>Linux</code>; komut satırından başlatılan bir bridge sistemini ve işlemcisini verir, örneğin <code>Linux aarch64</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama ve bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>served_by</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> <code>app</code> veya <code>bridge</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> her zaman</dd>
+                    </div>
+                    <div>
+                        <dt><code>time_utc</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, 1970'ten bu yana milisaniye, UTC</dd>
+                        <dd><span class="row-label">Anlamı</span> Bu anlık görüntünün oluşturulduğu an.</dd>
+                        <dd><span class="row-label">Kaynak</span> her zaman</dd>
+                    </div>
+                    <div>
+                        <dt><code>uptime_s</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, saniye</dd>
+                        <dd><span class="row-label">Anlamı</span> qFT8'in (veya bridge'in) ne kadar süredir çalıştığı.</dd>
+                        <dd><span class="row-label">Kaynak</span> her zaman</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.synced</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> Saatin internet saatiyle senkronize olup olmadığı.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.offset_ms</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, milisaniye</dd>
+                        <dd><span class="row-label">Anlamı</span> qFT8'in bu cihazın saatine uyguladığı düzeltme.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.source</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> <code>internet</code> ya da elle ayarlanmış bir düzeltme kullanılırken ve saat senkronize değilken <code>manual</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.last_sync_utc</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, 1970'ten bu yana milisaniye, UTC</dd>
+                        <dd><span class="row-label">Anlamı</span> Son başarılı senkronizasyon.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.callsign</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Çağrı işaretiniz, yalnızca İstasyonumu dahil et işaretliyken.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.locator</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Lokatörünüz, yalnızca İstasyonumu dahil et işaretliyken.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.enabled</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> uygulama: bu qFT8'in telsizi için bir bridge kullanıp kullanmadığı; bridge: <code>true</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama ve bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.role</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> <code>off</code>, <code>client</code> (bu qFT8 bir bridge kullanıyor) veya <code>server</code> (bu cihaz bridge'in kendisi).</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama ve bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.listening</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> Bridge'in portunun açık olup olmadığı.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.port</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı</dd>
+                        <dd><span class="row-label">Anlamı</span> Bridge'in portu.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.encryption</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> <code>on</code> veya <code>off</code>: Bridge bağlantılarını şifrele.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.clients_connected</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı</dd>
+                        <dd><span class="row-label">Anlamı</span> <code>0</code> veya <code>1</code>: bridge aynı anda tek bir qFT8'e hizmet verir.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_connected_since_utc</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, 1970'ten bu yana milisaniye, UTC</dd>
+                        <dd><span class="row-label">Anlamı</span> Bağlı qFT8'in bağlandığı an.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_address</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Onun adresi, son kısmı gizlenmiş olarak: <code>192.168.1.x</code>, <code>2001:db8:1:x</code> veya <code>loopback</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_app_version</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Bağlı qFT8'in sürümü.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_pushes_status</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> Bağlı qFT8'in durumunu gönderip göndermediği (daha eski bir sürüm göndermez).</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.last_client_error</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Son qFT8'in neden reddedildiği veya bağlantısının neden kesildiği (adresi olmadan).</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.model</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Telsiz, qFT8'in adlandırdığı şekliyle.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.link</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Telsizin nasıl bağlı olduğu: <code>usb serial</code>, <code>bridge</code>, <code>network</code>, <code>bluetooth</code>, <code>vox</code> veya <code>none</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_name</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Seri port, örneğin <code>/dev/ttyUSB0</code> veya <code>COM3</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama (yalnızca bilgisayar) ve bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_open</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> uygulama: telsiz bağlantısının açık olup olmadığı; bridge: seri portun açık olup olmadığı.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama ve bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.last_serial_rx_utc</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, 1970'ten bu yana milisaniye, UTC</dd>
+                        <dd><span class="row-label">Anlamı</span> Telsizin seri portunun en son bir şey gönderdiği an.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.state</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Telsizin qFT8'in komutlarına verdiği yanıtların gösterdiği durum: <code>ok</code>, <code>checking</code>, <code>not responding</code>, <code>echo</code>, <code>garbled</code>, <code>no access</code>, <code>off</code> veya <code>vox only</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_ok_utc</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, 1970'ten bu yana milisaniye, UTC</dd>
+                        <dd><span class="row-label">Anlamı</span> Telsizin bir CAT komutuna en son yanıt verdiği an; bu bağlantıda henüz yanıt vermediyse <code>null</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_error</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Telsiz kontrolünün son hatası.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama (yalnızca bilgisayar)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.frequency_hz</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, hertz</dd>
+                        <dd><span class="row-label">Anlamı</span> Kadran frekansı: telsizden en son okunduğu şekliyle, yoksa bandın frekansı.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.band</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Bant, örneğin <code>20m</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.radio_mode</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> qFT8'in telsizi tuttuğu mod: <code>USB-D</code> (telsizin USB veri modu, tüm dijital modlar için), <code>USB</code> veya <code>LSB</code> (SSB ses). qFT8 telsizin modunu ayarlamıyorsa (VOX, telsiz yok ya da “Başlatmada ve her döngüde telsiz modunu ayarla” kapalı) <code>null</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.ptt_method</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Telsizin yayına nasıl geçirildiği, örneğin <code>CAT</code>, <code>RTS</code>, <code>DTR</code> veya <code>VOX</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.keyed</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> Telsizin şu anda yayın yapıp yapmadığı.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama ve bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.power_w</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, watt</dd>
+                        <dd><span class="row-label">Anlamı</span> Telsizden en son okunan güç, yalnızca yayın sırasında. Okunur, asla ayarlanmaz.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama (yalnızca bilgisayar)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.swr</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı</dd>
+                        <dd><span class="row-label">Anlamı</span> Telsizden en son okunan SWR, yalnızca yayın sırasında.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama (yalnızca bilgisayar)</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.device</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> uygulama: Ayarlar'da seçilen alış ses cihazı; bridge: onun açtığı cihaz.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama ve bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.open</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> Açık olup olmadığı.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.error</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Neden açılamadığı.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.sample_rate</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, hertz</dd>
+                        <dd><span class="row-label">Anlamı</span> Örnekleme hızı.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama ve bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.level_dbfs</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, dBFS</dd>
+                        <dd><span class="row-label">Anlamı</span> Son ses bloğunun alış seviyesi (RMS), tek ondalıklı, örneğin <code>-31.5</code>. qFT8'in zaten aldığı ses üzerinde ölçülür: Android'de her blok, bilgisayarda ve iPhone'da her 250 ms'de bir blok. Son 5 saniyede hiç ses gelmediyse <code>null</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.silent_s</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, saniye</dd>
+                        <dd><span class="row-label">Anlamı</span> Ses gelirken <code>0</code>; qFT8'in ses yok uyarısı açıkken <code>6</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.clipping</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> Alış sesi son 10 saniyede tam ölçeğe (%99 veya üzeri) ulaştıysa <code>true</code>; ses akmıyorsa <code>null</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.device</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> uygulama: Ayarlar'da seçilen gönderme ses cihazı; bridge: onun açtığı cihaz.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama ve bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.open</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> Açık olup olmadığı.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.error</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Neden açılamadığı.</dd>
+                        <dd><span class="row-label">Kaynak</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.mode</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Mod, örneğin <code>FT8</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.state</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> <code>receiving</code> veya <code>transmitting</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_armed</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> TX'in açık olup olmadığı.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.auto</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> AUTO'nun açık olup olmadığı.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.rx_offset_hz</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, hertz</dd>
+                        <dd><span class="row-label">Anlamı</span> qFT8'in dinlediği ses ofseti.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_offset_hz</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, hertz</dd>
+                        <dd><span class="row-label">Anlamı</span> qFT8'in yayın yaptığı ses ofseti.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.slot</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> <code>even</code> veya <code>odd</code>: gönderme sırası.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_decode_utc</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, 1970'ten bu yana milisaniye, UTC</dd>
+                        <dd><span class="row-label">Anlamı</span> Son kod çözmenin bittiği an.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_slot</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı</dd>
+                        <dd><span class="row-label">Anlamı</span> Son 16 saniyede çözülen mesajlar.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_10min</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı</dd>
+                        <dd><span class="row-label">Anlamı</span> Son 10 dakikada çözülen mesajlar.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_tx_utc</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, 1970'ten bu yana milisaniye, UTC</dd>
+                        <dd><span class="row-label">Anlamı</span> Son yayının başladığı an.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.partner</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Görüştüğünüz istasyon: AUTO'nun hedefi veya sizin çağırdığınız istasyon.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.step</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> O istasyonun istasyonlar listesindeki durumu: <code>cq</code>, <code>call</code>, <code>rpt</code>, <code>rrpt</code>, <code>rr73</code>, <code>done</code>, <code>busy</code>, <code>direct</code> veya <code>unknown</code>.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.call</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Kayıttaki son QSO'nun çağrı işareti.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.time_utc</code></dt>
+                        <dd><span class="row-label">Tür</span> sayı, 1970'ten bu yana milisaniye, UTC</dd>
+                        <dd><span class="row-label">Anlamı</span> Zamanı.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.band</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Bandı.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.mode</code></dt>
+                        <dd><span class="row-label">Tür</span> metin</dd>
+                        <dd><span class="row-label">Anlamı</span> Modu.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>sync</code></dt>
+                        <dd><span class="row-label">Tür</span> liste</dd>
+                        <dd><span class="row-label">Anlamı</span> Açık olan her QSO yükleme hizmeti (QRZ ve LoTW) için bir satır: <code>service</code> (<code>QRZ</code> veya <code>LoTW</code>), <code>pending</code> (“Günlük eşitleme” sayfasının kurallarına göre henüz yüklenecek QSO'lar, en fazla dakikada bir sayılır; ilk sayıma kadar <code>null</code>), <code>last_ok_utc</code> (son başarılı yükleme) ve <code>last_error</code> (<code>null</code>). İkisi de açık değilse boş liste.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                    <div>
+                        <dt><code>faults</code></dt>
+                        <dd><span class="row-label">Tür</span> liste</dd>
+                        <dd><span class="row-label">Anlamı</span> Ters giden son 10 şey (qFT8'in gösterdiği uyarılar; bir bridge'de ayrıca <code>SERIAL_LOST</code>, <code>AUDIO_OPEN_FAILED</code>, <code>FAILSAFE</code> ve <code>LINK_LOST</code>), her biri <code>code</code>, <code>component</code> (<code>radio</code>, <code>audio</code>, <code>bridge</code>, <code>clock</code>, <code>sync</code> veya <code>app</code>), <code>message</code>, <code>first_utc</code>, <code>last_utc</code>, <code>active</code> ve <code>recovered_utc</code> ile.</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama ve bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>internet.online</code></dt>
+                        <dd><span class="row-label">Tür</span> true / false</dd>
+                        <dd><span class="row-label">Anlamı</span> qFT8'in İnternet özelliklerinin açık olup olmadığı (bağlantının bir testi değildir).</dd>
+                        <dd><span class="row-label">Kaynak</span> uygulama</dd>
+                    </div>
+                </dl>
+                <h4 id="info-server-health">/health</h4>
+                <p>Telsizin, sesin veya bridge'in bir arızası etkinken ya da telsiz qFT8'in komutlarına yanıt vermiyorken <code>state</code> <code>fault</code> olur; başka bir arıza etkinken veya saat senkronize değilken <code>degraded</code>; aksi halde <code>ok</code>. <code>reason</code> nedenini söyler (ok iken <code>null</code>):</p>
+                <pre><code>{"state":"ok","reason":null,"time_utc":1797167416330}
+{"state":"fault","reason":"No CAT","time_utc":1797164416330}</code></pre>
+                <h4>Yanıtlar ve hatalar</h4>
+                <dl class="rows">
+                    <div>
+                        <dt><span class="row-label">Kod</span> 200</dt>
+                        <dd><span class="row-label">Ne zaman</span> JSON.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 400</dt>
+                        <dd><span class="row-label">Ne zaman</span> Düz HTTP olmayan bir istek.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 401</dt>
+                        <dd><span class="row-label">Ne zaman</span> Okuma anahtarı yok veya yanlış (<code>WWW-Authenticate: Bearer</code> ile).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 403</dt>
+                        <dd><span class="row-label">Ne zaman</span> Okuma anahtarı ayarlı değilken adreste bir ana bilgisayar adı. Anahtar olmadan adres bir IP adresi veya yerel bir ad olmalıdır (<code>.local</code>, <code>.lan</code>, <code>.home.arpa</code> ya da noktasız bir ad): bu, web sayfalarının onu kendilerine ait bir ad üzerinden okumasını engeller.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 404</dt>
+                        <dd><span class="row-label">Ne zaman</span> Başka herhangi bir yol; yanıt var olan ikisini listeler.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 405</dt>
+                        <dd><span class="row-label">Ne zaman</span> <code>GET</code> dışındaki herhangi bir yöntem (<code>Allow: GET</code> ile).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 429</dt>
+                        <dd><span class="row-label">Ne zaman</span> Çok fazla istek: bir adresten saniyede 5'ten fazla. Bir adresten 10 yanlış anahtar o adresi 10 dakika boyunca kilitler; tüm adreslerden bir dakikada 30 yanlış anahtar, tüm anahtar denetimlerini 60 saniye duraklatır. <code>Retry-After</code> kaç saniye beklenmesi gerektiğini söyler.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 500</dt>
+                        <dd><span class="row-label">Ne zaman</span> qFT8'in içinde bir şey ters gitti.</dd>
+                    </div>
+                </dl>
+                <p>Hatalar <code>{"error": "..."}</code> ile yanıtlanır. Seçilen erişimin dışındaki bir cihaz hiç yanıt almaz ve aynı anda en fazla 8 bağlantıya hizmet verilir.</p>
+                <div class="highlight">
+                    <p><strong>Tasarımı gereği salt okunur:</strong> bilgi sunucusu iki adreste <code>GET</code> isteğine yanıt verir, başka hiçbir şeye değil. Sunduğu hiçbir şey bir ayarı, telsizi veya vericiyi değiştiremez: TX'i açamaz, telsizi yayına geçiremez veya gücünü değiştiremez. Parola, anahtar, QSO listesi veya kod çözme listesi içermez ve adresleri son kısımları gizlenmiş olarak gösterir. Daha fazlasına ihtiyacınız yoksa Yerel ağ seçeneğinde bırakın; Her yerden ile uzun bir okuma anahtarı ve güvenli adresi (https) kullanın.</p>
+                </div>
             </section>
 
             <!-- QFT8-HIDDEN id=modem -->

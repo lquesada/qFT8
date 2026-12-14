@@ -183,6 +183,7 @@
                         <li><a href="#remote-control">Webový server pro dálkové ovládání</a></li>
                         <li><a href="#webserver-headless">Provoz qFT8 bez obrazovky (webový server dálkového ovládání)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
+                        <li><a href="#info-server">Informační server qFT8 jen pro čtení</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
                         <li><a href="#qft8-log">qFT8log</a></li>
                         <li><a href="#qft8-log-protocol">Protokol qFT8log</a></li>
@@ -562,7 +563,8 @@
                     <strong>qFT8 samo vytváří</strong> zvuk pro vysílání (tóny FT8, FT4, WSPR, JS8 a LQ8, zvuk
                     TUNE), od 0 do 100 %. Mění se za vysílání: výsledek slyšíte a vidíte ve stejném
                     vysílání. Začíná na 100 %. Každé rádio si pamatuje vlastní hlasitost tónu.
-                    <a href="#remote-control">Webový server pro dálkové ovládání</a> ukazuje stejný posuvník a hýbe právě tímto.</li>
+                    <a href="#remote-control">Webový server pro dálkové ovládání</a> ukazuje stejný posuvník a hýbe právě tímto.
+                    Jeho pruh je zároveň měřič úrovně: plní se zleva úrovní zvuku přicházejícího z rádia, bez ohledu na polohu jezdce. Krátká zelená výplň je dobrá úroveň, žlutá zhruba do poloviny znamená, že je vstup příliš silný, červená až k pravému konci znamená, že dosahuje plného rozsahu (přebuzení: snižte úroveň USB zvuku rádia nebo úroveň příjmu ve svém SDR programu); barvy znamenají totéž co kontroly vstupu v ŘEŠIT POTÍŽE S RÁDIEM. Během vysílání místo toho ukazuje ALC rádia, u rádií, která ho hlásí (červená: ALC je na hranici, snižte hlasitost tónu); u ostatních zůstává prázdný. Když nepřichází žádný zvuk, je to obyčejný šedý pruh.</li>
             </ul>
 
             <p><strong>Jak se chová posuvník zařízení.</strong></p>
@@ -1535,9 +1537,13 @@
                         <li><strong>Síla signálu</strong>: přednost mají stanice s nejsilnějším signálem (<span translate="no">SNR</span>).
                         </li>
                         <li><strong>Volat CQ</strong>: jen volá výzvu CQ a odpovídá každé stanici, která vás zavolá.</li>
-                        <li><strong>Lovec POTA</strong>: přednost mají stanice <span translate="no">Parks on the Air</span>.</li>
-                        <li><strong>Lovec SOTA</strong>: přednost mají stanice <span translate="no">Summits on the Air</span>.</li>
-                        <li><strong>Lovec POTA + SOTA</strong>: přednost mají stanice <span translate="no">Parks on the Air</span> i <span translate="no">Summits on the Air</span>, pak ostatní stanice, seřazené podle <span translate="no">SNR</span>.</li>
+                        <li><strong>Preferovat aktivátory POTA</strong>: přednost mají stanice <span translate="no">Parks on the Air</span>.</li>
+                        <li><strong>Jen aktivátoři POTA</strong>: Jako řádek nad ním, ale AUTO volá jen tyto stanice, a jen ty, se kterými jste ještě nepracovali; když žádná není, čeká: žádné CQ ani nikdo jiný.</li>
+                        <li><strong>Preferovat aktivátory SOTA</strong>: přednost mají stanice <span translate="no">Summits on the Air</span>.</li>
+                        <li><strong>Jen aktivátoři SOTA</strong>: Jako řádek nad ním, ale AUTO volá jen tyto stanice, a jen ty, se kterými jste ještě nepracovali; když žádná není, čeká: žádné CQ ani nikdo jiný.</li>
+                        <li><strong>Preferovat aktivátory POTA + SOTA</strong>: přednost mají stanice <span translate="no">Parks on the Air</span> i <span translate="no">Summits on the Air</span>, pak ostatní stanice, seřazené podle <span translate="no">SNR</span>.</li>
+                        <li><strong>Jen aktivátoři POTA + SOTA</strong>: Jako řádek nad ním, ale AUTO volá jen tyto stanice, a jen ty, se kterými jste ještě nepracovali; když žádná není, čeká: žádné CQ ani nikdo jiný.</li>
+                        <li>Pro každý diplomový program zapnutý v nastavení (WWFF, IOTA, ...) stejná dvojice: <strong>Preferovat aktivátory WWFF</strong> a <strong>Jen aktivátoři WWFF</strong>.</li>
                         <li><strong><span translate="no">DXCC</span></strong>: přednost mají nové země/entity.</li>
                         <li><strong>Lokátor</strong>: přednost mají nové čtverce lokátoru <span translate="no">Maidenhead</span>.
                         </li>
@@ -2028,7 +2034,7 @@
                     <strong>Zdroj zvuku</strong> (u telefonů, které ji nabízejí, je <em>Unprocessed</em> nejlepší pro slabé
                     signály při vypnutém AGC rádia), zvuková zařízení rádia (<strong>Vstup z rádia</strong>,
                     <strong>Výstup do rádia</strong>) a velikosti jejich vyrovnávacích pamětí, <strong>Generovat tón s hlasitostí</strong>
-                    (úroveň zvuku při vysílání), hlasitost zařízení při použití rádia a při použití reproduktoru a
+                    (úroveň zvuku při vysílání; pruh pod ním je měřič úrovně přicházejícího zvuku: zelená dobrá, žlutá příliš silná zhruba do poloviny, červená až do konce při přebuzení; při vysílání ALC rádia u rádií, která ho hlásí), hlasitost zařízení při použití rádia a při použití reproduktoru a
                     <strong>Zobrazovat upozornění na chyby vyrovnávací paměti zvuku</strong>. Nechte je na <span translate="no">AUTO</span>, dokud
                     něco nefunguje.</li>
                 <li><strong>Konfigurace zařízení</strong> pro rádia připojená přes USB: <strong>Povolit přepisování nastavení</strong>
@@ -2748,7 +2754,7 @@
             </p>
             <ul>
                 <li><strong>Synchronizace QSO</strong> (vaše QSO odcházejí): <a href="#qrz-integration"><span translate="no">QRZ</span></a>, <a href="#lotw-integration"><span translate="no">LoTW</span></a>, <a href="#eqsl"><span translate="no">eQSL</span></a>, <a href="#wavelog"><span translate="no">Wavelog</span></a>, <a href="#cloudlog"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log">qFT8log</a> (do jiného qFT8), <a href="#online-logbooks"><span translate="no">HRDLog</span>, <span translate="no">HamQTH</span>, <span translate="no">World Radio League</span> a <span translate="no">Club Log</span></a> a deníkové programy ve vaší síti (<a href="#lan-loggers"><span translate="no">FT8 network log</span> a <span translate="no">ADIF over UDP</span></a>).</li>
-                <li><strong>Servery</strong> (Další nastavení &gt; Servery; jiné programy se připojují k tomuto qFT8): <a href="#remote-control">webový server pro dálkové ovládání</a>, <a href="#bridge">qFT8 bridge</a>, servery <a href="#wavelog-server"><span translate="no">Wavelog</span></a> a <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log-server">server qFT8log</a> a <a href="#lan-loggers">přijímače pro deníkové programy ve vaší síti</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, rozhraní <span translate="no">AC Log</span> a <span translate="no">DXLab</span>).</li>
+                <li><strong>Servery</strong> (Další nastavení &gt; Servery; jiné programy se připojují k tomuto qFT8): <a href="#remote-control">webový server pro dálkové ovládání</a>, <a href="#bridge">qFT8 bridge</a>, servery <a href="#wavelog-server"><span translate="no">Wavelog</span></a> a <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log-server">server qFT8log</a>, <a href="#info-server">Informační server qFT8 jen pro čtení</a> a <a href="#lan-loggers">přijímače pro deníkové programy ve vaší síti</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, rozhraní <span translate="no">AC Log</span> a <span translate="no">DXLab</span>).</li>
                 <li><strong>Hlášení</strong> (to, co slyšíte, odchází): <a href="#pskreporter"><span translate="no">PSKReporter</span></a>, <a href="#wspr-reports"><span translate="no">WSPRnet</span></a> a <a href="#lq8-announce">aktivita <span translate="no">LQ8</span> na živé mapě</a>.</li>
                 <li><strong>Události</strong>: <a href="#activation">aktivace <span translate="no">POTA</span> a <span translate="no">SOTA</span></a> a <a href="#event-counter">počítadlo QSO</a>.</li>
             </ul>
@@ -2925,8 +2931,9 @@
             <ul>
                 <li><strong><span translate="no">HamQTH</span></strong>, <strong><span translate="no">QRZCQ</span></strong> a <strong><span translate="no">eQSL.cc</span></strong> jsou ve výchozím stavu zaškrtnuté v <strong>Nastavení</strong>, <strong>Zdroje dat</strong>, <strong>Pole QSO</strong>, takže se jména doplňují i bez účtu <span translate="no">QRZ</span>. Každý má vlastní pole <strong>Nejvýše jedno jméno každých ... s</strong> (výchozí 15, 15 a 20 sekund; nejméně 5, 5 a 10).</li>
                 <li>Neustále doplňují <span translate="no">QSOs</span> bez jména, nejnovější nejdříve, každý zdroj svým tempem a současně u jiné značky. Každý web se na značku ptá jen jednou (i po restartu) a jedna odpověď doplní všechna <span translate="no">QSO</span> s touto značkou.</li>
-                <li>Pole <strong>Stát</strong>: řádek nápovědy každého zdroje říká, co doplňuje. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span> a <span translate="no">QRZCQ</span> doplňují <strong>Jméno, Stát</strong> (když jejich odpověď stát obsahuje: <span translate="no">QRZ</span> ho uvádí pro USA), <span translate="no">eQSL.cc</span> jen <strong>Jméno</strong>. Stát pochází ze stejného dotazu jako jméno, nikdy z vlastního: <span translate="no">QSO</span>, které už jméno má, dostane stát z odpovědi uložené v zařízení pro jeho značku. Stát, který jste napsali, nebo načtený ze souboru <span translate="no">ADIF</span>, se nikdy nenahradí a značka s "/" (portable nebo ze zahraničí) nikdy nedostane stát domácí adresy.</li>
-                <li>Pole <strong><span translate="no">QTH</span></strong> přichází stejně: <span translate="no">QRZ</span> (město z jeho adresy), <span translate="no">HamQTH</span> (místo na jeho stránce), <span translate="no">QRZCQ</span> (jeho řádek "QTH", ne u každé značky) a <span translate="no">eQSL.cc</span> (místo z jeho řádku adresy) ho vyplní, když ho jejich odpověď obsahuje. <span translate="no">QSO</span>, které už má jméno, dostane své <span translate="no">QTH</span> z odpovědi uložené v zařízení; když ho žádná odpověď neobsahovala, jednou se zeptá jiný zaškrtnutý zdroj, který se na tu značku ještě neptal. <span translate="no">QTH</span>, které jste napsali sami nebo které bylo načteno ze souboru <span translate="no">ADIF</span>, se nikdy nenahradí a značka s "/" nikdy nedostane <span translate="no">QTH</span> domácí adresy.</li>
+                <li>Pole <strong>Stát</strong>: řádek nápovědy každého zdroje říká, co doplňuje. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span>, <span translate="no">QRZCQ</span> a <span translate="no">eQSL.cc</span> doplňují <strong>Jméno, Stát</strong> (když jejich odpověď stát obsahuje: <span translate="no">QRZ</span> a <span translate="no">eQSL.cc</span> ho uvádějí pro USA). Odpověď, jejíž stát neleží pod lokátorem <span translate="no">QSO</span>, je stará adresa (stanice se přestěhovala, značka byla přidělena někomu jinému): její stát ani město se nepoužijí, zeptá se další zdroj, a kde čtverec lokátoru leží jen v jednom státě, nepoužije se ani její jméno. Stát pochází ze stejného dotazu jako jméno, nikdy z vlastního: <span translate="no">QSO</span>, které už jméno má, dostane stát z odpovědi uložené v zařízení pro jeho značku. Stát, který jste napsali, nebo načtený ze souboru <span translate="no">ADIF</span>, se nikdy nenahradí a značka s "/" (portable nebo ze zahraničí) nikdy nedostane stát domácí adresy.</li>
+                <li>Pole <strong><span translate="no">QTH</span></strong> přichází stejně: <span translate="no">QRZ</span> (město z jeho adresy), <span translate="no">HamQTH</span> (místo na jeho stránce), <span translate="no">QRZCQ</span> (jeho řádek "QTH", u stanice z USA město z její adresy) a <span translate="no">eQSL.cc</span> (místo z jeho řádku adresy) ho vyplní, když ho jejich odpověď obsahuje. <span translate="no">QSO</span>, které už má jméno, dostane své <span translate="no">QTH</span> z odpovědi uložené v zařízení; když ho žádná odpověď neobsahovala, jednou se zeptá jiný zaškrtnutý zdroj, který se na tu značku ještě neptal. <span translate="no">QTH</span>, které jste napsali sami nebo které bylo načteno ze souboru <span translate="no">ADIF</span>, se nikdy nenahradí a značka s "/" nikdy nedostane <span translate="no">QTH</span> domácí adresy.</li>
+                <li><strong>Okres</strong> (county stanice z USA, zapisovaný jako <span translate="no">ADIF CNTY</span>, například "GA,Lowndes") přichází stejně z <span translate="no">QRZ</span> (odpověď při předplatném XML), <span translate="no">eQSL.cc</span> (jeho řádek s okresem) a z potvrzení <span translate="no">LoTW</span>; okres, který jste zadali nebo importovali, se nikdy nenahradí.</li>
                 <li>Když dva zdroje dají různá jména, platí to z <span translate="no">QRZ</span>; jméno, které jste napsali, se nikdy nenahradí. Web, který přestane odpovídat nebo změní své stránky, se tiše pozastaví a zkusí se později znovu; bez sítě zdroje prostě čekají. Odesílá se jen hledaná značka.</li>
             </ul>
             <h3>Nastavení</h3>
@@ -2950,7 +2957,7 @@
             <ul>
                 <li><a href="#qso-editor">Editor <span translate="no">QSO</span></a> zobrazuje <strong>Jméno</strong> hned pod značkou. Klepněte na něj: <strong>UPRAVIT</strong> umožní jméno napsat; <strong>NAČÍST Z QRZ</strong> ho hned vyhledá. Když jméno přišlo z <span translate="no">QRZ</span>, klepnutí vede rovnou do textového pole. Prázdný řádek „Jméno“ ukazuje „čeká se na <span translate="no">QRZ</span>“ nebo „není na <span translate="no">QRZ</span>“.</li>
                 <li><a href="#qso-editor">Editor <span translate="no">QSO</span></a> zobrazuje <strong><span translate="no">QTH</span></strong> hned pod jménem; klepněte na něj a napište ho nebo opravte.</li>
-                <li>Deník QSO může zobrazovat sloupce <strong>DXCC</strong>, <strong>Jméno</strong>, <strong><span translate="no">QTH</span></strong>, <strong>POTA ref.</strong> a <strong>SOTA ref.</strong> v libovolné kombinaci; zobrazené si dělí volnou šířku. Vyberte je v <strong>Nastavení</strong>, <strong>Aplikace</strong> (Zobrazit sloupce v panelu stanic a deníku <span translate="no">QSO</span>) nebo v nabídce <span translate="no">QSO</span> / <span translate="no">SWL</span> deníku pod <strong>Soubory deníku</strong>: obojí je totéž nastavení.</li>
+                <li>Deník QSO může zobrazovat sloupce <strong>DXCC</strong>, <strong>Jméno</strong>, <strong><span translate="no">QTH</span></strong>, <strong>Okres</strong>, <strong>POTA ref.</strong> a <strong>SOTA ref.</strong> v libovolné kombinaci; zobrazené si dělí volnou šířku. Vyberte je v <strong>Nastavení</strong>, <strong>Aplikace</strong> (Zobrazit sloupce v panelu stanic a deníku <span translate="no">QSO</span>) nebo v nabídce <span translate="no">QSO</span> / <span translate="no">SWL</span> deníku pod <strong>Soubory deníku</strong>: obojí je totéž nastavení.</li>
                 <li>Pokud zvolíte <strong>NAČÍST Z QRZ</strong> nebo sloupec <strong>Jméno</strong> ve chvíli, kdy žádný zdroj jmen nemůže odpovědět (<span translate="no">QRZ</span> není nastaveno a zdroje bez přihlášení nejsou zaškrtnuté), qFT8 nabídne <strong>NASTAVIT</strong>, které rovnou otevře <strong>Zdroje dat</strong>, i když jsou pokročilá nastavení skrytá.</li>
                 <li><span translate="no">QTH</span> se zapisuje jako <span translate="no">ADIF QTH</span> v každém exportu a čte se zpět ze souborů <span translate="no">ADIF</span> (importované <span translate="no">QTH</span> vyplní <span translate="no">QSO</span>, které žádné nemá).</li>
                 <li>Jméno se zapisuje jako <span translate="no">ADIF NAME</span> do každého exportu a do toho, co qFT8 posílá službám deníků a programům pro deník ve vaší síti; jméno získané po nahrání <span translate="no">QSO</span> nezpůsobí, že se to <span translate="no">QSO</span> nahraje znovu.</li>
@@ -3202,7 +3209,7 @@
                 Chcete-li lovit stanice aktivující vrcholy:
             </p>
             <ol>
-                <li>Na kartě <strong>Stanice</strong> nastavte v nabídce priority cíle <strong>Lovec SOTA</strong> (nebo <strong>Lovec POTA + SOTA</strong>).</li>
+                <li>Na kartě <strong>Stanice</strong> nastavte v nabídce priority cíle <strong>Preferovat aktivátory SOTA</strong> (nebo <strong>Preferovat aktivátory POTA + SOTA</strong>).</li>
                 <li><strong>Štítky a sloupec reference</strong>: aktivní stanice SOTA (se spotem na internetu nebo vysílající <code><span translate="no">CQ SOTA</span></code>) jsou ve 2. řádku označeny štítkem <strong><span translate="no">SOTA</span></strong>. Záhlaví sloupce DXCC se navíc změní na <strong>Reference SOTA</strong> a ukazuje přímo kód vrcholu.</li>
                 <li><strong>Zvýraznění udělaných a chybějících vrcholů</strong>:
                     <ul>
@@ -3285,7 +3292,7 @@
                 Chcete-li lovit stanice aktivující parky:
             </p>
             <ol>
-                <li>Na kartě <strong>Stanice</strong> nastavte v nabídce priority cíle <strong>Lovec POTA</strong> (nebo <strong>Lovec POTA + SOTA</strong>).</li>
+                <li>Na kartě <strong>Stanice</strong> nastavte v nabídce priority cíle <strong>Preferovat aktivátory POTA</strong> (nebo <strong>Preferovat aktivátory POTA + SOTA</strong>).</li>
                 <li><strong>Štítky a sloupec reference</strong>: aktivní stanice POTA jsou ve 2. řádku označeny štítkem <strong><span translate="no">POTA</span></strong> a záhlaví DXCC se změní na <strong>Reference POTA</strong>, aby ukazovalo kód parku.</li>
                 <li><strong>Zvýraznění udělaných a chybějících parků</strong>:
                     <ul>
@@ -5842,7 +5849,7 @@
                     <dd><span class="row-label">Řádek zařízení</span> <span dir="ltr" translate="no">SDR: RTL-SDR (USB)</span></dd>
                     <dd><span class="row-label">Kmitočty</span> 0.5 MHz - 1.7 GHz (KV u V4 samo o sobě; V3: přímé vzorkování)</dd>
                     <dd><span class="row-label">Telefon</span> ano (USB OTG)</dd>
-                    <dd><span class="row-label">Počítač</span> Linux</dd>
+                    <dd><span class="row-label">Počítač</span> Linux, Windows</dd>
                     <dd><span class="row-label">iPhone / iPad</span> ne</dd>
                 </div>
                 <div>
@@ -5894,10 +5901,10 @@
                     <dd><span class="row-label">iPhone / iPad</span> ano</dd>
                 </div>
                 <div>
-                    <dt><span translate="no">Airspy HF+</span> zapojený přes <span translate="no">USB</span> (experimentální)</dt>
+                    <dt><span translate="no">Airspy HF+</span> zapojený přes <span translate="no">USB</span></dt>
                     <dd><span class="row-label">Řádek zařízení</span> <span dir="ltr" translate="no">SDR: Airspy HF+ (USB)</span></dd>
                     <dd><span class="row-label">Kmitočty</span> to, co pokrývá přijímač</dd>
-                    <dd><span class="row-label">Telefon</span> ano (USB OTG)</dd>
+                    <dd><span class="row-label">Telefon</span> ano (USB OTG, experimentální)</dd>
                     <dd><span class="row-label">Počítač</span> Linux</dd>
                     <dd><span class="row-label">iPhone / iPad</span> ne</dd>
                 </div>
@@ -6117,7 +6124,7 @@
                 <li>Exportujte záznam slyšených, až budete chtít poslat hlášení.</li>
             </ol>
             <p>
-                <strong>Telefon</strong>: klíč <span translate="no">USB</span> nebo libovolný síťový přijímač. <strong>Počítač</strong>: klíč <span translate="no">USB</span> na Linuxu, síťové přijímače všude. <strong>iPhone / iPad</strong>: síťové přijímače nebo přijímač, který poskytuje <a href="#bridge">most qFT8</a> (iPhone nemá hostitele <span translate="no">USB</span> pro klíč). <strong>Webový ovladač</strong>: ukazuje stav <span translate="no">NO TX</span> / <span translate="no">SDR</span> přijímače a deník <span translate="no">SWL</span>.
+                <strong>Telefon</strong>: klíč <span translate="no">USB</span> nebo libovolný síťový přijímač. <strong>Počítač</strong>: klíč <span translate="no">USB</span> na Linuxu a Windows, síťové přijímače všude. <strong>iPhone / iPad</strong>: síťové přijímače nebo přijímač, který poskytuje <a href="#bridge">most qFT8</a> (iPhone nemá hostitele <span translate="no">USB</span> pro klíč). <strong>Webový ovladač</strong>: ukazuje stav <span translate="no">NO TX</span> / <span translate="no">SDR</span> přijímače a deník <span translate="no">SWL</span>.
             </p>
 
             <h3 id="awards">Awards (experimental)</h3>
@@ -6712,6 +6719,619 @@ cd qFT8
                     <li>Rádio, které se na vysílání přepíná řídicím vodičem (RTS nebo DTR) místo příkazu, se přes
                         bridge klíčuje také.</li>
                 </ul>
+            </section>
+
+            <section id="info-server">
+                <h3>Informační server qFT8 jen pro čtení</h3>
+                <p>Informační server qFT8 jen pro čtení odpovídá malým snímkem JSON této stanice: rádio, zvuk, hodiny, bridge, co qFT8 dělá a co se v poslední době pokazilo. Namiřte na něj monitor, přehledový panel nebo vlastní skript a na první pohled uvidíte, že vzdálená stanice je v pořádku. Je jen pro čtení: nic z toho, co poskytuje, nemůže nic změnit v qFT8, v rádiu ani ve vysílači.</p>
+                <h4>Zapnutí</h4>
+                <p>V Nastavení otevřete Další nastavení &gt; <strong>Servery</strong> a stiskněte ozubené kolo u <strong>Informační server qFT8 jen pro čtení</strong>. Políčko řádku ho zapíná a vypíná, stejně jako u řádků webového serveru a bridge. Je vypnutý, dokud ho nezapnete. Běží na Androidu, na počítači a na iPhonu a iPadu (tam jen tehdy, když je qFT8 otevřený). Webové ovládání takové nastavení nemá: je klientem qFT8, ne serverem tohoto snímku.</p>
+                <ul>
+                    <li><strong>Otevřít informační server na portu</strong> spolu s portem (13502, pokud ho nezměníte) ho zapne. Pole vedle ukazuje, zda běží: <strong>Neběží</strong>, adresu, na které běží, nebo červeně důvod, proč běžet nemůže, například <strong>Neběží: internetové funkce jsou vypnuté</strong>.</li>
+                    <li><strong>Kdo ho může číst</strong>: <strong>Jen toto zařízení</strong>, <strong>Místní síť</strong> (výchozí: zařízení ve vaší Wi-Fi nebo Ethernetu a toto zařízení) nebo <strong>Odkudkoli (internet, VPN, mobilní data)</strong>. Zařízení mimo zvolenou skupinu nedostane vůbec žádnou odpověď. Volba Odkudkoli zobrazí červené varování, vyžaduje klíč pro čtení o délce aspoň 8 znaků (jinak stav zní <strong>Neběží: volba Odkudkoli vyžaduje klíč pro čtení o délce aspoň 8 znaků</strong>) a zruší zaškrtnutí „Zahrnout mou stanici“. Aby šel číst z internetu, musí váš router také přesměrovat port na toto zařízení.</li>
+                    <li><strong>Zabezpečená adresa (https)</strong>: port pak odpovídá jen přes https, s vlastním certifikátem tohoto zařízení. Program musí tento certifikát jednou přijmout, protože není podepsaný veřejnou certifikační autoritou. Vypnuto: obyčejné http.</li>
+                    <li><strong>Klíč pro čtení</strong>: vyžaduje se v každém požadavku, jako hlavička <code>Authorization: Bearer KEY</code> nebo jako <code>?key=KEY</code> na konci adresy. Prázdný: bez klíče.</li>
+                    <li><strong>Zahrnout mou stanici (značku a lokátor)</strong>: když je vypnuto, <code>station.callsign</code> a <code>station.locator</code> mají hodnotu <code>null</code>.</li>
+                    <li>Když běží, řádek ukazuje, kde ho číst, například: Čtěte na http://192.168.1.20:13502/status (a http://192.168.1.20:13502/health).</li>
+                    <li><strong>OBNOVIT VÝCHOZÍ</strong> vrátí port, kdo ho může číst, https a „Zahrnout mou stanici“. Server nikdy nezapne ani nevypne a nikdy nezmění klíč pro čtení.</li>
+                </ul>
+                <h4>Spolu s qFT8 bridge</h4>
+                <p>Informační server je nezávislý na <a href="#bridge">qFT8 bridge</a> a běží současně s ním. Na zařízení, které běží jako qFT8 bridge (režim bridge v Nastavení), zapněte informační server DŘÍVE, než zapnete režim bridge: v režimu bridge obrazovka ukazuje jen bridge. Od té chvíle hlásí vlastní stav bridge (jeho port, připojenou qFT8, sériový port, zvuková zařízení, jeho poruchy) a přidává to, co mu připojená qFT8 posílá každých 5 sekund: rádio, kmitočet, mód, poslední dekódování a tak dále. Starší qFT8 neposílá nic a tato pole mají hodnotu <code>null</code>.</p>
+                <h4>Na bridge bez obrazovky</h4>
+                <p>Bridge spuštěný z příkazové řádky (<code>qFT8 --bridge</code>, viz <a href="#bridge-headless">Z příkazové řádky</a>) ho otevře s těmito volbami:</p>
+                <ul>
+                    <li><code>--info-port N</code>: otevře informační server na portu N (například 13502). Bez této volby zůstane informační server zavřený. Musí se lišit od vlastního portu bridge.</li>
+                    <li><code>--info-access device|local|anywhere</code>: kdo ho může číst (<code>local</code>, pokud není uvedeno jinak).</li>
+                    <li><code>--info-key KEY</code> nebo proměnná prostředí <code>QFT8_INFO_KEY</code> (bezpečnější: ostatní uživatelé počítače mohou vidět příkazovou řádku): klíč pro čtení; povinný, s aspoň 8 znaky, pro <code>anywhere</code>.</li>
+                    <li><code>--info-https</code>: jen https, s vlastním certifikátem počítače, uloženým vedle hesla bridge.</li>
+                </ul>
+                <pre><code>QFT8_INFO_KEY=choose-a-long-read-key ./qFT8 --bridge --tx-volume 70 --info-port 13502 --info-access anywhere</code></pre>
+                <p>Pokud port nelze otevřít, terminál to oznámí a bridge běží dál bez informačního serveru.</p>
+                <h4>Čtení</h4>
+                <p>Odpovídají dvě adresy, obě jen na <code>GET</code>: <code>/status</code>, celý snímek, a <code>/health</code>, jednořádkový verdikt. Přidejte <code>?pretty=1</code> pro odsazený JSON. Z jiného počítače ve stejné síti, s klíčem pro čtení:</p>
+                <pre><code>curl -H "Authorization: Bearer KEY" http://192.168.1.20:13502/status?pretty=1</code></pre>
+                <p>Snímek se vytváří nejvýše jednou za sekundu z toho, co qFT8 už ví: jeho čtení neposílá rádiu žádný příkaz a nepřidává žádnou práci se zvukem, ať se čte jakkoli často.</p>
+                <h4>Úplný příklad /status</h4>
+                <p>Bridge u rádia, k němuž je připojená qFT8, která posílá svůj stav. Každé pole je vždy přítomno, v tomto pořadí; pole, jehož hodnota není známa, má hodnotu <code>null</code>.</p>
+                <pre><code>{
+  "api_version": 1,
+  "app": "qFT8",
+  "app_version": "3.47",
+  "platform": "Linux aarch64",
+  "served_by": "bridge",
+  "time_utc": 1797167416330,
+  "uptime_s": 15234,
+  "clock": {
+    "synced": true,
+    "offset_ms": -42,
+    "source": "internet",
+    "last_sync_utc": 1797167175804
+  },
+  "station": {
+    "callsign": "Q1TST",
+    "locator": "JN47pm"
+  },
+  "bridge": {
+    "enabled": true,
+    "role": "server",
+    "listening": true,
+    "port": 13498,
+    "encryption": "on",
+    "clients_connected": 1,
+    "client_connected_since_utc": 1797163215456,
+    "client_address": "192.168.1.x",
+    "client_app_version": "3.47",
+    "client_pushes_status": true,
+    "last_client_error": null
+  },
+  "radio": {
+    "model": "QRP Labs QMX",
+    "link": "bridge",
+    "port_name": "/dev/ttyACM0",
+    "port_open": true,
+    "last_serial_rx_utc": 1797167415980,
+    "cat": {
+      "state": "ok",
+      "last_ok_utc": 1797167415004,
+      "last_error": null
+    },
+    "frequency_hz": 14074000,
+    "band": "20m",
+    "radio_mode": "USB-D",
+    "ptt_method": "CAT",
+    "keyed": false,
+    "power_w": null,
+    "swr": null
+  },
+  "audio": {
+    "input": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null,
+      "sample_rate": 48000,
+      "level_dbfs": -31.5,
+      "silent_s": 0,
+      "clipping": false
+    },
+    "output": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null
+    }
+  },
+  "activity": {
+    "mode": "FT8",
+    "state": "receiving",
+    "tx_armed": true,
+    "auto": true,
+    "rx_offset_hz": 1500,
+    "tx_offset_hz": 1500,
+    "slot": "even",
+    "last_decode_utc": 1797167412704,
+    "decodes_last_slot": 14,
+    "decodes_last_10min": 212,
+    "last_tx_utc": 1797167400004,
+    "qso": {
+      "partner": "Q2TST",
+      "step": "rpt"
+    },
+    "last_logged": {
+      "call": "Q3TST",
+      "time_utc": 1797166815804,
+      "band": "20m",
+      "mode": "FT8"
+    }
+  },
+  "sync": [
+    {
+      "service": "QRZ",
+      "pending": 0,
+      "last_ok_utc": 1797163815804,
+      "last_error": null
+    },
+    {
+      "service": "LoTW",
+      "pending": 2,
+      "last_ok_utc": 1797160215804,
+      "last_error": null
+    }
+  ],
+  "faults": [
+    {
+      "code": "NO_CAT",
+      "component": "radio",
+      "message": "No CAT",
+      "first_utc": 1797164415804,
+      "last_utc": 1797164425804,
+      "active": false,
+      "recovered_utc": 1797164435804
+    }
+  ],
+  "internet": {
+    "online": true
+  }
+}</code></pre>
+                <h4>Pole</h4>
+                <p>Jednotky: název končící na <code>_utc</code> je čas v milisekundách od 1. ledna 1970, UTC; <code>_s</code> jsou sekundy, <code>_ms</code> milisekundy, <code>_hz</code> hertzy. Každé pole má hodnotu <code>null</code>, když není známo. <code>served_by</code> říká, kdo odpovídá: <code>app</code> (samotná qFT8) nebo <code>bridge</code> (qFT8 bridge). Ve sloupci <em>Zdroj</em> znamená <em>aplikace</em> pole, které qFT8 vyplňuje sama; na bridge pochází totéž pole z toho, co posílá připojená qFT8. <em>bridge</em> znamená pole, které bridge vyplňuje z toho, co sám vidí.</p>
+                <dl class="rows">
+                    <div>
+                        <dt><code>api_version</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo</dd>
+                        <dd><span class="row-label">Význam</span> Verze tohoto tvaru: <code>1</code>. Pod stejným číslem se pole jen přidávají.</dd>
+                        <dd><span class="row-label">Zdroj</span> vždy</dd>
+                    </div>
+                    <div>
+                        <dt><code>app</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Vždy <code>"qFT8"</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> vždy</dd>
+                    </div>
+                    <div>
+                        <dt><code>app_version</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Verze qFT8 (nebo bridge), která odpovídá.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace a bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>platform</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> <code>Android</code>, <code>iOS</code>, <code>Windows</code>, <code>macOS</code> nebo <code>Linux</code>; bridge spuštěný z příkazové řádky uvádí svůj systém a procesor, například <code>Linux aarch64</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace a bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>served_by</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> <code>app</code> nebo <code>bridge</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> vždy</dd>
+                    </div>
+                    <div>
+                        <dt><code>time_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Význam</span> Kdy byl tento snímek vytvořen.</dd>
+                        <dd><span class="row-label">Zdroj</span> vždy</dd>
+                    </div>
+                    <div>
+                        <dt><code>uptime_s</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, sekundy</dd>
+                        <dd><span class="row-label">Význam</span> Jak dlouho qFT8 (nebo bridge) běží.</dd>
+                        <dd><span class="row-label">Zdroj</span> vždy</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.synced</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> Zda jsou hodiny synchronizované s časem z internetu.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.offset_ms</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, milisekundy</dd>
+                        <dd><span class="row-label">Význam</span> Korekce, kterou qFT8 používá pro hodiny tohoto zařízení.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.source</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> <code>internet</code>, nebo <code>manual</code>, když se používá ručně nastavená korekce a hodiny nejsou synchronizované.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.last_sync_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Význam</span> Poslední úspěšná synchronizace.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.callsign</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Vaše značka, jen se zaškrtnutou volbou „Zahrnout mou stanici“.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.locator</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Váš lokátor, jen se zaškrtnutou volbou „Zahrnout mou stanici“.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.enabled</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> aplikace: zda tato qFT8 používá pro své rádio bridge; bridge: <code>true</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace a bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.role</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> <code>off</code>, <code>client</code> (tato qFT8 používá bridge) nebo <code>server</code> (toto zařízení je bridge).</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace a bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.listening</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> Zda je port bridge otevřený.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.port</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo</dd>
+                        <dd><span class="row-label">Význam</span> Port bridge.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.encryption</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> <code>on</code> nebo <code>off</code>: „Šifrovat spojení bridge“.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.clients_connected</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo</dd>
+                        <dd><span class="row-label">Význam</span> <code>0</code> nebo <code>1</code>: bridge obsluhuje vždy jen jednu qFT8.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_connected_since_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Význam</span> Kdy se připojená qFT8 připojila.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_address</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Její adresa se skrytou poslední částí: <code>192.168.1.x</code>, <code>2001:db8:1:x</code> nebo <code>loopback</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_app_version</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Verze připojené qFT8.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_pushes_status</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> Zda připojená qFT8 posílá svůj stav (starší to nedělá).</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.last_client_error</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Proč byla poslední qFT8 odmítnuta nebo odpojena (bez její adresy).</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.model</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Rádio, jak ho nazývá qFT8.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.link</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Jak je rádio připojené: <code>usb serial</code>, <code>bridge</code>, <code>network</code>, <code>bluetooth</code>, <code>vox</code> nebo <code>none</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_name</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Sériový port, například <code>/dev/ttyUSB0</code> nebo <code>COM3</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace (jen počítač) a bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_open</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> aplikace: zda je spojení s rádiem otevřené; bridge: zda je sériový port otevřený.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace a bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.last_serial_rx_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Význam</span> Kdy sériový port rádia naposledy něco poslal.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.state</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Co říkají odpovědi rádia na příkazy qFT8: <code>ok</code>, <code>checking</code>, <code>not responding</code>, <code>echo</code>, <code>garbled</code>, <code>no access</code>, <code>off</code> nebo <code>vox only</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_ok_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Význam</span> Kdy rádio naposledy odpovědělo na příkaz CAT; <code>null</code>, pokud na tomto spojení zatím neodpovědělo.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_error</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Poslední chyba ovládání rádia.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace (jen počítač)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.frequency_hz</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, hertzy</dd>
+                        <dd><span class="row-label">Význam</span> Kmitočet na stupnici: naposledy přečtený z rádia, jinak kmitočet pásma.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.band</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Pásmo, například <code>20m</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.radio_mode</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Druh provozu, ve kterém qFT8 drží rádio: <code>USB-D</code> (datový režim USB rádia, pro všechny digitální druhy provozu), <code>USB</code> nebo <code>LSB</code> (fonie SSB). <code>null</code>, pokud qFT8 druh provozu rádia nenastavuje (VOX, žádné rádio nebo vypnutá volba „Nastavit režim transceiveru při inicializaci a každém cyklu“).</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.ptt_method</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Jak se rádio přepíná na vysílání, například <code>CAT</code>, <code>RTS</code>, <code>DTR</code> nebo <code>VOX</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.keyed</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> Zda rádio právě vysílá.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace a bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.power_w</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, watty</dd>
+                        <dd><span class="row-label">Význam</span> Výkon naposledy přečtený z rádia, jen během vysílání. Jen se čte, nikdy nenastavuje.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace (jen počítač)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.swr</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo</dd>
+                        <dd><span class="row-label">Význam</span> SWR naposledy přečtené z rádia, jen během vysílání.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace (jen počítač)</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.device</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> aplikace: zvukové zařízení pro příjem zvolené v Nastavení; bridge: to, které otevřel.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace a bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.open</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> Zda je otevřené.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.error</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Proč ho nešlo otevřít.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.sample_rate</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, hertzy</dd>
+                        <dd><span class="row-label">Význam</span> Jeho vzorkovací kmitočet.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace a bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.level_dbfs</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, dBFS</dd>
+                        <dd><span class="row-label">Význam</span> Úroveň příjmu (RMS) posledního bloku zvuku, s jedním desetinným místem, např. <code>-31.5</code>. Měří se na zvuku, který qFT8 už stejně přijímá: každý blok v systému Android, jeden blok každých 250 ms na počítači a na iPhone. <code>null</code>, pokud za posledních 5 sekund nepřišel žádný zvuk.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.silent_s</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, sekundy</dd>
+                        <dd><span class="row-label">Význam</span> <code>0</code>, když zvuk přichází; <code>6</code>, když svítí varování qFT8, že nepřichází zvuk.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.clipping</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> <code>true</code>, pokud přijímaný zvuk za posledních 10 sekund dosáhl plného rozsahu (99 % nebo více); <code>null</code>, pokud žádný zvuk neteče.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.device</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> aplikace: zvukové zařízení pro vysílání zvolené v Nastavení; bridge: to, které otevřel.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace a bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.open</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> Zda je otevřené.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.error</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Proč ho nešlo otevřít.</dd>
+                        <dd><span class="row-label">Zdroj</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.mode</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Mód, například <code>FT8</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.state</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> <code>receiving</code> nebo <code>transmitting</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_armed</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> Zda je TX zapnuté (TX ON).</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.auto</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> Zda je zapnuté AUTO.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.rx_offset_hz</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, hertzy</dd>
+                        <dd><span class="row-label">Význam</span> Zvukový posun, na kterém qFT8 poslouchá.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_offset_hz</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, hertzy</dd>
+                        <dd><span class="row-label">Význam</span> Zvukový posun, na kterém qFT8 vysílá.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.slot</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> <code>even</code> nebo <code>odd</code>: vysílací sekvence.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_decode_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Význam</span> Kdy skončilo poslední dekódování.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_slot</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo</dd>
+                        <dd><span class="row-label">Význam</span> Zprávy dekódované za posledních 16 sekund.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_10min</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo</dd>
+                        <dd><span class="row-label">Význam</span> Zprávy dekódované za posledních 10 minut.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_tx_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Význam</span> Kdy začalo poslední vysílání.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.partner</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Stanice, se kterou pracujete: cíl AUTO nebo ta, kterou jste volali.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.step</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Stav této stanice v seznamu stanic: <code>cq</code>, <code>call</code>, <code>rpt</code>, <code>rrpt</code>, <code>rr73</code>, <code>done</code>, <code>busy</code>, <code>direct</code> nebo <code>unknown</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.call</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Značka posledního QSO v deníku.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.time_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> číslo, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Význam</span> Jeho čas.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.band</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Jeho pásmo.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.mode</code></dt>
+                        <dd><span class="row-label">Typ</span> text</dd>
+                        <dd><span class="row-label">Význam</span> Jeho mód.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>sync</code></dt>
+                        <dd><span class="row-label">Typ</span> seznam</dd>
+                        <dd><span class="row-label">Význam</span> Jeden řádek na každou zapnutou službu pro nahrávání QSO, QRZ a LoTW: <code>service</code> (<code>QRZ</code> nebo <code>LoTW</code>), <code>pending</code> (QSO, která zbývá nahrát podle pravidel stránky „Synchronizace deníku“, počítáno nejvýše jednou za minutu; <code>null</code> do prvního sečtení), <code>last_ok_utc</code> (poslední úspěšné nahrání) a <code>last_error</code> (<code>null</code>). Prázdný seznam, pokud není zapnutá ani jedna.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                    <div>
+                        <dt><code>faults</code></dt>
+                        <dd><span class="row-label">Typ</span> seznam</dd>
+                        <dd><span class="row-label">Význam</span> Posledních 10 věcí, které se pokazily (varování, která qFT8 zobrazuje; na bridge také <code>SERIAL_LOST</code>, <code>AUDIO_OPEN_FAILED</code>, <code>FAILSAFE</code> a <code>LINK_LOST</code>), každá s <code>code</code>, <code>component</code> (<code>radio</code>, <code>audio</code>, <code>bridge</code>, <code>clock</code>, <code>sync</code> nebo <code>app</code>), <code>message</code>, <code>first_utc</code>, <code>last_utc</code>, <code>active</code> a <code>recovered_utc</code>.</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace a bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>internet.online</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Význam</span> Zda jsou internetové funkce qFT8 zapnuté (nejde o test připojení).</dd>
+                        <dd><span class="row-label">Zdroj</span> aplikace</dd>
+                    </div>
+                </dl>
+                <h4 id="info-server-health">/health</h4>
+                <p><code>state</code> je <code>fault</code>, když je aktivní porucha rádia, zvuku nebo bridge, nebo když rádio neodpovídá na příkazy qFT8; <code>degraded</code>, když je aktivní jiná porucha nebo hodiny nejsou synchronizované; jinak <code>ok</code>. <code>reason</code> říká proč (<code>null</code>, když je vše v pořádku):</p>
+                <pre><code>{"state":"ok","reason":null,"time_utc":1797167416330}
+{"state":"fault","reason":"No CAT","time_utc":1797164416330}</code></pre>
+                <h4>Odpovědi a chyby</h4>
+                <dl class="rows">
+                    <div>
+                        <dt><span class="row-label">Kód</span> 200</dt>
+                        <dd><span class="row-label">Kdy</span> JSON.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 400</dt>
+                        <dd><span class="row-label">Kdy</span> Požadavek, který není obyčejné HTTP.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 401</dt>
+                        <dd><span class="row-label">Kdy</span> Chybí klíč pro čtení nebo je špatný (s <code>WWW-Authenticate: Bearer</code>).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 403</dt>
+                        <dd><span class="row-label">Kdy</span> Název hostitele v adrese, když není nastaven klíč pro čtení. Bez klíče musí být adresa IP adresa nebo místní název (<code>.local</code>, <code>.lan</code>, <code>.home.arpa</code> nebo název bez teček): tím se brání tomu, aby ho webové stránky četly přes vlastní název.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 404</dt>
+                        <dd><span class="row-label">Kdy</span> Jakákoli jiná cesta; odpověď vypíše ty dvě, které existují.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 405</dt>
+                        <dd><span class="row-label">Kdy</span> Jakákoli jiná metoda než <code>GET</code> (s <code>Allow: GET</code>).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 429</dt>
+                        <dd><span class="row-label">Kdy</span> Příliš mnoho požadavků: více než 5 za sekundu z jedné adresy. 10 špatných klíčů z jedné adresy zablokuje tuto adresu na 10 minut; 30 špatných klíčů za minutu ze všech adres pozastaví každou kontrolu klíče na 60 sekund. <code>Retry-After</code> říká, kolik sekund počkat.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kód</span> 500</dt>
+                        <dd><span class="row-label">Kdy</span> Uvnitř qFT8 se něco pokazilo.</dd>
+                    </div>
+                </dl>
+                <p>Chyby odpovídají <code>{"error": "..."}</code>. Zařízení mimo zvolený přístup nedostane vůbec žádnou odpověď a současně se obsluhuje nejvýše 8 spojení.</p>
+                <div class="highlight">
+                    <p><strong>Jen pro čtení už z návrhu:</strong> informační server odpovídá na <code>GET</code> na dvou adresách a na nic jiného. Nic z toho, co poskytuje, nemůže změnit nastavení, rádio ani vysílač: nemůže zapnout TX, klíčovat rádio ani změnit jeho výkon. Neobsahuje žádná hesla, klíče, seznam QSO ani seznam dekódování a adresy ukazuje se skrytou poslední částí. Nechte ho na Místní síť, pokud nepotřebujete víc; s volbou Odkudkoli použijte dlouhý klíč pro čtení a zabezpečenou adresu (https).</p>
+                </div>
             </section>
 
             <!-- QFT8-HIDDEN id=modem -->

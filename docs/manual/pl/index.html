@@ -183,6 +183,7 @@
                         <li><a href="#remote-control">Serwer WWW do zdalnego sterowania</a></li>
                         <li><a href="#webserver-headless">Uruchamianie qFT8 bez ekranu (serwer WWW do zdalnego sterowania)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
+                        <li><a href="#info-server">Serwer informacyjny qFT8 tylko do odczytu</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
                         <li><a href="#qft8-log">qFT8log</a></li>
                         <li><a href="#qft8-log-protocol">Protokół qFT8log</a></li>
@@ -562,7 +563,8 @@
                     <strong>sam qFT8 generuje</strong> dźwięk do nadawania (tony FT8, FT4, WSPR, JS8 i LQ8, dźwięk
                     TUNE), od 0 do 100 %. Zmienia się ją podczas nadawania: wynik słyszysz i widzisz w tej samej
                     transmisji. Zaczyna od 100 %. Każde radio pamięta własną głośność tonu.
-                    <a href="#remote-control">Serwer WWW do zdalnego sterowania</a> pokazuje ten sam suwak i przesuwa właśnie ten.</li>
+                    <a href="#remote-control">Serwer WWW do zdalnego sterowania</a> pokazuje ten sam suwak i przesuwa właśnie ten.
+                    Jego pasek jest też miernikiem poziomu: wypełnia się od lewej poziomem dźwięku przychodzącego z radia, niezależnie od położenia gałki. Krótkie zielone wypełnienie to dobry poziom, żółte do mniej więcej połowy oznacza, że wejście jest za mocne, czerwone do prawego końca oznacza, że osiąga pełną skalę (przesterowanie: zmniejsz poziom dźwięku USB w radiu albo poziom odbioru w programie SDR); kolory znaczą to samo co sprawdzenia wejścia w DIAGNOSTYKA RADIA. Podczas nadawania pokazuje zamiast tego ALC radia, w radiach, które je podają (czerwone: ALC jest na granicy, zmniejsz głośność tonu); w pozostałych zostaje pusty. Gdy nie przychodzi żaden dźwięk, jest zwykłym szarym paskiem.</li>
             </ul>
 
             <p><strong>Jak zachowuje się suwak urządzenia.</strong></p>
@@ -1531,9 +1533,13 @@
                         <li><strong>Siła sygnału</strong>: pierwszeństwo mają stacje o najsilniejszym sygnale (<span translate="no">SNR</span>).
                         </li>
                         <li><strong>Wywołaj CQ</strong>: tylko podaje CQ i odpowiada każdej stacji, która Cię zawoła.</li>
-                        <li><strong>Łowca POTA</strong>: pierwszeństwo mają stacje <span translate="no">Parks on the Air</span>.</li>
-                        <li><strong>Łowca SOTA</strong>: pierwszeństwo mają stacje <span translate="no">Summits on the Air</span>.</li>
-                        <li><strong>Łowca POTA + SOTA</strong>: pierwszeństwo mają stacje <span translate="no">Parks on the Air</span> i <span translate="no">Summits on the Air</span>, a potem pozostałe, uporządkowane według <span translate="no">SNR</span>.</li>
+                        <li><strong>Preferuj aktywatorów POTA</strong>: pierwszeństwo mają stacje <span translate="no">Parks on the Air</span>.</li>
+                        <li><strong>Tylko aktywatorzy POTA</strong>: Jak wiersz wyżej, ale AUTO woła tylko te stacje, i tylko te, z którymi jeszcze nie pracowałeś; gdy ich nie ma, czeka: bez CQ i bez innych stacji.</li>
+                        <li><strong>Preferuj aktywatorów SOTA</strong>: pierwszeństwo mają stacje <span translate="no">Summits on the Air</span>.</li>
+                        <li><strong>Tylko aktywatorzy SOTA</strong>: Jak wiersz wyżej, ale AUTO woła tylko te stacje, i tylko te, z którymi jeszcze nie pracowałeś; gdy ich nie ma, czeka: bez CQ i bez innych stacji.</li>
+                        <li><strong>Preferuj aktywatorów POTA + SOTA</strong>: pierwszeństwo mają stacje <span translate="no">Parks on the Air</span> i <span translate="no">Summits on the Air</span>, a potem pozostałe, uporządkowane według <span translate="no">SNR</span>.</li>
+                        <li><strong>Tylko aktywatorzy POTA + SOTA</strong>: Jak wiersz wyżej, ale AUTO woła tylko te stacje, i tylko te, z którymi jeszcze nie pracowałeś; gdy ich nie ma, czeka: bez CQ i bez innych stacji.</li>
+                        <li>Dla każdego programu dyplomowego włączonego w ustawieniach (WWFF, IOTA, ...) ta sama para: <strong>Preferuj aktywatorów WWFF</strong> i <strong>Tylko aktywatorzy WWFF</strong>.</li>
                         <li><strong><span translate="no">DXCC</span></strong>: pierwszeństwo mają nowe kraje/podmioty.</li>
                         <li><strong>Lokator</strong>: pierwszeństwo mają nowe kwadraty lokatora <span translate="no">Maidenhead</span>.
                         </li>
@@ -2024,7 +2030,7 @@
                     <strong>Źródło wejścia audio</strong> (w telefonach, które to oferują, <em>Unprocessed</em> jest najlepsze dla słabych
                     sygnałów, przy wyłączonym AGC radia), urządzenia dźwiękowe radia (<strong>Wejście z urządzenia radiowego</strong>,
                     <strong>Wyjście do urządzenia radiowego</strong>) i ich rozmiary buforów, <strong>Generuj ton z głośnością</strong>
-                    (poziom dźwięku TX), głośność urządzenia przy używaniu radia i przy używaniu głośnika oraz
+                    (poziom dźwięku TX; pasek pod nim jest miernikiem poziomu przychodzącego dźwięku: zielony dobry, żółty za mocny do mniej więcej połowy, czerwony do końca przy przesterowaniu; podczas nadawania ALC radia w radiach, które je podają), głośność urządzenia przy używaniu radia i przy używaniu głośnika oraz
                     <strong>Pokazuj ostrzeżenia o błędach bufora audio</strong>. Zostaw je na <span translate="no">AUTO</span>, chyba że
                     coś nie działa.</li>
                 <li><strong>Ustawienia urządzenia</strong>, dla radioodbiorników podłączonych przez USB: <strong>Zezwalaj na nadpisywanie ustawień</strong>
@@ -2771,7 +2777,7 @@
             </p>
             <ul>
                 <li><strong>Synchronizacja QSO</strong> (twoje QSO wychodzą): <a href="#qrz-integration"><span translate="no">QRZ</span></a>, <a href="#lotw-integration"><span translate="no">LoTW</span></a>, <a href="#eqsl"><span translate="no">eQSL</span></a>, <a href="#wavelog"><span translate="no">Wavelog</span></a>, <a href="#cloudlog"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log">qFT8log</a> (do innego qFT8), <a href="#online-logbooks"><span translate="no">HRDLog</span>, <span translate="no">HamQTH</span>, <span translate="no">World Radio League</span> i <span translate="no">Club Log</span></a> oraz programy logujące w twojej sieci (<a href="#lan-loggers"><span translate="no">FT8 network log</span> i <span translate="no">ADIF over UDP</span></a>).</li>
-                <li><strong>Serwery</strong> (Więcej ustawień &gt; SERWERY; inne programy łączą się z tym qFT8): <a href="#remote-control">Serwer WWW do zdalnego sterowania</a>, <a href="#bridge">qFT8 bridge</a>, serwery <a href="#wavelog-server"><span translate="no">Wavelog</span></a> i <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log-server">serwer qFT8log</a> oraz <a href="#lan-loggers">odbiorniki dla programów logujących w twojej sieci</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, interfejsy <span translate="no">AC Log</span> i <span translate="no">DXLab</span>).</li>
+                <li><strong>Serwery</strong> (Więcej ustawień &gt; SERWERY; inne programy łączą się z tym qFT8): <a href="#remote-control">Serwer WWW do zdalnego sterowania</a>, <a href="#bridge">qFT8 bridge</a>, serwery <a href="#wavelog-server"><span translate="no">Wavelog</span></a> i <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log-server">serwer qFT8log</a>, <a href="#info-server">Serwer informacyjny qFT8 tylko do odczytu</a> oraz <a href="#lan-loggers">odbiorniki dla programów logujących w twojej sieci</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, interfejsy <span translate="no">AC Log</span> i <span translate="no">DXLab</span>).</li>
                 <li><strong>Raportowanie</strong> (to, co słyszysz, wychodzi): <a href="#pskreporter"><span translate="no">PSKReporter</span></a>, <a href="#wspr-reports"><span translate="no">WSPRnet</span></a> i <a href="#lq8-announce">aktywność <span translate="no">LQ8</span> na mapie na żywo</a>.</li>
                 <li><strong>Wydarzenia</strong>: <a href="#activation">aktywacje <span translate="no">POTA</span> i <span translate="no">SOTA</span></a> oraz <a href="#event-counter">licznik QSO</a>.</li>
             </ul>
@@ -2948,8 +2954,9 @@
             <ul>
                 <li><strong><span translate="no">HamQTH</span></strong>, <strong><span translate="no">QRZCQ</span></strong> i <strong><span translate="no">eQSL.cc</span></strong> są domyślnie zaznaczone w <strong>Ustawienia</strong>, <strong>Źródła danych</strong>, <strong>Pola <span translate="no">QSO</span></strong>, więc imiona uzupełniają się także bez konta <span translate="no">QRZ</span>. Każde ma własne pole <strong>Najwyżej jedno imię co ... s</strong> (domyślnie 15, 15 i 20 sekund; co najmniej 5, 5 i 10).</li>
                 <li>Uzupełniają <span translate="no">QSO</span> bez imienia przez cały czas, najpierw najnowsze, każde źródło we własnym tempie i jednocześnie o inny znak. Każda strona jest pytana o znak tylko raz (także po ponownym uruchomieniu), a jedna odpowiedź uzupełnia każde <span translate="no">QSO</span> z tym znakiem.</li>
-                <li>Pole <strong>Stan</strong>: linia pomocy każdego źródła mówi, co ono uzupełnia. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span> i <span translate="no">QRZCQ</span> uzupełniają <strong>Imię, Stan</strong> (gdy ich odpowiedź zawiera stan: <span translate="no">QRZ</span> podaje go dla USA), <span translate="no">eQSL.cc</span> tylko <strong>Imię</strong>. Stan pochodzi z tego samego wyszukiwania co imię, nigdy z osobnego: <span translate="no">QSO</span>, które ma już imię, dostaje stan z odpowiedzi zachowanej na urządzeniu dla jego znaku. Stan wpisany przez Ciebie lub odczytany z pliku <span translate="no">ADIF</span> nigdy nie jest zastępowany, a znak z "/" (praca przenośna lub za granicą) nigdy nie dostaje stanu z adresu domowego.</li>
-                <li>Pole <strong><span translate="no">QTH</span></strong> przychodzi tak samo: <span translate="no">QRZ</span> (miasto z jego adresu), <span translate="no">HamQTH</span> (miejscowość na jego stronie), <span translate="no">QRZCQ</span> (jego wiersz "QTH", nie dla każdego znaku) i <span translate="no">eQSL.cc</span> (miejscowość z jego wiersza adresu) wypełniają je, gdy ich odpowiedź je zawiera. <span translate="no">QSO</span>, które ma już imię, dostaje swoje <span translate="no">QTH</span> z odpowiedzi przechowywanej na urządzeniu; gdy żadna odpowiedź go nie zawierała, jeden raz pytane jest inne zaznaczone źródło, które jeszcze nie pytało o ten znak. <span translate="no">QTH</span> wpisane przez Ciebie lub odczytane z pliku <span translate="no">ADIF</span> nigdy nie jest zastępowane, a znak z "/" nigdy nie dostaje <span translate="no">QTH</span> adresu domowego.</li>
+                <li>Pole <strong>Stan</strong>: linia pomocy każdego źródła mówi, co ono uzupełnia. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span>, <span translate="no">QRZCQ</span> i <span translate="no">eQSL.cc</span> uzupełniają <strong>Imię, Stan</strong> (gdy ich odpowiedź zawiera stan: <span translate="no">QRZ</span> i <span translate="no">eQSL.cc</span> podają go dla USA). Odpowiedź, której stan nie leży pod lokatorem <span translate="no">QSO</span>, to stary adres (stacja, która się przeprowadziła, znak przydzielony komuś innemu): jej stan i miejscowość nie są używane, pytane jest następne źródło, a tam, gdzie kwadrat lokatora leży tylko w jednym stanie, nie jest używane także jej imię. Stan pochodzi z tego samego wyszukiwania co imię, nigdy z osobnego: <span translate="no">QSO</span>, które ma już imię, dostaje stan z odpowiedzi zachowanej na urządzeniu dla jego znaku. Stan wpisany przez Ciebie lub odczytany z pliku <span translate="no">ADIF</span> nigdy nie jest zastępowany, a znak z "/" (praca przenośna lub za granicą) nigdy nie dostaje stanu z adresu domowego.</li>
+                <li>Pole <strong><span translate="no">QTH</span></strong> przychodzi tak samo: <span translate="no">QRZ</span> (miasto z jego adresu), <span translate="no">HamQTH</span> (miejscowość na jego stronie), <span translate="no">QRZCQ</span> (jego wiersz "QTH" albo, dla stacji z USA, miejscowość z jej adresu) i <span translate="no">eQSL.cc</span> (miejscowość z jego wiersza adresu) wypełniają je, gdy ich odpowiedź je zawiera. <span translate="no">QSO</span>, które ma już imię, dostaje swoje <span translate="no">QTH</span> z odpowiedzi przechowywanej na urządzeniu; gdy żadna odpowiedź go nie zawierała, jeden raz pytane jest inne zaznaczone źródło, które jeszcze nie pytało o ten znak. <span translate="no">QTH</span> wpisane przez Ciebie lub odczytane z pliku <span translate="no">ADIF</span> nigdy nie jest zastępowane, a znak z "/" nigdy nie dostaje <span translate="no">QTH</span> adresu domowego.</li>
+                <li><strong>Hrabstwo</strong> (hrabstwo stacji z USA, zapisywane jako <span translate="no">ADIF CNTY</span>, na przykład "GA,Lowndes") przychodzi tak samo z <span translate="no">QRZ</span> (odpowiedź przy subskrypcji XML), <span translate="no">eQSL.cc</span> (jego wiersz hrabstwa) i z potwierdzeń <span translate="no">LoTW</span>; hrabstwo wpisane lub zaimportowane przez Ciebie nigdy nie jest zastępowane.</li>
                 <li>Gdy dwa źródła podają różne imiona, wygrywa <span translate="no">QRZ</span>; imię wpisane przez Ciebie nigdy nie jest zastępowane. Strona, która przestaje odpowiadać lub zmienia swoje strony, po cichu robi przerwę i jest próbowana ponownie później; bez sieci źródła po prostu czekają. Wysyłany jest tylko szukany znak.</li>
             </ul>
             <h3>Konfiguracja</h3>
@@ -2973,7 +2980,7 @@
             <ul>
                 <li><a href="#qso-editor">Edytor <span translate="no">QSO</span></a> pokazuje pole <strong>Imię</strong> tuż pod znakiem. Dotknij go: <strong>EDYTUJ</strong> pozwala wpisać imię; <strong>POBIERZ Z QRZ</strong> wyszukuje je od razu. Gdy imię pochodzi z <span translate="no">QRZ</span>, dotknięcie od razu otwiera pole tekstowe. Pusty wiersz „Imię” pokazuje „czeka na <span translate="no">QRZ</span>” lub „brak w <span translate="no">QRZ</span>”.</li>
                 <li><a href="#qso-editor">Edytor <span translate="no">QSO</span></a> pokazuje <strong><span translate="no">QTH</span></strong> tuż pod imieniem; dotknij, aby je wpisać lub poprawić.</li>
-                <li>Dziennik QSO może pokazywać kolumny <strong>DXCC</strong>, <strong>Imię</strong>, <strong><span translate="no">QTH</span></strong>, <strong>POTA ref.</strong> i <strong>SOTA ref.</strong> w dowolnym zestawieniu; widoczne kolumny dzielą wolną szerokość. Wybierz je w <strong>Ustawienia</strong>, <strong>Aplikacja</strong> (Pokaż kolumny w panelu stacji i dziennika <span translate="no">QSO</span>) lub w menu <span translate="no">QSO</span> / <span translate="no">SWL</span> dziennika, pod <strong>Pliki dziennika</strong>: to jedno i to samo ustawienie.</li>
+                <li>Dziennik QSO może pokazywać kolumny <strong>DXCC</strong>, <strong>Imię</strong>, <strong><span translate="no">QTH</span></strong>, <strong>Hrabstwo</strong>, <strong>POTA ref.</strong> i <strong>SOTA ref.</strong> w dowolnym zestawieniu; widoczne kolumny dzielą wolną szerokość. Wybierz je w <strong>Ustawienia</strong>, <strong>Aplikacja</strong> (Pokaż kolumny w panelu stacji i dziennika <span translate="no">QSO</span>) lub w menu <span translate="no">QSO</span> / <span translate="no">SWL</span> dziennika, pod <strong>Pliki dziennika</strong>: to jedno i to samo ustawienie.</li>
                 <li>Jeśli wybierzesz <strong>POBIERZ Z QRZ</strong> lub kolumnę <strong>Imię</strong>, gdy żadne źródło imion nie może odpowiedzieć (<span translate="no">QRZ</span> nieskonfigurowane, a źródła bez logowania odznaczone), qFT8 zaproponuje <strong>SKONFIGURUJ</strong>, co otwiera bezpośrednio <strong>Źródła danych</strong>, nawet gdy ustawienia zaawansowane są ukryte.</li>
                 <li><span translate="no">QTH</span> jest zapisywane jako <span translate="no">ADIF QTH</span> w każdym eksporcie i odczytywane z powrotem z plików <span translate="no">ADIF</span> (zaimportowane <span translate="no">QTH</span> wypełnia <span translate="no">QSO</span>, które go nie ma).</li>
                 <li>Imię jest zapisywane jako <span translate="no">ADIF NAME</span> w każdym eksporcie i w tym, co qFT8 wysyła do serwisów dzienników i programów do prowadzenia dziennika w Twojej sieci; imię pobrane po wysłaniu <span translate="no">QSO</span> nie powoduje ponownego wysłania tego <span translate="no">QSO</span>.</li>
@@ -3225,7 +3232,7 @@
                 Żeby polować na stacje aktywujące szczyty:
             </p>
             <ol>
-                <li>Na karcie <strong>Stacje</strong> ustaw na liście priorytetu celu <strong>Łowca SOTA</strong> (albo <strong>Łowca POTA + SOTA</strong>).</li>
+                <li>Na karcie <strong>Stacje</strong> ustaw na liście priorytetu celu <strong>Preferuj aktywatorów SOTA</strong> (albo <strong>Preferuj aktywatorów POTA + SOTA</strong>).</li>
                 <li><strong>Znaczki i kolumna referencji</strong>: aktywne stacje SOTA (ze spotem w sieci albo nadające <code><span translate="no">CQ SOTA</span></code>) są oznaczone znaczkiem <strong><span translate="no">SOTA</span></strong> w wierszu 2. Dodatkowo nagłówek kolumny DXCC zmienia się na <strong>Referencja SOTA</strong> i pokazuje od razu kod szczytu.</li>
                 <li><strong>Wyróżnienie szczytów zrobionych i brakujących</strong>:
                     <ul>
@@ -3308,7 +3315,7 @@
                 Żeby polować na stacje aktywujące parki:
             </p>
             <ol>
-                <li>Na karcie <strong>Stacje</strong> ustaw na liście priorytetu celu <strong>Łowca POTA</strong> (albo <strong>Łowca POTA + SOTA</strong>).</li>
+                <li>Na karcie <strong>Stacje</strong> ustaw na liście priorytetu celu <strong>Preferuj aktywatorów POTA</strong> (albo <strong>Preferuj aktywatorów POTA + SOTA</strong>).</li>
                 <li><strong>Znaczki i kolumna referencji</strong>: aktywne stacje POTA są oznaczone znaczkiem <strong><span translate="no">POTA</span></strong> w wierszu 2, a nagłówek DXCC zmienia się na <strong>Referencja POTA</strong> i pokazuje kod parku.</li>
                 <li><strong>Wyróżnienie parków zrobionych i brakujących</strong>:
                     <ul>
@@ -5887,7 +5894,7 @@
                     <dd><span class="row-label">Wiersz urządzenia</span> <span dir="ltr" translate="no">SDR: RTL-SDR (USB)</span></dd>
                     <dd><span class="row-label">Częstotliwości</span> 0,5 MHz - 1,7 GHz (KF na V4 samodzielnie; V3: próbkowanie bezpośrednie)</dd>
                     <dd><span class="row-label">Telefon</span> tak (USB OTG)</dd>
-                    <dd><span class="row-label">Komputer</span> Linux</dd>
+                    <dd><span class="row-label">Komputer</span> Linux, Windows</dd>
                     <dd><span class="row-label">iPhone / iPad</span> nie</dd>
                 </div>
                 <div>
@@ -5939,10 +5946,10 @@
                     <dd><span class="row-label">iPhone / iPad</span> tak</dd>
                 </div>
                 <div>
-                    <dt><span translate="no">Airspy HF+</span> podłączony przez <span translate="no">USB</span> (eksperymentalne)</dt>
+                    <dt><span translate="no">Airspy HF+</span> podłączony przez <span translate="no">USB</span></dt>
                     <dd><span class="row-label">Wiersz urządzenia</span> <span dir="ltr" translate="no">SDR: Airspy HF+ (USB)</span></dd>
                     <dd><span class="row-label">Częstotliwości</span> to, co obejmuje odbiornik</dd>
-                    <dd><span class="row-label">Telefon</span> tak (USB OTG)</dd>
+                    <dd><span class="row-label">Telefon</span> tak (USB OTG, eksperymentalne)</dd>
                     <dd><span class="row-label">Komputer</span> Linux</dd>
                     <dd><span class="row-label">iPhone / iPad</span> nie</dd>
                 </div>
@@ -6230,7 +6237,7 @@
                 <li>Wyeksportuj dziennik usłyszanych, gdy chcesz wysłać raporty.</li>
             </ol>
             <p>
-                <strong>Telefon</strong>: klucz <span translate="no">USB</span> lub dowolny odbiornik sieciowy. <strong>Komputer</strong>: klucz <span translate="no">USB</span> na Linuksie, odbiorniki sieciowe wszędzie. <strong>iPhone / iPad</strong>: odbiorniki sieciowe lub odbiornik udostępniany przez <a href="#bridge">most qFT8</a> (iPhone nie ma hosta <span translate="no">USB</span> dla klucza). <strong>Zdalny panel WWW</strong>: pokazuje stan <span translate="no">NO TX</span> / <span translate="no">SDR</span> odbiornika i dziennik <span translate="no">SWL</span>.
+                <strong>Telefon</strong>: klucz <span translate="no">USB</span> lub dowolny odbiornik sieciowy. <strong>Komputer</strong>: klucz <span translate="no">USB</span> na Linuksie i Windowsie, odbiorniki sieciowe wszędzie. <strong>iPhone / iPad</strong>: odbiorniki sieciowe lub odbiornik udostępniany przez <a href="#bridge">most qFT8</a> (iPhone nie ma hosta <span translate="no">USB</span> dla klucza). <strong>Zdalny panel WWW</strong>: pokazuje stan <span translate="no">NO TX</span> / <span translate="no">SDR</span> odbiornika i dziennik <span translate="no">SWL</span>.
             </p>
 
             <h3 id="awards">Awards (experimental)</h3>
@@ -6847,6 +6854,619 @@ cd qFT8
                     <li>Radio przełączane na nadawanie linią sterującą (RTS lub DTR) zamiast poleceniem również jest
                         kluczowane przez bridge.</li>
                 </ul>
+            </section>
+
+            <section id="info-server">
+                <h3>Serwer informacyjny qFT8 tylko do odczytu</h3>
+                <p>Serwer informacyjny qFT8 tylko do odczytu odpowiada małą migawką JSON o tej stacji: radio, audio, zegar, bridge, co robi qFT8 i co ostatnio poszło nie tak. Skieruj na niego monitor, panel albo własny skrypt, by od razu zobaczyć, że zdalna stacja działa prawidłowo. Jest tylko do odczytu: nic, co udostępnia, nie może niczego zmienić w qFT8, radiu ani nadajniku.</p>
+                <h4>Włączanie</h4>
+                <p>W Ustawieniach otwórz Więcej ustawień &gt; <strong>SERWERY</strong> i naciśnij koło zębate przy <strong>Serwer informacyjny qFT8 tylko do odczytu</strong>. Pole wyboru w wierszu włącza go i wyłącza, tak jak w wierszach serwera WWW i bridge. Jest wyłączony, dopóki go nie włączysz. Działa na Androidzie, na komputerze oraz na iPhonie i iPadzie (tam tylko wtedy, gdy qFT8 jest otwarty). Zdalne sterowanie przez przeglądarkę nie ma takiego ustawienia: jest klientem qFT8, a nie serwerem tej migawki.</p>
+                <ul>
+                    <li><strong>Otwórz serwer informacyjny na porcie</strong> wraz z portem (13502, chyba że go zmienisz) włącza serwer. Okienko obok pokazuje, czy działa: <strong>Nie działa</strong>, adres, pod którym działa, albo na czerwono powód, dla którego nie może działać, na przykład <strong>Nie działa: funkcje internetowe są wyłączone</strong>.</li>
+                    <li><strong>Kto może go czytać</strong>: <strong>Tylko to urządzenie</strong>, <strong>Sieć lokalna</strong> (domyślnie: urządzenia w Twoim Wi-Fi lub Ethernecie oraz to urządzenie) albo <strong>Z dowolnego miejsca (internet, VPN, dane komórkowe)</strong>. Urządzenie spoza wybranej grupy nie dostaje żadnej odpowiedzi. „Z dowolnego miejsca” pokazuje czerwone ostrzeżenie, wymaga klucza odczytu o długości co najmniej 8 znaków (inaczej stan brzmi <strong>Nie działa: Z dowolnego miejsca wymaga klucza odczytu o długości co najmniej 8 znaków</strong>) i odznacza „Uwzględnij moją stację”. Aby czytać go z internetu, Twój router musi też przekierować port na to urządzenie.</li>
+                    <li><strong>Bezpieczny adres (https)</strong>: port odpowiada wtedy tylko przez https, z własnym certyfikatem tego urządzenia. Program musi raz zaakceptować ten certyfikat, bo nie jest on podpisany przez publiczny urząd certyfikacji. Wyłączone: zwykłe http.</li>
+                    <li><strong>Klucz odczytu</strong>: wymagany w każdym żądaniu, jako nagłówek <code>Authorization: Bearer KEY</code> albo jako <code>?key=KEY</code> na końcu adresu. Puste: bez klucza.</li>
+                    <li><strong>Uwzględnij moją stację (znak i lokator)</strong>: gdy wyłączone, <code>station.callsign</code> i <code>station.locator</code> mają wartość <code>null</code>.</li>
+                    <li>Gdy serwer działa, wiersz pokazuje, gdzie go czytać, na przykład: Odczytaj go pod http://192.168.1.20:13502/status (i http://192.168.1.20:13502/health).</li>
+                    <li><strong>PRZYWRÓĆ DOMYŚLNE</strong> przywraca port, wybór, kto może go czytać, https i „Uwzględnij moją stację”. Nigdy nie włącza ani nie wyłącza serwera i nigdy nie zmienia klucza odczytu.</li>
+                </ul>
+                <h4>Razem z qFT8 bridge</h4>
+                <p>Serwer informacyjny jest niezależny od <a href="#bridge">qFT8 bridge</a> i działa równocześnie z nim. Na urządzeniu, które działa jako qFT8 bridge (tryb bridge w Ustawieniach), włącz serwer informacyjny ZANIM włączysz tryb bridge: w trybie bridge ekran pokazuje tylko bridge. Od tej chwili serwer podaje własny stan bridge (jego port, podłączony qFT8, port szeregowy, urządzenia dźwiękowe, jego usterki) i dodaje to, co podłączony qFT8 przesyła mu co 5 sekund: radio, częstotliwość, emisję, ostatnie dekodowanie i tak dalej. Starszy qFT8 nic nie przesyła i te pola mają wartość <code>null</code>.</p>
+                <h4>Na bridge bez ekranu</h4>
+                <p>Bridge uruchomiony z wiersza poleceń (<code>qFT8 --bridge</code>, zob. <a href="#bridge-headless">Z wiersza poleceń</a>) otwiera go z tymi opcjami:</p>
+                <ul>
+                    <li><code>--info-port N</code>: otwiera serwer informacyjny na porcie N (na przykład 13502). Bez tej opcji serwer informacyjny pozostaje zamknięty. Port musi być inny niż własny port bridge.</li>
+                    <li><code>--info-access device|local|anywhere</code>: kto może go czytać (domyślnie <code>local</code>).</li>
+                    <li><code>--info-key KEY</code> albo zmienna środowiskowa <code>QFT8_INFO_KEY</code> (bezpieczniej: inni użytkownicy komputera mogą zobaczyć wiersz poleceń): klucz odczytu; wymagany, z co najmniej 8 znakami, dla <code>anywhere</code>.</li>
+                    <li><code>--info-https</code>: tylko https, z własnym certyfikatem komputera, przechowywanym obok hasła bridge.</li>
+                </ul>
+                <pre><code>QFT8_INFO_KEY=choose-a-long-read-key ./qFT8 --bridge --tx-volume 70 --info-port 13502 --info-access anywhere</code></pre>
+                <p>Jeśli portu nie da się otworzyć, terminal to zgłasza, a bridge działa dalej bez serwera informacyjnego.</p>
+                <h4>Odczyt</h4>
+                <p>Odpowiadają dwa adresy, oba tylko na <code>GET</code>: <code>/status</code>, cała migawka, oraz <code>/health</code>, jednowierszowy werdykt. Dodaj <code>?pretty=1</code>, aby dostać JSON z wcięciami. Z innego komputera w tej samej sieci, z kluczem odczytu:</p>
+                <pre><code>curl -H "Authorization: Bearer KEY" http://192.168.1.20:13502/status?pretty=1</code></pre>
+                <p>Migawka powstaje najwyżej raz na sekundę z tego, co qFT8 już wie: jej odczyt nie wysyła do radia żadnego polecenia i nie dokłada pracy przy dźwięku, bez względu na to, jak często jest czytana.</p>
+                <h4>Pełny przykład /status</h4>
+                <p>Bridge obok radia, z podłączonym qFT8, który przesyła swój stan. Każde pole jest zawsze obecne, w tej kolejności; pole, którego wartość nie jest znana, ma wartość <code>null</code>.</p>
+                <pre><code>{
+  "api_version": 1,
+  "app": "qFT8",
+  "app_version": "3.47",
+  "platform": "Linux aarch64",
+  "served_by": "bridge",
+  "time_utc": 1797167416330,
+  "uptime_s": 15234,
+  "clock": {
+    "synced": true,
+    "offset_ms": -42,
+    "source": "internet",
+    "last_sync_utc": 1797167175804
+  },
+  "station": {
+    "callsign": "Q1TST",
+    "locator": "JN47pm"
+  },
+  "bridge": {
+    "enabled": true,
+    "role": "server",
+    "listening": true,
+    "port": 13498,
+    "encryption": "on",
+    "clients_connected": 1,
+    "client_connected_since_utc": 1797163215456,
+    "client_address": "192.168.1.x",
+    "client_app_version": "3.47",
+    "client_pushes_status": true,
+    "last_client_error": null
+  },
+  "radio": {
+    "model": "QRP Labs QMX",
+    "link": "bridge",
+    "port_name": "/dev/ttyACM0",
+    "port_open": true,
+    "last_serial_rx_utc": 1797167415980,
+    "cat": {
+      "state": "ok",
+      "last_ok_utc": 1797167415004,
+      "last_error": null
+    },
+    "frequency_hz": 14074000,
+    "band": "20m",
+    "radio_mode": "USB-D",
+    "ptt_method": "CAT",
+    "keyed": false,
+    "power_w": null,
+    "swr": null
+  },
+  "audio": {
+    "input": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null,
+      "sample_rate": 48000,
+      "level_dbfs": -31.5,
+      "silent_s": 0,
+      "clipping": false
+    },
+    "output": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null
+    }
+  },
+  "activity": {
+    "mode": "FT8",
+    "state": "receiving",
+    "tx_armed": true,
+    "auto": true,
+    "rx_offset_hz": 1500,
+    "tx_offset_hz": 1500,
+    "slot": "even",
+    "last_decode_utc": 1797167412704,
+    "decodes_last_slot": 14,
+    "decodes_last_10min": 212,
+    "last_tx_utc": 1797167400004,
+    "qso": {
+      "partner": "Q2TST",
+      "step": "rpt"
+    },
+    "last_logged": {
+      "call": "Q3TST",
+      "time_utc": 1797166815804,
+      "band": "20m",
+      "mode": "FT8"
+    }
+  },
+  "sync": [
+    {
+      "service": "QRZ",
+      "pending": 0,
+      "last_ok_utc": 1797163815804,
+      "last_error": null
+    },
+    {
+      "service": "LoTW",
+      "pending": 2,
+      "last_ok_utc": 1797160215804,
+      "last_error": null
+    }
+  ],
+  "faults": [
+    {
+      "code": "NO_CAT",
+      "component": "radio",
+      "message": "No CAT",
+      "first_utc": 1797164415804,
+      "last_utc": 1797164425804,
+      "active": false,
+      "recovered_utc": 1797164435804
+    }
+  ],
+  "internet": {
+    "online": true
+  }
+}</code></pre>
+                <h4>Pola</h4>
+                <p>Jednostki: nazwa kończąca się na <code>_utc</code> to czas w milisekundach od 1 stycznia 1970, UTC; <code>_s</code> to sekundy, <code>_ms</code> milisekundy, <code>_hz</code> herce. Każde pole ma wartość <code>null</code>, gdy nie jest znane. <code>served_by</code> mówi, kto odpowiada: <code>app</code> (sam qFT8) albo <code>bridge</code> (qFT8 bridge). W kolumnie <em>Źródło</em> <em>aplikacja</em> oznacza pole, które qFT8 wypełnia sam; na bridge to samo pole pochodzi z tego, co przesyła podłączony qFT8. <em>bridge</em> oznacza pole, które bridge wypełnia na podstawie tego, co sam widzi.</p>
+                <dl class="rows">
+                    <div>
+                        <dt><code>api_version</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba</dd>
+                        <dd><span class="row-label">Znaczenie</span> Wersja tego formatu: <code>1</code>. Pod tym samym numerem pola są tylko dodawane.</dd>
+                        <dd><span class="row-label">Źródło</span> zawsze</dd>
+                    </div>
+                    <div>
+                        <dt><code>app</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Zawsze <code>"qFT8"</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> zawsze</dd>
+                    </div>
+                    <div>
+                        <dt><code>app_version</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Wersja qFT8 (albo bridge), który odpowiada.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja i bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>platform</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> <code>Android</code>, <code>iOS</code>, <code>Windows</code>, <code>macOS</code> albo <code>Linux</code>; bridge uruchomiony z wiersza poleceń podaje swój system i procesor, na przykład <code>Linux aarch64</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja i bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>served_by</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> <code>app</code> albo <code>bridge</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> zawsze</dd>
+                    </div>
+                    <div>
+                        <dt><code>time_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Znaczenie</span> Kiedy powstała ta migawka.</dd>
+                        <dd><span class="row-label">Źródło</span> zawsze</dd>
+                    </div>
+                    <div>
+                        <dt><code>uptime_s</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, sekundy</dd>
+                        <dd><span class="row-label">Znaczenie</span> Jak długo działa qFT8 (albo bridge).</dd>
+                        <dd><span class="row-label">Źródło</span> zawsze</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.synced</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> Czy zegar jest zsynchronizowany z czasem z internetu.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.offset_ms</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, milisekundy</dd>
+                        <dd><span class="row-label">Znaczenie</span> Poprawka, którą qFT8 stosuje do zegara tego urządzenia.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.source</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> <code>internet</code> albo <code>manual</code>, gdy używana jest poprawka ustawiona ręcznie, a zegar nie jest zsynchronizowany.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.last_sync_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Znaczenie</span> Ostatnia udana synchronizacja.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.callsign</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Twój znak, tylko gdy zaznaczone jest „Uwzględnij moją stację”.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.locator</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Twój lokator, tylko gdy zaznaczone jest „Uwzględnij moją stację”.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.enabled</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> aplikacja: czy ten qFT8 używa bridge do swojego radia; bridge: <code>true</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja i bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.role</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> <code>off</code>, <code>client</code> (ten qFT8 używa bridge) albo <code>server</code> (to urządzenie jest bridge).</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja i bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.listening</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> Czy port bridge jest otwarty.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.port</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba</dd>
+                        <dd><span class="row-label">Znaczenie</span> Port bridge.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.encryption</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> <code>on</code> albo <code>off</code>: „Szyfruj połączenia bridge”.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.clients_connected</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba</dd>
+                        <dd><span class="row-label">Znaczenie</span> <code>0</code> albo <code>1</code>: bridge obsługuje jeden qFT8 naraz.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_connected_since_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Znaczenie</span> Kiedy połączył się podłączony qFT8.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_address</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Jego adres z ukrytą ostatnią częścią: <code>192.168.1.x</code>, <code>2001:db8:1:x</code> albo <code>loopback</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_app_version</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Wersja podłączonego qFT8.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_pushes_status</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> Czy podłączony qFT8 przesyła swój stan (starszy tego nie robi).</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.last_client_error</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Dlaczego ostatni qFT8 został odrzucony lub rozłączony (bez jego adresu).</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.model</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Radio, tak jak nazywa je qFT8.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.link</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Jak radio jest podłączone: <code>usb serial</code>, <code>bridge</code>, <code>network</code>, <code>bluetooth</code>, <code>vox</code> albo <code>none</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_name</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Port szeregowy, na przykład <code>/dev/ttyUSB0</code> albo <code>COM3</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja (tylko komputer) i bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_open</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> aplikacja: czy połączenie z radiem jest otwarte; bridge: czy port szeregowy jest otwarty.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja i bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.last_serial_rx_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Znaczenie</span> Kiedy port szeregowy radia ostatnio coś przesłał.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.state</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Co mówią odpowiedzi radia na polecenia qFT8: <code>ok</code>, <code>checking</code>, <code>not responding</code>, <code>echo</code>, <code>garbled</code>, <code>no access</code>, <code>off</code> albo <code>vox only</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_ok_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Znaczenie</span> Kiedy radio ostatnio odpowiedziało na polecenie CAT; <code>null</code>, gdy na tym łączu jeszcze nie odpowiedziało.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_error</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Ostatni błąd sterowania radiem.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja (tylko komputer)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.frequency_hz</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, herce</dd>
+                        <dd><span class="row-label">Znaczenie</span> Częstotliwość ustawiona w radiu: ostatnio odczytana z radia, a gdy jej brak, częstotliwość pasma.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.band</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Pasmo, na przykład <code>20m</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.radio_mode</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Rodzaj pracy, w którym qFT8 utrzymuje radio: <code>USB-D</code> (tryb danych USB radia, dla każdego trybu cyfrowego), <code>USB</code> lub <code>LSB</code> (fonia SSB). <code>null</code>, gdy qFT8 nie ustawia rodzaju pracy radia (VOX, brak radia lub wyłączona opcja „Ustaw tryb transceivera przy inicjalizacji i w każdym cyklu”).</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.ptt_method</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Jak radio jest przełączane na nadawanie, na przykład <code>CAT</code>, <code>RTS</code>, <code>DTR</code> albo <code>VOX</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.keyed</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> Czy radio teraz nadaje.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja i bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.power_w</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, waty</dd>
+                        <dd><span class="row-label">Znaczenie</span> Moc ostatnio odczytana z radia, tylko podczas nadawania. Tylko odczytywana, nigdy ustawiana.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja (tylko komputer)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.swr</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba</dd>
+                        <dd><span class="row-label">Znaczenie</span> SWR ostatnio odczytany z radia, tylko podczas nadawania.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja (tylko komputer)</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.device</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> aplikacja: urządzenie dźwiękowe odbioru wybrane w Ustawieniach; bridge: to, które otworzył.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja i bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.open</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> Czy jest otwarte.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.error</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Dlaczego nie dało się go otworzyć.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.sample_rate</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, herce</dd>
+                        <dd><span class="row-label">Znaczenie</span> Jego częstotliwość próbkowania.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja i bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.level_dbfs</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, dBFS</dd>
+                        <dd><span class="row-label">Znaczenie</span> Poziom odbioru (RMS) ostatniego bloku dźwięku, z jednym miejscem po przecinku, np. <code>-31.5</code>. Jest mierzony na dźwięku, który qFT8 i tak odbiera: każdy blok w systemie Android, jeden blok co 250 ms na komputerze i na iPhone. <code>null</code>, gdy przez ostatnie 5 sekund nie dotarł żaden dźwięk.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.silent_s</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, sekundy</dd>
+                        <dd><span class="row-label">Znaczenie</span> <code>0</code>, gdy dźwięk dociera; <code>6</code>, gdy włączone jest ostrzeżenie qFT8 o braku dźwięku.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.clipping</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> <code>true</code>, gdy dźwięk odbioru osiągnął pełną skalę (99 % lub więcej) w ciągu ostatnich 10 sekund; <code>null</code>, gdy dźwięk nie płynie.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.device</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> aplikacja: urządzenie dźwiękowe nadawania wybrane w Ustawieniach; bridge: to, które otworzył.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja i bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.open</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> Czy jest otwarte.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.error</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Dlaczego nie dało się go otworzyć.</dd>
+                        <dd><span class="row-label">Źródło</span> bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.mode</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Emisja, na przykład <code>FT8</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.state</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> <code>receiving</code> albo <code>transmitting</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_armed</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> Czy TX jest włączony (TX ON).</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.auto</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> Czy AUTO jest włączone.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.rx_offset_hz</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, herce</dd>
+                        <dd><span class="row-label">Znaczenie</span> Przesunięcie audio, na którym słucha qFT8.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_offset_hz</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, herce</dd>
+                        <dd><span class="row-label">Znaczenie</span> Przesunięcie audio, na którym nadaje qFT8.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.slot</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> <code>even</code> albo <code>odd</code>: sekwencja nadawania.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_decode_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Znaczenie</span> Kiedy zakończyło się ostatnie dekodowanie.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_slot</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba</dd>
+                        <dd><span class="row-label">Znaczenie</span> Wiadomości zdekodowane w ostatnich 16 sekundach.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_10min</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba</dd>
+                        <dd><span class="row-label">Znaczenie</span> Wiadomości zdekodowane w ostatnich 10 minutach.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_tx_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Znaczenie</span> Kiedy zaczęło się ostatnie nadawanie.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.partner</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Stacja, z którą prowadzisz łączność: cel AUTO albo stacja, którą wywołano.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.step</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Stan tej stacji na liście stacji: <code>cq</code>, <code>call</code>, <code>rpt</code>, <code>rrpt</code>, <code>rr73</code>, <code>done</code>, <code>busy</code>, <code>direct</code> albo <code>unknown</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.call</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Znak ostatniego QSO w logu.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.time_utc</code></dt>
+                        <dd><span class="row-label">Typ</span> liczba, milisekundy od 1970, UTC</dd>
+                        <dd><span class="row-label">Znaczenie</span> Jego czas.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.band</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Jego pasmo.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.mode</code></dt>
+                        <dd><span class="row-label">Typ</span> tekst</dd>
+                        <dd><span class="row-label">Znaczenie</span> Jego emisja.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>sync</code></dt>
+                        <dd><span class="row-label">Typ</span> lista</dd>
+                        <dd><span class="row-label">Znaczenie</span> Jeden wiersz na każdą włączoną usługę wysyłania QSO, QRZ i LoTW: <code>service</code> (<code>QRZ</code> lub <code>LoTW</code>), <code>pending</code> (QSO jeszcze do wysłania według zasad strony „Synchronizacja logu”, liczone najwyżej raz na minutę; <code>null</code> do pierwszego zliczenia), <code>last_ok_utc</code> (ostatnie udane wysłanie) i <code>last_error</code> (<code>null</code>). Pusta lista, gdy żadna nie jest włączona.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                    <div>
+                        <dt><code>faults</code></dt>
+                        <dd><span class="row-label">Typ</span> lista</dd>
+                        <dd><span class="row-label">Znaczenie</span> Ostatnie 10 rzeczy, które poszły nie tak (ostrzeżenia, które pokazuje qFT8; na bridge także <code>SERIAL_LOST</code>, <code>AUDIO_OPEN_FAILED</code>, <code>FAILSAFE</code> i <code>LINK_LOST</code>), każda z polami <code>code</code>, <code>component</code> (<code>radio</code>, <code>audio</code>, <code>bridge</code>, <code>clock</code>, <code>sync</code> albo <code>app</code>), <code>message</code>, <code>first_utc</code>, <code>last_utc</code>, <code>active</code> i <code>recovered_utc</code>.</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja i bridge</dd>
+                    </div>
+                    <div>
+                        <dt><code>internet.online</code></dt>
+                        <dd><span class="row-label">Typ</span> true / false</dd>
+                        <dd><span class="row-label">Znaczenie</span> Czy funkcje internetowe qFT8 są włączone (to nie jest test połączenia).</dd>
+                        <dd><span class="row-label">Źródło</span> aplikacja</dd>
+                    </div>
+                </dl>
+                <h4 id="info-server-health">/health</h4>
+                <p><code>state</code> ma wartość <code>fault</code>, gdy aktywna jest usterka radia, audio albo bridge lub gdy radio nie odpowiada na polecenia qFT8; <code>degraded</code>, gdy aktywna jest inna usterka lub zegar nie jest zsynchronizowany; w pozostałych przypadkach <code>ok</code>. <code>reason</code> podaje przyczynę (<code>null</code>, gdy wszystko w porządku):</p>
+                <pre><code>{"state":"ok","reason":null,"time_utc":1797167416330}
+{"state":"fault","reason":"No CAT","time_utc":1797164416330}</code></pre>
+                <h4>Odpowiedzi i błędy</h4>
+                <dl class="rows">
+                    <div>
+                        <dt><span class="row-label">Kod</span> 200</dt>
+                        <dd><span class="row-label">Kiedy</span> Dane JSON.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 400</dt>
+                        <dd><span class="row-label">Kiedy</span> Żądanie, które nie jest zwykłym HTTP.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 401</dt>
+                        <dd><span class="row-label">Kiedy</span> Brak klucza odczytu lub błędny klucz (z <code>WWW-Authenticate: Bearer</code>).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 403</dt>
+                        <dd><span class="row-label">Kiedy</span> Nazwa hosta w adresie, gdy nie ustawiono klucza odczytu. Bez klucza adres musi być adresem IP albo nazwą lokalną (<code>.local</code>, <code>.lan</code>, <code>.home.arpa</code> albo nazwą bez kropek): dzięki temu strony internetowe nie mogą go odczytać przez własną nazwę.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 404</dt>
+                        <dd><span class="row-label">Kiedy</span> Każda inna ścieżka; odpowiedź wymienia dwie istniejące.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 405</dt>
+                        <dd><span class="row-label">Kiedy</span> Każda metoda inna niż <code>GET</code> (z <code>Allow: GET</code>).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 429</dt>
+                        <dd><span class="row-label">Kiedy</span> Za dużo żądań: więcej niż 5 na sekundę z jednego adresu. 10 błędnych kluczy z jednego adresu blokuje ten adres na 10 minut; 30 błędnych kluczy w ciągu minuty ze wszystkich adresów wstrzymuje każde sprawdzanie klucza na 60 sekund. <code>Retry-After</code> mówi, ile sekund trzeba czekać.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kod</span> 500</dt>
+                        <dd><span class="row-label">Kiedy</span> Coś poszło nie tak wewnątrz qFT8.</dd>
+                    </div>
+                </dl>
+                <p>Błędy mają postać <code>{"error": "..."}</code>. Urządzenie spoza wybranego dostępu nie dostaje żadnej odpowiedzi, a jednocześnie obsługiwanych jest najwyżej 8 połączeń.</p>
+                <div class="highlight">
+                    <p><strong>Tylko do odczytu z założenia:</strong> serwer informacyjny odpowiada na <code>GET</code> pod dwoma adresami i na nic więcej. Nic, co udostępnia, nie może zmienić ustawienia, radia ani nadajnika: nie może włączyć TX, kluczować radia ani zmienić jego mocy. Nie przechowuje haseł, kluczy, listy QSO ani listy dekodowań, a adresy pokazuje z ukrytą ostatnią częścią. Zostaw „Sieć lokalna”, chyba że potrzebujesz więcej; przy „Z dowolnego miejsca” użyj długiego klucza odczytu i bezpiecznego adresu (https).</p>
+                </div>
             </section>
 
             <!-- QFT8-HIDDEN id=modem -->

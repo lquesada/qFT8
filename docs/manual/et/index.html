@@ -187,6 +187,7 @@
                         <li><a href="#remote-control">Kaugjuhtimise veebiserver</a></li>
                         <li><a href="#webserver-headless">qFT8 kasutamine ilma ekraanita (veebipuldi server)</a></li>
                         <li><a href="#bridge">qFT8 sild</a></li>
+                        <li><a href="#info-server">qFT8 infoserver (ainult lugemiseks)</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
                         <li><a href="#qft8-log">qFT8log</a></li>
                         <li><a href="#qft8-log-protocol">qFT8log protokoll</a></li>
@@ -579,7 +580,8 @@
                     <strong>qFT8 ise tekitab</strong> saatehelid (FT8, FT4, WSPR, JS8, LQ8, Q65, FST4 ja FST4W toonid, TUNE
                     heli), vahemikus 0 kuni 100 %. Seda saab muuta saatmise ajal: tulemust kuuled ja näed
                     samas saatmises. See algab väärtusest 100 %. Iga raadio jätab oma tooni helitugevuse meelde.
-                    <a href="#remote-control">Veebipult</a> näitab sama liugurit ja liigutab seda.</li>
+                    <a href="#remote-control">Veebipult</a> näitab sama liugurit ja liigutab seda.
+                    Selle riba on ka tasemõõtur: see täitub vasakult raadiost sisse tuleva heli tasemega, olenemata nupu asendist. Lühike roheline täide on hea tase, kollane umbes keskpaigani tähendab, et sisend on liiga tugev, punane kuni parema otsani tähendab, et see jõuab täisskaalani (üleküllastus: vähenda raadio USB-helitaset või vastuvõtutaset oma SDR-programmis); värvid tähendavad sama mis RAADIO TÕRKEOTSING sisendikontrollid. Saatmise ajal näitab see selle asemel raadio ALC-d raadiotel, mis seda teatavad (punane: ALC on piiril, vähenda tooni helitugevust); teistel jääb see tühjaks. Kui heli sisse ei tule, on see tavaline hall riba.</li>
             </ul>
 
             <p><strong>Kuidas seadme liugur käitub.</strong></p>
@@ -1791,12 +1793,16 @@
                         </li>
                         <li><strong>Kutsu CQ</strong>: Kutsub ainult
                             CQ-d ja vastab igale jaamale, kes sinu jaama kutsub.</li>
-                        <li><strong>POTA jahtija</strong>: Eelistab
+                        <li><strong>Eelista POTA aktiveerijaid</strong>: Eelistab
                             <span translate="no">Parks on the Air</span> jaamu.</li>
-                        <li><strong>SOTA jahtija</strong>: Eelistab
+                        <li><strong>Ainult POTA aktiveerijad</strong>: Nagu ülemine rida, kuid AUTO kutsub ainult neid jaamu ja ainult neid, kellega te pole veel sidet pidanud; kui neid pole, ootab ta: ei CQ-d ega kedagi teist.</li>
+                        <li><strong>Eelista SOTA aktiveerijaid</strong>: Eelistab
                             <span translate="no">Summits on the Air</span> jaamu.</li>
-                        <li><strong>POTA + SOTA jahtija</strong>: Eelistab nii
+                        <li><strong>Ainult SOTA aktiveerijad</strong>: Nagu ülemine rida, kuid AUTO kutsub ainult neid jaamu ja ainult neid, kellega te pole veel sidet pidanud; kui neid pole, ootab ta: ei CQ-d ega kedagi teist.</li>
+                        <li><strong>Eelista POTA + SOTA aktiveerijaid</strong>: Eelistab nii
                             <span translate="no">Parks on the Air</span> kui <span translate="no">Summits on the Air</span> jaamu, seejärel jaamu, mis pole kumbagi, järjestatuna <span translate="no">SNR</span> järgi.</li>
+                        <li><strong>Ainult POTA + SOTA aktiveerijad</strong>: Nagu ülemine rida, kuid AUTO kutsub ainult neid jaamu ja ainult neid, kellega te pole veel sidet pidanud; kui neid pole, ootab ta: ei CQ-d ega kedagi teist.</li>
+                        <li>Iga seadetes sisse lülitatud diplomiprogrammi (WWFF, IOTA, ...) jaoks sama paar: <strong>Eelista WWFF aktiveerijaid</strong> ja <strong>Ainult WWFF aktiveerijad</strong>.</li>
                         <li><strong><span translate="no">DXCC</span></strong>: Eelistab uusi
                             riike/üksusi.</li>
                         <li><strong>Ruut</strong>: Eelistab uusi
@@ -2422,7 +2428,7 @@
                     <strong>Helisisendi allikas</strong> (telefonidel, kus see on olemas, on nõrkade signaalide jaoks
                     parim <em>Unprocessed</em>, raadio AGC väljas), raadio heliseadmed (<strong>Sisend raadioseadmest</strong>,
                     <strong>Väljund raadioseadmesse</strong>) ja nende puhvrite suurused, <strong>Tekita toon helitugevusega</strong>
-                    (TX helitase), seadme helitugevus raadio kasutamisel ja kõlari kasutamisel ning
+                    (TX helitase; selle all olev riba on sisse tuleva heli tasemõõtur: roheline hea, kollane liiga tugev umbes keskpaigani, punane lõpuni üleküllastusel; saatmise ajal raadio ALC raadiotel, mis seda teatavad), seadme helitugevus raadio kasutamisel ja kõlari kasutamisel ning
                     <strong>Näita helipuhvri tõrke hoiatust</strong>. Jäta need väärtusele <span translate="no">AUTO</span>, kui
                     miski ei tööta.</li>
                 <li><strong>Seadme seaded</strong>, USB kaudu ühendatud raadiote jaoks: <strong>Luba seadete ülekirjutamine</strong>
@@ -3316,7 +3322,7 @@
             </p>
             <ul>
                 <li><strong>QSO sünkroonimine</strong> (sinu QSO-d lähevad välja): <a href="#qrz-integration"><span translate="no">QRZ</span></a>, <a href="#lotw-integration"><span translate="no">LoTW</span></a>, <a href="#eqsl"><span translate="no">eQSL</span></a>, <a href="#wavelog"><span translate="no">Wavelog</span></a>, <a href="#cloudlog"><span translate="no">Cloudlog</span></a>, <a href="#qft8-log">qFT8log</a> (teisele qFT8-le), <a href="#online-logbooks"><span translate="no">HRDLog</span>, <span translate="no">HamQTH</span>, <span translate="no">World Radio League</span> ja <span translate="no">Club Log</span></a>, <a href="#hamlog-online"><span translate="no">HAMLOG.online</span></a> ning sinu võrgus olevad logimisprogrammid (<a href="#lan-loggers"><span translate="no">FT8 network log</span> ja <span translate="no">ADIF over UDP</span></a>).</li>
-                <li><strong>Serverid</strong> (Veel seadeid &gt; SERVERID; teised programmid ühenduvad selle qFT8-ga): <a href="#remote-control">kaugjuhtimise veebiserver</a>, <a href="#bridge">qFT8 bridge</a>, <a href="#wavelog-server"><span translate="no">Wavelog</span></a> ja <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a> serverid, <a href="#qft8-log-server">qFT8logi server</a> ja <a href="#lan-loggers">sinu võrgus olevate logimisprogrammide vastuvõtjad</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, <span translate="no">AC Log</span> ja <span translate="no">DXLab</span> liidesed).</li>
+                <li><strong>Serverid</strong> (Veel seadeid &gt; SERVERID; teised programmid ühenduvad selle qFT8-ga): <a href="#remote-control">kaugjuhtimise veebiserver</a>, <a href="#bridge">qFT8 bridge</a>, <a href="#wavelog-server"><span translate="no">Wavelog</span></a> ja <a href="#cloudlog-server"><span translate="no">Cloudlog</span></a> serverid, <a href="#qft8-log-server">qFT8logi server</a>, <a href="#info-server">qFT8 infoserver (ainult lugemiseks)</a> ja <a href="#lan-loggers">sinu võrgus olevate logimisprogrammide vastuvõtjad</a> (<span translate="no">FT8 network log</span>, <span translate="no">ADIF over UDP</span>, <span translate="no">AC Log</span> ja <span translate="no">DXLab</span> liidesed).</li>
                 <li><strong>Aruandlus</strong> (see, mida kuuled, läheb välja): <a href="#pskreporter"><span translate="no">PSKReporter</span></a>, <a href="#wspr-reports"><span translate="no">WSPRnet</span></a> ja <a href="#lq8-announce"><span translate="no">LQ8</span> aktiivsus reaalajakaardil</a>.</li>
                 <li><strong>Sündmused</strong>: <a href="#activation"><span translate="no">POTA</span> ja <span translate="no">SOTA</span> aktiveerimised</a> ja <a href="#event-counter">QSO loendur</a>.</li>
             </ul>
@@ -3544,8 +3550,9 @@
             <ul>
                 <li><strong><span translate="no">HamQTH</span></strong>, <strong><span translate="no">QRZCQ</span></strong> ja <strong><span translate="no">eQSL.cc</span></strong> on vaikimisi märgitud kohas <strong>Seaded</strong>, <strong>Andmeallikad</strong>, <strong><span translate="no">QSO</span> väljad</strong>, nii et nimed täidetakse kõigile, ka ilma <span translate="no">QRZ</span> kontota. Igal neist on oma kast <strong>Kõige rohkem üks nimi iga ... s</strong> (vaikimisi 15, 15 ja 20 sekundit; mitte kunagi alla 5, 5 ja 10).</li>
                 <li>Need täidavad nimeta <span translate="no">QSOs</span> pidevalt, uuemad enne, iga allikas oma tempos ja samal ajal erineva kutsungiga. Igalt saidilt küsitakse kutsungit ainult üks kord (ka pärast taaskäivitust) ja üks vastus täidab kõik selle kutsungiga <span translate="no">QSO</span>-d.</li>
-                <li>Väli <strong>Osariik</strong>: iga allika abirida ütleb, mida see täidab. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span> ja <span translate="no">QRZCQ</span> täidavad <strong>Nimi, Osariik</strong> (kui nende vastuses on osariik: <span translate="no">QRZ</span> annab selle USA kohta), <span translate="no">eQSL.cc</span> ainult <strong>Nimi</strong>. Osariik tuleb samast päringust kui nimi, mitte kunagi eraldi päringust: <span translate="no">QSO</span>, millel on juba nimi, saab osariigi seadmesse selle kutsungi kohta salvestatud vastusest. Sinu sisestatud või <span translate="no">ADIF</span>-failist loetud osariiki ei asendata kunagi ja "/"-ga kutsung (portatiiv või välismaal) ei saa kunagi koduaadressi osariiki.</li>
-                <li>Väli <strong><span translate="no">QTH</span></strong> tuleb samamoodi: <span translate="no">QRZ</span> (tema aadressi linn), <span translate="no">HamQTH</span> (koht tema lehel), <span translate="no">QRZCQ</span> (tema rida "QTH", mida ei näidata iga kutsungi puhul) ja <span translate="no">eQSL.cc</span> (koht tema aadressireal) täidavad selle, kui nende vastuses see on. <span translate="no">QSO</span>, millel on juba nimi, saab oma <span translate="no">QTH</span> seadmesse salvestatud vastusest; kui ühelgi vastusel seda polnud, küsitakse üks kord teiselt märgitud allikalt, kes pole sellest kutsungist veel küsinud. Sinu sisestatud või <span translate="no">ADIF</span>-failist loetud <span translate="no">QTH</span>-d ei asendata kunagi ning kaldkriipsuga "/" kutsung ei saa kunagi koduaadressi <span translate="no">QTH</span>-d.</li>
+                <li>Väli <strong>Osariik</strong>: iga allika abirida ütleb, mida see täidab. <span translate="no">QRZ</span>, <span translate="no">HamQTH</span>, <span translate="no">QRZCQ</span> ja <span translate="no">eQSL.cc</span> täidavad <strong>Nimi, Osariik</strong> (kui nende vastuses on osariik: <span translate="no">QRZ</span> ja <span translate="no">eQSL.cc</span> annavad selle USA kohta). Vastus, mille osariik ei jää <span translate="no">QSO</span> lokaatori alla, on vana aadress (kolinud jaam, kellelegi teisele antud kutsung): selle osariiki ja linna ei kasutata, küsitakse järgmiselt allikalt ning kui lokaatori ruut jääb ainult ühte osariiki, ei kasutata ka selle nime. Osariik tuleb samast päringust kui nimi, mitte kunagi eraldi päringust: <span translate="no">QSO</span>, millel on juba nimi, saab osariigi seadmesse selle kutsungi kohta salvestatud vastusest. Sinu sisestatud või <span translate="no">ADIF</span>-failist loetud osariiki ei asendata kunagi ja "/"-ga kutsung (portatiiv või välismaal) ei saa kunagi koduaadressi osariiki.</li>
+                <li>Väli <strong><span translate="no">QTH</span></strong> tuleb samamoodi: <span translate="no">QRZ</span> (tema aadressi linn), <span translate="no">HamQTH</span> (koht tema lehel), <span translate="no">QRZCQ</span> (tema rida "QTH" või USA jaama puhul tema aadressi linn) ja <span translate="no">eQSL.cc</span> (koht tema aadressireal) täidavad selle, kui nende vastuses see on. <span translate="no">QSO</span>, millel on juba nimi, saab oma <span translate="no">QTH</span> seadmesse salvestatud vastusest; kui ühelgi vastusel seda polnud, küsitakse üks kord teiselt märgitud allikalt, kes pole sellest kutsungist veel küsinud. Sinu sisestatud või <span translate="no">ADIF</span>-failist loetud <span translate="no">QTH</span>-d ei asendata kunagi ning kaldkriipsuga "/" kutsung ei saa kunagi koduaadressi <span translate="no">QTH</span>-d.</li>
+                <li><strong>Maakond</strong> (USA jaama county, kirjutatakse kui <span translate="no">ADIF CNTY</span>, näiteks "GA,Lowndes") tuleb samamoodi <span translate="no">QRZ</span>-ist (XML-tellimuse vastus), <span translate="no">eQSL.cc</span>-st (selle maakonna rida) ja <span translate="no">LoTW</span> kinnitustest; teie sisestatud või imporditud maakonda ei asendata kunagi.</li>
                 <li>Kui kaks allikat annavad eri nime, võidab <span translate="no">QRZ</span> oma; sinu sisestatud nime ei asendata kunagi. Sait, mis lakkab vastamast või muudab oma lehti, peatub vaikselt ja seda proovitakse hiljem uuesti; ilma võrguta need lihtsalt ootavad. Saadetakse ainult otsitav kutsung.</li>
             </ul>
             <h3>Seadistamine</h3>
@@ -3569,7 +3576,7 @@
             <ul>
                 <li><a href="#qso-editor"><span translate="no">QSO</span> redaktor</a> näitab välja <strong>Nimi</strong> kohe kutsungi all. Puuduta seda: <strong>MUUDA</strong> laseb nime sisestada; <strong>HANGI QRZ-IST</strong> otsib selle kohe. Kui nimi tuli <span translate="no">QRZ</span>-st, viib puudutus otse tekstikasti. Tühi rida „Nimi“ ütleb „ootab <span translate="no">QRZ</span>-i“ või „pole <span translate="no">QRZ</span>-is“.</li>
                 <li><a href="#qso-editor"><span translate="no">QSO</span> redaktor</a> näitab <strong><span translate="no">QTH</span></strong> kohe nime all; puuduta seda, et see sisestada või parandada.</li>
-                <li>QSO logi saab näidata veerge <strong>DXCC</strong>, <strong>Nimi</strong>, <strong><span translate="no">QTH</span></strong>, <strong>POTA viide</strong> ja <strong>SOTA viide</strong> mis tahes kombinatsioonis; näidatud veerud jagavad vaba laiust. Vali need jaotises <strong>Seaded</strong>, <strong>Rakendus</strong> (Näita välju jaamade ja <span translate="no">QSO</span> logi paneelil) või logi menüüs <span translate="no">QSO</span> / <span translate="no">SWL</span> jaotise <strong>Logifailid</strong> all: mõlemad on sama seade.</li>
+                <li>QSO logi saab näidata veerge <strong>DXCC</strong>, <strong>Nimi</strong>, <strong><span translate="no">QTH</span></strong>, <strong>Maakond</strong>, <strong>POTA viide</strong> ja <strong>SOTA viide</strong> mis tahes kombinatsioonis; näidatud veerud jagavad vaba laiust. Vali need jaotises <strong>Seaded</strong>, <strong>Rakendus</strong> (Näita välju jaamade ja <span translate="no">QSO</span> logi paneelil) või logi menüüs <span translate="no">QSO</span> / <span translate="no">SWL</span> jaotise <strong>Logifailid</strong> all: mõlemad on sama seade.</li>
                 <li>Kui valid <strong>HANGI QRZ-IST</strong> või veeru <strong>Nimi</strong> ajal, mil ükski nimeallikas ei saa vastata (<span translate="no">QRZ</span> seadistamata ja sisselogimiseta allikad märkimata), pakub qFT8 nuppu <strong>SEADISTA</strong>, mis avab otse <strong>Andmeallikad</strong>, ka siis, kui täpsemad seaded on peidetud.</li>
                 <li><span translate="no">QTH</span> kirjutatakse igas ekspordis kui <span translate="no">ADIF QTH</span> ja loetakse tagasi <span translate="no">ADIF</span>-failidest (imporditud <span translate="no">QTH</span> täidab <span translate="no">QSO</span>, millel seda pole).</li>
                 <li>Nimi kirjutatakse kujul <span translate="no">ADIF NAME</span> igasse eksporti ja kõigesse, mida qFT8 saadab logiraamatu teenustele ja sinu võrgu logiprogrammidele; nimi, mis hangitakse pärast <span translate="no">QSO</span> üleslaadimist, ei lae seda <span translate="no">QSO</span> uuesti üles.</li>
@@ -3961,7 +3968,7 @@
                 Tippe aktiveerivate jaamade jahtimiseks:
             </p>
             <ol>
-                <li>Sea <strong>Jaamad</strong> vahelehel sihtprioriteedi ripploend väärtusele <strong>SOTA jahtija</strong> (või <strong>POTA + SOTA jahtija</strong>).</li>
+                <li>Sea <strong>Jaamad</strong> vahelehel sihtprioriteedi ripploend väärtusele <strong>Eelista SOTA aktiveerijaid</strong> (või <strong>Eelista POTA + SOTA aktiveerijaid</strong>).</li>
                 <li><strong>Visuaalsed märgid ja viitesammas</strong>: Aktiivsed SOTA jaamad (online spotitud või saatvad <code><span translate="no">CQ SOTA</span></code>) märgitakse 2. real märgiga <strong><span translate="no">SOTA</span></strong>. Lisaks vahetub DXCC veeru päis väärtusele <strong>SOTA viide</strong>, näidates tipu koodi otse.</li>
                 <li><strong>Töödeldud vs. vajalike tippude esiletõstmine</strong>:
                     <ul>
@@ -4044,7 +4051,7 @@
                 Parke aktiveerivate jaamade jahtimiseks:
             </p>
             <ol>
-                <li>Sea <strong>Jaamad</strong> vahelehel sihtprioriteedi ripploend väärtusele <strong>POTA jahtija</strong> (või <strong>POTA + SOTA jahtija</strong>).</li>
+                <li>Sea <strong>Jaamad</strong> vahelehel sihtprioriteedi ripploend väärtusele <strong>Eelista POTA aktiveerijaid</strong> (või <strong>Eelista POTA + SOTA aktiveerijaid</strong>).</li>
                 <li><strong>Visuaalsed märgid ja viitesammas</strong>: Aktiivsed POTA jaamad märgitakse 2. real märgiga <strong><span translate="no">POTA</span></strong> ja DXCC päis vahetub väärtusele <strong>POTA viide</strong>, et näidata pargi koodi.</li>
                 <li><strong>Töödeldud vs. vajalike parkide esiletõstmine</strong>:
                     <ul>
@@ -7194,7 +7201,7 @@
                     <dd><span class="row-label">Seaderida</span> <span dir="ltr" translate="no">SDR: RTL-SDR (USB)</span></dd>
                     <dd><span class="row-label">Sagedused</span> 0,5 MHz - 1,7 GHz (HF V4-ga iseseisvalt; V3: otsediskreetimine)</dd>
                     <dd><span class="row-label">Telefon</span> jah (USB OTG)</dd>
-                    <dd><span class="row-label">Arvuti</span> Linux</dd>
+                    <dd><span class="row-label">Arvuti</span> Linux, Windows</dd>
                     <dd><span class="row-label">iPhone / iPad</span> ei</dd>
                 </div>
                 <div>
@@ -7246,10 +7253,10 @@
                     <dd><span class="row-label">iPhone / iPad</span> jah</dd>
                 </div>
                 <div>
-                    <dt><span translate="no">Airspy HF+</span>, ühendatud <span translate="no">USB</span> kaudu (eksperimentaalne)</dt>
+                    <dt><span translate="no">Airspy HF+</span>, ühendatud <span translate="no">USB</span> kaudu</dt>
                     <dd><span class="row-label">Seaderida</span> <span dir="ltr" translate="no">SDR: Airspy HF+ (USB)</span></dd>
                     <dd><span class="row-label">Sagedused</span> mida vastuvõtja katab</dd>
-                    <dd><span class="row-label">Telefon</span> jah (USB OTG)</dd>
+                    <dd><span class="row-label">Telefon</span> jah (USB OTG, eksperimentaalne)</dd>
                     <dd><span class="row-label">Arvuti</span> Linux</dd>
                     <dd><span class="row-label">iPhone / iPad</span> ei</dd>
                 </div>
@@ -7543,7 +7550,7 @@
                 <li>Ekspordi kuuldud logi, kui tahad aruandeid saata.</li>
             </ol>
             <p>
-                <strong>Telefon</strong>: <span translate="no">USB</span> võti või mis tahes võrguvastuvõtja. <strong>Arvuti</strong>: <span translate="no">USB</span> võti Linuxis, võrguvastuvõtjad kõikjal. <strong>iPhone / iPad</strong>: võrguvastuvõtjad või vastuvõtja, mida teenindab <a href="#bridge">qFT8 sild</a> (iPhone'il pole võtme jaoks <span translate="no">USB</span> hosti). <strong>Veebipult</strong>: näitab vastuvõtja <span translate="no">NO TX</span> / <span translate="no">SDR</span> olekut ja <span translate="no">SWL</span> logi.
+                <strong>Telefon</strong>: <span translate="no">USB</span> võti või mis tahes võrguvastuvõtja. <strong>Arvuti</strong>: <span translate="no">USB</span> võti Linuxis ja Windowsis, võrguvastuvõtjad kõikjal. <strong>iPhone / iPad</strong>: võrguvastuvõtjad või vastuvõtja, mida teenindab <a href="#bridge">qFT8 sild</a> (iPhone'il pole võtme jaoks <span translate="no">USB</span> hosti). <strong>Veebipult</strong>: näitab vastuvõtja <span translate="no">NO TX</span> / <span translate="no">SDR</span> olekut ja <span translate="no">SWL</span> logi.
             </p>
 
             <h3 id="awards">Awards (experimental)</h3>
@@ -8226,6 +8233,619 @@ cd qFT8
                     <li>Raadio, mis lülitatakse saatele juhtliiniga (RTS või DTR) käsu asemel, lülitatakse
                         saatele ka silla kaudu.</li>
                 </ul>
+            </section>
+
+            <section id="info-server">
+                <h3>qFT8 infoserver (ainult lugemiseks)</h3>
+                <p>qFT8 infoserver (ainult lugemiseks) vastab väikese JSON-hetkeülevaatega sellest jaamast: raadio, heli, kell, sild, mida qFT8 parajasti teeb ja mis on viimasel ajal valesti läinud. Suuna sellele monitor, armatuurlaud või oma skript, et ühe pilguga näha, et kaugjaam on korras. See on ainult lugemiseks: miski, mida see edastab, ei saa muuta midagi qFT8-s, raadios ega saatjas.</p>
+                <h4>Sisselülitamine</h4>
+                <p>Ava Seadetes Veel seadeid &gt; <strong>SERVERID</strong> ja vajuta rea <strong>qFT8 infoserver (ainult lugemiseks)</strong> hammasratast. Rea märkeruut lülitab selle sisse ja välja, nagu veebiserveri ja silla read. See on väljas, kuni sa selle sisse lülitad. See töötab Androidis, arvutis ning iPhone'is ja iPadis (seal ainult siis, kui qFT8 on avatud). Brauseri kaugjuhtimisel sellist seadet pole: see on qFT8 klient, mitte selle hetkeülevaate server.</p>
+                <ul>
+                    <li><strong>Ava infoserver pordil</strong> ja selle port (13502, kui sa seda ei muuda) lülitavad selle sisse. Kõrval olev kast näitab, kas see töötab: <strong>Ei tööta</strong>, aadress, millel see töötab, või punaselt, miks see ei saa töötada, näiteks <strong>Ei tööta: interneti funktsioonid on väljas</strong>.</li>
+                    <li><strong>Kes saab seda lugeda</strong>: <strong>Ainult see seade</strong>, <strong>Kohtvõrk</strong> (vaikimisi: sinu Wi-Fi või Etherneti seadmed ja see seade) või <strong>Kõikjalt (internet, VPN, mobiilne andmeside)</strong>. Valitud rühmast väljaspool olev seade ei saa üldse vastust. Kõikjalt näitab punast hoiatust, nõuab vähemalt 8 märgi pikkust lugemisvõtit (muidu on olekuks <strong>Ei tööta: Kõikjalt vajab vähemalt 8 märgi pikkust lugemisvõtit</strong>) ja eemaldab linnukese valikult Lisa minu jaam. Et seda internetist lugeda, peab sinu ruuter ka pordi sellesse seadmesse edasi suunama.</li>
+                    <li><strong>Turvaline aadress (https)</strong>: port vastab siis ainult https kaudu, selle seadme enda sertifikaadiga. Programm peab sertifikaadi ühe korra aktsepteerima, sest see pole avaliku sertifitseerija allkirjastatud. Väljas: tavaline http.</li>
+                    <li><strong>Lugemisvõti</strong>: nõutakse igas päringus, päisena <code>Authorization: Bearer KEY</code> või aadressi lõpus kujul <code>?key=KEY</code>. Tühi: võtit pole.</li>
+                    <li><strong>Lisa minu jaam (kutsung ja lokaator)</strong>: kui see on väljas, on <code>station.callsign</code> ja <code>station.locator</code> väärtus <code>null</code>.</li>
+                    <li>Kui see töötab, näitab rida, kust seda lugeda, näiteks: Loe seda aadressil http://192.168.1.20:13502/status (ja http://192.168.1.20:13502/health).</li>
+                    <li><strong>TAASTA VAIKESEADED</strong> taastab pordi, selle, kes saab lugeda, https ja valiku Lisa minu jaam. See ei lülita serverit kunagi sisse ega välja ega muuda kunagi lugemisvõtit.</li>
+                </ul>
+                <h4>Koos qFT8 sillaga</h4>
+                <p>Infoserver on <a href="#bridge">qFT8 sillast</a> sõltumatu ja töötab sellega samal ajal. Seadmes, mis töötab qFT8 sillana (silla režiim Seadetes), lülita infoserver sisse ENNE, kui lülitad sisse silla režiimi: silla režiimis näitab ekraan ainult silda. Sealt edasi teatab see silla enda olekut (selle porti, ühendatud qFT8-t, jadaporti, heliseadmeid, selle tõrkeid) ja lisab selle, mida ühendatud qFT8 talle iga 5 sekundi järel saadab: raadio, sageduse, režiimi, viimase dekodeeringu ja nii edasi. Vanem qFT8 ei saada midagi ja need väljad on siis <code>null</code>.</p>
+                <h4>Ekraanita sillal</h4>
+                <p>Käsurealt käivitatud sild (<code>qFT8 --bridge</code>, vt <a href="#bridge-headless">Käsurealt</a>) avab selle nende valikutega:</p>
+                <ul>
+                    <li><code>--info-port N</code>: ava infoserver pordil N (näiteks 13502). Ilma selleta jääb infoserver suletuks. See peab erinema silla enda pordist.</li>
+                    <li><code>--info-access device|local|anywhere</code>: kes saab seda lugeda (<code>local</code>, kui pole antud).</li>
+                    <li><code>--info-key KEY</code> või keskkonnamuutuja <code>QFT8_INFO_KEY</code> (turvalisem: arvuti teised kasutajad võivad käsurida näha): lugemisvõti; kohustuslik, vähemalt 8 märki, valiku <code>anywhere</code> korral.</li>
+                    <li><code>--info-https</code>: ainult https, arvuti enda sertifikaadiga, mida hoitakse silla parooli kõrval.</li>
+                </ul>
+                <pre><code>QFT8_INFO_KEY=choose-a-long-read-key ./qFT8 --bridge --tx-volume 70 --info-port 13502 --info-access anywhere</code></pre>
+                <p>Kui porti ei saa avada, ütleb terminal seda ja sild töötab edasi ilma infoserverita.</p>
+                <h4>Lugemine</h4>
+                <p>Vastavad kaks aadressi, mõlemad ainult <code>GET</code> päringule: <code>/status</code>, kogu hetkeülevaade, ja <code>/health</code>, üherealine hinnang. Lisa <code>?pretty=1</code>, et saada taandatud JSON. Teisest arvutist samas võrgus, lugemisvõtmega:</p>
+                <pre><code>curl -H "Authorization: Bearer KEY" http://192.168.1.20:13502/status?pretty=1</code></pre>
+                <p>Hetkeülevaade tehakse kõige rohkem kord sekundis sellest, mida qFT8 juba teab: selle lugemine ei saada raadiole ühtki käsku ega lisa helitööd, ükskõik kui sageli seda loetakse.</p>
+                <h4>Täielik /status näide</h4>
+                <p>Sild raadio kõrval, sellega ühendatud qFT8-ga, mis saadab oma olekut. Iga väli on alati olemas, selles järjekorras; väli, mida ei teata, on <code>null</code>.</p>
+                <pre><code>{
+  "api_version": 1,
+  "app": "qFT8",
+  "app_version": "3.47",
+  "platform": "Linux aarch64",
+  "served_by": "bridge",
+  "time_utc": 1797167416330,
+  "uptime_s": 15234,
+  "clock": {
+    "synced": true,
+    "offset_ms": -42,
+    "source": "internet",
+    "last_sync_utc": 1797167175804
+  },
+  "station": {
+    "callsign": "Q1TST",
+    "locator": "JN47pm"
+  },
+  "bridge": {
+    "enabled": true,
+    "role": "server",
+    "listening": true,
+    "port": 13498,
+    "encryption": "on",
+    "clients_connected": 1,
+    "client_connected_since_utc": 1797163215456,
+    "client_address": "192.168.1.x",
+    "client_app_version": "3.47",
+    "client_pushes_status": true,
+    "last_client_error": null
+  },
+  "radio": {
+    "model": "QRP Labs QMX",
+    "link": "bridge",
+    "port_name": "/dev/ttyACM0",
+    "port_open": true,
+    "last_serial_rx_utc": 1797167415980,
+    "cat": {
+      "state": "ok",
+      "last_ok_utc": 1797167415004,
+      "last_error": null
+    },
+    "frequency_hz": 14074000,
+    "band": "20m",
+    "radio_mode": "USB-D",
+    "ptt_method": "CAT",
+    "keyed": false,
+    "power_w": null,
+    "swr": null
+  },
+  "audio": {
+    "input": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null,
+      "sample_rate": 48000,
+      "level_dbfs": -31.5,
+      "silent_s": 0,
+      "clipping": false
+    },
+    "output": {
+      "device": "USB Audio CODEC",
+      "open": true,
+      "error": null
+    }
+  },
+  "activity": {
+    "mode": "FT8",
+    "state": "receiving",
+    "tx_armed": true,
+    "auto": true,
+    "rx_offset_hz": 1500,
+    "tx_offset_hz": 1500,
+    "slot": "even",
+    "last_decode_utc": 1797167412704,
+    "decodes_last_slot": 14,
+    "decodes_last_10min": 212,
+    "last_tx_utc": 1797167400004,
+    "qso": {
+      "partner": "Q2TST",
+      "step": "rpt"
+    },
+    "last_logged": {
+      "call": "Q3TST",
+      "time_utc": 1797166815804,
+      "band": "20m",
+      "mode": "FT8"
+    }
+  },
+  "sync": [
+    {
+      "service": "QRZ",
+      "pending": 0,
+      "last_ok_utc": 1797163815804,
+      "last_error": null
+    },
+    {
+      "service": "LoTW",
+      "pending": 2,
+      "last_ok_utc": 1797160215804,
+      "last_error": null
+    }
+  ],
+  "faults": [
+    {
+      "code": "NO_CAT",
+      "component": "radio",
+      "message": "No CAT",
+      "first_utc": 1797164415804,
+      "last_utc": 1797164425804,
+      "active": false,
+      "recovered_utc": 1797164435804
+    }
+  ],
+  "internet": {
+    "online": true
+  }
+}</code></pre>
+                <h4>Väljad</h4>
+                <p>Ühikud: nimi, mis lõpeb <code>_utc</code>, on aeg millisekundites alates 1. jaanuarist 1970, UTC; <code>_s</code> on sekundid, <code>_ms</code> millisekundid, <code>_hz</code> hertsid. Iga väli on <code>null</code>, kui seda ei teata. <code>served_by</code> ütleb, kes vastab: <code>app</code> (qFT8 ise) või <code>bridge</code> (qFT8 sild). Veerus <em>Allikas</em> tähendab <em>rakendus</em> välja, mille qFT8 ise täidab; sillal tuleb sama väli sellest, mida ühendatud qFT8 saadab. <em>sild</em> tähendab välja, mille sild täidab selle põhjal, mida ta ise näeb.</p>
+                <dl class="rows">
+                    <div>
+                        <dt><code>api_version</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv</dd>
+                        <dd><span class="row-label">Tähendus</span> Selle struktuuri versioon: <code>1</code>. Sama numbri all välju ainult lisatakse.</dd>
+                        <dd><span class="row-label">Allikas</span> alati</dd>
+                    </div>
+                    <div>
+                        <dt><code>app</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Alati <code>"qFT8"</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> alati</dd>
+                    </div>
+                    <div>
+                        <dt><code>app_version</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Vastava qFT8 (või silla) versioon.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus ja sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>platform</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> <code>Android</code>, <code>iOS</code>, <code>Windows</code>, <code>macOS</code> või <code>Linux</code>; käsurealt käivitatud sild annab oma süsteemi ja protsessori, näiteks <code>Linux aarch64</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus ja sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>served_by</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> <code>app</code> või <code>bridge</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> alati</dd>
+                    </div>
+                    <div>
+                        <dt><code>time_utc</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, millisekundid alates 1970, UTC</dd>
+                        <dd><span class="row-label">Tähendus</span> Millal see hetkeülevaade tehti.</dd>
+                        <dd><span class="row-label">Allikas</span> alati</dd>
+                    </div>
+                    <div>
+                        <dt><code>uptime_s</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, sekundid</dd>
+                        <dd><span class="row-label">Tähendus</span> Kui kaua qFT8 (või sild) on töötanud.</dd>
+                        <dd><span class="row-label">Allikas</span> alati</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.synced</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> Kas kell on interneti ajaga sünkroonitud.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.offset_ms</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, millisekundid</dd>
+                        <dd><span class="row-label">Tähendus</span> Parandus, mida qFT8 selle seadme kellale rakendab.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.source</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> <code>internet</code> või <code>manual</code>, kui kasutusel on käsitsi määratud parandus ja kell pole sünkroonitud.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>clock.last_sync_utc</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, millisekundid alates 1970, UTC</dd>
+                        <dd><span class="row-label">Tähendus</span> Viimane õnnestunud sünkroonimine.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.callsign</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Sinu kutsung, ainult siis, kui Lisa minu jaam on märgitud.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>station.locator</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Sinu lokaator, ainult siis, kui Lisa minu jaam on märgitud.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.enabled</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> rakendus: kas see qFT8 kasutab oma raadio jaoks silda; sild: <code>true</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus ja sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.role</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> <code>off</code>, <code>client</code> (see qFT8 kasutab silda) või <code>server</code> (see seade on sild).</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus ja sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.listening</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> Kas silla port on avatud.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.port</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv</dd>
+                        <dd><span class="row-label">Tähendus</span> Silla port.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.encryption</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> <code>on</code> või <code>off</code>: Krüpti silla ühendused.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.clients_connected</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv</dd>
+                        <dd><span class="row-label">Tähendus</span> <code>0</code> või <code>1</code>: sild teenindab korraga ühte qFT8-t.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_connected_since_utc</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, millisekundid alates 1970, UTC</dd>
+                        <dd><span class="row-label">Tähendus</span> Millal ühendatud qFT8 ühenduse lõi.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_address</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Selle aadress, viimane osa peidetud: <code>192.168.1.x</code>, <code>2001:db8:1:x</code> või <code>loopback</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_app_version</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Ühendatud qFT8 versioon.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.client_pushes_status</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> Kas ühendatud qFT8 saadab oma olekut (vanem ei saada).</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>bridge.last_client_error</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Miks viimane qFT8 tagasi lükati või lahti ühendati (ilma selle aadressita).</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.model</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Raadio, nii nagu qFT8 seda nimetab.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.link</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Kuidas raadio on ühendatud: <code>usb serial</code>, <code>bridge</code>, <code>network</code>, <code>bluetooth</code>, <code>vox</code> või <code>none</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_name</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Jadaport, näiteks <code>/dev/ttyUSB0</code> või <code>COM3</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus (ainult arvuti) ja sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.port_open</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> rakendus: kas ühendus raadioga on avatud; sild: kas jadaport on avatud.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus ja sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.last_serial_rx_utc</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, millisekundid alates 1970, UTC</dd>
+                        <dd><span class="row-label">Tähendus</span> Millal raadio jadaport viimati midagi saatis.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.state</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Mida ütlevad raadio vastused qFT8 käskudele: <code>ok</code>, <code>checking</code>, <code>not responding</code>, <code>echo</code>, <code>garbled</code>, <code>no access</code>, <code>off</code> või <code>vox only</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_ok_utc</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, millisekundid alates 1970, UTC</dd>
+                        <dd><span class="row-label">Tähendus</span> Millal raadio viimati CAT-käsule vastas; <code>null</code>, kui see pole sellel ühendusel vastanud.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.cat.last_error</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Raadio juhtimise viimane viga.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus (ainult arvuti)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.frequency_hz</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, hertsid</dd>
+                        <dd><span class="row-label">Tähendus</span> Häälestussagedus: nagu see viimati raadiost loeti, muidu sagedusala sagedus.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.band</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Sagedusala, näiteks <code>20m</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.radio_mode</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Režiim, milles qFT8 raadiot hoiab: <code>USB-D</code> (raadio USB-andmerežiim, kõigi digitaalsete režiimide jaoks), <code>USB</code> või <code>LSB</code> (SSB-kõne). <code>null</code>, kui qFT8 raadio režiimi ei sea (VOX, raadio puudub või „Sea transiiveri režiim käivitamisel ja igas tsüklis” on välja lülitatud).</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.ptt_method</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Kuidas raadio saatmisele lülitatakse, näiteks <code>CAT</code>, <code>RTS</code>, <code>DTR</code> või <code>VOX</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.keyed</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> Kas raadio praegu saadab.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus ja sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.power_w</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, vatid</dd>
+                        <dd><span class="row-label">Tähendus</span> Raadiost viimati loetud võimsus, ainult saatmise ajal. Loetakse, kunagi ei määrata.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus (ainult arvuti)</dd>
+                    </div>
+                    <div>
+                        <dt><code>radio.swr</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv</dd>
+                        <dd><span class="row-label">Tähendus</span> Raadiost viimati loetud SWR, ainult saatmise ajal.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus (ainult arvuti)</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.device</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> rakendus: Seadetes valitud vastuvõtu heliseade; sild: see, mille ta avas.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus ja sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.open</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> Kas see on avatud.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.error</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Miks seda ei saanud avada.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.sample_rate</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, hertsid</dd>
+                        <dd><span class="row-label">Tähendus</span> Selle diskreetimissagedus.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus ja sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.level_dbfs</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, dBFS</dd>
+                        <dd><span class="row-label">Tähendus</span> Viimase heliploki vastuvõtutase (RMS) ühe kümnendkohaga, näiteks <code>-31.5</code>. Seda mõõdetakse helist, mida qFT8 niikuinii vastu võtab: iga plokk Androidis, üks plokk iga 250 ms järel arvutis ja iPhone'is. <code>null</code>, kui viimase 5 sekundi jooksul heli ei tulnud.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.silent_s</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, sekundid</dd>
+                        <dd><span class="row-label">Tähendus</span> <code>0</code>, kui heli tuleb; <code>6</code>, kui qFT8 heli puudumise hoiatus on sees.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.input.clipping</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> <code>true</code>, kui vastuvõetud heli jõudis viimase 10 sekundi jooksul täisskaalani (99 % või rohkem); <code>null</code>, kui heli ei tule.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.device</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> rakendus: Seadetes valitud saate heliseade; sild: see, mille ta avas.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus ja sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.open</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> Kas see on avatud.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>audio.output.error</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Miks seda ei saanud avada.</dd>
+                        <dd><span class="row-label">Allikas</span> sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.mode</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Režiim, näiteks <code>FT8</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.state</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> <code>receiving</code> või <code>transmitting</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_armed</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> Kas TX on ON.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.auto</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> Kas AUTO on sees.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.rx_offset_hz</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, hertsid</dd>
+                        <dd><span class="row-label">Tähendus</span> Helinihe, millel qFT8 kuulab.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.tx_offset_hz</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, hertsid</dd>
+                        <dd><span class="row-label">Tähendus</span> Helinihe, millel qFT8 saadab.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.slot</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> <code>even</code> või <code>odd</code>: saatejärjestus.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_decode_utc</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, millisekundid alates 1970, UTC</dd>
+                        <dd><span class="row-label">Tähendus</span> Millal viimane dekodeerimine lõppes.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_slot</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv</dd>
+                        <dd><span class="row-label">Tähendus</span> Viimase 16 sekundi jooksul dekodeeritud sõnumid.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.decodes_last_10min</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv</dd>
+                        <dd><span class="row-label">Tähendus</span> Viimase 10 minuti jooksul dekodeeritud sõnumid.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_tx_utc</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, millisekundid alates 1970, UTC</dd>
+                        <dd><span class="row-label">Tähendus</span> Millal viimane saade algas.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.partner</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Jaam, kellega sa sidet pead: AUTO sihtmärk või see, keda sa kutsusid.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.qso.step</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Selle jaama olek jaamade loendis: <code>cq</code>, <code>call</code>, <code>rpt</code>, <code>rrpt</code>, <code>rr73</code>, <code>done</code>, <code>busy</code>, <code>direct</code> või <code>unknown</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.call</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Logi viimase QSO kutsung.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.time_utc</code></dt>
+                        <dd><span class="row-label">Tüüp</span> arv, millisekundid alates 1970, UTC</dd>
+                        <dd><span class="row-label">Tähendus</span> Selle aeg.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.band</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Selle sagedusala.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>activity.last_logged.mode</code></dt>
+                        <dd><span class="row-label">Tüüp</span> tekst</dd>
+                        <dd><span class="row-label">Tähendus</span> Selle režiim.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>sync</code></dt>
+                        <dd><span class="row-label">Tüüp</span> loend</dd>
+                        <dd><span class="row-label">Tähendus</span> Üks rida iga sisselülitatud QSO üleslaadimise teenuse kohta, QRZ ja LoTW: <code>service</code> (<code>QRZ</code> või <code>LoTW</code>), <code>pending</code> (veel üles laadimata QSO-d lehe „Logi sünkroonimine” reeglite järgi, loendatud kõige rohkem kord minutis; <code>null</code> kuni esimese loenduseni), <code>last_ok_utc</code> (viimane õnnestunud üleslaadimine) ja <code>last_error</code> (<code>null</code>). Tühi loend, kui kumbki pole sisse lülitatud.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                    <div>
+                        <dt><code>faults</code></dt>
+                        <dd><span class="row-label">Tüüp</span> loend</dd>
+                        <dd><span class="row-label">Tähendus</span> Viimased 10 asja, mis läksid valesti (hoiatused, mida qFT8 näitab; sillal ka <code>SERIAL_LOST</code>, <code>AUDIO_OPEN_FAILED</code>, <code>FAILSAFE</code> ja <code>LINK_LOST</code>), igaüks väljadega <code>code</code>, <code>component</code> (<code>radio</code>, <code>audio</code>, <code>bridge</code>, <code>clock</code>, <code>sync</code> või <code>app</code>), <code>message</code>, <code>first_utc</code>, <code>last_utc</code>, <code>active</code> ja <code>recovered_utc</code>.</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus ja sild</dd>
+                    </div>
+                    <div>
+                        <dt><code>internet.online</code></dt>
+                        <dd><span class="row-label">Tüüp</span> true / false</dd>
+                        <dd><span class="row-label">Tähendus</span> Kas qFT8 interneti funktsioonid on sisse lülitatud (see ei ole ühenduse test).</dd>
+                        <dd><span class="row-label">Allikas</span> rakendus</dd>
+                    </div>
+                </dl>
+                <h4 id="info-server-health">/health</h4>
+                <p><code>state</code> on <code>fault</code>, kui raadio, heli või silla tõrge on aktiivne või raadio ei vasta qFT8 käskudele; <code>degraded</code>, kui mõni muu tõrge on aktiivne või kell pole sünkroonitud; muidu <code>ok</code>. <code>reason</code> ütleb põhjuse (<code>null</code>, kui kõik on korras):</p>
+                <pre><code>{"state":"ok","reason":null,"time_utc":1797167416330}
+{"state":"fault","reason":"No CAT","time_utc":1797164416330}</code></pre>
+                <h4>Vastused ja vead</h4>
+                <dl class="rows">
+                    <div>
+                        <dt><span class="row-label">Kood</span> 200</dt>
+                        <dd><span class="row-label">Millal</span> JSON-vastus.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kood</span> 400</dt>
+                        <dd><span class="row-label">Millal</span> Päring, mis ei ole tavaline HTTP.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kood</span> 401</dt>
+                        <dd><span class="row-label">Millal</span> Lugemisvõti puudub või on vale (koos <code>WWW-Authenticate: Bearer</code>).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kood</span> 403</dt>
+                        <dd><span class="row-label">Millal</span> Aadressis on hostinimi, kuigi lugemisvõtit pole määratud. Ilma võtmeta peab aadress olema IP-aadress või kohalik nimi (<code>.local</code>, <code>.lan</code>, <code>.home.arpa</code> või punktideta nimi): see takistab veebilehtedel seda oma nime kaudu lugemast.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kood</span> 404</dt>
+                        <dd><span class="row-label">Millal</span> Mis tahes muu tee; vastus loetleb kaks olemasolevat.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kood</span> 405</dt>
+                        <dd><span class="row-label">Millal</span> Mis tahes muu meetod peale <code>GET</code> (koos <code>Allow: GET</code>).</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kood</span> 429</dt>
+                        <dd><span class="row-label">Millal</span> Liiga palju päringuid: üle 5 sekundis ühelt aadressilt. 10 valet võtit ühelt aadressilt lukustavad selle aadressi 10 minutiks välja; 30 valet võtit minuti jooksul kõigilt aadressidelt kokku peatavad kogu võtmekontrolli 60 sekundiks. <code>Retry-After</code> ütleb, mitu sekundit oodata.</dd>
+                    </div>
+                    <div>
+                        <dt><span class="row-label">Kood</span> 500</dt>
+                        <dd><span class="row-label">Millal</span> qFT8 sees läks midagi valesti.</dd>
+                    </div>
+                </dl>
+                <p>Vigade korral vastatakse <code>{"error": "..."}</code>. Valitud ligipääsust väljaspool olev seade ei saa üldse vastust ja korraga teenindatakse kõige rohkem 8 ühendust.</p>
+                <div class="highlight">
+                    <p><strong>Ainult lugemiseks juba ülesehituselt:</strong> infoserver vastab <code>GET</code> päringule kahel aadressil ja mitte millelegi muule. Miski, mida see edastab, ei saa muuta seadet, raadiot ega saatjat: see ei saa TX-i sisse lülitada, raadiot saatmisele lülitada ega selle võimsust muuta. Selles pole paroole, võtmeid, QSO-loendit ega dekodeeringute loendit ning see näitab aadresse viimane osa peidetud. Jäta see valikule Kohtvõrk, kui sa rohkemat ei vaja; valikuga Kõikjalt kasuta pikka lugemisvõtit ja turvalist aadressi (https).</p>
+                </div>
             </section>
 
             <!-- QFT8-HIDDEN id=modem -->
