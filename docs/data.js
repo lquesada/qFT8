@@ -1,26 +1,27 @@
 // qFT8 Global Release and App Metadata Configuration
-const LATEST_VERSION = "3.47";
-const LATEST_DATE = "2026-12-13";
-const LATEST_SIZE = "25.22MB";
-const PC_SIZES = {"linux-32bits.tar.gz":"103.01MB","linux-64bits.tar.gz":"83.77MB","linux-arm64.tar.gz":"99.64MB","linux-armv7l.tar.gz":"94.35MB","macos-universal.dmg":"132.43MB","manual.zip":"20.50MB","windows-32bits.zip":"75.10MB","windows-64bits.zip":"67.45MB"};
-const JAR_SIZE = "55.19MB";
-const IPA_SIZE = "37.59MB";
+const LATEST_VERSION = "3.48";
+const LATEST_DATE = "2026-12-16";
+const LATEST_SIZE = "25.81MB";
+const PC_SIZES = {"linux-32bits.tar.gz":"167.00MB","linux-64bits.tar.gz":"147.77MB","linux-arm64.tar.gz":"163.64MB","linux-armv7l.tar.gz":"158.35MB","macos-universal.dmg":"197.00MB","manual.zip":"83.61MB","windows-32bits.zip":"139.05MB","windows-64bits.zip":"131.39MB"};
+const JAR_SIZE = "55.96MB";
+const IPA_SIZE = "38.43MB";
 
 // Supported application languages
-const supportedLanguages = ['en', 'es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th', 'sr-latn', 'el', 'hr', 'bg', 'sl', 'lt', 'lv', 'et', 'fa', 'fil', 'mk', 'sq', 'bs', 'be', 'kk', 'ka', 'hy', 'is', 'ms', 'sw', 'ta', 'te', 'mr', 'ne', 'si', 'mn'];
-const manualLanguages = ['es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th', 'sr-latn', 'el', 'hr', 'bg', 'sl', 'lt', 'lv', 'et', 'fa', 'fil', 'mk', 'sq', 'bs', 'be', 'kk', 'ka', 'hy', 'is', 'ms', 'sw', 'ta', 'te', 'mr', 'ne', 'si', 'mn'];
+const supportedLanguages = ['en', 'es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th', 'sr-latn', 'sr-cyrl', 'el', 'hr', 'bg', 'sl', 'lt', 'lv', 'et', 'fa', 'fil', 'mk', 'sq', 'bs', 'be', 'kk', 'ka', 'hy', 'is', 'ms', 'sw', 'ta', 'te', 'mr', 'ne', 'si', 'mn', 'af', 'ga', 'az', 'uz', 'ky', 'tg'];
+const manualLanguages = ['es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th', 'sr-latn', 'sr-cyrl', 'el', 'hr', 'bg', 'sl', 'lt', 'lv', 'et', 'fa', 'fil', 'mk', 'sq', 'bs', 'be', 'kk', 'ka', 'hy', 'is', 'ms', 'sw', 'ta', 'te', 'mr', 'ne', 'si', 'mn', 'af', 'az', 'ga', 'uz', 'tg', 'ky'];
 
 // PT-TWO-VARIANTS-1: the site's language code for a browser language tag ("de-AT" -> "de"). Portuguese is two
 // languages here: Brazil, and a tag that names no country, read "pt-br"; Portugal and every other country "pt-pt".
 // The old single code "pt" (old links, a stored choice, ?lang=pt) goes through the same rule.
-// Chinese is two as well: Taiwan, Hong Kong, Macau and zh-Hant read "zh-hant", every other zh "zh". Serbian is the
-// Latin-alphabet site; older or alternative codes browsers send map to the site's (nb/nn, iw, in, tl).
+// Chinese is two as well: Taiwan, Hong Kong, Macau and zh-Hant read "zh-hant", every other zh "zh". Serbian has two
+// sites: Latin when the tag names it (or Montenegro), Cyrillic otherwise; older or alternative codes browsers send map to the site's (nb/nn, iw, in, tl).
 function siteLanguageFor(tag) {
     const t = String(tag || '').toLowerCase().replace(/_/g, '-');
     const base = t.split('-')[0];
     if (base === 'pt') return (t === 'pt' || t === 'pt-br') ? 'pt-br' : 'pt-pt';
     if (base === 'zh') return /^zh-(tw|hk|mo|hant)\b/.test(t) ? 'zh-hant' : 'zh';
-    const alias = { sr: 'sr-latn', nb: 'no', nn: 'no', iw: 'he', 'in': 'id', tl: 'fil' };
+    if (base === 'sr') return /^sr-(latn|me)\b/.test(t) ? 'sr-latn' : 'sr-cyrl';   // two alphabets: Latin when named
+    const alias = { nb: 'no', nn: 'no', iw: 'he', 'in': 'id', tl: 'fil' };
     return alias[base] || base;
 }
 

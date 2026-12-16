@@ -14,7 +14,7 @@
 
     var KEY = "qft8-manual-lang";
     // Older or alternative codes browsers send for languages the manual names differently.
-    var ALIAS = { nb: "no", nn: "no", iw: "he", "in": "id", ji: "yi", tl: "fil", sr: "sr-latn" };   // sr: the Latin-alphabet manual
+    var ALIAS = { nb: "no", nn: "no", iw: "he", "in": "id", ji: "yi", tl: "fil" };
 
     function has(have, code) {
         return have.indexOf(code) >= 0;
@@ -37,6 +37,9 @@
                 // Traditional script (Taiwan, Hong Kong, Macau, zh-Hant) and simplified, when both exist; else "zh".
                 var trad = /^zh-(tw|hk|mo|hant)\b/.test(tag);
                 tries = trad ? ["zh-tw", "zh-hant", "zh"] : ["zh-cn", "zh-hans", "zh"];
+            } else if (base === "sr") {
+                // Two alphabets: the Latin one when the tag names it (or Montenegro), the Cyrillic one otherwise.
+                tries = /^sr-(latn|me)\b/.test(tag) ? ["sr-latn", "sr-cyrl"] : ["sr-cyrl", "sr-latn"];
             } else {
                 tries = [base];
             }

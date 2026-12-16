@@ -38,6 +38,7 @@ var QFT8_MANUAL_LANGS = [
     ["sk", "Slovenčina"],
     ["th", "ไทย"],
     ["sr-latn", "Srpski (latinica)"],
+    ["sr-cyrl", "Српски (ћирилица)"],
     ["el", "Ελληνικά"],
     ["hr", "Hrvatski"],
     ["bg", "Български"],
@@ -62,5 +63,11 @@ var QFT8_MANUAL_LANGS = [
     ["mr", "मराठी"],
     ["ne", "नेपाली"],
     ["si", "සිංහල"],
-    ["mn", "Монгол"]
+    ["mn", "Монгол"],
+    ["af", "Afrikaans"],
+    ["ga", "Gaeilge"],
+    ["az", "Azərbaycanca"],
+    ["uz", "Oʻzbekcha"],
+    ["ky", "Кыргызча"],
+    ["tg", "Тоҷикӣ"]
 ];
