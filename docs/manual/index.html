@@ -7349,7 +7349,7 @@
                     (<span translate="no">MFSK32 160x120</span>, <span translate="no">THOR 22 160x120</span>,
                     <span translate="no">MFSK16 X4 160x120</span> ...), each with its seconds. The pane listens in the mode
                     picked; pick the mode the other station sends in. A mode qFT8 only receives pictures in is listed once,
-                    as "<span translate="no">IFKP 1.0 (RX only)</span>": pick it to receive, SEND stays off.</li>
+                    as "<span translate="no">FSQ 3 (RX only)</span>": pick it to receive, SEND stays off.</li>
                 <li><strong>Receiving</strong>: the message area says "waiting for a picture", then how much of a picture
                     has arrived. Every picture is kept in the strip (and the gallery when saving is on) under its mode's
                     name. <span translate="no">MFSK</span> pictures of any size up to 640 x 480 are read, colour or grey, at
@@ -7357,10 +7357,11 @@
                     <span translate="no">FSQ</span> pictures in their six sizes (59 x 74 to 640 x 480), colour or grey.</li>
                 <li><strong>Sending</strong>: load a picture and press SEND as in <span translate="no">SSTV</span>, only
                     while TX is ON. The picture goes out at 160 x 120 in colour (three lines a row, red, green, blue), in
-                    <span translate="no">MFSK16</span>, <span translate="no">MFSK32</span> and <span translate="no">MFSK64</span>
-                    (also at twice (X2) and four times (X4) the speed, sharper on a good signal) and in
-                    <span translate="no">THOR</span> 11, 16, 22, 32 and 56: the modes in which other stations' programs were
-                    seen to show our pictures in place. The whole transmission counts in the
+                    <span translate="no">MFSK16</span>, <span translate="no">MFSK32</span>, <span translate="no">MFSK64</span>
+                    and <span translate="no">MFSK128</span> (also at twice (X2) and four times (X4) the speed, sharper on a good
+                    signal, or in grey), in <span translate="no">THOR</span> 11, 16, 22, 32, 44 and 56 and in
+                    <span translate="no">IFKP</span> 1.0 and 0.5: the modes in which other stations' programs were seen to show
+                    our pictures in place. The whole transmission counts in the
                     <a href="#tx-limit">continuous transmission limit</a>.</li>
                 <li><strong>Tips</strong>: <span translate="no">MFSK32</span> is the most used for pictures (it is the mode of
                     broadcast picture programmes); the faster modes and speeds need a cleaner signal, the slower ones are more
@@ -8174,7 +8175,8 @@
                     least 3.5 MHz wide), <em>NOAA HRPT</em> or <em>Meteor-M HRPT</em> (at least 2.4 MHz) when its frames are
                     read. Receive only. The same satellites' 137 MHz pictures are the <em>Weather sats</em> rows <span translate="no">Meteor LRPT</span> and <span translate="no">Meteor LRPT 80k</span>.</section></li>
                 <li id="swl-gnss"><section id="swl-gnss-part"><strong>Satellite navigation (<span translate="no">GPS</span>,
-                    <span translate="no">SBAS</span>)</strong>: the <span translate="no">GNSS / SBAS</span> row receives the
+                    <span translate="no">GLONASS</span>, <span translate="no">BeiDou</span>, <span translate="no">SBAS</span>)</strong>:
+                    the <span translate="no">GNSS / SBAS</span> row receives the
                     <span translate="no">GPS L1 C/A</span> signal and the augmentation satellites that correct it
                     (<span translate="no">EGNOS</span>, <span translate="no">WAAS</span>, <span translate="no">MSAS</span>,
                     <span translate="no">GAGAN</span> and the others) on <span translate="no">1575.42 MHz</span>, from an
@@ -8190,8 +8192,23 @@
                     second. Each augmentation satellite's messages are rows by type: the satellite mask, fast and long-term
                     corrections with their accuracy, integrity information, the ionospheric grid and delays, network time,
                     almanacs and service messages; a satellite flagged <em>do not use</em> marks its row <em>ALERT</em>, and a
-                    satellite broadcasting in test mode says so. Only the open civil signals are received (the public
-                    <span translate="no">C/A</span> codes). These signals carry no amateur call sign, so they are not reported to
+                    satellite broadcasting in test mode says so. The row's other presets tune the
+                    <span translate="no">SDR</span> to the other systems: <em>GLONASS</em> (1602 MHz) receives the
+                    <span translate="no">GLONASS L1</span> satellites, each on its own frequency channel 562.5 kHz from the next
+                    (<em>k</em> = -7 to +6): only the channels inside the <span translate="no">SDR</span>'s span are heard -- about
+                    three at 2 million samples a second, every one from about 9 million -- each a row named by its slot
+                    (<em>GLONASS R05 (k=+1)</em>) once its data says it; <em>BeiDou</em> (1561.098 MHz) receives the
+                    <span translate="no">BeiDou B1I</span> satellites (<em>BeiDou C23</em>), the medium-orbit ones and the
+                    geostationary ones over Asia. Their orbit data takes 8 seconds (<span translate="no">GLONASS</span>, sent
+                    every 30 seconds) or 18 seconds (<span translate="no">BeiDou</span>) to read; a fix with four satellites of
+                    one system gives that system's time instead of <span translate="no">GPS</span> time. An
+                    <span translate="no">SDR</span> wide enough to hold several systems at once (centred between them) receives
+                    them all, and the fix then uses every system with two satellites or more (<em>sys</em> shows which, the
+                    satellites are listed as <em>12</em> for <span translate="no">GPS</span>, <em>R5</em> for
+                    <span translate="no">GLONASS</span>, <em>C23</em> for <span translate="no">BeiDou</span>).
+                    <span translate="no">Galileo</span> is not received. Only the open civil signals are received (the public
+                    <span translate="no">C/A</span>, <span translate="no">GLONASS</span> standard-accuracy and
+                    <span translate="no">B1I</span> codes). These signals carry no amateur call sign, so they are not reported to
                     <span translate="no">PSK Reporter</span>. The <strong>AUTO MODE DETECTOR</strong> (<strong>PROBE</strong>)
                     names <em>GPS L1 C/A</em> in an <span translate="no">SDR</span> view at least 1.5 MHz wide when three
                     satellites' codes are found in a few milliseconds of it. Receive only.</section></li>
@@ -8899,6 +8916,18 @@
                 row, otherwise it shows the value (<code>#66DA39</code>). What a session sends is never read or shown.
                 Receive only.
             </p>
+            <p>
+                The answers are read too: a station that answers a <span translate="no">CQ</span>
+                (<code>QRV N0XYZ-3 IO91wm report -3 dB</code>, with the S/N it heard the call at), the answer to a ping
+                (<code>PING ACK N0XYZ-3 IO91wm to N0FDA-1 report 12.7 dB</code>), and a session's control frames: the
+                receiving station's acknowledgement (<code>SESSION ACK N0XYZ-3 to N0FDA-1 (number 149)</code>), the session's
+                information and its acknowledgement, each burst acknowledgement (<code>last</code> on the one that closes the
+                transfer) and the data bursts sent in <span translate="no">DATAC4</span> or <span translate="no">DATAC1</span>
+                (<code>DATA N0FDA-1 to N0XYZ-3 (number 149)</code>, read only for a session whose opening was heard). These
+                frames carry only the session's number: the row names its stations from the session's opening. A reported
+                S/N is in whole dB, and 12.7 dB means 12.7 dB or more. The program's fastest data bursts use a waveform of
+                its own that this row does not receive.
+            </p>
             </section>
 
             <section id="swl-markers-part">
@@ -8928,6 +8957,47 @@
                 emission is charted against -- and whether Jupiter and the Sun are above your horizon (from your grid). A
                 burst with neither up came from somewhere else. The status line shows the background noise level. Carriers,
                 voices and data signals in the passband are not counted; man-made noise that crackles like a burst can be.
+                Receive only.
+            </p>
+            </section>
+
+            <section id="swl-vlf-part">
+            <h3 id="swl-vlf">VLF: sudden ionospheric disturbances and natural radio</h3>
+            <p>
+                The <strong>Radio astronomy</strong> row has two <span translate="no">VLF</span> choices (very low
+                frequencies, below 50 kHz). <span translate="no">VLF SID</span> follows the navy transmitters between 16 and
+                46 kHz (<span translate="no">DHO38</span> 23.4 kHz, <span translate="no">NAA</span> 24.0 kHz,
+                <span translate="no">GQD</span> 19.58 and 22.1 kHz, <span translate="no">NWC</span> 19.8 kHz,
+                <span translate="no">ICV</span> 20.27 kHz and others): their signals travel under the ionosphere, so their
+                strength changes over the day, at sunrise and sunset, and suddenly when a solar flare hits the daytime
+                ionosphere (a sudden ionospheric disturbance, SID). Each station heard is a row kept up to date every 5
+                seconds: its level (dB of the input's full scale), its signal-to-noise ratio, and when its
+                <span translate="no">MSK</span> signal is clean enough its carrier phase and the receiver clock's error (the
+                phase only means something with a stable, ideally GPS-locked, clock). A sudden change of 3 dB or more within
+                10 minutes adds a row of its own (a flare -- or the dawn: compare with the sunrise at the station and at the
+                transmitter). Mains hum and its harmonics, which reach far into <span translate="no">VLF</span>, are cut out
+                before a level is read.
+            </p>
+            <p>
+                What it needs: a radio that tunes <span translate="no">VLF</span> in <span translate="no">USB</span> (the
+                choices 16-21, 19-24, 22-27 and 37-42 kHz put the dial at the low end; every station in the passband is
+                followed at once), or I/Q: an <span translate="no">SDR</span> that tunes below 50 kHz, or a loop or wire
+                antenna straight into a 96 or 192 kHz sound card used as the <span translate="no">SDR</span>
+                <strong>Sound-card I/Q</strong> receiver with its centre at 1 kHz (every station within 21 kHz of the choice
+                at once). When the input reaches no station, the status line says so and what would. Of two stations 100
+                Hz apart (<span translate="no">GQD</span> 22.1 and <span translate="no">JJI</span> 22.2 kHz) the one nearer
+                your grid is followed.
+            </p>
+            <p>
+                <span translate="no">VLF sferics / whistlers</span> shows natural radio as a spectrogram (the picture, low
+                frequencies on the left, time going down): the clicks of lightning (sferics), tweeks (a sferic whose tail
+                rings down to the waveguide's cut-off near 1.7 kHz, at night) and whistlers (a tone falling over a second or
+                two, lightning on the other side of the Earth whose signal travelled out along the magnetic field). Each bin
+                is shown against its own background, so mains hum and the transmitters' steady lines drop out of the
+                picture. Whistlers are rows (with their dispersion); the status line counts sferics a minute, tweeks and
+                whistlers, names the mains hum heard (50 or 60 Hz) and how high the input reaches: a 48 kHz or faster sound
+                card shows whistlers whole, the radio's 12 kHz audio only up to 5.4 kHz. Nothing is tuned: feed it a
+                <span translate="no">VLF</span> receiver's audio or a loop into the sound card, away from mains wiring.
                 Receive only.
             </p>
             </section>
