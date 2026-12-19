@@ -4,7 +4,10 @@
 //
 // pickDownloads(info) -> the ids (data-dl of the list items, or "android") to put first, in order:
 //   ONE row only (user 2026-10-02: the visitor must see at once which one is theirs):
-//   Windows: 64-bit; 32-bit when the browser says it is a 32-bit Windows.
+//   Windows: 64-bit; 32-bit when the browser says it is a 32-bit Windows; Windows on ARM (PC-WIN-ARM64-349) when it says
+//            the CPU is ARM 64-bit (Chromium's CPU details: architecture "arm", bitness "64" -- its user agent says "Win64;
+//            x64" there too) or its user agent names ARM64. No CPU details (Firefox, ...): the 64-bit one, which Windows 11
+//            on ARM runs emulated; "More downloads" lists both.
 //   macOS:   the Universal, always -- the ONE Mac download since 3.17, for every Mac from macOS 10.13 (Apple Silicon and
 //            Intel, MAC-UNIVERSAL-1013-1 / MAC-ONE-DOWNLOAD); so the CPU does not matter (Safari never tells it anyway).
 //   Linux:   64-bit, unless the browser says 32-bit or ARM.
@@ -51,6 +54,7 @@ function pickDownloads(info) {
         return ['mac-universal'];
     }
     if (/Win/i.test(plat) || /Windows/i.test(ua)) {
+        if ((arch === 'arm' && bitness !== '32') || /\b(ARM64|aarch64)\b/i.test(ua)) return ['win-arm64'];
         if (bitness === '32' || (!bitness && /Windows NT/i.test(ua) && !/Win64|WOW64|x64|amd64|arm64/i.test(ua) && /i[3-6]86|Win32/i.test(plat + ' ' + ua))) {
             return ['win32'];
         }
@@ -89,7 +93,7 @@ function markOldWindows(old) {
     const table = document.getElementById('dl-table');
     if (!table) return;
     // the Windows row may be in #dl-mine (the visitor's own) or in the list
-    document.querySelectorAll('.download-box .dl-row[data-dl="win64"], .download-box .dl-row[data-dl="win32"]').forEach(el => {
+    document.querySelectorAll('.download-box .dl-row[data-dl="win64"], .download-box .dl-row[data-dl="win32"], .download-box .dl-row[data-dl="win-arm64"]').forEach(el => {
         el.classList.toggle('dl-old-win', !!old);
         const note = el.querySelector('.dl-old-win-note');
         if (note) note.hidden = !old;
