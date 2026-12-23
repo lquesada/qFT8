@@ -1190,8 +1190,10 @@ html.fc-lb-open {
     letter-spacing: 0;
 }
 
-/* WEB-CONTRIB-FEATURES-1212: qFT8 Research, one card per paper: the first page as a picture, title, authors, one line, link */
-.research-box ul.rs-list {
+/* WEB-HIGHLIGHTS-1223: Highlights, one card per row (article, video, milestone, paper), newest on top: the picture beside the
+   kind and date, the title and one or two sentences; the whole card, picture and title included, is one link. On a phone the
+   text runs below both, over the full width. "start" / "inline" sides, so Arabic, Hebrew, Persian and Urdu are mirrored. */
+.highlights-box ul.hl-list {
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -1199,108 +1201,139 @@ html.fc-lb-open {
     padding: 0;
     list-style: none;
 }
-/* (user 2026-12-12, "make the thumbnail stretch to take same height as text"): the picture column is as wide as the
-   picture needs to be exactly as tall as the text beside it (title, authors, summary, link): the grid row takes the text's
-   height, the thumbnail stretches to it and its width follows from the page's own proportions (aspect-ratio, never
-   distorted, no box around it). A browser that cannot size the column that way still shows it at least 96px wide; a very
-   long translation cannot push it past 220px (it would then be cropped a little at the sides, never stretched). */
-.research-box li.rs-item {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 20px;
-    align-items: stretch;
-    padding: 16px;
-    background: var(--card-item-bg);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 14px;
+.highlights-box li.hl-item {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
     font-weight: 400;
+    scroll-margin-top: 16px;
 }
-.research-box li.rs-item::before {
+.highlights-box li.hl-item::before {
     content: none;
     display: none;
 }
-.research-box .rs-thumb {
+.highlights-box .hl-card {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 14px;
+    background: var(--card-item-bg);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+.highlights-box .hl-card:hover,
+.highlights-box .hl-card:focus-visible {
+    border-color: var(--accent-color);
+}
+.highlights-box .hl-card:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+.highlights-box .hl-pic {
     display: block;
-    align-self: stretch;
+    flex: 0 0 240px;
+    margin: 0;
     position: relative;
-    aspect-ratio: 400 / 566;
-    min-width: 96px;
-    max-width: 220px;
     line-height: 0;
-    border-radius: 4px;
-    overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.research-box .rs-thumb:hover,
-.research-box .rs-thumb:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 0 0 2px var(--accent-color);
-    outline: none;
-}
-.research-box .rs-thumb img {
-    /* out of the flow, so the picture's own 400px width never widens the column: the box's size comes only from the text's
-       height and the aspect ratio (measured: in the flow, a loaded picture pushed the column to its 220px cap) */
-    position: absolute;
-    inset: 0;
+.highlights-box .hl-pic img {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
+    border-radius: 6px;
 }
-.research-box .rs-title {
-    margin: 0 0 6px 0;
-    font-size: 1.08rem;
-    line-height: 1.4;
+.highlights-box .hl-play {
+    position: absolute;
+    inset: 0;
+    width: 34px;
+    height: 34px;
+    margin: auto;
 }
-.research-box .rs-title a {
-    color: #ffffff;
-    text-decoration: none;
+.highlights-box .hl-play circle {
+    fill: rgba(8, 12, 22, 0.78);
 }
-.research-box .rs-title a:hover {
-    color: var(--link-hover);
+.highlights-box .hl-play path {
+    fill: #ffffff;
 }
-.research-box .rs-meta {
-    margin: 0 0 10px 0;
-    font-size: 0.88rem;
+.highlights-box .hl-body,
+.highlights-box .hl-meta,
+.highlights-box .hl-name,
+.highlights-box .hl-text {
+    display: block;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-wrap: anywhere;
+}
+.highlights-box .hl-meta {
+    margin-bottom: 4px;
+    font-size: 0.82rem;
     color: var(--text-muted);
 }
-.research-box .rs-sum {
-    margin: 0 0 12px 0;
-    font-size: 0.95rem;
-    line-height: 1.55;
+.highlights-box .hl-name {
+    margin-bottom: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #ffffff;
+}
+.highlights-box .hl-card:hover .hl-name,
+.highlights-box .hl-card:focus-visible .hl-name {
+    color: var(--link-hover);
+}
+.highlights-box .hl-text {
+    font-size: 0.92rem;
+    line-height: 1.5;
     color: var(--text-secondary);
 }
-.research-box .rs-link {
-    margin: 0;
+/* Urdu is drawn in Nastaliq, whose letters stand far above and below the line: with the other languages' line height the title
+   and the text ran into each other */
+.highlights-box .hl-card:lang(ur) .hl-name:not([translate="no"]),
+.highlights-box .hl-card:lang(ur) .hl-meta,
+.highlights-box .hl-card:lang(ur) .hl-text {
+    line-height: 2;
 }
-.research-box .rs-link a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-}
-.research-box .rs-ext {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-/* a phone or a narrow window (measured: below ~680px the text column gets so narrow that the picture beside it would grow
-   wider than the text): the card stacks, the picture on top, centred, 200px tall */
-@media (max-width: 700px) {
-    .research-box li.rs-item {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 14px;
-        padding: 14px;
+@media (max-width: 760px) {
+    .highlights-box .hl-card {
+        display: flow-root;
     }
-    .research-box .rs-thumb {
-        justify-self: center;
-        align-self: start;
-        height: 200px;
-        min-width: 0;
-        max-width: none;
+    .highlights-box .hl-pic {
+        float: inline-start;
+        width: 108px;
+        margin: 2px 0 10px 0;
+        margin-inline-end: 12px;
+    }
+    /* flow-root: a long title stays in its own column beside the picture instead of wrapping under it */
+    .highlights-box .hl-meta,
+    .highlights-box .hl-name {
+        display: flow-root;
+    }
+    .highlights-box .hl-name {
+        font-size: 0.95rem;
+    }
+    .highlights-box .hl-text {
+        clear: both;
+    }
+}
+/* a narrow phone: the views of a video on their own line, without the dot before them */
+@media (max-width: 480px) {
+    .highlights-box .hl-views {
+        display: block;
+    }
+    .highlights-box .hl-dot {
+        display: none;
+    }
+}
+@media (max-width: 350px) {
+    .highlights-box .hl-pic {
+        width: 84px;
     }
 }

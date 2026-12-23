@@ -5,6 +5,42 @@
     <!-- Global Metadata & Configuration -->
     <script src="../data.js"></script>
     <script>
+        // AD-VISITS-1223: only a page opened from one of our advertisements (?from=<listed name>) tells our server, once, "one
+        // visit for <name>": the name and nothing else, no cookie, nothing kept in the browser. Any failure is silent.
+        // The names are the server's own list. The parameter leaves the address at once, so a reload,
+        // Back or a copied link does not count again; a language redirect takes it along (adVisitForRedirect).
+        var AD_NAMES = 'qrz qth arrl funkamateur eham dxworld amateurradio forum youtube test';
+        var adVisitForRedirect = (function () {
+            var name = '';
+            function send() {
+                if (!name) return;
+                if (document.prerendering) { document.addEventListener('prerenderingchange', send, { once: true }); return; }
+                var n = name;
+                name = '';
+                try {
+                    fetch('https://reports.qft8.com/v1/visit', { method: 'POST', body: n, keepalive: true, mode: 'cors',
+                        credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' }).catch(function () {});
+                } catch (e) {}
+            }
+            try {
+                var params = new URLSearchParams(location.search);
+                var from = (params.get('from') || '').toLowerCase();
+                if (from && AD_NAMES.split(' ').indexOf(from) >= 0) {
+                    name = from;
+                    params.delete('from');
+                    var rest = params.toString();
+                    history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+                    window.addEventListener('load', send);
+                    window.addEventListener('pagehide', send);   // left before it had loaded
+                }
+            } catch (e) {}
+            return function () {
+                var q = name ? '?from=' + name : '';
+                name = '';
+                return q;
+            };
+        })();
+
                 function onLanguageChange(lang) {
             if (!supportedLanguages.includes(lang)) return;
             try { localStorage.setItem('qft8_user_lang', lang); } catch (e) {}
@@ -362,7 +398,7 @@
         </div>
         <!-- WEB-BUTTONS-TOP-1 (user 2026-10-02) / WEB-CONTRIB-FEATURES-1212 / WEB-DOWNLOAD-COMPACT-1212 (user 2026-12-12): the
              visitor's own download (with "More downloads") first, User Manual and the Telegram group on one line right below
-             it, then the videos, Features, qFT8 Research, the music project and the contributors (the questions and answers
+             it, then the videos, Features, Highlights, the music project and the contributors (the questions and answers
              section was removed, user 2026-12-12) -->
         <div class="buttons buttons-top">
             <a href="../manual/kk/" id="manual-link" class="btn btn-secondary" data-i18n="BTN_USER_MANUAL">Пайдаланушы нұсқаулығы</a>
@@ -657,19 +693,166 @@
 
 
 
-        <!-- WEB-CONTRIB-FEATURES-1212 (user 2026-12-12): qFT8 Research, one card per paper (first-page picture, title, authors,
-             one line in plain English, the link). A new paper is a new <li class="rs-item"> at the top of the list. -->
-        <div class="features research-box" id="research">
-            <h2 data-i18n="RESEARCH_TITLE">qFT8 зерттеуі</h2>
-            <ul class="rs-list">
-                <li class="rs-item">
-                    <a class="rs-thumb" href="https://arxiv.org/abs/2609.06427" target="_blank" rel="noopener"><img src="../media/research_lq_paper.webp" alt="Мақаланың бірінші беті: The LQ Digital Mode Family: Protocol Architecture and Reference Specification for Weak-Signal Communications" data-i18n="RESEARCH_LQ_ALT" width="400" height="566" loading="lazy" decoding="async"></a>
-                    <div class="rs-body">
-                        <h3 class="rs-title" translate="no"><a href="https://arxiv.org/abs/2609.06427" target="_blank" rel="noopener">The LQ Digital Mode Family: Protocol Architecture and Reference Specification for Weak-Signal Communications</a></h3>
-                        <p class="rs-meta" translate="no">L. Quesada, HB9IPH &middot; arXiv:2609.06427 &middot; 2026</p>
-                        <p class="rs-sum" data-i18n="RESEARCH_LQ_SUM">LQ8 локаторлары мен сигнал есептері бар толық байланысты алтының орнына төрт берумен қалай аяқтайды және сол дизайнға құрылған LQ16, LQ4 және LQ2 режимдері.</p>
-                        <p class="rs-link"><a href="https://arxiv.org/abs/2609.06427" target="_blank" rel="noopener"><span data-i18n="RESEARCH_READ">Мақаланы arXiv-те оқу</span><svg class="rs-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
-                    </div>
+        <!-- WEB-HIGHLIGHTS-1223 (user 2026-12-23): where qFT8 was featured, milestones and the research paper, one card per row,
+             NEWEST ON TOP. One card = one <li class="hl-item"> whose <a> holds the picture and the title, so both (and the text)
+             open the page, with one stop for the keyboard; the pictures are local webp files (400x225) and decorative (alt=""),
+             because the title and text say what they show. Video titles stay as published (<bdi>: left to right also on an
+             Arabic page). The PSK Reporter numbers and date (PSKR marks) come from tools/web/highlights_pskr.json, the
+             videos' views (YT_VIEWS marks) from tools/web/highlights_views.json; only a video with more
+             than 2,000 views gets a card (user 2026-12-23). The LQ paper's card keeps the
+             anchor #research of the former "qFT8 Research" section. -->
+        <div class="features highlights-box" id="highlights">
+            <h2 data-i18n="HL_TITLE">Басты жаңалықтар</h2>
+            <ul class="hl-list">
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.rtl-sdr.com/qft8-a-free-multi-platform-ft8-app-with-built-in-rtl-sdr-support-and-experimental-ads-b-ais-dab-and-radiosonde-decoders/" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_rtlsdr.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_WEBSITE">Веб-сайт</span> &middot; <span data-i18n="HL_DATE_2026_12">2026 ж. желтоқсан</span></span>
+                            <span class="hl-name" data-i18n="HL_RTLSDR_T">qFT8 RTL-SDR.com сайтында</span>
+                            <span class="hl-text" data-i18n="HL_RTLSDR_TEXT">RTL-SDR жаңалықтар сайты qFT8-ді таныстырады: Android, iPhone, Windows, macOS және Linux үшін тегін қолданба, RTL-SDR қабылдағышымен де тыңдайды, шақыру белгісі қажет емес.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://pskreporter.info/" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_pskreporter.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_MILESTONE">Жетістік</span> &middot; <span>2026 ж. желтоқсан</span></span>
+                            <span class="hl-name" data-i18n="HL_PSKR_T">PSK Reporter-де Decodium мен FT8TW-ден алда</span>
+                            <span class="hl-text" data-i18n="HL_PSKR_TEXT">PSK Reporter-дің жеті күнде қолданылған бағдарламалар тізімінде qFT8 — 976, Decodium — 530, FT8TW — 386 (2026 ж. 23 желтоқсан; станция бағдарламаның әр нұсқасы үшін бір рет саналады).</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://play.google.com/store/apps/details?id=com.ft8.app" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_play10k.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_MILESTONE">Жетістік</span> &middot; <span data-i18n="HL_DATE_2026_12">2026 ж. желтоқсан</span></span>
+                            <span class="hl-name" data-i18n="HL_PLAY_T">Google Play-де 10 000-нан астам жүктеу</span>
+                            <span class="hl-text" data-i18n="HL_PLAY_TEXT">Android қолданбасы Google Play-де 10 000 жүктеуден асты. Ол тегін және жарнамасыз.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.youtube.com/watch?v=xQmc_UAYTrc" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_yt_ea3hsl.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_VIDEO">Бейне</span> &middot; <span data-i18n="HL_DATE_2026_11">2026 ж. қараша</span><span class="hl-views"><span class="hl-dot"> &middot; </span>2 600 рет көрілген</span></span>
+                            <span class="hl-name" translate="no" lang="ca"><bdi>qFT8 Aquesta app gratuïta transforma la teva emissora</bdi></span>
+                            <span class="hl-text" data-i18n="HL_EA3HSL_TEXT">EA3HSL RADIOAFICIONAT qFT8-ді Icom IC-706MKIIG-ге қосып, эфирде SSTV мен Морзені сынап, қолданбаны көрсетеді. Каталан тілінде.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://cq.sk/qft8-z-telefonu-kompletna-digitalna-stanica-pre-ft8-ft4-a-lq8" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_cqsk.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Мақала</span> &middot; <span data-i18n="HL_DATE_2026_11">2026 ж. қараша</span></span>
+                            <span class="hl-name" translate="no" lang="sk"><bdi>qFT8: z telefónu kompletná digitálna stanica pre FT8, FT4 a LQ8</bdi></span>
+                            <span class="hl-text" data-i18n="HL_CQSK_TEXT">OM0AAO словак радиоәуесқойларының CQ.sk порталында радионы қосуды, AUTO, картаны, журналды және LQ8-ді түсіндіреді. Словак тілінде.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.youtube.com/watch?v=VASt0ohkRfM" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_yt_vk3ye.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_VIDEO">Бейне</span> &middot; <span data-i18n="HL_DATE_2026_11">2026 ж. қараша</span><span class="hl-views"><span class="hl-dot"> &middot; </span>8 800 рет көрілген</span></span>
+                            <span class="hl-name" translate="no"><bdi>Trying qFT8: The app that does almost all modes</bdi></span>
+                            <span class="hl-text" data-i18n="HL_VK3YE_TEXT">Peter Parker, VK3YE, телефонды өзінің QMX-іне қосып, бірнеше режимді сынайды: «пайдалану оңай (қостың да, жұмыс істейді)».</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.youtube.com/watch?v=qWEyMDbLxug" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_yt_aa3k.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_VIDEO">Бейне</span> &middot; <span data-i18n="HL_DATE_2026_11">2026 ж. қараша</span><span class="hl-views"><span class="hl-dot"> &middot; </span>2 100 рет көрілген</span></span>
+                            <span class="hl-name" translate="no"><bdi>How to Run FT8 on Your Phone with QMX &amp; qFT8</bdi></span>
+                            <span class="hl-text" data-i18n="HL_AA3K_TEXT">AA3K On The Go Android телефонын немесе планшетін QMX-ке қалай қосып, ноутбуксіз FT8 байланысын жасауды қадамдап көрсетеді.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://play.google.com/store/apps/details?id=com.ft8.app" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_play5k.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_MILESTONE">Жетістік</span> &middot; <span data-i18n="HL_DATE_2026_10">2026 ж. қазан</span></span>
+                            <span class="hl-name" data-i18n="HL_PLAY5K_T">Google Play-де 5 000-нан астам жүктеу</span>
+                            <span class="hl-text" data-i18n="HL_PLAY5K_TEXT">Android қолданбасы Google Play-де 5 000 жүктеуден асты.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.youtube.com/watch?v=cI8gM3cFjYM" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_yt_radiorover.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_VIDEO">Бейне</span> &middot; <span data-i18n="HL_DATE_2026_10">2026 ж. қазан</span><span class="hl-views"><span class="hl-dot"> &middot; </span>31 100 рет көрілген</span></span>
+                            <span class="hl-name" translate="no"><bdi>The Ham Radio Phone App - qFT8 - that does everything!</bdi></span>
+                            <span class="hl-text" data-i18n="HL_ROVER_TEXT">The Radio Rover qFT8-ді QMX және Samsung телефонымен «телефонға арналған ең әмбебап радиоәуесқой қолданбасы» деп таныстырады.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.f5kee.fr/numerique/apres-le-ft8-voici-le-lq8-que-change-ce-nouveau-mode/" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_f5kee.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Мақала</span> &middot; <span data-i18n="HL_DATE_2026_09">2026 ж. қыркүйек</span></span>
+                            <span class="hl-name" translate="no" lang="fr"><bdi>Après le FT8, voici le LQ8&nbsp;: que change ce nouveau mode&nbsp;?</bdi></span>
+                            <span class="hl-text" data-i18n="HL_F5KEE_TEXT">ON6FS F5KEE радиоклубының сайтында LQ8 байланысты төрт хабармен қалай аяқтайтынын түсіндіреді. Француз тілінде.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item" id="research">
+                    <a class="hl-card" href="https://arxiv.org/abs/2609.06427" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_lq_paper.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_PAPER">Ғылыми мақала</span> &middot; <span data-i18n="HL_DATE_2026_09">2026 ж. қыркүйек</span></span>
+                            <span class="hl-name" data-i18n="HL_LQ_T">LQ8 туралы мақала</span>
+                            <span class="hl-text" data-i18n="RESEARCH_LQ_SUM">LQ8 локаторлары мен сигнал есептері бар толық байланысты алтының орнына төрт берумен қалай аяқтайды және сол дизайнға құрылған LQ16, LQ4 және LQ2 режимдері.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://radio-hobbyist.com/qft8-review-ft8-ft4-android-app/" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_review.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_REVIEW">Шолу</span> &middot; <span data-i18n="HL_DATE_2026_08">2026 ж. тамыз</span></span>
+                            <span class="hl-name" data-i18n="HL_REVIEW_T">radio-hobbyist.com сайтындағы шолу</span>
+                            <span class="hl-text" data-i18n="HL_REVIEW_TEXT">Rick Blythe, VE3CNU, 2.20 нұсқасына шолу жасайды: «Android-пен далада FT8 жұмысына өте ұсынылады».</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.youtube.com/watch?v=8nhHQ7cLD5A" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_yt_m0fxb.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_VIDEO">Бейне</span> &middot; <span data-i18n="HL_DATE_2026_08">2026 ж. тамыз</span><span class="hl-views"><span class="hl-dot"> &middot; </span>4 600 рет көрілген</span></span>
+                            <span class="hl-name" translate="no"><bdi>qFT8 App &amp; QMX Plus</bdi></span>
+                            <span class="hl-text" data-i18n="HL_M0FXB_TEXT">HamTech - M0FXB қысқа бейнеде қолданбаның QMX+ арқылы жұмысын көрсетеді.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.funkamateur.de/tl_files/heftdaten/2026-8/Inhalt_FA2608_Vorschau_FA2609.pdf" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_funkamateur.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_MAGAZINE">Журнал</span> &middot; <span data-i18n="HL_DATE_2026_08">2026 ж. тамыз</span></span>
+                            <span class="hl-name" data-i18n="HL_FUNKAMATEUR_T">FUNKAMATEUR журналында</span>
+                            <span class="hl-text" data-i18n="HL_FUNKAMATEUR_TEXT">Неміс радио журналында QMX және QDX радиоларымен Android-тағы qFT8 туралы мақала бар: 8/2026 саны, 626-бет. Сілтеме мазмұнын ашады.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://play.google.com/store/apps/details?id=com.ft8.app" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_play1k.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_MILESTONE">Жетістік</span> &middot; <span data-i18n="HL_DATE_2026_05">2026 ж. мамыр</span></span>
+                            <span class="hl-name" data-i18n="HL_PLAY1K_T">Google Play-де 1 000-нан астам жүктеу</span>
+                            <span class="hl-text" data-i18n="HL_PLAY1K_TEXT">Android қолданбасы Google Play-де 1 000 жүктеуден асты.</span>
+                        </span>
+                    </a>
                 </li>
             </ul>
         </div>
