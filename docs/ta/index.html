@@ -2,8 +2,78 @@
 <html lang="ta">
 
 <head>
+    <!-- WEB-FAST-1224 (user 2026-12-24: "ensure that our page loads and shows as soon as possible"): the first screen needs this
+         one file only. The generator writes the two style sheets and the two scripts named here INTO each page (inline_assets),
+         the structured data stands at the end of the body, the first screen's pictures are small and come first, and nothing
+         below it is fetched before it (loading="lazy"; the two videos start when they are on the screen). -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Global Metadata & Configuration -->
-    <script src="../data.js"></script>
+    <script>
+const LATEST_VERSION = "3.50";
+const LATEST_DATE = "2026-12-19";
+const LATEST_SIZE = "27.56MB";
+const PC_SIZES = {"linux-32bits.tar.gz":"84.69MB","linux-64bits.tar.gz":"65.46MB","linux-arm64.tar.gz":"81.31MB","linux-armv7l.tar.gz":"75.94MB","macos-universal.dmg":"110.08MB","manual.zip":"83.75MB","windows-32bits.zip":"56.71MB","windows-64bits.zip":"49.06MB","windows-arm64.zip":"46.45MB"};
+const JAR_SIZE = "62.90MB";
+const BRIDGE_JAR_SIZE = "1.17MB";
+const IPA_SIZE = "39.67MB";
+const supportedLanguages = ['en', 'es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th', 'sr-latn', 'sr-cyrl', 'el', 'hr', 'bg', 'sl', 'lt', 'lv', 'et', 'fa', 'fil', 'mk', 'sq', 'bs', 'be', 'kk', 'ka', 'hy', 'is', 'ms', 'sw', 'ta', 'te', 'mr', 'ne', 'si', 'mn', 'af', 'ga', 'az', 'uz', 'ky', 'tg'];
+const manualLanguages = ['es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th', 'sr-latn', 'sr-cyrl', 'el', 'hr', 'bg', 'sl', 'lt', 'lv', 'et', 'fa', 'fil', 'mk', 'sq', 'bs', 'be', 'kk', 'ka', 'hy', 'is', 'ms', 'sw', 'ta', 'te', 'mr', 'ne', 'si', 'mn', 'af', 'az', 'ga', 'uz', 'tg', 'ky'];
+function siteLanguageFor(tag) {
+const t = String(tag || '').toLowerCase().replace(/_/g, '-');
+const base = t.split('-')[0];
+if (base === 'pt') return (t === 'pt' || t === 'pt-br') ? 'pt-br' : 'pt-pt';
+if (base === 'zh') return /^zh-(tw|hk|mo|hant)\b/.test(t) ? 'zh-hant' : 'zh';
+if (base === 'sr') return /^sr-(latn|me)\b/.test(t) ? 'sr-latn' : 'sr-cyrl';   // two alphabets: Latin when named
+const alias = { nb: 'no', nn: 'no', iw: 'he', 'in': 'id', tl: 'fil' };
+return alias[base] || base;
+}
+function initPageMetadata() {
+const versionEl = document.getElementById('latest-version');
+if (versionEl && versionEl.textContent !== LATEST_VERSION) versionEl.textContent = LATEST_VERSION;
+const dateEl = document.getElementById('latest-date');
+if (dateEl && dateEl.textContent !== LATEST_DATE) dateEl.textContent = LATEST_DATE;
+const sizeEl = document.getElementById('latest-size');
+if (sizeEl && sizeEl.textContent !== LATEST_SIZE) sizeEl.textContent = LATEST_SIZE;
+const linkEl = document.getElementById('latest-download-link');
+const targetHref = `https://github.com/lquesada/qFT8/releases/download/main/qFT8-v${LATEST_VERSION}.apk`;
+if (linkEl && linkEl.href !== targetHref) linkEl.href = targetHref;
+const filenameEl = document.getElementById('latest-download-filename');
+const targetFilename = `qFT8-v${LATEST_VERSION}.apk`;
+if (filenameEl && filenameEl.textContent !== targetFilename) filenameEl.textContent = targetFilename;
+applyCopyrightYears(document, (typeof window !== 'undefined' && window.FORCED_YEAR !== undefined) ? window.FORCED_YEAR : new Date().getFullYear());
+}
+function copyrightYears(year) {
+return (year > 2026) ? `2026-${year}` : '2026';
+}
+function applyCopyrightYears(root, year) {
+const years = copyrightYears(year);
+let n = 0;
+root.querySelectorAll('.footer p, [data-i18n="FOOTER_COPYRIGHT"]').forEach(p => {
+if (p.innerHTML.includes('Luis Quesada Torres')) {
+const html = p.innerHTML.replace(/((?:&copy;|©)\s*)2026(-\d+)?/gi, `$1${years}`);   // any language's word for Copyright
+if (html !== p.innerHTML) p.innerHTML = html;
+n++;
+}
+});
+return n;
+}
+if (typeof document !== 'undefined') {
+document.addEventListener('DOMContentLoaded', initPageMetadata);
+}
+if (typeof module !== 'undefined' && module.exports) {
+module.exports = {
+LATEST_VERSION,
+LATEST_DATE,
+LATEST_SIZE,
+supportedLanguages,
+manualLanguages,
+siteLanguageFor,
+copyrightYears,
+applyCopyrightYears
+};
+}
+    </script>
     <script>
         // AD-VISITS-1223: only a page opened from one of our advertisements (?from=<listed name>) tells our server, once, "one
         // visit for <name>": the name and nothing else, no cookie, nothing kept in the browser. Any failure is silent.
@@ -53,8 +123,6 @@
         }
 
         </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>qFT8: அமெச்சூர் ரேடியோ, SWL மற்றும் SDR · Android, iOS, Windows, macOS மற்றும் Linux-க்கான இலவச FT8 செயலி</title>
     <meta name="description" content="கையடக்க அமெச்சூர் ரேடியோ, SWL மற்றும் SDR. qFT8 என்பது Android, iOS, Windows, macOS மற்றும் Linux-க்கான இலவச FT8 செயலி; விளம்பரம் இல்லை, கணக்கு தேவையில்லை. QMX மற்றும் IC-7300 உட்பட 156 ரேடியோக்களுடன் செருகி இயக்கலாம். FT8, FT4, FT2, LQ8, JS8, WSPR, CW, RTTY, SSTV மற்றும் SSB, முழு AUTO, நேரடி உலக வரைபடம், POTA, SOTA மற்றும் ஆன்லைன் பதிவேடுகள், 70 மொழிகளில்.">
     <meta property="og:title" content="qFT8: அமெச்சூர் ரேடியோ, SWL மற்றும் SDR · Android, iOS, Windows, macOS மற்றும் Linux-க்கான இலவச FT8 செயலி">
@@ -62,114 +130,6 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="qFT8">
-    <!-- SEO-LLM-1: schema.org data (SoftwareApplication + WebSite), written per language by
-         tools/generate_web_languages.py from the page's own texts (data.js gives the version and date) -->
-    <!-- JSON-LD -->
-    <script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "SoftwareApplication",
-   "@id": "https://qft8.com/#app",
-   "name": "qFT8",
-   "url": "https://qft8.com/ta/",
-   "description": "கையடக்க அமெச்சூர் ரேடியோ, SWL மற்றும் SDR. qFT8 என்பது Android, iOS, Windows, macOS மற்றும் Linux-க்கான இலவச FT8 செயலி; விளம்பரம் இல்லை, கணக்கு தேவையில்லை. QMX மற்றும் IC-7300 உட்பட 156 ரேடியோக்களுடன் செருகி இயக்கலாம். FT8, FT4, FT2, LQ8, JS8, WSPR, CW, RTTY, SSTV மற்றும் SSB, முழு AUTO, நேரடி உலக வரைபடம், POTA, SOTA மற்றும் ஆன்லைன் பதிவேடுகள், 70 மொழிகளில்.",
-   "inLanguage": "ta",
-   "applicationCategory": "CommunicationApplication",
-   "applicationSubCategory": "Amateur radio, SWL (shortwave listening) and SDR: digital modes (FT8, FT4, JS8, WSPR, CW, RTTY, SSTV, SSB), SDR receivers",
-   "operatingSystem": "Android 6.0 or newer, iOS, Windows, macOS, Linux",
-   "softwareVersion": "3.50",
-   "dateModified": "2026-12-19",
-   "isAccessibleForFree": true,
-   "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-   },
-   "featureList": [
-    "இலவசம், விளம்பரம் இல்லை, கணக்கு இல்லை",
-    "Android தொலைபேசிகள் மற்றும் டேப்லெட்கள், iOS, Windows, macOS மற்றும் Linux",
-    "156 ரேடியோக்களுடன் செருகி இயக்கலாம்",
-    "கேட்டல் (SWL): SDR பெறுநர்கள், SWL ADIF உடன் கேட்ட பதிவு, SOTA மற்றும் RAZA ஏற்றுமதிகள்",
-    "FT8, FT4, FT2, LQ8, Q65, MSK144, FST4, FST4W, JS8, WSPR, CW, RTTY, JTTY, SSTV, DRAW மற்றும் SSB",
-    "முழு AUTO அல்லது ஒரு-கிளிக் கைமுறை அழைப்பு",
-    "தனது சொந்த டிகோடர்களும் என்கோடர்களும், புதிதாக எழுதப்பட்டவை",
-    "நிகழ்நேர spot-கள், POTA, SOTA, LQ8 செயல்பாடு மற்றும் பேண்ட் பரவலுடன் நேரடி உலக வரைபடம்",
-    "விருதுத் திட்டங்களும் போட்டிகளும்: POTA, SOTA, WWFF, IOTA, HEMA, GMA மற்றும் பல; ARRL Field Day மற்றும் பிற போட்டிகள் (சோதனை)",
-    "QRZ, Logbook of the World, Wavelog, Cloudlog, qFT8log, HRDLog, HamQTH, WRL, Club Log மற்றும் eQSL உடன் ஒருங்கிணைகிறது; ADIF, SOTA மற்றும் POTA",
-    "எந்த உலாவியிலிருந்தும் தொலைக்கட்டுப்பாடு",
-    "70 மொழிகள்",
-    "செயலியிலேயே உள்ளவை, அமெச்சூர்களுக்கும் கேட்பவர்களுக்கும் (SWL): நீங்கள் தொடர்பு கொள்ளும் அல்லது கேட்கும் முறைகள், பட்டைகள், DXCC அமைப்புகள், கிரிட் சதுரங்களுக்கான நட்சத்திரங்கள், உங்கள் முன்னேற்றத்துடன் நிரம்பும் சான்றிதழ், பகிரக்கூடிய சாதனைகள்.",
-    "பயன்பாடு சான்றிதழை தானே உருவாக்குகிறது, உங்கள் சொந்த பதிவிலிருந்து: விண்ணப்பிக்க எதுவும் இல்லை, அனுப்ப எதுவும் இல்லை. இரண்டு திட்டங்கள் உள்ளன: HAM (பதிவான தொடர்புகள்) மற்றும் SWL (நீங்கள் கேட்ட நிலையங்கள்).",
-    "70 மொழிகள், 258 ரேடியோ மாடல்கள், 33 ரேடியோ பிராண்டுகள், 314 முறைகள்",
-    "HAM: FT8, LQ8, FT4, FT2, JT65, JT9, JT4, QRA64, Q65, FST4, MSK144, METEOR, LQ4, LQ2, LQ16, WSPR, FST4W, QRSS 3, QRSS 6, QRSS 10, QRSS 30, QRSS 60, QRSS 120, DFCW 3, DFCW 6, DFCW 10, DFCW 30, DFCW 60, DFCW 120, FSKCW 3, FSKCW 6, FSKCW 10, FSKCW 30, FSKCW 60, FSKCW 120, QRSS HELL, PI4, PI4-80, JS8, RTTY, JTTY, PSK31, PSK63, PSK125, PSK250, QPSK31, QPSK63, PSK500, QPSK125, QPSK250, PSK125R, PSK250R, PSK500R, PSK1000R, 8PSK125, 8PSK250, 8PSK500, 8PSK1000, 8PSK125F, 8PSK125FL, 8PSK250F, 8PSK250FL, 8PSK500F, 8PSK1000F, 8PSK1200F, OFDM500F, OFDM750F, PSK1000, QPSK500, PSK63F, PSK125C12, PSK250C6, PSK500C2, PSK500C4, PSK800C2, PSK1000C2, PSK63RC4, PSK63RC5, PSK63RC10, PSK63RC20, PSK63RC32, PSK125RC4, PSK125RC5, PSK125RC10, PSK125RC12, PSK125RC16, PSK250RC2, PSK250RC3, PSK250RC5, PSK250RC6, PSK250RC7, PSK500RC2, PSK500RC3, PSK500RC4, PSK800RC2, PSK1000RC2, PSK10, PSKFEC31, PSKAM10, PSKAM31, PSKAM50, PSK220F, FSK31, FSQ 6, FSQ 4.5, FSQ 3, FSQ 2, IFKP 1.0, IFKP 0.5, IFKP 2.0, WSQ 0.5, WSQ 1.0, WSQ 0.25, WSQ2, OLIVIA 8/250, OLIVIA 8/500, OLIVIA 16/500, OLIVIA 32/1000, OLIVIA 4/250, OLIVIA 4/125, OLIVIA 4/500, OLIVIA 4/1000, OLIVIA 4/2000, OLIVIA 8/125, OLIVIA 8/1000, OLIVIA 8/2000, OLIVIA 16/1000, OLIVIA 16/2000, OLIVIA 32/2000, OLIVIA 64/500, OLIVIA 64/1000, OLIVIA 64/2000, CONTESTIA 4/250, CONTESTIA 8/250, CONTESTIA 16/500, CONTESTIA 32/1000, CONTESTIA 4/125, CONTESTIA 4/500, CONTESTIA 4/1000, CONTESTIA 4/2000, CONTESTIA 8/125, CONTESTIA 8/500, CONTESTIA 8/1000, CONTESTIA 8/2000, CONTESTIA 16/250, CONTESTIA 16/1000, CONTESTIA 16/2000, CONTESTIA 32/2000, CONTESTIA 64/500, CONTESTIA 64/1000, CONTESTIA 64/2000, MT63 2000L, MT63 1000L, MT63 500L, MT63 1000S, MT63 500S, MT63 2000S, THOR 16, THOR 11, THOR 22, THOR 8, THOR MICRO, THOR 4, THOR 5, THOR 25X4, THOR 32, THOR 44, THOR 50X1, THOR 50X2, THOR 56, THOR 100, DOMINOEX 11, DOMINOEX 16, DOMINOEX 8, DOMINOEX MICRO, DOMINOEX 44, DOMINOEX 88, DOMINOEX 4, DOMINOEX 5, DOMINOEX 22, MFSK16, MFSK32, MFSK64, MFSK4, MFSK8, MFSK11, MFSK22, MFSK31, MFSK64L, MFSK128, MFSK128L, THROB 1, THROB 2, THROB 4, THROBX 1, THROBX 2, THROBX 4, FELD HELL, SLOW HELL, HELL X5, HELL X9, FSK HELL, FSK HELL 105, HELL 80, PSK HELL, PSK HELL 105, C/MT HELL, C/MT HELL 7, S/MT HELL, SCAMP FSK, SCAMP FAST, SCAMP SLOW, SCAMP VSLOW, SCAMP OOK, SCAMP OOK SLOW, SSB, SSB I/Q, CW, AM, AM I/Q, FM, FM I/Q, SSTV, HamDRM, MFSK PIC, DRAW, FreeDV, M17 voice, DMR, D-STAR, Fusion YSF, M17, APRS 1200, HF PACKET 300, IL2P 300 BPSK, IL2P 600 QPSK, IL2P 1200 BPSK, IL2P 2400 QPSK, PACKET 2400, PACKET 2400 AFSK, PACKET 4800, Packet 9600-76k8, NBEMS MT63 2000L, NBEMS MT63 1000L, NBEMS MT63 500L, NBEMS OLIVIA 8/500, NBEMS OLIVIA 8/250, NBEMS OLIVIA 16/500, NBEMS OLIVIA 32/1000, NBEMS THOR 22, NBEMS THOR 16, NBEMS MFSK32, NBEMS MFSK16, NBEMS DOMINOEX 22, NBEMS PSK250R, NBEMS PSK125R, NBEMS PSK500R, FSK ARQ, FSK FEC, FSK FEC 200, AMTOR ARQ, AMTOR FEC, ALE 2G, ALE 400",
-    "SWL: AM broadcast I/Q, FM + RDS I/Q, DAB / DAB+ I/Q, DRM / DRM+ I/Q, DATV DVB-S (TV digital), ATV (TV analog / NBTV), DCF77 / MSF / WWVB (time signals), WWV / CHU / JJY (time signals), BPM / RWM / LOL (time signals), Loran-C / eLoran, DGPS, Weather fax, NAVTEX, DSC, SITOR-B, VHF DSC, SITOR-A, Inmarsat-C EGC, RTTY SYNOP / METAR, NCDXF / IARU (Beacons / sounders), Chirp / CODAR (Beacons / sounders), NDB (Beacons / sounders), ALE 2G, ARDOP, PACTOR-I, Mercury, Codec 2 data, CTCSS / DCS / DTMF (Selcall / tones), Airband voice, Marine VHF, ADS-B (aircraft), UAT 978 (aircraft), AIS (ships), VDES ASM (ships), VOR (Navaids), ILS (Navaids), DME (Navaids), OM / MM / IM (Navaids), APT (weather satellites), Meteor LRPT (weather satellites), Meteor LRPT 80k (weather satellites), GOES HRIT (weather satellites), MetOp AHRPT (weather satellites), NOAA HRPT (weather satellites), Meteor-M HRPT (weather satellites), RS41 (radiosondes), Horus / SSDV (Balloons), Weather sensors, SAME / EAS (weather alerts), Satellite telemetry, BPSK 1200/2400 (Satellite telemetry), FUNcube (Satellite telemetry), GOMspace AX100 (Satellite telemetry), CCSDS / LilacSat (Satellite telemetry), GOMspace U482C (Satellite telemetry), QO-100 (beacon lock, LNB drift), Argos-3 (Sat data), GPS, GLONASS, BeiDou + SBAS, POCSAG (DAPNET) (amateur pagers), Raw view, PSK (blind), Hydrogen line, Radio JOVE, VLF SID, VLF sferics / whistlers",
-    "Icom: IC-78, IC-271, IC-275, IC-375, IC-471, IC-475, IC-575, IC-703, IC-705, IC-706, IC-706MKII, IC-706MKIIG, IC-707, IC-718, IC-725, IC-725A, IC-726, IC-728, IC-729, IC-735, IC-736, IC-737, IC-738, IC-746, IC-746PRO, IC-751, IC-751A, IC-756, IC-756PRO, IC-756PRO2, IC-756PRO3, IC-761, IC-765, IC-775, IC-781, IC-820H, IC-821H, IC-905, IC-910H, IC-970, IC-1271, IC-1275, IC-2730, IC-7000, IC-7100, IC-7200, IC-7300, IC-7300 MKII, IC-7400, IC-7410, IC-7600, IC-7610, IC-7700, IC-7760, IC-7800, IC-7850, IC-7851, IC-9100, IC-9700, IC-F8101, IC-M700PRO, IC-M710, IC-M802, IC-M803, IC-R6, IC-R10, IC-R20, IC-R30, IC-R71, IC-R72, IC-R75, IC-R7000, IC-R7100, IC-R8500, IC-R8600, IC-R9000, IC-R9500, IC-RX7, ID-1 (23 cm), ID-31A, ID-31E, ID-51A, ID-51E, ID-52A, ID-52A PLUS, ID-52E PLUS, ID-4100, ID-5100",
-    "Yaesu: FRG-100, FRG-8800, FRG-9600, FT-100, FT-100D, FT-450, FT-450D, FT-600, FT-650, FT-710, FT-736R, FT-747GX, FT-757GX, FT-757GX II, FT-767GX, FT-817, FT-818, FT-840, FT-847, FT-847 (one-way CAT), FT-857, FT-857D, FT-890, FT-891, FT-897, FT-897D, FT-900, FT-920, FT-950, FT-990, FT-991, FT-991A, FT-1000, FT-1000D, FT-1000MP, FT-1000MP Mark-V, FT-2000, FT-DX (other series), FT-DX10, FT-DX101, FT-DX9000, FTX-1, VR-5000, FT-2000D",
-    "Kenwood: R-5000, TH-D7A, TH-D7E, TH-D72A, TH-D72E, TH-D74, TH-F6A, TH-F7E, TH-G71, TK-90, TM-D700, TM-D710, TM-D710G, TM-V7, TM-V71A, TM-V71E, TS-50S, TS-140S, TS-440S, TS-450S, TS-480, TS-570, TS-590, TS-680S, TS-690S, TS-711A, TS-711E, TS-790A, TS-790E, TS-811A, TS-811E, TS-850S, TS-870S, TS-890S, TS-940S, TS-950S, TS-950SDX, TS-990S, TS-2000",
-    "AOR: AR2700, AR3000A, AR3030, AR5000, AR5000A, AR7030, AR7030 Plus, AR8000, AR8200, AR8600, SR2200",
-    "Ten-Tec: RX-320, RX-331, RX-340, TT-516 Argonaut V, TT-563, TT-564 Omni VI, TT-565 Orion, TT-566 Orion II, TT-588 Omni VII, TT-599 Eagle",
-    "Xiegu: G90, G90S, G106, G106C, G7250, X108, X108G, X5105, X6100, X6200",
-    "Elecraft: K2 (KIO2), K3, K4, KH1, KX2, KX3",
-    "Rohde & Schwarz: EB200, EK895, ESMC, XK2100 (receive only), EK896",
-    "Uniden: BC245XLT, BC250D, BC780XLT, BC895XLT, BC898T",
-    "JRC: NRD-525, NRD-535, NRD-535D, NRD-545",
-    "Codan: 2110, Envoy, NGT",
-    "Drake: R-8, R-8A, R-8B",
-    "FlexRadio: 6000 (CAT), 8000 (CAT), PowerSDR (CAT)",
-    "Alinco: DX-77, DX-SR8",
-    "FX-4CR: FX-4CR, (F5BUD V2 firmware)",
-    "GuoHe: PMR-171, Q900",
-    "Lab599: Discovery TX-500, TX-500MP",
-    "QRP Labs: QDX, QMX",
-    "Racal: RA3702, RA6790/GM",
-    "Wolf SDR: Wolf SDR, Wolf SDR (FT-450 CAT)",
-    "(tr)uSDX, (tr)uSDX (audio over USB), ELAD FDM-DUO, Hilberling PT-8000A, KN990, mcHF QRP SDR, Microtelecom Perseus (its program's CAT), QuantumSDR, Radio Shack PRO-2052, Skanti TRP 8000, usdr, uSDX+, Vertex Standard VX-1700"
-   ],
-   "image": "https://qft8.com/qft8.jpg",
-   "screenshot": [
-    "https://qft8.com/media/qft8_pc_loop_poster.jpg",
-    "https://qft8.com/media/qft8_android_loop_poster.jpg"
-   ],
-   "downloadUrl": "https://qft8.com/ta/#download",
-   "installUrl": "https://play.google.com/store/apps/details?id=com.ft8.app",
-   "softwareHelp": "https://qft8.com/manual/ta/",
-   "author": {
-    "@id": "https://qft8.com/#author"
-   },
-   "publisher": {
-    "@id": "https://qft8.com/#author"
-   },
-   "sameAs": [
-    "https://play.google.com/store/apps/details?id=com.ft8.app",
-    "https://apps.microsoft.com/detail/9NCWHRF48SW9",
-    "https://apps.apple.com/app/qft8/id6818041674?platform=mac",
-    "https://apps.apple.com/app/qft8/id6818041674",
-    "https://t.me/qFT8app",
-    "https://github.com/lquesada/qFT8"
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://qft8.com/#author",
-   "name": "Luis Quesada Torres",
-   "alternateName": "HB9IPH",
-   "url": "https://www.luisquesada.com"
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://qft8.com/#website",
-   "name": "qFT8",
-   "url": "https://qft8.com/",
-   "inLanguage": "ta",
-   "publisher": {
-    "@id": "https://qft8.com/#author"
-   }
-  }
- ]
-}
-    </script>    <!-- End JSON-LD -->
     <meta property="og:image" content="https://qft8.com/qft8.jpg">
     <meta property="og:url" content="https://qft8.com/ta/">
     <link rel="alternate" type="text/plain" title="qFT8 summary for language models" href="https://qft8.com/llms.txt">
@@ -256,9 +216,2092 @@
     <!-- End SEO Hreflang Tags -->
     
     <!-- Shared Stylesheet -->
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../pc.css">
-    <script src="../pc_downloads.js"></script>
+    <style>
+:root {
+--bg-color: #0b0f19;
+--surface-glass: rgba(16, 22, 37, 0.88);
+--surface-border: rgba(255, 255, 255, 0.09);
+--surface-border-hover: rgba(56, 189, 248, 0.35);
+--text-color: #f1f5f9;
+--text-secondary: #cbd5e1;
+--text-muted: #94a3b8;
+--accent-color: #38bdf8;
+--accent-glow: rgba(56, 189, 248, 0.25);
+--link-color: #38bdf8;
+--link-hover: #7dd3fc;
+--card-item-bg: rgba(255, 255, 255, 0.033);
+--card-item-hover: rgba(255, 255, 255, 0.06);
+}
+* {
+box-sizing: border-box;
+}
+body {
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+background-color: var(--bg-color);
+color: var(--text-color);
+margin: 0;
+padding: 0;
+line-height: 1.6;
+display: flex;
+flex-direction: column;
+align-items: center;
+min-height: 100vh;
+position: relative;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+text-rendering: optimizeLegibility;
+}
+.container {
+max-width: 900px;
+width: 92%;
+margin: 44px auto 0 auto;
+text-align: center;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+.lang-selector-wrapper {
+position: absolute;
+top: 20px;
+right: 20px;
+z-index: 100;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+background: rgba(16, 22, 37, 0.88);
+border: 1px solid rgba(255, 255, 255, 0.13);
+border-radius: 20px;
+padding: 6px 14px;
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+transition: border-color 0.2s, background 0.2s;
+}
+.lang-selector-wrapper:hover {
+border-color: var(--accent-color);
+background: rgba(16, 22, 37, 0.98);
+}
+.lang-icon {
+font-size: 1.05rem;
+line-height: 1;
+display: inline-flex;
+align-items: center;
+}
+.lang-icon-svg {
+width: 1.1em;
+height: 1.1em;
+color: #e2e8f0;
+}
+.lang-dropdown {
+background: transparent;
+color: #e2e8f0;
+border: none;
+font-family: inherit;
+font-size: 0.92rem;
+font-weight: 500;
+cursor: pointer;
+outline: none;
+padding: 2px 4px;
+}
+.lang-dropdown option {
+background: #0b0f19;
+color: #f1f5f9;
+}
+img.logo {
+width: 200px;
+height: 200px;
+border-radius: 50%;
+margin: 0 auto 22px auto;
+display: block;
+box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.main-title {
+font-size: 2.25rem;
+font-weight: 800;
+letter-spacing: -0.03em;
+color: #ffffff;
+margin: 12px 0 38px 0;
+line-height: 1.25;
+}
+.phone-wrapper {
+position: relative;
+container-type: inline-size;
+perspective: 1500px;
+perspective-origin: 50% 50%;
+width: 100%;
+max-width: 920px;
+margin: 23px auto 63px auto;
+display: block;
+touch-action: pan-y;
+user-select: none;
+-webkit-user-select: none;
+}
+.phone-chassis {
+position: relative;
+width: 100%;
+margin: 0 auto;
+cursor: default;
+background: linear-gradient(140deg, #32343a 0%, #1e1f24 25%, #141518 60%, #25262c 100%);
+border-radius: 24px;
+border-radius: 2.6cqw;
+padding: 6px 7px;
+padding: 0.65cqw 0.76cqw;
+transform-style: preserve-3d;
+will-change: transform, box-shadow;
+box-shadow:
+0 0 0 1px rgba(255, 255, 255, 0.2),
+0 1px 0 1px #40424a,
+0 2px 0 1px #363840,
+0 3px 0 1px #2e3036,
+0 4px 0 1px #27282e,
+0 5px 0 1px #1a1b1f,
+0 18px 36px -6px rgba(0, 0, 0, 0.75),
+0 36px 70px -12px rgba(0, 0, 0, 0.65);
+animation: none;
+}
+.phone-chassis::before {
+content: '';
+position: absolute;
+top: 2px;
+top: 0.22cqw;
+left: 50%;
+transform: translateX(-50%);
+width: 36px;
+width: 3.9cqw;
+height: 2px;
+height: 0.22cqw;
+background: #050506;
+border-radius: 2px;
+border-radius: 0.22cqw;
+box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.1);
+z-index: 10;
+}
+.phone-chassis::after {
+content: '';
+position: absolute;
+top: 28px;
+top: 3.0cqw;
+right: -2px;
+right: -0.22cqw;
+width: 2px;
+width: 0.22cqw;
+height: 24px;
+height: 2.6cqw;
+background: #2a2b30;
+border-radius: 0 2px 2px 0;
+box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+z-index: 1;
+}
+.phone-screen-recess {
+position: relative;
+background: #020202;
+border-radius: 18px;
+border-radius: 1.95cqw;
+padding: 1.5px;
+padding: 0.16cqw;
+overflow: hidden;
+box-shadow:
+inset 0 2px 4px rgba(0, 0, 0, 1),
+inset 0 -2px 3px rgba(0, 0, 0, 0.95),
+inset 2px 0 4px rgba(0, 0, 0, 0.85),
+inset -2px 0 4px rgba(0, 0, 0, 0.85),
+0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.phone-screen-content {
+position: relative;
+display: flex;
+border-radius: 16px;
+border-radius: 1.74cqw;
+overflow: hidden;
+background-color: #000;
+}
+.phone-screen-content img,
+.phone-screen-content video {
+display: block;
+height: auto;
+margin: 0;
+padding: 0;
+user-select: none;
+-webkit-user-select: none;
+-webkit-user-drag: none;
+pointer-events: none;
+}
+.phone-screen-content img.camera {
+width: 5.4726%;
+}
+.phone-screen-content .screen {
+position: relative;
+width: 94.5274%;
+}
+.phone-screen-content .screen img {
+width: 100%;
+}
+video.loop-video {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+}
+video.loop-video[hidden] {
+display: none;
+}
+.screen-glare {
+position: absolute;
+inset: 0;
+pointer-events: none;
+border-radius: 16px;
+border-radius: 1.74cqw;
+z-index: 5;
+background: linear-gradient(130deg,
+rgba(255, 255, 255, 0.14) 0%,
+rgba(255, 255, 255, 0.03) 14%,
+transparent 28%);
+mix-blend-mode: screen;
+opacity: 0.35;
+animation: none;
+}
+@keyframes phoneFloatVolumetric {
+0% {
+transform: translateY(0px) rotateX(2.0deg) rotateY(-4.5deg) rotateZ(-0.35deg);
+box-shadow:
+0 0 0 1px rgba(255, 255, 255, 0.2),
+1px 1px 0 1px #40424a,
+2px 2px 0 1px #363840,
+3px 3px 0 1px #2e3036,
+4px 4px 0 1px #27282e,
+5px 5px 0 1px #1a1b1f,
+8px 20px 38px -6px rgba(0, 0, 0, 0.75),
+16px 38px 75px -12px rgba(0, 0, 0, 0.65);
+}
+25% {
+transform: translateY(-5px) rotateX(3.5deg) rotateY(-1.2deg) rotateZ(0.2deg);
+box-shadow:
+0 0 0 1px rgba(255, 255, 255, 0.22),
+0px 1px 0 1px #40424a,
+1px 2px 0 1px #363840,
+1px 3px 0 1px #2e3036,
+2px 4px 0 1px #27282e,
+2px 5px 0 1px #1a1b1f,
+4px 22px 42px -6px rgba(0, 0, 0, 0.78),
+8px 42px 80px -12px rgba(0, 0, 0, 0.68);
+}
+50% {
+transform: translateY(3px) rotateX(1.2deg) rotateY(4.5deg) rotateZ(0.4deg);
+box-shadow:
+0 0 0 1px rgba(255, 255, 255, 0.2),
+-1px 1px 0 1px #40424a,
+-2px 2px 0 1px #363840,
+-3px 3px 0 1px #2e3036,
+-4px 4px 0 1px #27282e,
+-5px 5px 0 1px #1a1b1f,
+-8px 20px 38px -6px rgba(0, 0, 0, 0.75),
+-16px 38px 75px -12px rgba(0, 0, 0, 0.65);
+}
+75% {
+transform: translateY(-3px) rotateX(3.0deg) rotateY(1.5deg) rotateZ(-0.2deg);
+box-shadow:
+0 0 0 1px rgba(255, 255, 255, 0.22),
+0px 1px 0 1px #40424a,
+-1px 2px 0 1px #363840,
+-1px 3px 0 1px #2e3036,
+-2px 4px 0 1px #27282e,
+-2px 5px 0 1px #1a1b1f,
+-4px 22px 42px -6px rgba(0, 0, 0, 0.78),
+-8px 42px 80px -12px rgba(0, 0, 0, 0.68);
+}
+100% {
+transform: translateY(0px) rotateX(2.0deg) rotateY(-4.5deg) rotateZ(-0.35deg);
+box-shadow:
+0 0 0 1px rgba(255, 255, 255, 0.2),
+1px 1px 0 1px #40424a,
+2px 2px 0 1px #363840,
+3px 3px 0 1px #2e3036,
+4px 4px 0 1px #27282e,
+5px 5px 0 1px #1a1b1f,
+8px 20px 38px -6px rgba(0, 0, 0, 0.75),
+16px 38px 75px -12px rgba(0, 0, 0, 0.65);
+}
+}
+@keyframes glareGlint {
+0% {
+opacity: 0.50;
+}
+50% {
+opacity: 0.10;
+}
+100% {
+opacity: 0.50;
+}
+}
+.features {
+text-align: left;
+margin-bottom: 50px;
+background: var(--surface-glass);
+border: 1px solid var(--surface-border);
+padding: 36px 32px 26px 32px;
+border-radius: 24px;
+box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+width: 100%;
+max-width: 800px;
+box-sizing: border-box;
+}
+.features h2 {
+text-align: center;
+margin-top: 0;
+margin-bottom: 24px;
+font-size: 1.85rem;
+font-weight: 700;
+letter-spacing: -0.02em;
+color: #ffffff;
+}
+.features ul {
+list-style-type: none;
+padding: 0;
+margin: 0;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+@media (max-width: 650px) {
+.features ul {
+grid-template-columns: 1fr;
+}
+}
+.features li {
+background: var(--card-item-bg);
+border: 1px solid rgba(255, 255, 255, 0.05);
+border-radius: 12px;
+padding: 8px 14px;
+display: flex;
+align-items: center;
+font-size: 0.96rem;
+font-weight: 500;
+color: #e2e8f0;
+}
+.features li::before {
+content: "✓";
+color: var(--accent-color);
+font-weight: 800;
+font-size: 1.1rem;
+margin-right: 12px;
+flex-shrink: 0;
+filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.4));
+}
+.buttons {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 20px;
+margin-bottom: 20px;
+}
+@media (max-width: 760px) {
+.buttons {
+flex-direction: column;
+align-items: center;
+}
+}
+.btn {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 15px 30px;
+border-radius: 12px;
+text-decoration: none;
+font-weight: 600;
+font-size: 1.05rem;
+letter-spacing: 0.02em;
+transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+width: 216px;
+min-width: 216px;
+max-width: 216px;
+height: 64px;
+box-sizing: border-box;
+text-transform: uppercase;
+}
+.btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 25px -5px var(--accent-glow);
+}
+.btn-secondary {
+background: rgba(255, 255, 255, 0.05);
+color: #ffffff;
+border: 1px solid rgba(255, 255, 255, 0.15);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+}
+.btn-secondary:hover {
+background: rgba(255, 255, 255, 0.09);
+border-color: var(--accent-color);
+color: #ffffff;
+}
+.google-play-wrapper {
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+.google-play-img {
+height: 64px;
+width: auto;
+opacity: 1;
+transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+display: block;
+border: none;
+background: transparent;
+border-radius: 0;
+cursor: pointer;
+}
+.google-play-img:hover {
+transform: translateY(-3px);
+filter: drop-shadow(0 8px 16px rgba(56, 189, 248, 0.3));
+}
+.download-meta {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+flex-wrap: wrap;
+margin: 20px 0 28px 0;
+}
+.meta-badge {
+background: rgba(0, 0, 0, 0.35);
+border: 1px solid rgba(255, 255, 255, 0.08);
+padding: 7px 16px;
+border-radius: 20px;
+font-size: 0.92rem;
+color: #cbd5e1;
+}
+.meta-badge strong {
+color: #ffffff;
+}
+.btn-download-cta {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+color: #ffffff !important;
+padding: 14px 34px;
+border-radius: 12px;
+font-weight: 700;
+font-size: 1.05rem;
+text-decoration: none !important;
+border: 1px solid rgba(255, 255, 255, 0.16);
+box-shadow: 0 8px 24px -4px rgba(2, 132, 199, 0.5);
+transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-download-cta:hover {
+background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+transform: translateY(-2px);
+box-shadow: 0 12px 30px -4px rgba(14, 165, 233, 0.65);
+}
+.music-box {
+max-width: 470px;
+width: 90%;
+margin: 0 auto 50px auto;
+background: var(--surface-glass);
+border: 1px solid var(--surface-border);
+padding: 22px;
+border-radius: 24px;
+box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+text-align: center;
+}
+.music-box img {
+width: 100%;
+height: auto;
+border-radius: 16px;
+border: 1px solid rgba(255, 255, 255, 0.08);
+transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+display: block;
+}
+.music-box img:hover {
+transform: scale(1.02);
+border-color: rgba(56, 189, 248, 0.4);
+box-shadow: 0 16px 35px -5px rgba(56, 189, 248, 0.25);
+}
+.music-box p {
+margin: 0 0 18px 0;
+font-weight: 600;
+color: #cbd5e1;
+}
+.music-box .img-link {
+display: block;
+text-decoration: none;
+}
+.telegram-wrapper {
+display: flex;
+justify-content: center;
+align-items: center;
+width: 100%;
+margin-bottom: 45px;
+}
+.btn-telegram {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 9px;
+width: auto;
+max-width: fit-content;
+padding: 9px 20px;
+border-radius: 9999px;
+background: linear-gradient(135deg, #2ea5e6 0%, #1f7fc0 100%);
+color: #ffffff;
+font-size: 0.92rem;
+font-weight: 600;
+text-decoration: none;
+box-shadow: 0 4px 14px rgba(32, 137, 206, 0.3);
+transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+border: 1px solid rgba(255, 255, 255, 0.2);
+box-sizing: border-box;
+}
+.btn-telegram:hover {
+background: linear-gradient(135deg, #38bdf8 0%, #2592d6 100%);
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+color: #ffffff;
+text-decoration: none;
+}
+.btn-telegram svg {
+width: 18px;
+height: 18px;
+flex-shrink: 0;
+}
+@media (max-width: 650px) {
+.telegram-wrapper {
+margin-bottom: 35px;
+}
+.btn-telegram {
+padding: 8px 16px;
+font-size: 0.88rem;
+gap: 8px;
+}
+.btn-telegram svg {
+width: 16px;
+height: 16px;
+}
+}
+.contributors-box {
+padding: 36px 32px 24px 32px;
+text-align: left;
+}
+.contributor-item {
+background: rgba(255, 255, 255, 0.035);
+border: 1px solid rgba(255, 255, 255, 0.06);
+border-left: 4px solid var(--accent-color);
+border-radius: 14px;
+padding: 18px 22px;
+margin-bottom: 16px;
+}
+.contributor-item p {
+margin: 0;
+line-height: 1.65;
+color: #cbd5e1;
+font-size: 0.98rem;
+}
+.contributor-item strong {
+color: #ffffff;
+font-weight: 700;
+}
+.container p a,
+.container li a {
+text-decoration: none;
+color: var(--link-color);
+transition: color 0.2s, text-decoration 0.2s;
+}
+.container p a:hover,
+.container li a:hover {
+color: var(--link-hover);
+text-decoration: underline;
+}
+.footer {
+background-color: #0d1322;
+width: 100%;
+padding: 50px 20px 60px 20px;
+margin-top: auto;
+text-align: center;
+color: #94a3b8;
+font-size: 0.88rem;
+border-top: 1px solid rgba(255, 255, 255, 0.08);
+box-sizing: border-box;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+.footer p,
+.footer div {
+max-width: 900px;
+width: 92%;
+margin-left: auto;
+margin-right: auto;
+box-sizing: border-box;
+}
+.footer a {
+color: #cbd5e1;
+text-decoration: none;
+transition: color 0.2s;
+}
+.footer a:hover {
+color: var(--accent-color);
+}
+.footer p {
+margin: 10px auto;
+line-height: 1.65;
+}
+.footer-links {
+margin-top: 22px;
+}
+    </style>
+    <style>
+.intro-text {
+max-width: 760px;
+margin: -18px auto 8px auto;
+font-size: 1.12rem;
+line-height: 1.7;
+color: var(--text-secondary);
+}
+.showcase {
+width: min(1240px, 96vw);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 56px;
+margin: 23px calc(50% - min(620px, 48vw)) 63px calc(50% - min(620px, 48vw));
+}
+.showcase .phone-wrapper {
+flex: none;
+width: min(820px, 92vw);
+max-width: none;
+margin: 0;
+}
+.monitor-wrapper {
+flex: none;
+width: min(1100px, 94vw);
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+.monitor {
+width: 100%;
+background: linear-gradient(160deg, #34363c 0%, #1d1e23 40%, #131417 100%);
+border-radius: 12px;
+padding: 1.6% 1.6% 2.4% 1.6%;
+box-shadow:
+0 0 0 1px rgba(255, 255, 255, 0.18),
+0 18px 36px -6px rgba(0, 0, 0, 0.75),
+0 36px 70px -12px rgba(0, 0, 0, 0.65);
+}
+.monitor-screen {
+position: relative;
+background: #000;
+border-radius: 3px;
+overflow: hidden;
+box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.9);
+}
+.monitor-screen img,
+.monitor-screen video {
+display: block;
+width: 100%;
+user-select: none;
+-webkit-user-select: none;
+-webkit-user-drag: none;
+pointer-events: none;
+}
+.monitor-screen img {
+height: auto;
+}
+.monitor-neck {
+width: 9%;
+height: 0;
+padding-bottom: 2.6%;
+background: linear-gradient(90deg, #1b1c20 0%, #3a3c42 50%, #1b1c20 100%);
+clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+}
+.monitor-base {
+width: 20%;
+height: 0;
+padding-bottom: 0.9%;
+border-radius: 0 0 10px 10px;
+background: linear-gradient(180deg, #45474e 0%, #24252a 100%);
+box-shadow: 0 14px 24px -8px rgba(0, 0, 0, 0.8);
+}
+@media (max-width: 760px) {
+.showcase {
+flex-direction: column;
+gap: 40px;
+width: 100%;
+margin: 23px 0 63px 0;
+}
+.showcase .phone-wrapper,
+.monitor-wrapper {
+flex: none;
+width: 100%;
+}
+}
+.features.about h3 {
+margin: 22px 0 10px 0;
+font-size: 1.12rem;
+font-weight: 700;
+color: var(--accent-color);
+letter-spacing: 0.01em;
+}
+.features.about h3:first-of-type {
+margin-top: 0;
+}
+.features.about ul {
+grid-template-columns: 1fr 1fr;
+gap: 8px;
+}
+@media (max-width: 650px) {
+.features.about ul {
+grid-template-columns: 1fr;
+}
+}
+.features.about li {
+align-items: flex-start;
+line-height: 1.5;
+}
+.download-box {
+text-align: center;
+padding-bottom: 36px;
+}
+.download-box.features {
+padding: 16px 22px 8px 22px;
+margin-top: 16px;
+margin-bottom: 22px;
+}
+.download-box > h2 {
+display: inline-block;
+vertical-align: baseline;
+margin: 0 7px;
+font-size: 1.5rem;
+line-height: 1.3;
+}
+.download-box > .download-meta {
+display: inline-flex;
+vertical-align: baseline;
+gap: 0;
+margin: 0 7px;
+}
+.download-box .meta-badge {
+background: none;
+border: 0;
+padding: 0;
+border-radius: 0;
+font-size: 0.85rem;
+color: var(--text-muted);
+}
+.download-box .meta-badge strong {
+color: var(--text-secondary);
+font-weight: 600;
+}
+.download-box .meta-badge + .meta-badge::before {
+content: "\00B7";
+margin: 0 8px;
+color: var(--text-muted);
+}
+.download-box ul.dl-mine-list:not([hidden]) {
+margin-top: 10px;
+}
+@media (max-width: 520px) {
+.download-box.features {
+padding: 14px 12px 6px 12px;
+}
+}
+.download-box h3 {
+font-size: 1.15rem;
+font-weight: 700;
+color: #ffffff;
+margin: 22px 0 12px 0;
+}
+.download-box ul.dl-list {
+list-style: none;
+padding: 0;
+margin: 0 auto;
+max-width: 760px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+text-align: left;
+}
+.download-box li.dl-row {
+display: flex;
+flex-wrap: nowrap;
+align-items: center;
+justify-content: flex-start;
+gap: 8px 16px;
+margin: 0;
+padding: 10px 14px;
+background: var(--card-item-bg);
+border: 1px solid rgba(255, 255, 255, 0.06);
+border-radius: 12px;
+list-style: none;
+}
+.download-box li.dl-row::before {
+content: none;
+}
+.dl-name {
+font-weight: 700;
+color: #e2e8f0;
+}
+.dl-actions {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: flex-end;
+gap: 8px 10px;
+margin-left: auto;
+}
+.dl-wait .dl-more {
+display: none;
+}
+.dl-store {
+display: inline-flex;
+line-height: 0;
+}
+.dl-store-img {
+height: 58px;
+width: auto;
+}
+.dl-direct {
+display: inline-flex;
+align-items: baseline;
+gap: 6px;
+padding: 8px 14px;
+border-radius: 10px;
+border: 1px solid rgba(255, 255, 255, 0.12);
+background: rgba(255, 255, 255, 0.04);
+color: var(--link-color);
+text-decoration: none;
+font-weight: 600;
+white-space: nowrap;
+transition: border-color 0.2s, background 0.2s;
+}
+.dl-direct:hover,
+.dl-direct:focus {
+border-color: var(--surface-border-hover);
+background: rgba(56, 189, 248, 0.08);
+text-decoration: none;
+}
+.dl-direct *,
+.dl-store:hover,
+.dl-store:focus {
+text-decoration: none;
+}
+.dl-size,
+.dl-direct #latest-size {
+font-weight: 400;
+color: var(--text-muted);
+}
+.dl-mine-tag {
+display: none;
+flex: 0 0 auto;
+white-space: nowrap;
+margin: 0;
+padding: 2px 8px;
+border-radius: 999px;
+font-size: 0.75rem;
+font-weight: 700;
+color: #e0f2fe;
+background: rgba(2, 132, 199, 0.55);
+vertical-align: middle;
+}
+.download-box li.dl-row.dl-mine {
+border-color: rgba(125, 211, 252, 0.55);
+box-shadow: 0 2px 8px -6px rgba(2, 132, 199, 0.6);
+}
+.dl-mine .dl-mine-tag {
+display: inline-block;
+}
+.dl-mine .dl-direct {
+background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+border-color: rgba(125, 211, 252, 0.45);
+color: #ffffff;
+}
+.container li.dl-row.dl-mine:not(.dl-has-store) a.dl-direct,
+.container li.dl-row.dl-old-win a.dl-direct,
+.container li.dl-row a.dl-direct.dl-zip-main {
+transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.container li.dl-row.dl-mine:not(.dl-has-store) a.dl-direct:hover,
+.container li.dl-row.dl-mine:not(.dl-has-store) a.dl-direct:focus,
+.container li.dl-row.dl-old-win a.dl-direct:hover,
+.container li.dl-row.dl-old-win a.dl-direct:focus,
+.container li.dl-row a.dl-direct.dl-zip-main:hover,
+.container li.dl-row a.dl-direct.dl-zip-main:focus {
+color: #ffffff;
+}
+.container li.dl-row.dl-mine:not(.dl-has-store) a.dl-direct:hover,
+.container li.dl-row.dl-old-win a.dl-direct:hover,
+.container li.dl-row a.dl-direct.dl-zip-main:hover {
+background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+border-color: rgba(125, 211, 252, 0.7);
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+}
+.dl-mine .dl-direct .dl-size,
+.dl-mine .dl-direct #latest-size {
+color: #e0f2fe;
+}
+.dl-soon {
+display: inline-block;
+padding: 6px 14px;
+border-radius: 8px;
+border: 1px dashed rgba(148, 163, 184, 0.6);
+color: var(--text-muted);
+font-weight: 700;
+}
+.dl-has-mine li.dl-row:not(.dl-mine) {
+opacity: 0.45;
+transition: opacity 0.2s;
+}
+.dl-has-mine li.dl-row:not(.dl-mine):hover,
+.dl-has-mine li.dl-row:not(.dl-mine):focus-within {
+opacity: 1;
+}
+.dl-has-mine li.dl-mine + li.dl-row:not(.dl-mine) {
+margin-top: 10px;
+}
+.download-box ul.dl-list[hidden] {
+display: none;
+}
+.download-box ul.dl-mine-list {
+margin-bottom: 0;
+}
+.download-box details.dl-more {
+max-width: 760px;
+margin: 4px auto 0 auto;
+}
+.download-box ul.dl-mine-list:not([hidden]) + details.dl-more[open] > ul.dl-list {
+margin-top: 6px;
+}
+.download-box summary.dl-more-sum {
+display: flex;
+width: fit-content;
+margin-inline-start: auto;
+margin-inline-end: 9px;
+align-items: center;
+gap: 8px;
+min-height: 34px;
+padding: 0 6px;
+margin-bottom: 0;
+list-style: none;
+cursor: pointer;
+color: var(--accent-color);
+font-weight: 600;
+border-radius: 8px;
+}
+.download-box summary.dl-more-sum::-webkit-details-marker {
+display: none;
+}
+.download-box summary.dl-more-sum > span {
+border-bottom: 1px dashed rgba(56, 189, 248, 0.55);
+}
+.download-box summary.dl-more-sum:hover {
+color: var(--link-hover);
+}
+.download-box summary.dl-more-sum:hover > span {
+border-bottom-style: solid;
+}
+.download-box summary.dl-more-sum:focus-visible {
+outline: 2px solid var(--accent-color);
+outline-offset: 2px;
+}
+.download-box .dl-more-chev {
+width: 18px;
+height: 18px;
+fill: none;
+stroke: currentColor;
+stroke-width: 2.2;
+stroke-linecap: round;
+stroke-linejoin: round;
+transition: transform 0.2s ease;
+}
+.download-box details.dl-more[open] .dl-more-chev {
+transform: rotate(180deg);
+}
+.dl-manual {
+margin: 18px 0 0 0;
+font-size: 0.95rem;
+color: var(--text-secondary);
+}
+.dl-manual .dl-size:empty {
+display: none;
+}
+@media (max-width: 520px) {
+.download-box li.dl-row {
+flex-wrap: wrap;
+}
+.dl-actions {
+flex: 1 0 100%;
+justify-content: flex-start;
+margin-left: 0;
+}
+}
+.showcase .phone-chassis {
+animation: none;
+transform: none;
+box-shadow:
+0 0 0 1px rgba(255, 255, 255, 0.2),
+1px 1px 0 1px #40424a,
+2px 2px 0 1px #363840,
+3px 3px 0 1px #2e3036,
+4px 4px 0 1px #27282e,
+5px 5px 0 1px #1a1b1f,
+8px 20px 38px -6px rgba(0, 0, 0, 0.75),
+16px 38px 75px -12px rgba(0, 0, 0, 0.65);
+}
+.showcase .screen-glare {
+animation: none;
+opacity: 0;
+}
+.download-box li.dl-has-store .dl-actions {
+flex-direction: column;
+align-items: flex-end;
+gap: 6px;
+}
+.download-box li.dl-has-store .dl-direct,
+.download-box li.dl-has-store.dl-mine .dl-direct {
+padding: 5px 12px;
+border: 1px solid rgba(255, 255, 255, 0.12);
+border-radius: 8px;
+background: rgba(255, 255, 255, 0.03);
+box-shadow: none;
+font-size: 0.82rem;
+font-weight: 500;
+color: var(--text-muted);
+}
+.download-box li.dl-has-store .dl-direct:hover,
+.download-box li.dl-has-store .dl-direct:focus {
+color: var(--text-secondary);
+border-color: rgba(255, 255, 255, 0.25);
+background: rgba(255, 255, 255, 0.06);
+}
+.download-box li.dl-has-store .dl-direct .dl-size,
+.download-box li.dl-has-store .dl-direct #latest-size {
+color: var(--text-muted);
+}
+.download-box li.dl-row.dl-old-win .dl-store {
+display: none;
+}
+.download-box li.dl-row.dl-old-win .dl-direct,
+.download-box li.dl-row.dl-old-win.dl-mine .dl-direct {
+padding: 10px 22px;
+border: 1px solid rgba(125, 211, 252, 0.45);
+border-radius: 12px;
+background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+font-size: 1rem;
+font-weight: 600;
+color: #ffffff;
+}
+.download-box li.dl-row.dl-old-win .dl-direct .dl-size {
+color: #e0f2fe;
+}
+.container li.dl-row a,
+.container li.dl-row a:hover,
+.container li.dl-row a:focus {
+text-decoration: none;
+}
+@media (max-width: 520px) {
+.download-box li.dl-has-store .dl-actions {
+align-items: flex-start;
+}
+}
+.dl-manual .dl-manual-btn .dl-size:not(:empty)::before {
+content: ": ";
+}
+.dl-manual a.dl-manual-btn,
+.dl-manual a.dl-manual-btn:hover,
+.dl-manual a.dl-manual-btn:focus {
+text-decoration: none;
+}
+.buttons.buttons-top {
+align-items: center;
+margin: 0 0 34px 0;
+}
+.buttons-top .btn-telegram {
+align-self: center;
+}
+.buttons-top .btn-telegram {
+padding: 15px 30px;
+border-radius: 12px;
+font-size: 1.05rem;
+min-width: 216px;
+}
+.buttons-top a.btn-download-top {
+background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+border-color: rgba(134, 239, 172, 0.6);
+color: #ffffff;
+box-shadow: 0 10px 26px -8px rgba(34, 197, 94, 0.75);
+}
+.buttons-top a.btn-download-top:hover,
+.buttons-top a.btn-download-top:focus {
+background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+border-color: rgba(187, 247, 208, 0.8);
+color: #ffffff;
+}
+.dl-jar {
+max-width: 760px;
+margin: 22px auto 0 auto;
+padding-top: 12px;
+border-top: 1px solid rgba(148, 163, 184, 0.25);
+font-size: 0.8rem;
+line-height: 1.6;
+color: var(--text-muted);
+}
+.dl-jar strong {
+color: var(--text-secondary);
+font-weight: 600;
+}
+.dl-jar a {
+white-space: nowrap;
+font-weight: 500;
+}
+.dl-jar .dl-size {
+font-size: inherit;
+}
+.dl-store-ms .dl-store-img {
+box-sizing: border-box;
+border: 1px solid #a6a6a6;
+border-radius: 7px;
+background: #202020;
+}
+.download-box li.dl-row.dl-row-notes {
+flex-wrap: wrap;
+}
+.dl-row-note {
+flex: 1 0 100%;
+font-size: 0.85rem;
+line-height: 1.5;
+color: var(--text-muted);
+}
+.dl-row-note a {
+color: var(--link-color);
+}
+.features.feature-catalog {
+width: min(1080px, 94vw);
+max-width: none;
+flex: none;
+padding: 36px 28px 28px 28px;
+}
+.feature-catalog ul.fc-chips li::before {
+content: none;
+display: none;
+}
+.feature-catalog .fc-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 16px;
+}
+.feature-catalog .fc-card {
+background: var(--card-item-bg);
+border: 1px solid rgba(255, 255, 255, 0.06);
+border-radius: 16px;
+padding: 18px 20px 16px 20px;
+transition: border-color 0.2s ease, background 0.2s ease;
+}
+.feature-catalog .fc-card.fc-wide {
+grid-column: 1 / -1;
+}
+.feature-catalog ul.fc-chips + p {
+margin-top: 12px;
+}
+.feature-catalog .fc-example {
+margin: 14px 0 0 0;
+}
+.feature-catalog .fc-example img {
+display: block;
+width: 100%;
+height: auto;
+border-radius: 12px;
+border: 1px solid var(--surface-border);
+}
+.feature-catalog .fc-example figcaption {
+margin-top: 8px;
+font-size: 0.85rem;
+color: var(--text-secondary);
+text-align: center;
+}
+.feature-catalog .fc-card:hover {
+border-color: var(--surface-border-hover);
+background: var(--card-item-hover);
+}
+.feature-catalog .fc-card h3 {
+display: flex;
+align-items: center;
+gap: 10px;
+margin: 0 0 8px 0;
+font-size: 1.12rem;
+font-weight: 700;
+color: #ffffff;
+letter-spacing: -0.01em;
+}
+.feature-catalog .fc-icon {
+width: 26px;
+height: 26px;
+flex-shrink: 0;
+fill: none;
+stroke: var(--accent-color);
+stroke-width: 1.7;
+stroke-linecap: round;
+stroke-linejoin: round;
+filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.35));
+}
+.feature-catalog .fc-card p {
+margin: 0 0 12px 0;
+font-size: 0.94rem;
+line-height: 1.55;
+color: var(--text-secondary);
+}
+.feature-catalog .fc-card p:last-child {
+margin-bottom: 0;
+}
+.feature-catalog ul.fc-chips {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+margin: 0;
+}
+.feature-catalog ul.fc-chips li {
+display: inline-block;
+padding: 2px 10px;
+border-radius: 8px;
+font-size: 0.84rem;
+font-weight: 600;
+color: #e2e8f0;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.10);
+direction: ltr;
+unicode-bidi: isolate;
+}
+.feature-catalog ul.fc-chips li.exp {
+color: var(--text-muted);
+border-style: dashed;
+background: transparent;
+}
+.feature-catalog ul.fc-chips li a {
+color: inherit;
+text-decoration: none;
+}
+.feature-catalog ul.fc-chips li a:hover {
+text-decoration: underline;
+}
+.feature-catalog .fc-media:empty {
+display: none;
+}
+.feature-catalog .fc-media {
+margin: 0 0 22px 0;
+border-radius: 16px;
+overflow: hidden;
+border: 1px solid var(--surface-border);
+}
+.feature-catalog .fc-media video,
+.feature-catalog .fc-media img {
+display: block;
+width: 100%;
+height: auto;
+}
+.feature-catalog .fc-media.fc-media-two {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+align-items: center;
+border: none;
+border-radius: 0;
+}
+.feature-catalog .fc-media.fc-media-two video {
+border-radius: 12px;
+border: 1px solid var(--surface-border);
+}
+@media (max-width: 760px) {
+.features.feature-catalog {
+width: 100%;
+padding: 28px 16px 20px 16px;
+}
+.feature-catalog .fc-grid {
+grid-template-columns: 1fr;
+}
+.feature-catalog .fc-media.fc-media-two {
+grid-template-columns: 1fr;
+}
+}
+.feature-catalog .fc-grid {
+grid-template-columns: 1fr;
+gap: 8px;
+}
+.feature-catalog .fc-open {
+display: grid;
+grid-template-columns: 26px minmax(9em, 17em) minmax(0, 1fr) 18px;
+grid-template-areas: "icon title desc chev";
+align-items: center;
+column-gap: 14px;
+width: 100%;
+margin: 0;
+padding: 12px 16px;
+text-align: start;
+font: inherit;
+color: inherit;
+background: var(--card-item-bg);
+border: 1px solid rgba(255, 255, 255, 0.06);
+border-radius: 14px;
+cursor: pointer;
+transition: border-color 0.2s ease, background 0.2s ease;
+}
+.feature-catalog .fc-open:hover {
+border-color: var(--surface-border-hover);
+background: var(--card-item-hover);
+}
+.feature-catalog .fc-open:focus-visible {
+outline: 2px solid var(--accent-color);
+outline-offset: 2px;
+}
+.feature-catalog .fc-open .fc-icon {
+grid-area: icon;
+}
+.feature-catalog .fc-open-t {
+grid-area: title;
+font-size: 1.04rem;
+font-weight: 700;
+color: #ffffff;
+line-height: 1.3;
+}
+.feature-catalog .fc-open-d {
+grid-area: desc;
+font-size: 0.93rem;
+line-height: 1.45;
+color: var(--text-secondary);
+}
+.feature-catalog .fc-chev {
+grid-area: chev;
+width: 18px;
+height: 18px;
+fill: none;
+stroke: var(--text-muted);
+stroke-width: 2.2;
+stroke-linecap: round;
+stroke-linejoin: round;
+transition: stroke 0.2s ease, transform 0.2s ease;
+}
+.feature-catalog .fc-open:hover .fc-chev,
+.feature-catalog .fc-open:focus-visible .fc-chev {
+stroke: var(--accent-color);
+transform: translateX(2px);
+}
+[dir="rtl"] .feature-catalog .fc-chev {
+transform: scaleX(-1);
+}
+[dir="rtl"] .feature-catalog .fc-open:hover .fc-chev,
+[dir="rtl"] .feature-catalog .fc-open:focus-visible .fc-chev {
+transform: scaleX(-1) translateX(2px);
+}
+html.fc-dlg-open {
+overflow: hidden;
+}
+.feature-catalog .fc-dialog {
+width: min(900px, calc(100vw - 32px));
+max-width: none;
+max-height: calc(100vh - 48px);
+max-height: calc(100dvh - 48px);
+margin: auto;
+padding: 0;
+color: var(--text-color);
+background: #111827;
+border: 1px solid var(--surface-border);
+border-radius: 20px;
+box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.8);
+overflow: auto;
+overscroll-behavior: contain;
+}
+.feature-catalog .fc-dialog[open] {
+display: flex;
+flex-direction: column;
+}
+.feature-catalog .fc-dialog::backdrop {
+background: rgba(2, 6, 15, 0.78);
+}
+.feature-catalog .fc-dialog .fc-card,
+.feature-catalog .fc-dialog .fc-card:hover {
+background: transparent;
+border: none;
+border-radius: 0;
+padding: 22px 26px 26px 26px;
+}
+.feature-catalog .fc-dialog .fc-card h3 {
+font-size: 1.3rem;
+padding-inline-end: 52px;
+min-height: 44px;
+}
+.feature-catalog .fc-dlg-close {
+position: sticky;
+top: 10px;
+z-index: 2;
+align-self: flex-end;
+flex-shrink: 0;
+width: 44px;
+height: 44px;
+margin-block: 10px -54px;
+margin-inline-end: 10px;
+padding: 0;
+border-radius: 50%;
+border: 1px solid rgba(255, 255, 255, 0.25);
+background: rgba(15, 23, 42, 0.92);
+color: #ffffff;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.feature-catalog .fc-dlg-close:hover {
+border-color: var(--accent-color);
+}
+.feature-catalog .fc-dlg-close:focus-visible {
+outline: 2px solid var(--accent-color);
+outline-offset: 2px;
+}
+@media (max-width: 760px) {
+.feature-catalog .fc-open {
+grid-template-columns: 26px minmax(0, 1fr) 18px;
+grid-template-areas: "icon title chev" "icon desc chev";
+row-gap: 2px;
+padding: 12px 14px;
+}
+.feature-catalog .fc-open .fc-icon {
+align-self: start;
+margin-top: 1px;
+}
+}
+@media (max-width: 600px) {
+.feature-catalog .fc-dialog {
+width: 100vw;
+max-height: 100vh;
+max-height: 100dvh;
+height: 100vh;
+height: 100dvh;
+border: none;
+border-radius: 0;
+}
+.feature-catalog .fc-dialog .fc-card,
+.feature-catalog .fc-dialog .fc-card:hover {
+padding: 16px 16px 28px 16px;
+}
+}
+.feature-catalog .fc-zoom {
+display: block;
+width: 100%;
+max-width: 520px;
+margin: 0 auto;
+padding: 0;
+border: 0;
+background: none;
+cursor: zoom-in;
+}
+.feature-catalog .fc-zoom:focus-visible {
+outline: 2px solid var(--text-secondary);
+outline-offset: 3px;
+}
+.feature-catalog .fc-zoom img {
+cursor: zoom-in;
+}
+html.fc-lb-open {
+overflow: hidden;
+}
+.fc-lightbox {
+position: fixed;
+inset: 0;
+z-index: 10000;
+background: rgba(0, 0, 0, 0.88);
+overflow: auto;
+touch-action: pan-x pan-y pinch-zoom;
+-webkit-overflow-scrolling: touch;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 16px;
+box-sizing: border-box;
+cursor: zoom-out;
+}
+.fc-lightbox img {
+display: block;
+max-width: 100%;
+max-height: 100%;
+margin: auto;
+border-radius: 8px;
+cursor: default;
+}
+.fc-lb-close {
+position: fixed;
+top: 12px;
+right: 12px;
+width: 44px;
+height: 44px;
+border-radius: 50%;
+border: 1px solid rgba(255, 255, 255, 0.5);
+background: rgba(0, 0, 0, 0.6);
+color: #fff;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.fc-lb-close:focus-visible {
+outline: 2px solid #fff;
+outline-offset: 2px;
+}
+.feature-catalog .fc-subhead {
+margin: 16px 0 8px 0;
+font-size: 1rem;
+color: #ffffff;
+}
+.feature-catalog ol.fc-steps {
+margin: 0 0 12px 0;
+padding-left: 1.4em;
+font-size: 0.94rem;
+line-height: 1.55;
+color: var(--text-secondary);
+}
+.feature-catalog ol.fc-steps li {
+margin-bottom: 6px;
+}
+.feature-catalog .fc-more a {
+color: var(--accent-color);
+}
+.feature-catalog .fc-shots {
+display: grid;
+max-width: 640px;
+margin: 14px auto 0 auto;
+align-items: start;
+}
+.feature-catalog .fc-shot {
+margin: 0;
+}
+.feature-catalog .fc-shot img {
+display: block;
+width: 100%;
+height: auto;
+border-radius: 10px;
+border: 1px solid var(--surface-border);
+}
+.feature-catalog .fc-shot figcaption {
+margin-top: 6px;
+font-size: 0.82rem;
+color: var(--text-secondary);
+text-align: center;
+}
+.feature-catalog ul.fc-counts {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 10px 28px;
+margin: 0 0 26px 0;
+padding: 0;
+list-style: none;
+}
+.feature-catalog ul.fc-counts li {
+display: inline-flex;
+align-items: center;
+gap: 0.4em;
+text-align: center;
+color: var(--text-secondary);
+}
+.feature-catalog ul.fc-counts li::before {
+content: none;
+display: none;
+}
+.feature-catalog ul.fc-counts strong {
+display: inline-block;
+font-size: 1.9rem;
+line-height: 1.1;
+color: var(--accent-color);
+}
+.feature-catalog details.fc-all {
+margin-top: 14px;
+border-top: 1px solid rgba(255, 255, 255, 0.08);
+padding-top: 10px;
+}
+.feature-catalog details.fc-all summary {
+cursor: pointer;
+font-weight: 700;
+color: #ffffff;
+padding: 4px 0;
+}
+.feature-catalog details.fc-all summary:hover {
+color: var(--accent-color);
+}
+.feature-catalog details.fc-all .fc-n {
+margin-inline-start: 6px;
+padding: 1px 9px;
+border-radius: 999px;
+background: rgba(56, 189, 248, 0.12);
+font-size: 0.85rem;
+font-weight: 600;
+}
+.feature-catalog details.fc-all .fc-sec {
+margin: 14px 0 6px 0;
+font-weight: 600;
+color: var(--text-secondary);
+}
+.feature-catalog details.fc-all h4.fc-tab {
+margin: 16px 0 0 0;
+font-size: 1rem;
+letter-spacing: 0.08em;
+color: var(--accent-color);
+}
+.feature-catalog details.fc-all .fc-note {
+margin: 8px 0 0 0;
+font-size: 0.85rem;
+color: var(--text-muted);
+}
+.download-box li.dl-row .dl-direct.dl-zip-main,
+.download-box li.dl-row.dl-mine .dl-direct.dl-zip-main {
+padding: 10px 22px;
+border: 1px solid rgba(125, 211, 252, 0.45);
+border-radius: 12px;
+background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+font-size: 1rem;
+font-weight: 600;
+color: #ffffff;
+}
+.download-box li.dl-row .dl-direct.dl-zip-main .dl-size {
+color: #e0f2fe;
+}
+.dl-alt-store {
+flex-basis: 100%;
+text-align: right;
+font-size: 0.82rem;
+color: var(--text-muted);
+text-decoration: underline;
+}
+.dl-alt-store:hover,
+.dl-alt-store:focus,
+.container li.dl-row a.dl-alt-store:hover,
+.container li.dl-row a.dl-alt-store:focus {
+color: var(--text-secondary);
+text-decoration: underline;
+}
+.container li.dl-row a.dl-alt-store {
+text-decoration: underline;
+}
+.download-box li.dl-row.dl-old-win .dl-alt-store {
+display: none;
+}
+@media (max-width: 520px) {
+.dl-alt-store {
+text-align: left;
+}
+}
+.buttons-top .btn {
+text-transform: none;
+letter-spacing: 0;
+}
+.highlights-box ul.hl-list {
+display: flex;
+flex-direction: column;
+gap: 14px;
+margin: 0;
+padding: 0;
+list-style: none;
+}
+.highlights-box li.hl-item {
+display: block;
+margin: 0;
+padding: 0;
+background: none;
+border: 0;
+font-weight: 400;
+scroll-margin-top: 16px;
+}
+.highlights-box li.hl-item::before {
+content: none;
+display: none;
+}
+.highlights-box .hl-card {
+display: flex;
+gap: 20px;
+align-items: center;
+box-sizing: border-box;
+height: 100%;
+padding: 14px;
+background: var(--card-item-bg);
+border: 1px solid rgba(255, 255, 255, 0.06);
+border-radius: 14px;
+color: inherit;
+text-decoration: none;
+transition: border-color 0.2s ease;
+}
+.highlights-box .hl-card:hover,
+.highlights-box .hl-card:focus-visible {
+border-color: var(--accent-color);
+}
+.highlights-box .hl-card:focus-visible {
+outline: 2px solid var(--accent-color);
+outline-offset: 2px;
+}
+.highlights-box .hl-pic {
+display: block;
+flex: 0 0 240px;
+margin: 0;
+position: relative;
+line-height: 0;
+}
+.highlights-box .hl-pic img {
+display: block;
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+object-fit: cover;
+border-radius: 6px;
+}
+.highlights-box .hl-play {
+position: absolute;
+inset: 0;
+width: 34px;
+height: 34px;
+margin: auto;
+}
+.highlights-box .hl-play circle {
+fill: rgba(8, 12, 22, 0.78);
+}
+.highlights-box .hl-play path {
+fill: #ffffff;
+}
+.highlights-box .hl-body,
+.highlights-box .hl-meta,
+.highlights-box .hl-name,
+.highlights-box .hl-text {
+display: block;
+min-width: 0;
+flex: 1 1 auto;
+overflow-wrap: anywhere;
+}
+.highlights-box .hl-meta {
+margin-bottom: 4px;
+font-size: 0.82rem;
+color: var(--text-muted);
+}
+.highlights-box .hl-name {
+margin-bottom: 6px;
+font-size: 1rem;
+font-weight: 600;
+line-height: 1.35;
+color: #ffffff;
+}
+.highlights-box .hl-card:hover .hl-name,
+.highlights-box .hl-card:focus-visible .hl-name {
+color: var(--link-hover);
+}
+.highlights-box .hl-text {
+font-size: 0.92rem;
+line-height: 1.5;
+color: var(--text-secondary);
+}
+.highlights-box .hl-card:lang(ur) .hl-name:not([translate="no"]),
+.highlights-box .hl-card:lang(ur) .hl-meta,
+.highlights-box .hl-card:lang(ur) .hl-text {
+line-height: 2;
+}
+@media (max-width: 760px) {
+.highlights-box .hl-card {
+display: flow-root;
+}
+.highlights-box .hl-pic {
+float: inline-start;
+width: 108px;
+margin: 2px 0 10px 0;
+margin-inline-end: 12px;
+}
+.highlights-box .hl-meta,
+.highlights-box .hl-name {
+display: flow-root;
+}
+.highlights-box .hl-name {
+font-size: 0.95rem;
+}
+.highlights-box .hl-text {
+clear: both;
+}
+}
+@media (max-width: 480px) {
+.highlights-box .hl-views {
+display: block;
+}
+.highlights-box .hl-dot {
+display: none;
+}
+.highlights-box .hl-video {
+display: block;
+}
+.highlights-box .hl-handle {
+display: flow-root;
+width: max-content;
+max-width: 100%;
+}
+}
+@media (max-width: 350px) {
+.highlights-box .hl-pic {
+width: 84px;
+}
+}
+.highlights-box .hl-frame {
+position: relative;
+overflow: hidden;
+background: rgba(0, 0, 0, 0.26);
+border: 1px solid rgba(56, 189, 248, 0.28);
+border-radius: 16px;
+}
+.highlights-box .hl-scroll {
+box-sizing: border-box;
+height: min(680px, 84vh);
+padding: 12px;
+overflow-x: hidden;
+overflow-y: scroll;
+scroll-padding: 12px;
+}
+.highlights-box .hl-scroll:focus-visible {
+outline: 2px solid var(--accent-color);
+outline-offset: -3px;
+border-radius: 16px 16px 0 0;
+}
+.highlights-box .hl-scroll::-webkit-scrollbar {
+width: 12px;
+}
+.highlights-box .hl-scroll::-webkit-scrollbar-track {
+background: rgba(255, 255, 255, 0.07);
+}
+.highlights-box .hl-scroll::-webkit-scrollbar-thumb {
+min-height: 48px;
+background: var(--accent-color);
+border: 3px solid #151b29;
+border-radius: 6px;
+}
+@supports not selector(::-webkit-scrollbar) {
+.highlights-box .hl-scroll {
+scrollbar-color: var(--accent-color) rgba(255, 255, 255, 0.07);
+}
+}
+.highlights-box .hl-fade {
+position: absolute;
+inset-inline: 0;
+bottom: 48px;
+height: 72px;
+margin-inline-end: 12px;
+background: linear-gradient(to bottom, rgba(10, 14, 24, 0), rgba(10, 14, 24, 0.94));
+pointer-events: none;
+opacity: 0;
+transition: opacity 0.2s ease;
+}
+.highlights-box .hl-more .hl-fade {
+opacity: 1;
+}
+.highlights-box .hl-next {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+box-sizing: border-box;
+width: 100%;
+height: 48px;
+margin: 0;
+padding: 0 16px;
+background: rgba(56, 189, 248, 0.10);
+border: 0;
+border-top: 1px solid rgba(56, 189, 248, 0.28);
+color: var(--text-secondary);
+font: inherit;
+font-size: 0.95rem;
+font-weight: 600;
+font-variant-numeric: tabular-nums;
+}
+.highlights-box .hl-next[hidden] {
+display: none;
+}
+.highlights-box .hl-more .hl-next {
+cursor: pointer;
+}
+.highlights-box .hl-more .hl-next:hover {
+background: rgba(56, 189, 248, 0.2);
+color: #ffffff;
+}
+.highlights-box .hl-down {
+display: none;
+width: 22px;
+height: 22px;
+fill: none;
+stroke: var(--accent-color);
+stroke-width: 2.4;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+.highlights-box .hl-more .hl-down {
+display: block;
+}
+@media (min-width: 761px) {
+.highlights-box .hl-list {
+gap: 12px;
+}
+.highlights-box .hl-card {
+padding: 12px;
+gap: 16px;
+}
+.highlights-box .hl-pic {
+flex-basis: 176px;
+}
+}
+@media (max-width: 760px) {
+.highlights-box .hl-frame {
+margin-inline: -20px;
+}
+.highlights-box .hl-scroll {
+height: min(620px, 72vh);
+padding: 8px;
+}
+.highlights-box .hl-card {
+padding: 12px;
+}
+.highlights-box .hl-text {
+font-size: 0.88rem;
+line-height: 1.45;
+}
+}
+    </style>
+    <script>
+const IPAD_M_SIZES = ['834x1210', '1032x1376'];
+const IPAD_A_SIZES = ['768x1024', '810x1080', '744x1133', '834x1112'];
+function iosPadPick(info) {
+const w = info.screenW | 0, h = info.screenH | 0;
+const size = (w && h) ? Math.min(w, h) + 'x' + Math.max(w, h) : '';
+if (IPAD_M_SIZES.indexOf(size) >= 0) return ['ios-ipad-m'];
+if (IPAD_A_SIZES.indexOf(size) >= 0) return ['ios-iphone'];
+return ['ios-ipad-m', 'ios-iphone'];
+}
+function markIpadHint(ids) {
+const el = document.getElementById('dl-ipad-howto');
+if (el) el.hidden = !(ids.indexOf('ios-ipad-m') >= 0 && ids.indexOf('ios-iphone') >= 0);
+}
+function pickDownloads(info) {
+const ua = info.ua || '';
+const plat = info.platform || '';
+const arch = (info.arch || '').toLowerCase();
+const bitness = String(info.bitness || '');
+if (/Android/i.test(ua)) return ['android'];
+if (/iPhone|iPod/i.test(ua)) return ['ios-iphone'];
+if (/iPad/i.test(ua)) return iosPadPick(info);
+if (/Mac/i.test(plat) || /Mac OS X|Macintosh/i.test(ua)) {
+if ((info.touchPoints || 0) > 1) return iosPadPick(info);  // an iPad asking for the desktop site
+return ['mac-universal'];
+}
+if (/Win/i.test(plat) || /Windows/i.test(ua)) {
+if ((arch === 'arm' && bitness !== '32') || /\b(ARM64|aarch64)\b/i.test(ua)) return ['win-arm64'];
+if (bitness === '32' || (!bitness && /Windows NT/i.test(ua) && !/Win64|WOW64|x64|amd64|arm64/i.test(ua) && /i[3-6]86|Win32/i.test(plat + ' ' + ua))) {
+return ['win32'];
+}
+return ['win64'];
+}
+if (/Linux|X11|CrOS/i.test(plat + ' ' + ua)) {
+const s = (plat + ' ' + ua + ' ' + arch + bitness).toLowerCase();
+if (/aarch64|arm64|armv8/.test(s) || (arch === 'arm' && bitness === '64')) return ['linux-arm64'];
+if (/armv7|armv6|armhf|arm32/.test(s) || (arch === 'arm' && bitness === '32')) return ['linux-armv7'];
+if (/i[3-6]86/.test(s) && !/x86_64|amd64/.test(s)) return ['linux32'];
+return ['linux64'];
+}
+return [];
+}
+const STORE_MIN_WIN_API = 7;
+function isOldWindows(info) {
+const ua = info.ua || '';
+if (!/Windows/i.test(ua) && !/Win/i.test(info.platform || '')) return false;
+if (/Windows NT [1-5]\.|Windows NT 6\.[0-3]/i.test(ua)) return true;
+if (!/Windows NT 10/i.test(ua)) return false;
+const pv = info.platformVersion;
+if (pv === undefined || pv === null || pv === '') return false;
+const major = parseInt(String(pv).split('.')[0], 10);
+return !isNaN(major) && major < STORE_MIN_WIN_API;
+}
+function markOldWindows(old) {
+const table = document.getElementById('dl-table');
+if (!table) return;
+document.querySelectorAll('.download-box .dl-row[data-dl="win64"], .download-box .dl-row[data-dl="win32"], .download-box .dl-row[data-dl="win-arm64"]').forEach(el => {
+el.classList.toggle('dl-old-win', !!old);
+const note = el.querySelector('.dl-old-win-note');
+if (note) note.hidden = !old;
+});
+}
+let dlOriginalOrder = null;   // the list as the page wrote it, so a second (refined) pick starts from it again
+let dlApplied = '';
+let dlClosedOnce = false;     // "More downloads" is closed once, at the first pick; after that it is the visitor's
+function showDownloadsFirst(ids) {
+const table = document.getElementById('dl-table');
+if (!table) return false;
+const key = ids.join(',');
+if (key === dlApplied) return true;
+const mineList = document.getElementById('dl-mine');
+const more = document.getElementById('dl-more');
+if (!dlOriginalOrder) dlOriginalOrder = Array.from(table.children);
+dlOriginalOrder.forEach(el => { el.classList.remove('dl-mine'); table.appendChild(el); });
+table.classList.remove('dl-has-mine');
+dlApplied = key;
+const mine = [];
+ids.forEach(id => {
+const el = table.querySelector('.dl-row[data-dl="' + id + '"]');
+if (el) mine.push(el);
+});
+if (mineList) {
+mineList.hidden = !mine.length;
+mine.forEach(el => {
+el.classList.add('dl-mine');
+el.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });   // WEB-FAST-1224: this row's store button is on the first screen
+mineList.appendChild(el);
+});
+if (mine.length && more && !dlClosedOnce && !dlHashInList()) { more.open = false; dlClosedOnce = true; }
+return true;
+}
+if (!mine.length) return true;
+mine.slice().reverse().forEach(el => { el.classList.add('dl-mine'); table.insertBefore(el, table.firstChild); });
+table.classList.add('dl-has-mine');
+return true;
+}
+function dlHashInList() {
+const id = (typeof location !== 'undefined' && location.hash || '').slice(1);
+const more = document.getElementById('dl-more');
+const el = id && document.getElementById(id);
+return !!(el && more && more.contains(el));
+}
+if (typeof window !== 'undefined') {
+window.addEventListener('hashchange', () => {
+const more = document.getElementById('dl-more');
+if (more && dlHashInList()) { more.open = true; document.getElementById(location.hash.slice(1)).scrollIntoView(); }
+});
+}
+function detectAndShowDownloads() {
+const nav = navigator;
+const info = {
+ua: nav.userAgent || '',
+platform: (nav.userAgentData && nav.userAgentData.platform) || nav.platform || '',
+touchPoints: nav.maxTouchPoints || 0,
+screenW: (typeof screen !== 'undefined' && screen.width) || 0,
+screenH: (typeof screen !== 'undefined' && screen.height) || 0
+};
+const first = pickDownloads(info);
+if (!showDownloadsFirst(first)) return false;
+markIpadHint(first);
+markOldWindows(isOldWindows(info));
+const uad = nav.userAgentData;
+if (uad && typeof uad.getHighEntropyValues === 'function') {
+uad.getHighEntropyValues(['architecture', 'bitness', 'platformVersion']).then(v => {
+info.arch = v.architecture; info.bitness = v.bitness; info.platformVersion = v.platformVersion;
+showDownloadsFirst(pickDownloads(info));
+markOldWindows(isOldWindows(info));
+}, () => {});
+}
+return true;
+}
+if (typeof document !== 'undefined') {
+document.addEventListener('DOMContentLoaded', () => { if (!dlApplied) detectAndShowDownloads(); });
+}
+if (typeof module !== 'undefined' && module.exports) {
+module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
+}
+    </script>
 </head>
 
 <body>
@@ -341,7 +2384,7 @@
         <!-- End Language Selector -->
 
     <div class="container">
-        <img src="../qft8.jpg" alt="qFT8 லோகோ" class="logo" width="781" height="781" data-i18n="LOGO_ALT">
+        <img src="../media/logo_400.webp" srcset="../media/logo_200.webp 1x, ../media/logo_400.webp 2x, ../media/logo_600.webp 3x" alt="qFT8 லோகோ" class="logo" width="200" height="200" fetchpriority="high" data-i18n="LOGO_ALT">
 
         <p class="main-title" data-i18n="MAIN_TITLE_PC">Android, iOS, Windows, macOS மற்றும் Linux-க்கான கையடக்க அமெச்சூர் ரேடியோ, SWL மற்றும் SDR</p>
 
@@ -358,22 +2401,23 @@
                  moves the visitor's own row(s) into #dl-mine, marked "For this device", and closes "More downloads" with all
                  the others. Without JavaScript, or for a system we do not build for, #dl-mine stays hidden and "More
                  downloads" stays open: the whole list, as before. Every row stays in the page source. -->
+            <script>document.documentElement.classList.add('dl-wait');   // the list shows once it is in order (just below), never before</script>
             <ul id="dl-mine" class="dl-list dl-mine-list" hidden></ul>
             <details class="dl-more" id="dl-more" open>
             <summary class="dl-more-sum"><span data-i18n="DL_MORE">மேலும் பதிவிறக்கங்கள்</span><svg class="dl-more-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
             <ul id="dl-table" class="dl-list dl-all">
-                <li class="dl-row dl-has-store dl-row-notes" data-dl="android" id="dl-android"><span class="dl-name">Android</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-store" href="https://play.google.com/store/apps/details?id=com.ft8.app"><img src="../googleplay.png" alt="Google Play-யில் பெறுங்கள்" class="dl-store-img" width="1024" height="304" loading="lazy" decoding="async" data-i18n="BTN_GOOGLE_PLAY_ALT"></a><a id="latest-download-link" class="dl-direct" href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50.apk"><span data-i18n="DL_DIRECT">நேரடிப் பதிவிறக்கம்</span> .apk: <span id="latest-size">27.56MB</span></a></span><span class="dl-row-note dl-apk-note" data-i18n="DL_APK_NOTE">நேரடி Android பதிவிறக்கம் (.apk) Play Store-க்கு வெளியே நிறுவப்படும்: உங்கள் உலாவி அல்லது கோப்பு மேலாளரிலிருந்து செயலிகளை நிறுவ அனுமதிக்குமாறு Android கேட்கலாம்.</span></li>
+                <li class="dl-row dl-has-store dl-row-notes" data-dl="android" id="dl-android"><span class="dl-name">Android</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-store" href="https://play.google.com/store/apps/details?id=com.ft8.app"><img src="../media/googleplay.webp" alt="Google Play-யில் பெறுங்கள்" class="dl-store-img" width="640" height="190" loading="lazy" decoding="async" data-i18n="BTN_GOOGLE_PLAY_ALT"></a><a id="latest-download-link" class="dl-direct" href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50.apk"><span data-i18n="DL_DIRECT">நேரடிப் பதிவிறக்கம்</span> .apk: <span id="latest-size">27.56MB</span></a></span><span class="dl-row-note dl-apk-note" data-i18n="DL_APK_NOTE">நேரடி Android பதிவிறக்கம் (.apk) Play Store-க்கு வெளியே நிறுவப்படும்: உங்கள் உலாவி அல்லது கோப்பு மேலாளரிலிருந்து செயலிகளை நிறுவ அனுமதிக்குமாறு Android கேட்கலாம்.</span></li>
                 <!-- IOS-STORE-3231-1 (user 11-05): two App Store rows. The Apple-silicon iPad: VOX-only too until the USB driver ships (SWITCH below); its "which iPad?" hint is
                      shown by pc_downloads.js only to an iPad whose chip it cannot tell. The iPhone / A-chip iPad: VOX only. -->
-                <li class="dl-row dl-row-notes dl-has-store" data-dl="ios-ipad-m" id="dl-ios-ipad-m"><span class="dl-name" data-i18n="DL_IPAD_M">Apple silicon (M-தொடர்) கொண்ட iPad</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-store dl-store-ios" href="https://apps.apple.com/app/qft8/id6818041674"><img src="../stores/appstore.svg" alt="App Store-இல் பதிவிறக்குங்கள்" class="dl-store-img dl-store-badge" width="120" height="40" data-i18n="BTN_APPSTORE_ALT"></a></span><!-- SWITCH (user 11-05): VOX-only until qFT8 ships its USB radio driver for Apple-silicon iPads (IOS-USB-DRIVERKIT-1); then remove this sentence from THIS row only (and the matching check in tools/test_web_pc_section.py) --><span class="dl-row-note dl-ios-vox"><span data-i18n="DL_IOS_VOX">VOX மட்டும்: இந்தச் சாதனங்கள் USB வழியாக வானொலியைக் கட்டுப்படுத்த முடியாது (CAT இல்லை), எனவே வானொலி தனது VOX மூலம் ஒலிபரப்புகிறது.</span> <a href="../manual/ta/#iphone" data-i18n="DL_IOS_NOCAT_MORE">இது எப்படிச் செயல்படுகிறது</a></span><span class="dl-row-note dl-ipad-howto" id="dl-ipad-howto" hidden data-i18n="DL_IPAD_HOWTO">உங்களிடம் எந்த iPad உள்ளது? அமைப்புகள் > பொது > அறிமுகம் மாடலைக் காட்டும்: 2021 முதல் iPad Pro மற்றும் 2022 முதல் iPad Air இல் Apple silicon உள்ளது.</span></li>
-                <li class="dl-row dl-row-notes dl-has-store" data-dl="ios-iphone" id="dl-ios"><span class="dl-name" data-i18n="DL_IOS_OTHER">iPhone / Apple silicon இல்லாத iPad</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-store dl-store-ios" href="https://apps.apple.com/app/qft8/id6818041674"><img src="../stores/appstore.svg" alt="App Store-இல் பதிவிறக்குங்கள்" class="dl-store-img dl-store-badge" width="120" height="40" data-i18n="BTN_APPSTORE_ALT"></a></span><span class="dl-row-note" id="dl-ios-nocat"><span data-i18n="DL_IOS_VOX">VOX மட்டும்: இந்தச் சாதனங்கள் USB வழியாக வானொலியைக் கட்டுப்படுத்த முடியாது (CAT இல்லை), எனவே வானொலி தனது VOX மூலம் ஒலிபரப்புகிறது.</span> <a href="../manual/ta/#iphone" data-i18n="DL_IOS_NOCAT_MORE">இது எப்படிச் செயல்படுகிறது</a></span></li>
+                <li class="dl-row dl-row-notes dl-has-store" data-dl="ios-ipad-m" id="dl-ios-ipad-m"><span class="dl-name" data-i18n="DL_IPAD_M">Apple silicon (M-தொடர்) கொண்ட iPad</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-store dl-store-ios" href="https://apps.apple.com/app/qft8/id6818041674"><img src="../stores/appstore.svg" alt="App Store-இல் பதிவிறக்குங்கள்" class="dl-store-img dl-store-badge" width="120" height="40" loading="lazy" data-i18n="BTN_APPSTORE_ALT"></a></span><!-- SWITCH (user 11-05): VOX-only until qFT8 ships its USB radio driver for Apple-silicon iPads (IOS-USB-DRIVERKIT-1); then remove this sentence from THIS row only (and the matching check in tools/test_web_pc_section.py) --><span class="dl-row-note dl-ios-vox"><span data-i18n="DL_IOS_VOX">VOX மட்டும்: இந்தச் சாதனங்கள் USB வழியாக வானொலியைக் கட்டுப்படுத்த முடியாது (CAT இல்லை), எனவே வானொலி தனது VOX மூலம் ஒலிபரப்புகிறது.</span> <a href="../manual/ta/#iphone" data-i18n="DL_IOS_NOCAT_MORE">இது எப்படிச் செயல்படுகிறது</a></span><span class="dl-row-note dl-ipad-howto" id="dl-ipad-howto" hidden data-i18n="DL_IPAD_HOWTO">உங்களிடம் எந்த iPad உள்ளது? அமைப்புகள் > பொது > அறிமுகம் மாடலைக் காட்டும்: 2021 முதல் iPad Pro மற்றும் 2022 முதல் iPad Air இல் Apple silicon உள்ளது.</span></li>
+                <li class="dl-row dl-row-notes dl-has-store" data-dl="ios-iphone" id="dl-ios"><span class="dl-name" data-i18n="DL_IOS_OTHER">iPhone / Apple silicon இல்லாத iPad</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-store dl-store-ios" href="https://apps.apple.com/app/qft8/id6818041674"><img src="../stores/appstore.svg" alt="App Store-இல் பதிவிறக்குங்கள்" class="dl-store-img dl-store-badge" width="120" height="40" loading="lazy" data-i18n="BTN_APPSTORE_ALT"></a></span><span class="dl-row-note" id="dl-ios-nocat"><span data-i18n="DL_IOS_VOX">VOX மட்டும்: இந்தச் சாதனங்கள் USB வழியாக வானொலியைக் கட்டுப்படுத்த முடியாது (CAT இல்லை), எனவே வானொலி தனது VOX மூலம் ஒலிபரப்புகிறது.</span> <a href="../manual/ta/#iphone" data-i18n="DL_IOS_NOCAT_MORE">இது எப்படிச் செயல்படுகிறது</a></span></li>
                 <!-- IOS-STORE-3231-1 (user 11-05 ~17:30): the sideload .ipa as its own "iPhone / iPad (advanced)" row under the App Store rows, never recommended by pc_downloads.js (only when
                      the release ships qFT8-v<version>-ios.ipa: release.sh IOS_SIDELOAD=1 -> docs/data.js IPA_SIZE) -->
                 <li class="dl-row dl-row-notes" data-dl="ios-ipa" id="dl-ios-ipa"><span class="dl-name" data-i18n="DL_IOS_IPA_ADV">iPhone / iPad (மேம்பட்டது): .ipa-வை நீங்களே நிறுவுங்கள் (சைட்லோட்)</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-direct" href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50-ios.ipa"><span data-i18n="DL_DIRECT">நேரடிப் பதிவிறக்கம்</span> .ipa: <span class="dl-size" data-ipa-size="ipa">39.67MB</span></a></span><span class="dl-row-note" id="dl-ios-sideload" data-i18n="DL_IOS_SIDELOAD">.ipa sideloading-க்கானது (iOS 17 அல்லது புதியது): உங்கள் சொந்த Apple ID-யால் கையொப்பமிடும் sideloading கருவியால் நிறுவவும். இலவச Apple ID-யுடன், நீங்கள் மீண்டும் கையொப்பமிட்டு நிறுவும் வரை செயலி 7 நாட்களுக்குப் பிறகு திறக்காது, மேலும் Developer Mode-ஐ இயக்குமாறு iOS கேட்கும்.</span></li>
                 <li class="dl-row dl-row-notes" data-dl="win64"><span class="dl-name" data-i18n="DL_WIN64">Windows (64-bit)</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-direct dl-zip-main" href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50-windows-64bits.zip"><span data-i18n="DL_DIRECT">நேரடிப் பதிவிறக்கம்</span> .zip: <span class="dl-size" data-pc-file="windows-64bits.zip">49.06MB</span></a><a class="dl-alt-store" href="https://apps.microsoft.com/detail/9NCWHRF48SW9" data-i18n="DL_MSSTORE_ALSO">Microsoft Store-இலும் கிடைக்கும்</a></span><span class="dl-row-note dl-old-win-note" hidden data-i18n="DL_WIN_OLD">உங்கள் Windows ஸ்டோர் பதிப்பு தேவைப்படுவதை விடப் பழையது: இந்தப் பதிவிறக்கத்தைப் பயன்படுத்துங்கள். qFT8 அதிகாரப்பூர்வமாக Windows 10 அல்லது புதியதை ஆதரிக்கிறது; Windows 7 SP1 மற்றும் 8.1 இலும் இது இயங்கும், ஆனால் அவற்றுக்கு ஆதரவு இல்லை.</span></li>
                 <li class="dl-row dl-row-notes" data-dl="win32"><span class="dl-name" data-i18n="DL_WIN32">Windows (32-bit)</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-direct dl-zip-main" href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50-windows-32bits.zip"><span data-i18n="DL_DIRECT">நேரடிப் பதிவிறக்கம்</span> .zip: <span class="dl-size" data-pc-file="windows-32bits.zip">56.71MB</span></a><a class="dl-alt-store" href="https://apps.microsoft.com/detail/9NCWHRF48SW9" data-i18n="DL_MSSTORE_ALSO">Microsoft Store-இலும் கிடைக்கும்</a></span><span class="dl-row-note dl-old-win-note" hidden data-i18n="DL_WIN_OLD">உங்கள் Windows ஸ்டோர் பதிப்பு தேவைப்படுவதை விடப் பழையது: இந்தப் பதிவிறக்கத்தைப் பயன்படுத்துங்கள். qFT8 அதிகாரப்பூர்வமாக Windows 10 அல்லது புதியதை ஆதரிக்கிறது; Windows 7 SP1 மற்றும் 8.1 இலும் இது இயங்கும், ஆனால் அவற்றுக்கு ஆதரவு இல்லை.</span></li>
                 <li class="dl-row dl-row-notes" data-dl="win-arm64"><span class="dl-name" data-i18n="DL_WIN_ARM64">Windows (ARM 64-bit, Snapdragon)</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-direct dl-zip-main" href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50-windows-arm64.zip"><span data-i18n="DL_DIRECT">நேரடிப் பதிவிறக்கம்</span> .zip: <span class="dl-size" data-pc-file="windows-arm64.zip">46.45MB</span></a><a class="dl-alt-store" href="https://apps.microsoft.com/detail/9NCWHRF48SW9" data-i18n="DL_MSSTORE_ALSO">Microsoft Store-இலும் கிடைக்கும்</a></span><span class="dl-row-note dl-old-win-note" hidden data-i18n="DL_WIN_OLD">உங்கள் Windows ஸ்டோர் பதிப்பு தேவைப்படுவதை விடப் பழையது: இந்தப் பதிவிறக்கத்தைப் பயன்படுத்துங்கள். qFT8 அதிகாரப்பூர்வமாக Windows 10 அல்லது புதியதை ஆதரிக்கிறது; Windows 7 SP1 மற்றும் 8.1 இலும் இது இயங்கும், ஆனால் அவற்றுக்கு ஆதரவு இல்லை.</span></li>
-                <li class="dl-row dl-has-store" data-dl="mac-universal"><span class="dl-name" data-i18n="DL_MAC_ALL">macOS (ஒவ்வொரு Mac: Apple Silicon மற்றும் Intel)</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-store dl-store-mac" href="https://apps.apple.com/app/qft8/id6818041674?platform=mac"><img src="../stores/macappstore.svg" alt="Mac App Store-இல் பதிவிறக்குங்கள்" class="dl-store-img dl-store-badge" width="156" height="40" data-i18n="BTN_MACSTORE_ALT"></a><a class="dl-direct" href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50-macos-universal.dmg"><span data-i18n="DL_DIRECT">நேரடிப் பதிவிறக்கம்</span> .dmg: <span class="dl-size" data-pc-file="macos-universal.dmg">110.08MB</span></a></span></li>
+                <li class="dl-row dl-has-store" data-dl="mac-universal"><span class="dl-name" data-i18n="DL_MAC_ALL">macOS (ஒவ்வொரு Mac: Apple Silicon மற்றும் Intel)</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-store dl-store-mac" href="https://apps.apple.com/app/qft8/id6818041674?platform=mac"><img src="../stores/macappstore.svg" alt="Mac App Store-இல் பதிவிறக்குங்கள்" class="dl-store-img dl-store-badge" width="156" height="40" loading="lazy" data-i18n="BTN_MACSTORE_ALT"></a><a class="dl-direct" href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50-macos-universal.dmg"><span data-i18n="DL_DIRECT">நேரடிப் பதிவிறக்கம்</span> .dmg: <span class="dl-size" data-pc-file="macos-universal.dmg">110.08MB</span></a></span></li>
                 <li class="dl-row" data-dl="linux64"><span class="dl-name" data-i18n="DL_LINUX64">Linux (64-bit, Intel/AMD)</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-direct" href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50-linux-64bits.tar.gz"><span data-i18n="DL_DIRECT">நேரடிப் பதிவிறக்கம்</span> .tar.gz: <span class="dl-size" data-pc-file="linux-64bits.tar.gz">65.46MB</span></a></span></li>
                 <li class="dl-row" data-dl="linux32"><span class="dl-name" data-i18n="DL_LINUX32">Linux (32-bit, Intel/AMD)</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-direct" href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50-linux-32bits.tar.gz"><span data-i18n="DL_DIRECT">நேரடிப் பதிவிறக்கம்</span> .tar.gz: <span class="dl-size" data-pc-file="linux-32bits.tar.gz">84.69MB</span></a></span></li>
                 <li class="dl-row" data-dl="linux-arm64"><span class="dl-name" data-i18n="DL_LINUX_ARM64">Linux (ARM 64-bit, Raspberry Pi 4/5)</span><span class="dl-mine-tag" data-i18n="DL_FOR_YOU">இந்தச் சாதனத்திற்கு</span><span class="dl-actions"><a class="dl-direct" href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50-linux-arm64.tar.gz"><span data-i18n="DL_DIRECT">நேரடிப் பதிவிறக்கம்</span> .tar.gz: <span class="dl-size" data-pc-file="linux-arm64.tar.gz">81.31MB</span></a></span></li>
@@ -394,7 +2438,7 @@
                  folder (its size in docs/data.js: const BRIDGE_JAR_SIZE). Linked only here (build_website.sh checks it). -->
             <p id="dl-bridge-jar" class="dl-jar"><strong data-i18n="DL_BRIDGE_JAR_DESC">பிரிட்ஜ் மட்டும் (குறைந்தபட்சம்: டிகோடிங் இல்லை, ஆங்கிலம் மட்டும்), பிரிட்ஜ் ரேப்பர்கள் மற்றும் Raspberry Pi போன்ற சிறிய கணினிகளுக்கு; Java 11 அல்லது புதியது தேவை</strong>: <a href="https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.50-bridge.jar">.jar: <span class="dl-size" data-bridge-jar-size="bridge">1.17MB</span></a></p>
             </details>
-            <script>detectAndShowDownloads();</script>
+            <script>document.documentElement.classList.remove('dl-wait'); detectAndShowDownloads();</script>
         </div>
         <!-- WEB-BUTTONS-TOP-1 (user 2026-10-02) / WEB-CONTRIB-FEATURES-1212 / WEB-DOWNLOAD-COMPACT-1212 (user 2026-12-12): the
              visitor's own download (with "More downloads") first, User Manual and the Telegram group on one line right below
@@ -414,7 +2458,7 @@
             <div class="monitor-wrapper">
                 <div class="monitor">
                     <div class="monitor-screen">
-                        <video class="monitor-img" data-i18n-aria="PC_SCREENSHOT_ALT" autoplay muted loop playsinline preload="metadata" poster="../media/qft8_pc_loop_poster.jpg" width="1024" height="576" aria-label="கணினியில் qFT8: ஸ்பெக்ட்ரோகிராம், நிலையங்கள், உலக வரைபடம் மற்றும் QSO பதிவு"><source src="../media/qft8_pc_loop.webm" type="video/webm"><source src="../media/qft8_pc_loop.mp4" type="video/mp4"></video>
+                        <img src="../media/qft8_pc_loop_poster.webp" alt="" width="1024" height="576" loading="lazy" decoding="async"><video class="monitor-img loop-video" data-i18n-aria="PC_SCREENSHOT_ALT" hidden muted loop playsinline preload="none" width="1024" height="576" aria-label="கணினியில் qFT8: ஸ்பெக்ட்ரோகிராம், நிலையங்கள், உலக வரைபடம் மற்றும் QSO பதிவு"><source src="../media/qft8_pc_loop.webm" type="video/webm"><source src="../media/qft8_pc_loop.mp4" type="video/mp4"></video>
                     </div>
                 </div>
                 <div class="monitor-neck"></div>
@@ -424,14 +2468,31 @@
                 <div class="phone-chassis" id="phoneMockup">
                     <div class="phone-screen-recess">
                         <div class="phone-screen-content">
-                            <img src="../phonecamera.jpg" alt="" aria-hidden="true" class="camera" width="132" height="1080">
-                            <video class="screen" data-i18n-aria="ANDROID_LOOP_ALT" autoplay muted loop playsinline preload="metadata" poster="../media/qft8_android_loop_poster.jpg" width="950" height="450" aria-label="Android தொலைபேசியில் qFT8: FT8 வாட்டர்ஃபால், டிகோட்கள் மற்றும் நிலையங்கள் பட்டியல்"><source src="../media/qft8_android_loop.webm" type="video/webm"><source src="../media/qft8_android_loop.mp4" type="video/mp4"></video>
+                            <img src="../phonecamera.jpg" alt="" aria-hidden="true" class="camera" width="132" height="1080" loading="lazy">
+                            <div class="screen"><img src="../media/qft8_android_loop_poster.webp" alt="" width="950" height="450" loading="lazy" decoding="async"><video class="loop-video" data-i18n-aria="ANDROID_LOOP_ALT" hidden muted loop playsinline preload="none" width="950" height="450" aria-label="Android தொலைபேசியில் qFT8: FT8 வாட்டர்ஃபால், டிகோட்கள் மற்றும் நிலையங்கள் பட்டியல்"><source src="../media/qft8_android_loop.webm" type="video/webm"><source src="../media/qft8_android_loop.mp4" type="video/mp4"></video></div>
                             <div class="screen-glare"></div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+        <script>
+        // WEB-FAST-1224: a looping video is fetched and played only once the page has loaded and it is on the screen (before that,
+        // and without JavaScript, its first picture shows); it stops while it is off the screen.
+        (function () {
+            var videos = document.querySelectorAll('.loop-video');
+            videos.forEach(function (v) { v.hidden = false; });   // without JavaScript a browser would put its controls over the picture
+            function play(v) { var p = v.play(); if (p) p.catch(function () {}); }
+            function start() {
+                if (!('IntersectionObserver' in window)) { videos.forEach(play); return; }
+                var seen = new IntersectionObserver(function (es) {
+                    es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); });
+                });
+                videos.forEach(function (v) { seen.observe(v); });
+            }
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+        })();
+        </script>
 
 
         <!-- WEB-FEATURES-FULL-1 (user 2026-10-28): the complete list -- every mode, radio brand, SDR, award programme,
@@ -702,15 +2763,33 @@
              than 2,000 views gets a card (user 2026-12-23). The LQ paper's card keeps the
              anchor #research of the former "qFT8 Research" section. -->
         <div class="features highlights-box" id="highlights">
-            <h2 data-i18n="HL_TITLE">சிறப்பம்சங்கள்</h2>
+            <h2 id="hl-title" data-i18n="HL_TITLE">சிறப்பம்சங்கள்</h2>
+            <!-- WEB-HIGHLIGHTS-BOX-1224 (user 2026-12-24: "a scrollable div, so it doesn't take an infinite amount of space ... fit
+                 like 4 or 5 highlights, and it should be very clear that it's scrollable"): the cards stand in a box of a fixed
+                 height that scrolls: a scroll bar, a fade over the cut card, and below it an arrow with "1-4 / 19". The script
+                 after it does nothing until the page has loaded and the box is near the screen; without JavaScript the box
+                 simply scrolls. No words of its own: the box is named by the section's title, and the arrow is for the pointer
+                 only (the keyboard scrolls the box itself). -->
+            <div class="hl-frame">
+            <div class="hl-scroll" tabindex="0" role="region" aria-labelledby="hl-title">
             <ul class="hl-list">
                 <li class="hl-item">
                     <a class="hl-card" href="https://www.youtube.com/watch?v=vOGbNQD67N4" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_hamradiofreq.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_12">டிசம்பர் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>550 பார்வைகள்</span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_12">டிசம்பர் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>550 பார்வைகள்</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @hamradiofrequencies</bdi></span></span>
                             <span class="hl-name" translate="no"><bdi>QFT8 Multi-Mode digital software</bdi></span>
                             <span class="hl-text" data-i18n="HL_HRF_TEXT">HAM RADIO FREQUENCIES ஒரு Windows கணினியில் qFT8-ஐக் காட்டுகிறது; “பன்னிரண்டுக்கும் மேற்பட்ட டிஜிட்டல் முறைகளுக்கு” இது மிகச் சிறப்பாக இயங்குவதாக எழுதுகிறது.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.dxzone.com/lq8-digital-mode-vs-ft8/" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_dxzone.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">கட்டுரை</span> &middot; <span data-i18n="HL_DATE_2026_12">டிசம்பர் 2026</span></span>
+                            <span class="hl-name" translate="no"><bdi>New LQ8 Digital Mode: How It Compares with FT8</bdi></span>
+                            <span class="hl-text" data-i18n="HL_DXZONE_TEXT">Austin Garlip, The DXZone தளத்தில், LQ8-ஐ FT8-உடன் ஒப்பிடுகிறார்: எது கிடைக்கும், எது கிடைக்காது, எந்த முறை எதற்கு ஏற்றது, எப்படி முயல்வது.</span>
                         </span>
                     </a>
                 </li>
@@ -745,10 +2824,20 @@
                     </a>
                 </li>
                 <li class="hl-item">
+                    <a class="hl-card" href="https://hamradio.my/qft8-all-in-one-amateur-radio-app-android-ios-windows-linux/" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_hamradiomy.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_REVIEW">விமர்சனம்</span> &middot; <span data-i18n="HL_DATE_2026_12">டிசம்பர் 2026</span></span>
+                            <span class="hl-name" translate="no"><bdi>qFT8: The Free All-in-One Amateur Radio App for Android, iOS, Windows, macOS and Linux</bdi></span>
+                            <span class="hl-text" data-i18n="HL_HAMRADIOMY_TEXT">9M2PJU, hamradio.my தளத்தில், பதிப்பு 3.47-ஐ விரிவாக மதிப்பாய்வு செய்கிறார்: தளங்கள், ரேடியோக்கள், முறைகள், பதிவேடு, SDR மற்றும் அதன் வரம்புகள்.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
                     <a class="hl-card" href="https://www.youtube.com/watch?v=xQmc_UAYTrc" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_ea3hsl.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_11">நவம்பர் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>2,600 பார்வைகள்</span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_11">நவம்பர் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>2,600 பார்வைகள்</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @EA3HSL</bdi></span></span>
                             <span class="hl-name" translate="no" lang="ca"><bdi>qFT8 Aquesta app gratuïta transforma la teva emissora</bdi></span>
                             <span class="hl-text" data-i18n="HL_EA3HSL_TEXT">EA3HSL RADIOAFICIONAT qFT8-ஐ Icom IC-706MKIIG உடன் இணைத்து, SSTV மற்றும் மோர்ஸை நேரடி ஒலிபரப்பில் முயன்று, செயலியைச் சுற்றிக் காட்டுகிறார். கேட்டலான் மொழியில்.</span>
                         </span>
@@ -765,10 +2854,20 @@
                     </a>
                 </li>
                 <li class="hl-item">
+                    <a class="hl-card" href="https://www.galanto.com/en/qft8-lq8-digital-amateur-radio-hb9iph/" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_galanto.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">கட்டுரை</span> &middot; <span data-i18n="HL_DATE_2026_11">நவம்பர் 2026</span></span>
+                            <span class="hl-name" translate="no"><bdi>qFT8 and LQ8: How one person and two vibrant communities are changing the rules of the game in digital amateur radio communications</bdi></span>
+                            <span class="hl-text" data-i18n="HL_GALANTO_TEXT">LZ3AI, galanto.com தளத்தில், qFT8-ஐ சட்டைப்பையில் ஒரு முழுமையான டிஜிட்டல் நிலையமாக அறிமுகப்படுத்தி, LQ8 ஒரு தொடர்பை எப்படிச் சுருக்குகிறது என்று விளக்குகிறார். பல்கேரிய, ஆங்கில மொழிகளில்.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
                     <a class="hl-card" href="https://www.youtube.com/watch?v=VASt0ohkRfM" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_vk3ye.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_11">நவம்பர் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>8,800 பார்வைகள்</span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_11">நவம்பர் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>8,800 பார்வைகள்</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @vk3ye</bdi></span></span>
                             <span class="hl-name" translate="no"><bdi>Trying qFT8: The app that does almost all modes</bdi></span>
                             <span class="hl-text" data-i18n="HL_VK3YE_TEXT">Peter Parker, VK3YE, தன் QMX-உடன் ஒரு போனை இணைத்து பல முறைகளை முயல்கிறார்: “பயன்படுத்த எளிது (இணைத்தால் போதும்)”.</span>
                         </span>
@@ -778,7 +2877,7 @@
                     <a class="hl-card" href="https://www.youtube.com/watch?v=qWEyMDbLxug" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_aa3k.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_11">நவம்பர் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>2,100 பார்வைகள்</span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_11">நவம்பர் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>2,100 பார்வைகள்</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @aa3konthego</bdi></span></span>
                             <span class="hl-name" translate="no"><bdi>How to Run FT8 on Your Phone with QMX &amp; qFT8</bdi></span>
                             <span class="hl-text" data-i18n="HL_AA3K_TEXT">Android போன் அல்லது டேப்லெட்டை QMX-உடன் இணைத்து, லேப்டாப் இல்லாமல் FT8 தொடர்புகளைச் செய்வது எப்படி என்று AA3K On The Go படிப்படியாகக் காட்டுகிறது.</span>
                         </span>
@@ -795,10 +2894,20 @@
                     </a>
                 </li>
                 <li class="hl-item">
+                    <a class="hl-card" href="https://hb9lu.ch/die-amateurfunk-app-fuer-das-smartphone-qft8/" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_hb9lu.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">கட்டுரை</span> &middot; <span data-i18n="HL_DATE_2026_10">அக்டோபர் 2026</span></span>
+                            <span class="hl-name" translate="no" lang="de"><bdi>Die Amateurfunk-App für das Smartphone – qFT8</bdi></span>
+                            <span class="hl-text" data-i18n="HL_HB9LU_TEXT">HB9THJ, சுவிஸ் ரேடியோ கிளப் HB9LU தளத்தில், லேப்டாப் இல்லாமல் SOTA மற்றும் POTA-வுக்கான முழுமையான டிஜிட்டல் நிலையமாக qFT8-ஐ அறிமுகப்படுத்துகிறார். ஜெர்மன் மொழியில்.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
                     <a class="hl-card" href="https://www.youtube.com/watch?v=cI8gM3cFjYM" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_radiorover.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_10">அக்டோபர் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>31,100 பார்வைகள்</span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_10">அக்டோபர் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>31,100 பார்வைகள்</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @theradiorover</bdi></span></span>
                             <span class="hl-name" translate="no"><bdi>The Ham Radio Phone App - qFT8 - that does everything!</bdi></span>
                             <span class="hl-text" data-i18n="HL_ROVER_TEXT">The Radio Rover, ஒரு QMX மற்றும் Samsung போனுடன், qFT8-ஐ “மிகவும் பன்முகத்தன்மை கொண்ட ஹாம் போன் செயலி” என்று அறிமுகப்படுத்துகிறார்.</span>
                         </span>
@@ -828,7 +2937,7 @@
                     <a class="hl-card" href="https://radio-hobbyist.com/qft8-review-ft8-ft4-android-app/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_review.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_REVIEW">விமர்சனம்</span> &middot; <span data-i18n="HL_DATE_2026_08">ஆகஸ்ட் 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_REVIEW">விமர்சனம்</span> &middot; <span data-i18n="HL_DATE_2026_08">ஆகஸ்ட் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span><span data-i18n="HL_UPDATED_2026_12">டிசம்பரில் புதுப்பிக்கப்பட்டது</span></span></span>
                             <span class="hl-name" data-i18n="HL_REVIEW_T">radio-hobbyist.com-இல் விமர்சனம்</span>
                             <span class="hl-text" data-i18n="HL_REVIEW_TEXT">Rick Blythe, VE3CNU, பதிப்பு 2.20-ஐ விமர்சிக்கிறார்: “Android வழியான கையடக்க FT8 இயக்கத்திற்கு மிகவும் பரிந்துரைக்கப்படுகிறது.”</span>
                         </span>
@@ -838,7 +2947,7 @@
                     <a class="hl-card" href="https://www.youtube.com/watch?v=8nhHQ7cLD5A" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_m0fxb.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_08">ஆகஸ்ட் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>4,600 பார்வைகள்</span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">வீடியோ</span> &middot; <span data-i18n="HL_DATE_2026_08">ஆகஸ்ட் 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>4,600 பார்வைகள்</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @m0fxbhamtech</bdi></span></span>
                             <span class="hl-name" translate="no"><bdi>qFT8 App &amp; QMX Plus</bdi></span>
                             <span class="hl-text" data-i18n="HL_M0FXB_TEXT">HamTech - M0FXB ஒரு சிறிய வீடியோவில் QMX+ உடன் செயலி இயங்குவதைக் காட்டுகிறார்.</span>
                         </span>
@@ -875,6 +2984,66 @@
                     </a>
                 </li>
             </ul>
+            </div>
+            <div class="hl-fade" aria-hidden="true"></div>
+            <button type="button" class="hl-next" tabindex="-1" aria-hidden="true" hidden><bdi class="hl-count" dir="ltr"></bdi><svg class="hl-down" viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button>
+            </div>
+            <script>
+            (function () {
+                var box = document.querySelector('.hl-scroll'), frame = box.parentNode, next = frame.querySelector('.hl-next');
+                var count = next.querySelector('.hl-count'), cards = box.querySelectorAll('.hl-item'), first = 0, last = 0, due = false;
+                next.hidden = false;   // its place is there from the start; the numbers follow
+                if (!('IntersectionObserver' in window)) { next.hidden = true; return; }
+                function top(card) { return card.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientTop; }
+                // the box ends in the middle of a card: one sees at once that there is more
+                function fit() {
+                    box.style.height = '';
+                    var room = box.clientHeight, most = Math.max(room, Math.min(room * 1.12, window.innerHeight * 0.9 - 48)), i = 0;
+                    box.scrollTop = 0;
+                    while (i < cards.length && top(cards[i]) + cards[i].offsetHeight <= room) i++;
+                    if (i === cards.length) return;
+                    var h = cards[i].offsetHeight, cut = Math.min(Math.max(room, top(cards[i]) + h * 0.35), top(cards[i]) + h * 0.65);
+                    if (cut > most && i > 1) cut = top(cards[i - 1]) + cards[i - 1].offsetHeight * 0.65;
+                    box.style.height = Math.round(cut) + box.offsetHeight - room + 'px';
+                }
+                function show() {
+                    due = false;
+                    var room = box.clientHeight, end = box.scrollTop + room >= box.scrollHeight - 2;
+                    first = -1;
+                    Array.prototype.forEach.call(cards, function (c, i) {
+                        var t = top(c), h = c.offsetHeight, seen = Math.min(t + h, room) - Math.max(t, 0);
+                        if (seen >= h * 0.6) { if (first < 0) first = i; last = i; }
+                        if (t < 2 * room && t + h > -room) c.querySelector('img').loading = 'eager';   // the next pictures, before they are needed
+                    });
+                    if (first >= 0) count.textContent = (first + 1) + '\u2013' + (last + 1) + ' / ' + cards.length;
+                    frame.classList.toggle('hl-more', !end);
+                }
+                function later() { if (!due) { due = true; requestAnimationFrame(show); } }
+                next.addEventListener('mousedown', function (e) { e.preventDefault(); });   // the pointer's button never takes the focus
+                next.addEventListener('click', function () {
+                    var c = cards[Math.min(last + 1, cards.length - 1)];
+                    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    box.scrollBy({ top: top(c) - 10, behavior: calm ? 'auto' : 'smooth' });
+                });
+                function start() {
+                    var width = 0, near = new IntersectionObserver(function (es) {
+                        if (!es.some(function (e) { return e.isIntersecting; })) return;
+                        near.disconnect();
+                        function size() {
+                            if (box.clientWidth === width) return;
+                            width = box.clientWidth;
+                            var at = box.scrollTop;
+                            fit(); box.scrollTop = at; show();
+                        }
+                        size();
+                        box.addEventListener('scroll', later, { passive: true });
+                        window.addEventListener('resize', size);
+                    }, { rootMargin: '600px' });
+                    near.observe(frame);
+                }
+                if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+            })();
+            </script>
         </div>
 
         <div class="features contributors-box">
@@ -1048,6 +3217,114 @@
     fromHash();
 })();
 </script>
+    <!-- SEO-LLM-1: schema.org data (SoftwareApplication + WebSite), written per language by
+         tools/generate_web_languages.py from the page's own texts (data.js gives the version and date) -->
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://qft8.com/#app",
+   "name": "qFT8",
+   "url": "https://qft8.com/ta/",
+   "description": "கையடக்க அமெச்சூர் ரேடியோ, SWL மற்றும் SDR. qFT8 என்பது Android, iOS, Windows, macOS மற்றும் Linux-க்கான இலவச FT8 செயலி; விளம்பரம் இல்லை, கணக்கு தேவையில்லை. QMX மற்றும் IC-7300 உட்பட 156 ரேடியோக்களுடன் செருகி இயக்கலாம். FT8, FT4, FT2, LQ8, JS8, WSPR, CW, RTTY, SSTV மற்றும் SSB, முழு AUTO, நேரடி உலக வரைபடம், POTA, SOTA மற்றும் ஆன்லைன் பதிவேடுகள், 70 மொழிகளில்.",
+   "inLanguage": "ta",
+   "applicationCategory": "CommunicationApplication",
+   "applicationSubCategory": "Amateur radio, SWL (shortwave listening) and SDR: digital modes (FT8, FT4, JS8, WSPR, CW, RTTY, SSTV, SSB), SDR receivers",
+   "operatingSystem": "Android 6.0 or newer, iOS, Windows, macOS, Linux",
+   "softwareVersion": "3.50",
+   "dateModified": "2026-12-19",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "இலவசம், விளம்பரம் இல்லை, கணக்கு இல்லை",
+    "Android தொலைபேசிகள் மற்றும் டேப்லெட்கள், iOS, Windows, macOS மற்றும் Linux",
+    "156 ரேடியோக்களுடன் செருகி இயக்கலாம்",
+    "கேட்டல் (SWL): SDR பெறுநர்கள், SWL ADIF உடன் கேட்ட பதிவு, SOTA மற்றும் RAZA ஏற்றுமதிகள்",
+    "FT8, FT4, FT2, LQ8, Q65, MSK144, FST4, FST4W, JS8, WSPR, CW, RTTY, JTTY, SSTV, DRAW மற்றும் SSB",
+    "முழு AUTO அல்லது ஒரு-கிளிக் கைமுறை அழைப்பு",
+    "தனது சொந்த டிகோடர்களும் என்கோடர்களும், புதிதாக எழுதப்பட்டவை",
+    "நிகழ்நேர spot-கள், POTA, SOTA, LQ8 செயல்பாடு மற்றும் பேண்ட் பரவலுடன் நேரடி உலக வரைபடம்",
+    "விருதுத் திட்டங்களும் போட்டிகளும்: POTA, SOTA, WWFF, IOTA, HEMA, GMA மற்றும் பல; ARRL Field Day மற்றும் பிற போட்டிகள் (சோதனை)",
+    "QRZ, Logbook of the World, Wavelog, Cloudlog, qFT8log, HRDLog, HamQTH, WRL, Club Log மற்றும் eQSL உடன் ஒருங்கிணைகிறது; ADIF, SOTA மற்றும் POTA",
+    "எந்த உலாவியிலிருந்தும் தொலைக்கட்டுப்பாடு",
+    "70 மொழிகள்",
+    "செயலியிலேயே உள்ளவை, அமெச்சூர்களுக்கும் கேட்பவர்களுக்கும் (SWL): நீங்கள் தொடர்பு கொள்ளும் அல்லது கேட்கும் முறைகள், பட்டைகள், DXCC அமைப்புகள், கிரிட் சதுரங்களுக்கான நட்சத்திரங்கள், உங்கள் முன்னேற்றத்துடன் நிரம்பும் சான்றிதழ், பகிரக்கூடிய சாதனைகள்.",
+    "பயன்பாடு சான்றிதழை தானே உருவாக்குகிறது, உங்கள் சொந்த பதிவிலிருந்து: விண்ணப்பிக்க எதுவும் இல்லை, அனுப்ப எதுவும் இல்லை. இரண்டு திட்டங்கள் உள்ளன: HAM (பதிவான தொடர்புகள்) மற்றும் SWL (நீங்கள் கேட்ட நிலையங்கள்).",
+    "70 மொழிகள், 258 ரேடியோ மாடல்கள், 33 ரேடியோ பிராண்டுகள், 314 முறைகள்",
+    "HAM: FT8, LQ8, FT4, FT2, JT65, JT9, JT4, QRA64, Q65, FST4, MSK144, METEOR, LQ4, LQ2, LQ16, WSPR, FST4W, QRSS 3, QRSS 6, QRSS 10, QRSS 30, QRSS 60, QRSS 120, DFCW 3, DFCW 6, DFCW 10, DFCW 30, DFCW 60, DFCW 120, FSKCW 3, FSKCW 6, FSKCW 10, FSKCW 30, FSKCW 60, FSKCW 120, QRSS HELL, PI4, PI4-80, JS8, RTTY, JTTY, PSK31, PSK63, PSK125, PSK250, QPSK31, QPSK63, PSK500, QPSK125, QPSK250, PSK125R, PSK250R, PSK500R, PSK1000R, 8PSK125, 8PSK250, 8PSK500, 8PSK1000, 8PSK125F, 8PSK125FL, 8PSK250F, 8PSK250FL, 8PSK500F, 8PSK1000F, 8PSK1200F, OFDM500F, OFDM750F, PSK1000, QPSK500, PSK63F, PSK125C12, PSK250C6, PSK500C2, PSK500C4, PSK800C2, PSK1000C2, PSK63RC4, PSK63RC5, PSK63RC10, PSK63RC20, PSK63RC32, PSK125RC4, PSK125RC5, PSK125RC10, PSK125RC12, PSK125RC16, PSK250RC2, PSK250RC3, PSK250RC5, PSK250RC6, PSK250RC7, PSK500RC2, PSK500RC3, PSK500RC4, PSK800RC2, PSK1000RC2, PSK10, PSKFEC31, PSKAM10, PSKAM31, PSKAM50, PSK220F, FSK31, FSQ 6, FSQ 4.5, FSQ 3, FSQ 2, IFKP 1.0, IFKP 0.5, IFKP 2.0, WSQ 0.5, WSQ 1.0, WSQ 0.25, WSQ2, OLIVIA 8/250, OLIVIA 8/500, OLIVIA 16/500, OLIVIA 32/1000, OLIVIA 4/250, OLIVIA 4/125, OLIVIA 4/500, OLIVIA 4/1000, OLIVIA 4/2000, OLIVIA 8/125, OLIVIA 8/1000, OLIVIA 8/2000, OLIVIA 16/1000, OLIVIA 16/2000, OLIVIA 32/2000, OLIVIA 64/500, OLIVIA 64/1000, OLIVIA 64/2000, CONTESTIA 4/250, CONTESTIA 8/250, CONTESTIA 16/500, CONTESTIA 32/1000, CONTESTIA 4/125, CONTESTIA 4/500, CONTESTIA 4/1000, CONTESTIA 4/2000, CONTESTIA 8/125, CONTESTIA 8/500, CONTESTIA 8/1000, CONTESTIA 8/2000, CONTESTIA 16/250, CONTESTIA 16/1000, CONTESTIA 16/2000, CONTESTIA 32/2000, CONTESTIA 64/500, CONTESTIA 64/1000, CONTESTIA 64/2000, MT63 2000L, MT63 1000L, MT63 500L, MT63 1000S, MT63 500S, MT63 2000S, THOR 16, THOR 11, THOR 22, THOR 8, THOR MICRO, THOR 4, THOR 5, THOR 25X4, THOR 32, THOR 44, THOR 50X1, THOR 50X2, THOR 56, THOR 100, DOMINOEX 11, DOMINOEX 16, DOMINOEX 8, DOMINOEX MICRO, DOMINOEX 44, DOMINOEX 88, DOMINOEX 4, DOMINOEX 5, DOMINOEX 22, MFSK16, MFSK32, MFSK64, MFSK4, MFSK8, MFSK11, MFSK22, MFSK31, MFSK64L, MFSK128, MFSK128L, THROB 1, THROB 2, THROB 4, THROBX 1, THROBX 2, THROBX 4, FELD HELL, SLOW HELL, HELL X5, HELL X9, FSK HELL, FSK HELL 105, HELL 80, PSK HELL, PSK HELL 105, C/MT HELL, C/MT HELL 7, S/MT HELL, SCAMP FSK, SCAMP FAST, SCAMP SLOW, SCAMP VSLOW, SCAMP OOK, SCAMP OOK SLOW, SSB, SSB I/Q, CW, AM, AM I/Q, FM, FM I/Q, SSTV, HamDRM, MFSK PIC, DRAW, FreeDV, M17 voice, DMR, D-STAR, Fusion YSF, M17, APRS 1200, HF PACKET 300, IL2P 300 BPSK, IL2P 600 QPSK, IL2P 1200 BPSK, IL2P 2400 QPSK, PACKET 2400, PACKET 2400 AFSK, PACKET 4800, Packet 9600-76k8, NBEMS MT63 2000L, NBEMS MT63 1000L, NBEMS MT63 500L, NBEMS OLIVIA 8/500, NBEMS OLIVIA 8/250, NBEMS OLIVIA 16/500, NBEMS OLIVIA 32/1000, NBEMS THOR 22, NBEMS THOR 16, NBEMS MFSK32, NBEMS MFSK16, NBEMS DOMINOEX 22, NBEMS PSK250R, NBEMS PSK125R, NBEMS PSK500R, FSK ARQ, FSK FEC, FSK FEC 200, AMTOR ARQ, AMTOR FEC, ALE 2G, ALE 400",
+    "SWL: AM broadcast I/Q, FM + RDS I/Q, DAB / DAB+ I/Q, DRM / DRM+ I/Q, DATV DVB-S (TV digital), ATV (TV analog / NBTV), DCF77 / MSF / WWVB (time signals), WWV / CHU / JJY (time signals), BPM / RWM / LOL (time signals), Loran-C / eLoran, DGPS, Weather fax, NAVTEX, DSC, SITOR-B, VHF DSC, SITOR-A, Inmarsat-C EGC, RTTY SYNOP / METAR, NCDXF / IARU (Beacons / sounders), Chirp / CODAR (Beacons / sounders), NDB (Beacons / sounders), ALE 2G, ARDOP, PACTOR-I, Mercury, Codec 2 data, CTCSS / DCS / DTMF (Selcall / tones), Airband voice, Marine VHF, ADS-B (aircraft), UAT 978 (aircraft), AIS (ships), VDES ASM (ships), VOR (Navaids), ILS (Navaids), DME (Navaids), OM / MM / IM (Navaids), APT (weather satellites), Meteor LRPT (weather satellites), Meteor LRPT 80k (weather satellites), GOES HRIT (weather satellites), MetOp AHRPT (weather satellites), NOAA HRPT (weather satellites), Meteor-M HRPT (weather satellites), RS41 (radiosondes), Horus / SSDV (Balloons), Weather sensors, SAME / EAS (weather alerts), Satellite telemetry, BPSK 1200/2400 (Satellite telemetry), FUNcube (Satellite telemetry), GOMspace AX100 (Satellite telemetry), CCSDS / LilacSat (Satellite telemetry), GOMspace U482C (Satellite telemetry), QO-100 (beacon lock, LNB drift), Argos-3 (Sat data), GPS, GLONASS, BeiDou + SBAS, POCSAG (DAPNET) (amateur pagers), Raw view, PSK (blind), Hydrogen line, Radio JOVE, VLF SID, VLF sferics / whistlers",
+    "Icom: IC-78, IC-271, IC-275, IC-375, IC-471, IC-475, IC-575, IC-703, IC-705, IC-706, IC-706MKII, IC-706MKIIG, IC-707, IC-718, IC-725, IC-725A, IC-726, IC-728, IC-729, IC-735, IC-736, IC-737, IC-738, IC-746, IC-746PRO, IC-751, IC-751A, IC-756, IC-756PRO, IC-756PRO2, IC-756PRO3, IC-761, IC-765, IC-775, IC-781, IC-820H, IC-821H, IC-905, IC-910H, IC-970, IC-1271, IC-1275, IC-2730, IC-7000, IC-7100, IC-7200, IC-7300, IC-7300 MKII, IC-7400, IC-7410, IC-7600, IC-7610, IC-7700, IC-7760, IC-7800, IC-7850, IC-7851, IC-9100, IC-9700, IC-F8101, IC-M700PRO, IC-M710, IC-M802, IC-M803, IC-R6, IC-R10, IC-R20, IC-R30, IC-R71, IC-R72, IC-R75, IC-R7000, IC-R7100, IC-R8500, IC-R8600, IC-R9000, IC-R9500, IC-RX7, ID-1 (23 cm), ID-31A, ID-31E, ID-51A, ID-51E, ID-52A, ID-52A PLUS, ID-52E PLUS, ID-4100, ID-5100",
+    "Yaesu: FRG-100, FRG-8800, FRG-9600, FT-100, FT-100D, FT-450, FT-450D, FT-600, FT-650, FT-710, FT-736R, FT-747GX, FT-757GX, FT-757GX II, FT-767GX, FT-817, FT-818, FT-840, FT-847, FT-847 (one-way CAT), FT-857, FT-857D, FT-890, FT-891, FT-897, FT-897D, FT-900, FT-920, FT-950, FT-990, FT-991, FT-991A, FT-1000, FT-1000D, FT-1000MP, FT-1000MP Mark-V, FT-2000, FT-DX (other series), FT-DX10, FT-DX101, FT-DX9000, FTX-1, VR-5000, FT-2000D",
+    "Kenwood: R-5000, TH-D7A, TH-D7E, TH-D72A, TH-D72E, TH-D74, TH-F6A, TH-F7E, TH-G71, TK-90, TM-D700, TM-D710, TM-D710G, TM-V7, TM-V71A, TM-V71E, TS-50S, TS-140S, TS-440S, TS-450S, TS-480, TS-570, TS-590, TS-680S, TS-690S, TS-711A, TS-711E, TS-790A, TS-790E, TS-811A, TS-811E, TS-850S, TS-870S, TS-890S, TS-940S, TS-950S, TS-950SDX, TS-990S, TS-2000",
+    "AOR: AR2700, AR3000A, AR3030, AR5000, AR5000A, AR7030, AR7030 Plus, AR8000, AR8200, AR8600, SR2200",
+    "Ten-Tec: RX-320, RX-331, RX-340, TT-516 Argonaut V, TT-563, TT-564 Omni VI, TT-565 Orion, TT-566 Orion II, TT-588 Omni VII, TT-599 Eagle",
+    "Xiegu: G90, G90S, G106, G106C, G7250, X108, X108G, X5105, X6100, X6200",
+    "Elecraft: K2 (KIO2), K3, K4, KH1, KX2, KX3",
+    "Rohde & Schwarz: EB200, EK895, ESMC, XK2100 (receive only), EK896",
+    "Uniden: BC245XLT, BC250D, BC780XLT, BC895XLT, BC898T",
+    "JRC: NRD-525, NRD-535, NRD-535D, NRD-545",
+    "Codan: 2110, Envoy, NGT",
+    "Drake: R-8, R-8A, R-8B",
+    "FlexRadio: 6000 (CAT), 8000 (CAT), PowerSDR (CAT)",
+    "Alinco: DX-77, DX-SR8",
+    "FX-4CR: FX-4CR, (F5BUD V2 firmware)",
+    "GuoHe: PMR-171, Q900",
+    "Lab599: Discovery TX-500, TX-500MP",
+    "QRP Labs: QDX, QMX",
+    "Racal: RA3702, RA6790/GM",
+    "Wolf SDR: Wolf SDR, Wolf SDR (FT-450 CAT)",
+    "(tr)uSDX, (tr)uSDX (audio over USB), ELAD FDM-DUO, Hilberling PT-8000A, KN990, mcHF QRP SDR, Microtelecom Perseus (its program's CAT), QuantumSDR, Radio Shack PRO-2052, Skanti TRP 8000, usdr, uSDX+, Vertex Standard VX-1700"
+   ],
+   "image": "https://qft8.com/qft8.jpg",
+   "screenshot": [
+    "https://qft8.com/media/qft8_pc_loop_poster.jpg",
+    "https://qft8.com/media/qft8_android_loop_poster.jpg"
+   ],
+   "downloadUrl": "https://qft8.com/ta/#download",
+   "installUrl": "https://play.google.com/store/apps/details?id=com.ft8.app",
+   "softwareHelp": "https://qft8.com/manual/ta/",
+   "author": {
+    "@id": "https://qft8.com/#author"
+   },
+   "publisher": {
+    "@id": "https://qft8.com/#author"
+   },
+   "sameAs": [
+    "https://play.google.com/store/apps/details?id=com.ft8.app",
+    "https://apps.microsoft.com/detail/9NCWHRF48SW9",
+    "https://apps.apple.com/app/qft8/id6818041674?platform=mac",
+    "https://apps.apple.com/app/qft8/id6818041674",
+    "https://t.me/qFT8app",
+    "https://github.com/lquesada/qFT8"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://qft8.com/#author",
+   "name": "Luis Quesada Torres",
+   "alternateName": "HB9IPH",
+   "url": "https://www.luisquesada.com"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://qft8.com/#website",
+   "name": "qFT8",
+   "url": "https://qft8.com/",
+   "inLanguage": "ta",
+   "publisher": {
+    "@id": "https://qft8.com/#author"
+   }
+  }
+ ]
+}
+    </script>    <!-- End JSON-LD -->
 </body>
 
 </html>

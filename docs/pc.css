@@ -61,11 +61,14 @@
 .monitor-screen video {
     display: block;
     width: 100%;
-    height: auto;
     user-select: none;
     -webkit-user-select: none;
     -webkit-user-drag: none;
     pointer-events: none;
+}
+
+.monitor-screen img {
+    height: auto;
 }
 
 .monitor-neck {
@@ -236,6 +239,11 @@
     justify-content: flex-end;
     gap: 8px 10px;
     margin-left: auto;
+}
+
+/* WEB-FAST-1224: the page may be drawn while the list is still arriving; it shows once the visitor's own row is in its place */
+.dl-wait .dl-more {
+    display: none;
 }
 
 .dl-store {
@@ -1331,9 +1339,144 @@ html.fc-lb-open {
     .highlights-box .hl-dot {
         display: none;
     }
+    /* a video's line flows around the picture and its channel's handle is never split: a long one goes below the picture */
+    .highlights-box .hl-video {
+        display: block;
+    }
+    .highlights-box .hl-handle {
+        display: flow-root;
+        width: max-content;
+        max-width: 100%;
+    }
 }
 @media (max-width: 350px) {
     .highlights-box .hl-pic {
         width: 84px;
+    }
+}
+
+/* WEB-HIGHLIGHTS-BOX-1224 (user 2026-12-24): the cards in a box that scrolls, four to five high on a computer. At its end the page
+   scrolls on (no overscroll-behavior), and beside it there is always room for a finger. */
+.highlights-box .hl-frame {
+    position: relative;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.26);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 16px;
+}
+.highlights-box .hl-scroll {
+    box-sizing: border-box;
+    height: min(680px, 84vh);
+    padding: 12px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    scroll-padding: 12px;
+}
+.highlights-box .hl-scroll:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: -3px;
+    border-radius: 16px 16px 0 0;
+}
+/* a scroll bar that is always there, in the page's colours (also on a Mac, which hides its own); phones draw theirs only while
+   the finger scrolls: there the cut card, the fade and the arrow say it */
+.highlights-box .hl-scroll::-webkit-scrollbar {
+    width: 12px;
+}
+.highlights-box .hl-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.07);
+}
+.highlights-box .hl-scroll::-webkit-scrollbar-thumb {
+    min-height: 48px;
+    background: var(--accent-color);
+    border: 3px solid #151b29;
+    border-radius: 6px;
+}
+@supports not selector(::-webkit-scrollbar) {
+    .highlights-box .hl-scroll {
+        scrollbar-color: var(--accent-color) rgba(255, 255, 255, 0.07);
+    }
+}
+.highlights-box .hl-fade {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 48px;
+    height: 72px;
+    margin-inline-end: 12px;
+    background: linear-gradient(to bottom, rgba(10, 14, 24, 0), rgba(10, 14, 24, 0.94));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.highlights-box .hl-more .hl-fade {
+    opacity: 1;
+}
+.highlights-box .hl-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    background: rgba(56, 189, 248, 0.10);
+    border: 0;
+    border-top: 1px solid rgba(56, 189, 248, 0.28);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.highlights-box .hl-next[hidden] {
+    display: none;
+}
+.highlights-box .hl-more .hl-next {
+    cursor: pointer;
+}
+.highlights-box .hl-more .hl-next:hover {
+    background: rgba(56, 189, 248, 0.2);
+    color: #ffffff;
+}
+.highlights-box .hl-down {
+    display: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--accent-color);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.highlights-box .hl-more .hl-down {
+    display: block;
+}
+@media (min-width: 761px) {
+    .highlights-box .hl-list {
+        gap: 12px;
+    }
+    .highlights-box .hl-card {
+        padding: 12px;
+        gap: 16px;
+    }
+    .highlights-box .hl-pic {
+        flex-basis: 176px;
+    }
+}
+@media (max-width: 760px) {
+    .highlights-box .hl-frame {
+        margin-inline: -20px;
+    }
+    .highlights-box .hl-scroll {
+        height: min(620px, 72vh);
+        padding: 8px;
+    }
+    .highlights-box .hl-card {
+        padding: 12px;
+    }
+    .highlights-box .hl-text {
+        font-size: 0.88rem;
+        line-height: 1.45;
     }
 }

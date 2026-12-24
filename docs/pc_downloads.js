@@ -126,7 +126,11 @@ function showDownloadsFirst(ids) {
     });
     if (mineList) {
         mineList.hidden = !mine.length;
-        mine.forEach(el => { el.classList.add('dl-mine'); mineList.appendChild(el); });
+        mine.forEach(el => {
+            el.classList.add('dl-mine');
+            el.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });   // WEB-FAST-1224: this row's store button is on the first screen
+            mineList.appendChild(el);
+        });
         if (mine.length && more && !dlClosedOnce && !dlHashInList()) { more.open = false; dlClosedOnce = true; }
         return true;
     }
