@@ -1,11 +1,11 @@
 // qFT8 Global Release and App Metadata Configuration
-const LATEST_VERSION = "3.50";
-const LATEST_DATE = "2026-12-19";
-const LATEST_SIZE = "27.56MB";
-const PC_SIZES = {"linux-32bits.tar.gz":"84.69MB","linux-64bits.tar.gz":"65.46MB","linux-arm64.tar.gz":"81.31MB","linux-armv7l.tar.gz":"75.94MB","macos-universal.dmg":"110.08MB","manual.zip":"83.75MB","windows-32bits.zip":"56.71MB","windows-64bits.zip":"49.06MB","windows-arm64.zip":"46.45MB"};
-const JAR_SIZE = "62.90MB";
-const BRIDGE_JAR_SIZE = "1.17MB";
-const IPA_SIZE = "39.67MB";
+const LATEST_VERSION = "3.51";
+const LATEST_DATE = "2026-12-25";
+const LATEST_SIZE = "29.09MB";
+const PC_SIZES = {"linux-32bits.tar.gz":"86.72MB","linux-64bits.tar.gz":"67.48MB","linux-arm64.tar.gz":"83.30MB","linux-armv7l.tar.gz":"77.91MB","macos-universal.dmg":"112.34MB","manual.zip":"86.55MB","windows-32bits.zip":"58.69MB","windows-64bits.zip":"51.02MB","windows-arm64.zip":"48.35MB"};
+const JAR_SIZE = "66.19MB";
+const BRIDGE_JAR_SIZE = "1.23MB";
+const IPA_SIZE = "41.56MB";
 
 // Supported application languages
 const supportedLanguages = ['en', 'es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'eo', 'ro', 'hi', 'ar', 'ca', 'eu', 'gl', 'id', 'ko', 'bn', 'ur', 'vi', 'tr', 'nl', 'pl', 'ha', 'cs', 'uk', 'sv', 'fi', 'da', 'he', 'hu', 'no', 'sk', 'th', 'sr-latn', 'sr-cyrl', 'el', 'hr', 'bg', 'sl', 'lt', 'lv', 'et', 'fa', 'fil', 'mk', 'sq', 'bs', 'be', 'kk', 'ka', 'hy', 'is', 'ms', 'sw', 'ta', 'te', 'mr', 'ne', 'si', 'mn', 'af', 'ga', 'az', 'uz', 'ky', 'tg'];

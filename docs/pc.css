@@ -462,6 +462,37 @@
         flex: 1 0 100%;
         justify-content: flex-start;
         margin-left: 0;
+        min-width: 0;
+    }
+    /* WEB-DL-WIDE-1223: a long language's button breaks its words over two lines instead of pushing the page wider than the
+       screen; the size stays in one piece (tools/test_website_narrow.py lays out every language) */
+    .dl-direct,
+    .dl-mine-tag {
+        box-sizing: border-box;
+        max-width: 100%;
+        flex-wrap: wrap;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .dl-direct .dl-size,
+    .dl-direct #latest-size {
+        white-space: nowrap;
+    }
+}
+
+/* ... and on the narrowest phones the long words of the headings (Finnish, Russian, Greek, Tamil, ...) get smaller letters
+   first; a word still too long breaks, at a hyphen where the browser knows the language */
+@media (max-width: 374px) {
+    .main-title {
+        font-size: 1.75rem;
+    }
+    .features h2 {
+        font-size: 1.4rem;
+    }
+    .main-title,
+    .features h2 {
+        overflow-wrap: break-word;
+        hyphens: auto;
     }
 }
 
@@ -1104,6 +1135,20 @@ html.fc-lb-open {
     font-size: 1.9rem;
     line-height: 1.1;
     color: var(--accent-color);
+}
+/* a phone: two and two */
+@media (max-width: 480px) {
+    .feature-catalog ul.fc-counts {
+        gap: 8px;
+        margin-inline: -12px;
+    }
+    .feature-catalog ul.fc-counts li {
+        padding-inline: 8px;
+        font-size: 0.85rem;
+    }
+    .feature-catalog ul.fc-counts strong {
+        font-size: 1.45rem;
+    }
 }
 .feature-catalog details.fc-all {
     margin-top: 14px;
