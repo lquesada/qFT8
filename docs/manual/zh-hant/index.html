@@ -172,6 +172,7 @@
                 <li><a href="#mode-beacons"><span translate="no">NCDXF</span> 信標（<span translate="no">BCN</span>）</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span>（影像）</a></li>
                 <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span>（數位圖片）</a></li>
+                <li><a href="#nds500-mode"><span translate="no">NDS-500</span>（500 Hz 頻寬的數位圖片）</a></li>
                 <li><a href="#mfsk-pictures-mode"><span translate="no">MFSK</span>、<span translate="no">THOR</span>、<span translate="no">IFKP</span> 和 <span translate="no">FSQ</span> 中的圖片（實驗性）</a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span>（瀑布圖上的圖片）</a></li>
                 <li><a href="#satellites">衛星與地圖羅盤</a></li>
@@ -188,6 +189,7 @@
                         <li><a href="#tx-limit">連續發射時間上限</a></li>
                         <li><a href="#remote-control">遠端控制 Web 伺服器</a></li>
                         <li><a href="#webserver-headless">無螢幕執行 qFT8（Web 伺服器）</a></li>
+                        <li><a href="#decode-recording">解碼錄音（命令列）</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
                         <li><a href="#info-server">qFT8 唯讀資訊伺服器</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
@@ -229,16 +231,13 @@
             </p>
 
             <p>
-                qFT8 是一款免費應用程式，不含廣告。其原始碼的授權條款將在原始碼發布時確定（<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">LICENSE</a>）。
+                qFT8 是一款免費應用程式，不含廣告。其原始碼的授權條款將在原始碼發布時確定（<a href="../../license/">LICENSE</a>）。
             </p>
 
             <p>
                 <a href="https://www.luisquesada.com" target="_blank"><span translate="no">Luis Quesada Torres</span></a>（<a href="https://www.qrz.com/db/HB9IPH" target="_blank">HB9IPH</a>）於 2026 年開發了 qFT8，擁有其著作權並保留所有權利。
             </p>
 
-            <p>
-                qFT8 包含來自以下專案的部分內容：usb-serial-for-android（版權所有 &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause）、Roboto（版權所有 &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0）、Roboto Mono（版權所有 &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0）、Natural Earth（Public Domain）、hamradio-zones-geojson（版權所有 &copy; 2024 HB9HIL, HA8TKS, MIT license）、RADE V1 and V2 speech-codec model weights（版權所有 &copy; 2024, drowe67, BSD-2-Clause）、FARGAN vocoder and pitch estimator model weights（版權所有 &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause）、Big CTY（版權所有 &copy; Jim Reisert AD1C，免費提供給業餘無線電社群）、SatNOGS DB（CC BY-SA 4.0）、CelesTrak 以及 Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime（版權所有 &copy; Oracle and/or its affiliates and other contributors，GPLv2 with the Classpath Exception）。這些第三方作者或專案均未對 qFT8 表示認可，也與 qFT8 沒有關聯。
-            </p>
 
 
             <h3>主要功能</h3>
@@ -525,7 +524,7 @@
                 <li>您移動滑桿後，qFT8 會把音量讀回來，所以滑桿顯示的是裝置實際接受的值。</li>
                 <li>沒有音量控制的裝置（macOS 上的某些輸出）會顯示灰色、沒有旋鈕的滑桿。</li>
                 <li>啟動 qFT8 後第一次發射或按 TUNE 時，裝置滑桿的喇叭圖示和旋鈕會在五秒內從灰色漸變為白色再變回來，提醒您這個音量決定了電台被驅動的強度。碰一下滑桿就會停止閃動。</li>
-                <li>拖曳滑桿時，旁邊會顯示它的百分比數值。</li>
+                <li>拖曳滑桿時，旁邊會顯示它的百分比數值。每個滑桿旁的小 − 和 + 每按一次移動 3 點；按住可持續移動。視窗較窄時不顯示。</li>
                 <li><strong>qFT8 不會變更電腦聲音設定中的其他任何內容。</strong>它從不變更音訊裝置的格式或取樣率（在 Windows 中即裝置內容中的<em>預設格式</em>）、它的增強功能或哪個裝置是預設裝置；提供此類變更的按鈕只有在您按下時才會執行。用這個滑桿設定的音量在 qFT8 關閉後保持不變，與系統本身的音量控制一樣。如果使用 qFT8 後另一個程式顯示的電台音訊不正常，請檢查為 qFT8 手動變更過的設定，包括電台本身的選單：有些電台透過其 USB 音效卡傳送的要麼是一般音訊（供 qFT8 這類程式使用），要麼是 I/Q（供 SDR 程式使用）。</li>
             </ul>
 
@@ -578,7 +577,7 @@
                 電腦版程式是<strong>用滑鼠</strong>操作的。為了安全，鍵盤絕不會按下控制項：<strong>Tab 鍵不會在控制項之間移動，空白鍵和 Enter 鍵也絕不會按下按鈕、勾選方塊或開啟 <span translate="no">TX</span></strong>。（不小心按到按鍵不會造成發射。）鍵盤能做的事：
             </p>
             <ul>
-                <li><strong>文字欄位</strong>照常接受所有按鍵：輸入呼號、訊息或搜尋。Enter 確認對話方塊的文字方塊。複製和貼上可用：Windows 和 Linux 用 <strong>Ctrl</strong>，macOS 用 <strong>Cmd</strong>（Ctrl 在那裡也可用）。</li>
+                <li><strong>文字欄位</strong>照常接受所有按鍵：輸入呼號、訊息或搜尋。Enter 確認對話方塊的文字方塊。複製和貼上可用：Windows 和 Linux 用 <strong>Ctrl</strong>，macOS 用 <strong>Cmd</strong>（Ctrl 在那裡也可用）。 按一下滑鼠右鍵會開啟選單： <strong>剪下</strong>, <strong>複製</strong>, <strong>貼上</strong>, <strong>全選</strong>.</li>
                 <li><strong>Esc</strong> 會關閉對話方塊、窗格視窗、全螢幕地圖，以及 QSO 編輯器或記錄器。</li>
                 <li><strong>Ctrl-S</strong>（macOS 上是 <strong>Cmd-S</strong>）在 QSO 編輯器中儲存。</li>
                 <li><strong>CW</strong>：您的鍵盤可以當作電鍵或雙槳（<strong>設定 &gt; CW</strong>）；當 CW 畫面是使用中的視窗時，這些按鍵（包括空白鍵和 Tab）都可用（見 <a href="#cw-mode">CW</a>）。</li>
@@ -636,7 +635,7 @@
                 主設定頁面上的<strong>匯出設定</strong>和<strong>匯入設定</strong>（位於<strong>設定檔案</strong>之下，勾選<strong>顯示進階設定</strong>後才顯示）會開啟匯出和匯入頁面（見<a href="#settings-profiles">設定檔</a>）。該檔案在 Android、iPhone 和電腦上<strong>完全相同</strong>。在手機上匯出，把檔案複製到電腦（郵件、雲端、傳輸線），再在電腦上匯入；反過來也可以。
             </p>
             <ul>
-                <li>只有當您勾選<strong>包含登入資訊和密碼</strong>時，登入資訊、密碼和 LoTW 憑證才會在檔案中。檔案不受保護：<strong>切勿與任何人分享該檔案。</strong></li>
+                <li>只有當您選擇<strong>包含密碼</strong>時，登入資訊、密碼和 LoTW 憑證才會在檔案中。檔案不受保護：<strong>切勿與任何人分享該檔案。</strong></li>
                 <li>它不包含 QSO：請用 <a href="#adif-import-export">ADIF</a> 移動日誌，或讓 <a href="#qft8-log">qFT8 日誌伺服器</a>複製它。</li>
                 <li>它不包含只與這台電腦有關的內容：音效裝置的選擇（它們是不同的裝置）、版面配置和視窗。請在電腦上重新選擇。</li>
                 <li>匯入時要求您輸入 <strong>yes</strong> 來確認，要求 <span translate="no">TX</span> 處於關閉狀態，會保留您的 QSO，而且絕不會開啟 <span translate="no">TX</span>。</li>
@@ -653,7 +652,7 @@
                 <li><strong>每個設定檔資料夾一個副本。</strong>如果您啟動 qFT8 時，另一個副本正在使用同一個資料夾，它會顯示<strong>已在執行</strong>，並提供<strong>重試</strong>或<strong>結束</strong>：兩個副本使用同一個資料夾可能會損壞您的設定和日誌。若要同時執行多個副本，例如每台電台一個，請在啟動時為每個副本指定各自的資料夾：<code>qFT8 --qft8_profile D:\qft8-radio2</code>（Windows：<code>qFT8.exe</code>）。如果 qFT8 無法寫入該資料夾，就會顯示錯誤並停止。</li>
                 <li><strong>網頁遙控。</strong>電腦版程式具有與 Android 相同的<a href="#remote-control">遠端控制 Web 伺服器</a>（預設關閉，連接埠 13497），並顯示相同的頁面，包括音量滑桿。可用來在您網路上的手機或另一台電腦上操作。它也可以無視窗執行（<code>qFT8 --webserver</code>，見<a href="#webserver-headless">無螢幕執行 qFT8</a>），適用於沒有螢幕的電腦。</li>
                 <li><strong>Bridge。</strong>電腦是常見的 <a href="#bridge">bridge</a>：電台插在它上面，由手機、iPhone 或另一台電腦上的 qFT8 來操作。它也可以不開視窗執行（<code>qFT8 --bridge</code>），適合沒有其他用途的電腦。</li>
-                <li><strong>命令列。</strong><code>qFT8 --help</code> 會列出各個選項（在 Windows 中會以小視窗顯示）：<code>--list-devices</code> 列出 qFT8 看到的所有序列埠和音效裝置，然後結束；<code>--addresses</code> 列出這台電腦的網路位址（<code>--bind</code> 接受的值：<code>all</code>、<code>localhost</code> 以及每個位址及其網路），然後結束；<code>--port &lt;device&gt;</code> 設定預設序列埠（<code>COM3</code>、<code>/dev/ttyACM0</code>）；<code>--qft8_profile &lt;folder&gt;</code> 選擇設定檔資料夾；<code>--bridge</code> 啟動 bridge；<code>--webserver</code> 在無視窗的情況下執行 qFT8，並開啟網頁遙控；<code>--video-mode=&lt;mode&gt;</code> 在該次執行中以另一種方式繪製視窗，即使 qFT8 無法開啟到足以在設定中更改<strong>視訊模式</strong>的程度（Windows：<code>default</code>、<code>d3d</code>、<code>gdi</code>；Linux：<code>default</code>、<code>xrender</code>、<code>opengl</code>、<code>x11</code>）；<code>--opengl</code> 透過 OpenGL 繪製視窗（見<a href="#pc-trouble">如果某些功能無法運作</a>）。</li>
+                <li><strong>命令列。</strong><code>qFT8 --help</code> 會列出各個選項（在 Windows 中會以小視窗顯示）：<code>--list-devices</code> 列出 qFT8 看到的所有序列埠和音效裝置，然後結束；<code>--addresses</code> 列出這台電腦的網路位址（<code>--bind</code> 接受的值：<code>all</code>、<code>localhost</code> 以及每個位址及其網路），然後結束；<code>--port &lt;device&gt;</code> 設定預設序列埠（<code>COM3</code>、<code>/dev/ttyACM0</code>）；<code>--qft8_profile &lt;folder&gt;</code> 選擇設定檔資料夾；<code>--bridge</code> 啟動 bridge；<code>--webserver</code> 在無視窗的情況下執行 qFT8，並開啟網頁遙控；<code>--decode</code> 解碼一段<a href="#decode-recording">錄音</a>；<code>--video-mode=&lt;mode&gt;</code> 在該次執行中以另一種方式繪製視窗，即使 qFT8 無法開啟到足以在設定中更改<strong>視訊模式</strong>的程度（Windows：<code>default</code>、<code>d3d</code>、<code>gdi</code>；Linux：<code>default</code>、<code>xrender</code>、<code>opengl</code>、<code>x11</code>）；<code>--opengl</code> 透過 OpenGL 繪製視窗（見<a href="#pc-trouble">如果某些功能無法運作</a>）。</li>
             </ul>
 
             <h3 id="pc-slow">速度較慢的電腦</h3>
@@ -714,6 +713,8 @@
                 <li><a href="#bridge">qFT8 bridge</a>：放在電台旁邊的電腦、Raspberry Pi 或 Android 手機或平板，電台以 USB 連接到它。這樣 iPhone 或 iPad 上的 qFT8 就能透過您自己的網路控制電台，如同直接連接一樣，包括頻率和發射。沒有其他用途的電腦（包括沒有螢幕的伺服器）可以<a href="#bridge-headless">從命令列、無視窗地</a>執行 bridge。</li>
             </ul>
 
+            <p id="iphone-qmx">以線材連接的 <span translate="no">QMX</span> 需要在其自身選單中進行以下設定： <span translate="no">VOX = on, CAT timeout = off, Rise threshold = 80, Fall threshold = 60, IQ Mode = DISABLED</span>. <span translate="no">qFT8</span>: <strong>發聲音量</strong> 90-100 %.</p>
+
             <a href="#top" class="back-to-toc">&uarr; 返回目錄</a>
         </section>
 
@@ -748,7 +749,7 @@
             <div class="highlight">
                 <p><strong>基本原則：</strong>qFT8 在裝置上執行。它只在以下情況自行連網：尋找新版本、校準時鐘、下載公開資料、查詢誰聽到了你的呼號，以及查找日誌中電台的姓名。每一項都可以關閉，也可以用設定中的<strong>網際網路功能</strong>一次全部關閉。只有在你設定了某項服務、開啟了某個選項或自己傳送時，才會傳送通聯、spot 和報告。
                 </p>
-                <p>更多詳情請參閱 qFT8 的<a href="../../privacy/">隱私權政策</a>和<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">授權條款</a>。</p>
+                <p>更多詳情請參閱 qFT8 的<a href="../../privacy/">隱私權政策</a>和<a href="../../license/">授權條款</a>。</p>
             </div>
 
             <h3 id="mandatory-callsign">輸入呼號</h3>
@@ -887,6 +888,11 @@
                     <li><strong>週期結束後繼續解碼</strong>（設定 &gt;
                         數位模式）：解碼器會多工作一會兒，可能找到更多電台。見<a href="#late-decode">週期結束後解碼</a>。</li>
                     <li><strong>即使電台未呼叫 CQ 也進行呼叫</strong>（設定 &gt; 自動操作）：讓 AUTO 也呼叫已聽到但沒有在呼叫 CQ 的電台。</li>
+                    <li><strong>在底部列頻段選擇器中顯示以下頻段</strong>（設定 &gt; 頻段選擇）：您可以在這裡啟用其他頻段，例如 2 m 和 70
+                        cm。頻段清單起初只有常用頻段；請勾選您需要的其他頻段：2 m、70 cm、23 cm 和 13 cm、4 m（僅在 ITU 第 1 區顯示）以及 11
+                        m（CB）。之後它們就會像其他頻段一樣出現在頻段按鈕的清單中；如果目前模式在該頻段有頻率，還會帶上它的常用頻率，例如 <span translate="no">FT8</span> 的
+                        144.174 和 432.174 MHz。如果要用的頻率不在清單中，請在同一頁面勾選一個<strong>自訂頻段</strong>（A 到 E），並以 kHz
+                        為單位輸入頻率。您的電台必須支援該頻段。</li>
                 </ul>
             </section>
 
@@ -1039,6 +1045,28 @@
                 <li>設定中您呼號下方的紅色說明（手機、電腦和 iPhone；它隨模式變化，LQ8 有自己的文字）指出非 FT8 標準呼號會帶來哪些限制：您的訊息不能包含 CQ
                     修飾符或您的網格定位；在訊號報告中，您的呼號以短代碼傳送，其他電台只有在完整收到您的呼號後（在您的 CQ 或呼叫中）才能顯示它；無法與另一個非標準呼號或以 /P 或 /R 結尾的呼號交換報告。</li>
                 </ul>
+
+            <h4 id="prefix-callsign">範例：帶國家前綴的呼號</h4>
+            <p>ER1XYZ 在羅馬尼亞以 <code translate="no">YO/ER1XYZ</code> 呼叫 CQ，HB9IPH 應答。寫在 <code translate="no">&lt; &gt;</code> 中的呼號以短代碼傳送。</p>
+            <ul>
+                <li><span translate="no">FT8</span>：<br>
+                    <code translate="no">CQ YO/ER1XYZ</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47</code><br>
+                    <code translate="no">HB9IPH &lt;YO/ER1XYZ&gt; -10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH R-12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; YO/ER1XYZ RR73</code><br>
+                    <code translate="no">YO/ER1XYZ &lt;HB9IPH&gt; 73</code></li>
+                <li><span translate="no">LQ8</span>：<br>
+                    <code translate="no">CQ YO/ER1XYZ KN34</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47 -12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; &lt;YO/ER1XYZ&gt; R-10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH 73</code></li>
+            </ul>
+            <ul>
+                <li><span translate="no">FT8</span>：CQ 中放不下網格定位，也放不下 POTA 這樣的修飾符，<code translate="no">YO/ER1XYZ</code> 從不傳送自己的網格定位。尚未收到完整呼號的電台看到的是 <code translate="no">&lt;...&gt;</code>。</li>
+                <li><span translate="no">LQ8</span>：CQ 可以帶網格定位或修飾符，但不能兩者都帶。<code translate="no">YO/ER1XYZ</code> 應答其他電台的 CQ 時，會傳送訊號報告，但不傳送網格定位。這適用於最多 9 個字元的呼號；10 至 13 個字元的呼號只能呼叫 CQ，不帶網格定位和修飾符。</li>
+                <li>如果雙方都是這樣的呼號，FT8 無法交換訊號報告，LQ8 可以。</li>
+            </ul>
 
             <h4 id="special-messages">您會看到但不會傳送的訊息</h4>
             <p>
@@ -1311,6 +1339,10 @@
                       <li>在 <span translate="no">TX OFF</span> 時，電台只為調諧而發射；之後 <span translate="no">TX</span> 仍保持 <span translate="no">OFF</span>。</li>
                       <li>在 <span translate="no">TX ON</span> 時，<span translate="no">TUNE</span> 會先切換為 <span translate="no">TX OFF</span>，因此調諧期間不會開始任何發射。完成後請再次按 <span translate="no">TX ON</span>。</li>
                       <li>正在發射時，或電台無法從 qFT8 調諧時，按鈕會變暗且不起作用。</li>
+                      <li><span translate="no">QMX</span> 韌體新於 <span dir="ltr" translate="no">1_04_010</span>
+                          時，<span translate="no">TUNE</span> 在 Android 手機或平板上不會啟動，並會有一張卡片說明這一點。請改為在電台自身的選單中啟動
+                          <span translate="no">Tune SWR</span>。您可以退回到韌體
+                          <span dir="ltr" translate="no">1_04_010</span>，以便從應用程式執行 <span translate="no">TUNE</span>。</li>
                       <li>調諧期間按 <span translate="no">TX</span> 會停止調諧（<span translate="no">TX OFF</span>）。</li>
                       <li>與以前一樣，調諧會在電台的連續發射上限處自動停止。</li>
                     </ul>
@@ -1412,8 +1444,7 @@
                         </li>
                         <li><strong>[自訂]</strong>（最後一列）：您在<strong>自訂目標</strong>頁面上選擇的電台；選擇這一列時會開啟該頁面（已選取時再次選取也會開啟；它不在設定中）。最上方的 <strong>沒有符合的電台時呼叫 CQ</strong>（預設勾選）：取消勾選後，若聽到的電台都不是目標，<span translate="no">AUTO</span> 會繼續收聽而不呼叫 CQ。<strong>要呼叫的電台</strong>之下有<strong>DXCC 實體</strong>、<strong>洲</strong>、<strong>CQ 分區</strong>、<strong>ITU 分區</strong>、<strong>前綴或呼號（以逗號分隔）</strong>和<strong>網格（以逗號分隔）</strong>；每份清單都有<strong>全選</strong>和<strong>全不選</strong>。一開始全部選取，因此每個電台都是目標；電台必須符合每一份清單。<strong>其中優先</strong>決定目標的先後順序，而選擇這一列時，<span translate="no">AUTO</span> 絕不會呼叫或回應<strong>要忽略的電台</strong>，即使它們在呼叫您。目標以紫色標示，其他電台則以較暗的顏色顯示在分隔線下方。切換到其他列時，您的選擇會保留。</li>
                     </ul>
-                    無論哪種條件，符合同一條件的電臺都按訊號強度排序。例如，<span translate="no">任何人</span>會優先新的呼號，而其中訊號最強的排在列表最前面。
-                    符合目標條件的電台一律排在最前面；一小段間隔與「以下電台不符合目標條件」這一行會把它們與其他電台分開。若沒有任何電台符合條件，清單頂端會顯示「沒有任何電台是目標 – 請見下方」這一行。
+                    無論哪種條件，符合同一條件的電臺都按訊號強度排序。例如，<span translate="no">任何人</span>會優先新的呼號，而其中訊號最強的排在列表最前面。 符合目標條件的電台一律排在最前面；一小段間隔與「以下電台：…」（並說明原因，例如「正在 QSO 中, 已通聯過」）這一行會把它們與其他電台分開。若沒有任何電台符合條件，這一行會在清單頂端。
                 </li>
                 <li><strong>週期</strong>：多久與該目標通聯一次：
                     <ul>
@@ -1516,7 +1547,7 @@
                 <li>您用 <span translate="no">CALL</span> 選擇的電台。</li>
                 <li>正與您進行 QSO 的電台，進度最遠的在前：等待您的 73 的，接著是傳給您訊號報告的，再來是呼叫您的。</li>
                 <li>在您的頻段上符合目標條件的電台，最符合的在前。符合程度相同時訊號最強的在前；若是距離類目標，先由距離決定。</li>
-                <li>「以下電台不符合目標條件」這一行，然後是其他電台：先是 <span translate="no">AUTO</span> 仍可呼叫的電台，再是忙線中和已經通聯過的電台，各部分依同樣順序。</li>
+                <li>「以下電台：…」這一行，然後是其他電台：先是 <span translate="no">AUTO</span> 仍可呼叫的電台，再是忙線中和已經通聯過的電台，各部分依同樣順序。</li>
                 <li>已聽不到的電台（<span translate="no">GONE</span>），最底部是呼號與您的呼號無法同時放進一則訊息的電台（<span translate="no">TOO LONG</span>）。</li>
             </ol>
             <p>
@@ -1664,7 +1695,7 @@
                 <span translate="no">FT8</span> 及其他頻段模式中，它成為該頻段的頻率；在 <span translate="no">SSB, CW, RTTY</span> 和
                 <span translate="no">SSTV</span> 中，它把電台調諧到該頻率）、一個通往頻段設定的齒輪，以及核取方塊 <strong>讓電台保持在所選頻率</strong>：
                 勾選時，手動轉動的電台會被調回您選擇的頻率；不勾選時，qFT8 跟隨電台。點按其外部即可關閉。在海事 <span translate="no">VHF</span>、航空頻段、廣播收音機和訊號接收器中，該按鈕只顯示接收器的頻率（例如
-                156.8），不會開啟清單；要換頻段，請選擇一個業餘模式。在網頁遙控中，清單的每個頻段都顯示相同的頻率按鈕。
+                156.8），不會開啟清單；要換頻段，請選擇一個業餘模式。在網頁遙控中，清單的每個頻段都顯示相同的頻率按鈕。在鍵盤模式（<span translate="no">RTTY</span>、<span translate="no">PSK</span>、<span translate="no">Olivia</span>、<span translate="no">THOR</span> 等）中，您自己輸入或調諧的頻率會依該模式和頻段記住：qFT8 會回到這個頻率，清單也會把它顯示在標準頻率旁邊。
             </p>
             <p>
                 在 qFT8 發射時切換頻段（透過頻段選擇器、電腦上的頻段方塊、網頁遙控、輸入另一個頻段上的頻率，或會重新調諧的模式切換），會先結束目前的發射：電台先停止發射，然後才取得新頻率，因此天線調諧器或功率放大器絕不會在有功率時遇到重新調諧。<span translate="no">TX</span> 保持 <span translate="no">ON</span>，下一個週期在新頻段上發射。
@@ -1761,7 +1792,7 @@
                 <li><strong>互動式地圖畫布與控制</strong>：
                     <ul>
                         <li><strong>導覽</strong>：拖曳即可在地球上平順移動，並可橫向越過 180° 經線循環捲動。雙指捏合可放大和縮小。</li>
-                        <li><strong>地圖主題</strong>：在頂部工具列中切換地圖的配色方案（其中有<em>明朗未來</em>、<em>大地</em>、<em>午夜深藍</em>和單色方案）。</li>
+                        <li><strong>地圖主題</strong>：在地圖設定中從小圖裡選擇地圖外觀：參見<a href="#settings-themes">主題</a>。</li>
                         <li><strong>HUD 座標</strong>：即時顯示觸控位置的地理座標（緯度、經度）和 Maidenhead 網格定位。</li>
                     </ul>
                 </li>
@@ -1840,7 +1871,7 @@
                             和其他定時模式可以透過它發射；語音、<span translate="no">CW</span>、<span translate="no">RTTY</span> 和
                             <span translate="no">SSTV</span> 模式尚不能（「此模式尚無法透過網路電台發射。」）。qFT8
                             絕不更改電台的功率，絕不讓聲明自己不能發射的伺服器進入發射狀態，連接中斷時會把 <span translate="no">TX</span> 變為
-                            <span translate="no">OFF</span>。目前只用模擬伺服器測試過。</li>
+                            <span translate="no">OFF</span>。目前只用模擬伺服器測試過。 使用 <span translate="no">TCI</span> 時，位址旁的<strong>尋找</strong>會列出在您的網路中公布自己的伺服器：點一下其中一個即可使用。</li>
                         <li><strong>電台控制伺服器和 SDR 程式</strong>（實驗性，同樣的各列，選擇另一種
                             <strong>方式</strong>）：<strong><span translate="no">Rig server (rigctl
                             protocol)</span></strong> 和 <strong><span translate="no">FLrig (XML-RPC)</span></strong>
@@ -1983,6 +2014,8 @@
                     BAND</span>；規劃不太確定時，您只會看到執照提示。</li>
                 <li>11 m（民用頻段，CB，約 27 MHz）不是業餘頻段。只有在您所在的國家（依據您的呼號或位置）允許您所用模式的 CB 時，qFT8 才會在該頻段發射：在 qFT8 了解其 CB 規則的國家可用語音（AM、FM、SSB）（美國、加拿大、法國、德國、英國、西班牙、奧地利、捷克、波蘭、瑞典、愛沙尼亞、比利時、荷蘭、愛爾蘭、丹麥、芬蘭、挪威、斯洛伐克、克羅埃西亞、瑞士、葡萄牙（AM 和 FM）、澳洲、紐西蘭）；FT8 等資料模式僅限某國明確向資料開放的頻道（德國和葡萄牙為 6、7、24、25 頻道；捷克為 24、25 頻道）。其他任何地方，以及 CB 頻道之外（例如 27.700 MHz），按鈕顯示 <span translate="no">NO HAM BAND</span>，並有提示說明原因。</li>
                 <li>您第一次在 11 m 上開啟 <span translate="no">TX</span>，或在 <span translate="no">TX</span> 已開啟時切換到 11 m，qFT8 會詢問一次，要求您接受 CB 頻道、模式、功率和設備由您自己負責（qFT8 從不更改您電台的功率）。在您回答之前不會發送任何內容；接受會被記住，<span translate="no">TX</span> 保持開啟，取消則關閉 <span translate="no">TX</span>。網頁遙控顯示同樣的問題。</li>
+                <li><span translate="no">FM</span> 僅在 29 MHz 及以上發射（FM 話音、FM 封包、<span translate="no">VardeFM</span>），您所在國家允許時的 11 m 除外。在 2 m 和 70 cm 的 FM 頻道上，整個 FM 訊號（兩側各約 6 kHz）必須位於頻段之內。沒有任何頻段規劃在 30 m 安排話音：在美國，qFT8 不會發射話音；在其他地方，它會提示您一次，然後發射。</li>
+                <li id="tx-own-off">在以下情況下，qFT8 會自行把 <span translate="no">TX</span> 設為 OFF，並在按鈕上說明原因：接上的電台不是設定中的那一台（直到您回答它的卡片）、您接聽電話、手機睡眠超過一個週期，以及藍牙或網路電台在連續兩次發射開始時都未連線。它絕不會自行重新設為 ON：請按 <span translate="no">TX ON</span>。</li>
                 <li>您始終要對自己的執照以及所在地的頻段規劃負責。</li>
             </ul>
 
@@ -2010,6 +2043,7 @@
             <h4 id="settings-time-location">時間和位置</h4>
             <ul>
                 <li><strong>時間偏移 (ms)</strong>：您的時鐘被校正了多少。<strong>NTP 同步</strong>從網際網路設定，<strong>GPS 同步</strong>從 GPS 設定，<strong>自動同步時間 (NTP)</strong>則自動保持準確（qFT8 啟動時以及每 30 分鐘一次，從網際網路，否則從 GPS）。既沒有網際網路也沒有 GPS 時，<strong>從訊息緊急同步</strong>會監聽頻段，並根據所解碼訊息的時間設定時鐘。</li>
+                <li>緊急同步僅適用於週期不超過 2 分鐘的模式。</li>
                 <li><strong>位置 (梅登黑德網格)</strong>：您的網格定位，帶有<strong>GPS 同步</strong>，
                     以及是否在每次 qFT8 啟動時從 GPS 更新它（之後每 30 分鐘一次）。</li>
                 <li><strong>國家</strong>：qFT8 用來判斷您可以接收和發射什麼的國家（見<a href="#swl-legal">收聽與法律</a>和<a href="#tx-legal">發射與法律</a>）。清單的第一項 <strong>自動</strong> 使用 qFT8 偵測到的國家（顯示在括號中），之後是最近的國家，然後是從 A 到 Z 的全部國家。選擇其他國家時會請您確認，您選擇的國家會被記住。</li>
@@ -2039,6 +2073,19 @@
                     VOX
                     模式下也絕不播放（此時喇叭或聲音輸出就是進入電台的通路：彈出視窗仍會顯示，「試聽」變灰）。<strong>頻段和模式一致時，記錄器跟隨應用程式</strong>（見<a href="#qso-logger">記錄器</a>）。<strong>試聽</strong> (Android)：“未播放試聽：聲音現在可能會傳到電台（電台的音訊使用這支手機的喇叭或耳機孔）。”</li>
                 <li><strong>最小化/螢幕關閉時保持執行</strong>：qFT8 何時繼續在背景工作：透過 CAT 連接電台時、bridge 開啟時、連接了音訊裝置時（VOX）、<span translate="no">TX</span> 開啟時，或始終。選擇<strong>一律保持執行</strong>（Android）時，即使您在最近使用的應用程式中把 qFT8 滑掉，它也會繼續執行：保持與電台的連線，繼續解碼和回報，網頁遙控也能使用。<span translate="no">TX</span> 會變為 <span translate="no">OFF</span>，只有 <span translate="no">TX</span> 按鈕才能再次開啟它。</li>
+            </ul>
+
+            <h4 id="settings-themes">主題</h4>
+            <p>
+                點按<strong>應用程式配色方案</strong>、<strong>頻譜圖配色方案</strong>或<strong>地圖配色方案</strong>：一個頁面以小圖分組顯示所有主題：<strong>日常</strong>、<strong>淺色</strong>、<strong>單色</strong>、<strong>發光</strong>、<strong>材質與舊式螢幕</strong>；頻譜圖還有<strong>變化的色彩</strong>。點一下即可套用主題，頁面保持開啟，可以多試幾個。</p>
+            <p>
+                同名的主題彼此搭配：三處都選<em>藍圖</em>或<em>LED 面板</em>，整個應用程式就有一致的外觀。主題只改變外觀，每個按鈕都留在原位。</p>
+            <ul>
+                <li><em>掌上型遊戲機，蛋殼色</em>、<em>掌上型遊戲機，透明</em>以及另外五種：應用程式看起來像舊掌上型遊戲機的外殼，清單顯示在它的螢幕上；透過透明外殼可以看到裡面的電子元件。頻譜圖和地圖的<em>掌上型遊戲機</em>與<em>掌上型遊戲機，灰色</em>就像那塊螢幕。</li>
+                <li><em>文字模式</em>、<em>文字模式，黑色</em>：像舊電腦螢幕上的字元和邊框。</li>
+                <li><em>LED 面板</em>：深色背景，配上舊式顯示牌的紅、琥珀、綠色燈光。地圖上已確認的國家為綠色，已記錄的為紅色。</li>
+                <li><em>青色主控台（彩色）</em>、<em>綠色主控台（彩色）</em>、<em>琥珀主控台（彩色）</em>、<em>夜間紅（彩色）</em>：只用一種顏色，但狀態和警告保留紅、綠、琥珀色。</li>
+                <li>頻譜圖：在<em>藍、綠、紅、白</em>中，顏色本身隨訊號強度變化：雜訊為深藍，弱訊號為綠，較強為紅，最強為白。<em>ASCII</em>、<em>文字模式</em>、<em>燈牆</em>、<em>LED 面板</em>、<em>1 位元</em>、<em>老電視</em>以小圖案繪製，會把相鄰頻率合在一起：要分辨靠得很近的電台，請選擇其他主題。</li>
             </ul>
 
             <h4 id="settings-spectrogram">頻譜圖</h4>
@@ -2157,7 +2204,7 @@
                 只存在於該設定檔中的所有內容都會消失；線上服務保留各自的副本（qFT8 絕不會刪除那裡的任何內容）。若要保留其日誌，請先切換到該設定檔並使用「<span translate="no">ADIF 日誌檔案」下的「匯出」</span>。
             </p>
             <p>
-                <strong>匯出</strong>（也可用「設定檔案」下的<strong>匯出設定</strong>）：勾選要儲存到一個檔案中的設定檔（使用中的已被勾選），並可選擇<strong>裝置設定（電台和音訊）</strong>和<strong>包含登入資訊和密碼</strong>（兩者起初都不勾選）。勾選後，登入資訊、密碼和 LoTW 憑證會原樣存入檔案，不受保護：切勿分享該檔案。<strong>全部匯出</strong>會儲存每個設定檔和裝置設定。<span translate="no">QSO</span>
+                <strong>匯出</strong>（也可用「設定檔案」下的<strong>匯出設定</strong>）：勾選要儲存到一個檔案中的設定檔（使用中的已被勾選），並可選擇<strong>裝置設定（電台和音訊）</strong>（起初不勾選）。qFT8 會詢問：「要包含登入資訊和密碼嗎？」<strong>包含密碼</strong>：登入資訊、密碼和 LoTW 憑證會原樣存入檔案，不受保護：切勿分享該檔案。<strong>全部匯出</strong>會儲存每個設定檔和裝置設定。<span translate="no">QSO</span>
                 和 <span translate="no">SWL</span> 日誌不在檔案中（用「<span translate="no">ADIF 日誌檔案</span>」下的「匯出」來儲存）。
             </p>
             <p>
@@ -2166,7 +2213,7 @@
 
             <h4 id="settings-files">設定檔案</h4>
             <p>
-                <strong>匯出設定</strong>和<strong>匯入設定</strong>會開啟<a href="#settings-profiles">設定檔</a>中介紹的匯出和匯入頁面：目前使用的設定檔（或幾個，或全部）；勾選後才包含裝置設定；勾選後才包含登入資訊和密碼。只有勾選<strong>顯示進階設定</strong>時才會顯示這一部分（位於設定主列表的末尾）；只有一個設定檔時，它們就只是儲存和讀取該設定檔。舊的設定檔案仍可匯入（匯入目前使用的設定檔）。另見<a href="#pc-settings">設定：儲存位置，以及從手機移轉</a>。
+                <strong>匯出設定</strong>和<strong>匯入設定</strong>會開啟<a href="#settings-profiles">設定檔</a>中介紹的匯出和匯入頁面：目前使用的設定檔（或幾個，或全部）；勾選後才包含裝置設定；選擇後才包含登入資訊和密碼。只有勾選<strong>顯示進階設定</strong>時才會顯示這一部分（位於設定主列表的末尾）；只有一個設定檔時，它們就只是儲存和讀取該設定檔。舊的設定檔案仍可匯入（匯入目前使用的設定檔）。另見<a href="#pc-settings">設定：儲存位置，以及從手機移轉</a>。
             </p>
 
             <h3 id="raw-message-logs">原始訊息記錄</h3>
@@ -2250,7 +2297,7 @@
 
             <h3>目標是怎樣選出來的</h3>
             <p>
-                <strong>電台分頁</strong>顯示活躍電台的清單，並把（依您的條件）最合適的候選電台排在最前面。每個解碼週期結束時，qFT8 查看這個排好序的清單，嘗試呼叫第一個符合條件的電台。如果找不到符合條件的目標，它會自動開始呼叫 <strong>CQ</strong> 來招呼別人呼叫。在 AUTO 模式下，qFT8 總會回答別人的呼叫。
+                <strong>電台分頁</strong>顯示活躍電台的清單，並把（依您的條件）最合適的候選電台排在最前面。每個解碼週期結束時，qFT8 查看這個排好序的清單，嘗試呼叫第一個符合條件的電台。如果找不到符合條件的目標，它會自動開始呼叫 <strong>CQ</strong> 來招呼別人呼叫。在 AUTO 模式下，qFT8 總會回答別人的呼叫。唯一的例外是這樣的電台：qFT8 以前從未聽到過它，而它僅有的一則很弱的訊息看起來不像真的，例如呼號不屬於任何國家。這時 qFT8 會等它發出第二則訊息再回答。您隨時可以自己回答它。
             </p>
 
             <h3>條件和篩選</h3>
@@ -2424,6 +2471,9 @@
             <p>
                 <strong>無人應答時暫停 CQ</strong> (<strong>數位模式</strong>): 初始為關閉。連續 1 至 10 次 <span translate="no">CQ</span>（初始 4 次）無人應答後，<span translate="no">AUTO</span> 會在 1 至 10 個週期（初始 3 個）內只接收，訊息框顯示 <em>(自動：CQ 已暫停)</em>；之後再次呼叫 <span translate="no">CQ</span>。 <span translate="no">AUTO</span> 繼續接收，並應答任何呼叫的電台。 若為奇數，應用程式會在每次暫停後切換時序 (0 / 1)。
             </p>
+            <p id="auto-change">
+                <strong>自己發射 … 次仍無進展時：</strong> <strong>切換時序 (0 / 1)</strong>, <strong>將 TX 頻率移到空閒位置</strong> (<strong>顯示進階設定</strong> &gt; <strong>自動操作</strong> &gt; <strong>數位模式</strong>): 值得一試。無人應答時，<span translate="no">qFT8</span> 可以切換時序 (0 / 1)，或尋找安靜的頻率。在 <span translate="no">AUTO</span> 中以及您自己重複 <span translate="no">CQ</span> 時有效，在 <span translate="no">QSO</span> 期間或您自己呼叫電台時絕不生效。如有電台應答，則一切不變。發射 7 次後，會略過一次發射以便接收。 (<em>正在切換時序</em>, <em>正在變更頻率</em>; 1–12; <strong>最低 TX 頻率</strong>, <strong>最高 TX 頻率</strong>: 0–3000 Hz)
+            </p>
 
             <h3>最佳化設定範例</h3>
             <p>下面是針對一些常見目標建議的條件組合：</p>
@@ -2525,6 +2575,11 @@
             <h2>手動編輯和記錄 QSO</h2>
             <p>
                 qFT8 在數位模式下完成的 QSO 會自動記入日誌。本節介紹您在日誌分頁中手動做的三件事：更正一筆 QSO、記錄以其他方式完成的 QSO（語音、摩斯電碼、另一台電台），以及同時處理多筆 QSO。
+            </p>
+            <p>
+                如果收到了對方發給您的結束訊息（<span translate="no">RR73</span>、<span translate="no">RRR</span> 或
+                <span translate="no">73</span>），即使 qFT8 自己在其中什麼也沒發，這筆 QSO 也會記入日誌：您是在另一個程式中完成的，或者 qFT8
+                中途重新啟動過。這時傳送的訊號報告就是 qFT8 測得的訊號強度。如果發現有不屬於您的 QSO，請在日誌分頁中刪除它。
             </p>
 
             <h3 id="qso-editor">QSO 編輯器</h3>
@@ -2681,7 +2736,7 @@
                 <li>在服務通過驗證之前，核取方塊會<strong>一直是灰色的</strong>：開啟它的頁面，輸入它的資訊，然後點<strong>驗證</strong>。</li>
                 <li>每個頁面開頭都有一段簡短說明和一個<strong>？</strong>按鈕，它會在本手冊中開啟該服務的章節。頁面還顯示還有多少 QSO 尚未上傳，並帶有<strong>立即上傳</strong>，以及一個<strong>恢復預設設定</strong>按鈕（它絕不會清除帳戶、金鑰或密碼）。</li>
                 <li>當某個服務自上次正常運作以來無法連線時，它那一列會變紅，其下的一行紅字會顯示
-                    <em>截至 日期和時間 無法連線</em>。</li>
+                    <em>截至 日期和時間 無法連線</em>。按<strong>驗證</strong>並成功後，紅色就會消失；下一次上傳成功後，紅色也會自動消失。拒絕您的金鑰或密碼的服務會以紅色留在清單中，直到<strong>驗證</strong>成功。</li>
             </ul>
 
             <h3>QSO 何時算作已上傳？</h3>
@@ -2895,7 +2950,7 @@
             <ul>
                 <li>在<strong>設定</strong> 的 <strong>資料來源</strong> 中填寫 <strong>QRZ 使用者名稱</strong> 和 <strong>QRZ 密碼</strong>，然後按 <strong>驗證</strong>。<span translate="no">QRZ</span> 接受登入時按鈕變綠，拒絕時變紅；旁邊一行顯示該帳號是 <span translate="no">QRZ XML</span> 訂閱用戶（到哪一天為止）還是免費帳號。</li>
                 <li>接著勾選 <strong>使用 QRZ 取得姓名、州和 QTH</strong>。只有 <span translate="no">驗證</span> 成功後才能勾選此項。變更使用者名稱或密碼後需要重新 <span translate="no">驗證</span>。</li>
-                <li>密碼的保存方式與其他服務的密碼相同：它從不顯示在螢幕上，也不會出現在 qFT8 自己的日誌檔案中；設定匯出只有在您勾選包含密碼的選項時才會包含它。</li>
+                <li>密碼的保存方式與其他服務的密碼相同：它從不顯示在螢幕上，也不會出現在 qFT8 自己的日誌檔案中；設定匯出只有在您選擇<strong>包含密碼</strong>時才會包含它。</li>
             </ul>
             <h3>它做什麼</h3>
             <ul>
@@ -3956,7 +4011,7 @@
 
             <h3 id="ssb-memories">語音記憶</h3>
             <p>
-                進入<strong>設定 &gt; <span translate="no">SSB</span> &gt; 語音記憶</strong>（或在面板中點按<strong>在設定中設定語音記憶</strong>），按 <strong><span translate="no">錄製新語音記憶</span></strong>。最多可儲存 6 則記憶，每則 30 秒。每一則都可以命名、重新錄製、設定音量或按 <strong><span translate="no">正規化</span></strong>，還可以拖曳聲音波形圖上的兩個控點，裁掉開頭和結尾的靜音；<strong><span translate="no">播放</span></strong> 播放您保留的部分，儲存之前不會有任何改變。記憶連同錄音一起包含在設定匯出中。語音記憶錄下的是您從麥克風說出的聲音，而不是電台的聲音。只有當你按下<strong>開始錄音</strong>時，qFT8 才會錄製通聯。
+                進入<strong>設定 &gt; <span translate="no">SSB</span> &gt; 語音記憶</strong>（或在面板中點按<strong>在設定中設定語音記憶</strong>），按 <strong><span translate="no">錄製新語音記憶</span></strong>。最多可儲存 6 則記憶，每則 30 秒。每一則都可以命名、重新錄製、設定音量或按 <strong><span translate="no">正規化</span></strong>，還可以拖曳聲音波形圖上的兩個控點，裁掉開頭和結尾的靜音；<strong><span translate="no">播放</span></strong> 播放您保留的部分，儲存之前不會有任何改變。記憶連同錄音一起包含在設定匯出中。語音記憶錄下的是您從麥克風說出的聲音，而不是電台的聲音。只有當你按下<strong>開始錄音</strong>時，qFT8 才會錄製通聯。也可以不錄音，用<strong>使用聲音檔案（...）</strong>直接取用現成的錄音：手機、iPhone 與網頁遙控上可用 <span translate="no">WAV</span>、<span translate="no">MP3</span> 或 <span translate="no">M4A</span> 檔案，電腦上可用 <span translate="no">WAV</span> 檔案。只取前 30 秒。如果這段錄音超過您的連續發射時間上限，會被裁到該上限；移動兩個控點可選擇另一部分。
             </p>
 
             <h3 id="ssb-settings">設定 &gt; <span translate="no">SSB</span></h3>
@@ -4076,8 +4131,10 @@
                 <span translate="no">RADE V2</span> 在最上面），或點按狀態按鈕依次切換；您的選擇會被記住。雙方電台必須使用相同的子模式。
             </p>
             <p>
-                <span translate="no">RADE V1</span> 是選擇器中的第一個子模式，也是預設子模式：如今大多數 <span translate="no">FreeDV</span> 電台使用的無線電自編碼器數位語音。它在約 1.5 kHz 的射頻頻寬內傳送寬頻語音（qFT8 中最高 6 kHz），可用至約 -2 dB 訊雜比（3 kHz），延遲 120 ms。狀態按鈕在搜尋時顯示 <span translate="no">RADE V1 NO SYNC</span>，鎖定後顯示 <span translate="no">RADE V1 SYNC 4 dB</span>（訊雜比）。接收機、發射機、語音分析和合成器均為 qFT8 自有，使用已公布的 <span translate="no">RADE V1</span> 模型資料（在授權中註明）；您的呼號（設定中）會像 RADE 電台一樣在每次發射的結束訊框中傳送，對方電台的呼號在其發射結束時收到，會在狀態按鈕上顯示一分鐘（例如 <span translate="no">RADE V1 NO SYNC HB9IPH</span>）並記入原始訊息記錄。PTT、VOX 和記憶與其他子模式一樣配合 TX ON 運作，適用相同的發射限制，且雙方電台必須使用相同的子模式。它與 <span translate="no">FreeDV</span> 一樣是實驗性的。
-                <span translate="no">RADE V2</span> 就在其下方，是同一思路的下一版（更窄，約 0.9 kHz，靈敏度高幾 dB）；其已公布的波形仍在開發中，可能會改變，因此標為實驗性，並且需要對方電台也使用 <span translate="no">RADE V2</span>。
+                <span translate="no">RADE V2</span> 是選擇器中的第一個子模式，也是預設子模式：無線電自編碼器數位語音，頻寬窄（約 0.9 kHz），靈敏度比 <span translate="no">RADE V1</span> 高幾 dB。目前的 <span translate="no">FreeDV</span> 程式只使用 <span translate="no">RADE V2</span>，<span translate="no">RADE V1</span> 和 <span translate="no">RADE V2</span> 不能互相收聽。您的呼號在整個發射期間持續傳送；對方電台的呼號顯示在狀態按鈕上。
+            </p>
+            <p>
+                <span translate="no">RADE V1</span> 就在其下方，是較早的版本，供尚未更新程式的電台使用。它在約 1.5 kHz 的射頻頻寬內傳送寬頻語音（qFT8 中最高 6 kHz），可用至約 -2 dB 訊雜比（3 kHz），延遲 120 ms。狀態按鈕在搜尋時顯示 <span translate="no">RADE V1 NO SYNC</span>，鎖定後顯示 <span translate="no">RADE V1 SYNC 4 dB</span>（訊雜比）。接收機、發射機、語音分析和合成器均為 qFT8 自有，使用已公布的 <span translate="no">RADE V1</span> 模型資料（在授權中註明）；您的呼號（設定中）會像 RADE 電台一樣在每次發射的結束訊框中傳送，對方電台的呼號在其發射結束時收到，會在狀態按鈕上顯示一分鐘（例如 <span translate="no">RADE V1 NO SYNC HB9IPH</span>）並記入原始訊息記錄。PTT、VOX 和記憶與其他子模式一樣配合 TX ON 運作，適用相同的發射限制，且雙方電台必須使用相同的子模式。它與 <span translate="no">FreeDV</span> 一樣是實驗性的。
             </p>
             <p class="mode-specs"><strong>規範：</strong> <span translate="no">FreeDV 700D</span>：OFDM，17 個資料載波，間隔 55.6 Hz（音訊 1000-2000
                 Hz），同調 QPSK，每 8 個符號一列領航，20 ms 符號（2 ms 循環前綴），160 ms 訊框，LDPC (224,112)，語音 700 bit/s（Codec 2 700C），25
@@ -4141,6 +4198,7 @@
                 <li><strong>紅色的一行</strong>：<span translate="no">按 TX ON 發射</span>。它顯示時，您的拍發只是練習。</li>
                 <li><strong>解碼行</strong>：位於 FT8 中訊息選擇器所在的位置。它用白色顯示您濾波器內那個電台的文字，用綠色顯示您發出的內容，最新的在右邊。點一下呼號會把它提議為目標；點其他任何地方會在頻譜圖的位置顯示該頻率上的整段對話，最新的在底部（拖曳可閱讀較早的文字），同時解碼行變成一個小瀑布圖：在上面短按一下回到頻譜圖，按住並橫向拖曳則改變調諧。</li>
                 <li><strong>瀑布圖上的解碼文字</strong>：每個訊號的文字都沿著它自己的軌跡寫出，因此您可以一次讀到整個頻段：您濾波器內的電台為綠色，目標為洋紅色，其他為白色，您發出的內容為黃色；仍在重新識讀的字詞以斜體顯示。接收條下方的標籤顯示您所在電台的呼號和速度。</li>
+                <li><strong>灰色字母</strong>：qFT8 不確定是否讀對的字母，在解碼行和瀑布圖上都以灰色顯示。不會用別的內容代替它。</li>
                 <li><strong>調諧輪</strong>：即頻率刻度。沿著它滑動可移動所選的標線（標線到達邊緣時也會帶動電台）。在瀑布圖上點按或拖曳可直接移動標線。</li>
                 <li><strong>跳到頻率</strong>：點按帶有白色訊號強度線的窄條，可輸入以 kHz 為單位的頻率。</li>
             </ol>
@@ -4523,7 +4581,7 @@
                 <li><strong><span translate="no">REV</span></strong>：對調兩個音調，用於對方以相反方式發送的情況。開啟時顯示為琥珀色。</li>
                 <li><strong><span translate="no">FILTER</span></strong> 和 <strong><span translate="no">NR</span></strong>：接收濾波器和降噪。</li>
                 <li><strong>記憶</strong>：預設訊息，巨集與 <span translate="no">CW</span> 中相同。點按一次發送一條。有空欄位的訊息顯示為灰色：點按它可查看缺少什麼。<strong><span translate="no">鍵盤</span></strong>(在手機和 iPhone 上還有 <strong><span translate="no">語音</span></strong>)位於列表末尾。</li>
-                <li><strong>解碼行</strong>：接收標線下那個電台的文字，顯示為綠色；您發出的內容，顯示為紅色。點按此行(呼號以外的任何位置),即可在頻譜圖的位置看到該頻率上的全部對話；點按取代此行的小頻譜圖即可返回。</li>
+                <li><strong>解碼行</strong>：接收標線下那個電台的文字，顯示為綠色；您發出的內容，顯示為紅色。點按此行(呼號以外的任何位置),即可在頻譜圖的位置看到該頻率上的全部對話；點按取代此行的小頻譜圖即可返回。對方一次發射結束後片刻，qFT8 會把它從頭到尾再讀一遍並更正文字，因此可能會有一兩個字母改變。</li>
                 <li><strong>接收標線及其標籤</strong>：標籤顯示標線下電台的呼號、速度和頻移。在訊號附近點按，標線會落到訊號的中心。</li>
                 <li><strong>設定不同的電台</strong>：當接收條下的電台使用與您不同的速率、頻移或音調順序時，它的標籤變為琥珀色，不同的 <span translate="no">BAUD</span>、<span translate="no">SHIFT</span> 或 <span translate="no">REV</span> 按鈕也變為琥珀色，並顯示 <code>符合</code> 及該電台的數值。點按標籤或其中一個按鈕,qFT8 就會採用該電台的全部數值，以便您回覆它。</li>
                 <li><strong>其他訊號</strong>：它們的文字沿各自的軌跡書寫。只有接收條下的電台會顯示它與您的設定有何不同。</li>
@@ -4746,7 +4804,7 @@
 
             <h3 id="meteor-settings">設定 &gt; <span translate="no">METEOR</span></h3>
             <p>
-                <span translate="no">METEOR</span>（模式選擇器中的 <span translate="no">METEOR</span>（實驗性）一列）包含 <a href="#mode-meteor"><span translate="no">METEOR</span>：流星散射</a> 中介紹的流星散射模式。QSO 記錄為 <span translate="no">MODE=FSK441</span>、帶 <span translate="no">SUBMODE=ISCAT-A</span> 或 <span translate="no">ISCAT-B</span> 的 <span translate="no">MODE=ISCAT</span>、<span translate="no">MODE=JT6M</span>、帶 <span translate="no">SUBMODE=FSK315</span> 的 <span translate="no">MODE=MFSK</span>，高速 <span translate="no">CW</span> 記錄為 <span translate="no">MODE=CW</span>；Spot 以模式自己的名稱傳送到 <span translate="no">PSKReporter</span>。頻率（USB 撥盤）：10 m <span translate="no">28.140</span>、6 m <span translate="no">50.270</span>，2 m 在第一區為 <span translate="no">144.370</span>，在第二區和第三區為 <span translate="no">144.140</span> MHz；其他任何頻率使用「其他」頻段。
+                <span translate="no">METEOR</span>（模式選擇器中的 <span translate="no">METEOR</span>（實驗性）一列）包含 <a href="#mode-meteor"><span translate="no">METEOR</span>：流星散射</a> 中介紹的流星散射模式。QSO 記錄為 <span translate="no">MODE=FSK441</span>、帶 <span translate="no">SUBMODE=ISCAT-A</span> 或 <span translate="no">ISCAT-B</span> 的 <span translate="no">MODE=ISCAT</span>、<span translate="no">MODE=JT6M</span>、帶 <span translate="no">SUBMODE=FSK315</span> 的 <span translate="no">MODE=MFSK</span>，高速 <span translate="no">CW</span> 記錄為 <span translate="no">MODE=CW</span>；這些模式的訊號報告依實際交換的內容（<span translate="no">27</span>、<span translate="no">39</span>）記錄，而不是以 dB 記錄；Spot 以模式自己的名稱傳送到 <span translate="no">PSKReporter</span>。頻率（USB 撥盤）：10 m <span translate="no">28.140</span>、6 m <span translate="no">50.270</span>，2 m 在第一區為 <span translate="no">144.370</span>，在第二區和第三區為 <span translate="no">144.140</span> MHz；其他任何頻率使用「其他」頻段。
             </p>
             <ul>
                 <li>子模式（FSK441）：底部列選擇器中的子模式。</li>
@@ -5440,10 +5498,26 @@
             <h2><span translate="no">HamDRM</span>（數位圖片，實驗性）</h2>
             <p><span translate="no">HamDRM</span> 以數位方式把圖片當作檔案傳送：圖片要麼與傳送時完全一樣地送達，要麼根本不送達，而不會像 <span translate="no">SSTV</span> 那樣帶著雜訊送達。在 HAM 分頁的圖像部分選擇 <strong><span translate="no">HamDRM</span></strong>：它使用
                 <a href="#sstv-mode"><span translate="no">SSTV</span></a> 圖片面板，圖片、樣式、
-                圖片條和相簿都相同。qFT8 支援常見的 <span translate="no">HamDRM</span> 訊號：穩健模式 A，頻寬 2.5 kHz，使用電台的 <span translate="no">USB</span>。</p>
+                圖片條和相簿都相同。qFT8 支援常見的 <span translate="no">HamDRM</span> 訊號：穩健模式 A, B, E，頻寬 2.5 / 2.3 kHz，使用電台的 <span translate="no">USB</span>。</p>
             <ul>
                 <li><strong>接收</strong>：訊息區顯示「searching」，接著顯示訊雜比以及圖片已收到多少個區段（還有傳送者的呼號）。整個檔案收齊後，圖片才會顯示並保留在圖片條中；藉由常用的 Reed-Solomon 保護，遺失的區段會被重建。可顯示 JPEG 和 JPEG 2000 圖片；其他類型的檔案會提示已收到，但不顯示。</li>
-                <li><strong>傳送</strong>：像 <span translate="no">SSTV</span> 中一樣載入圖片並按傳送。底部列的模式選擇器提供 <span translate="no">HamDRM QAM4</span>（最穩健、最慢）、<span translate="no">QAM16</span> 和 <span translate="no">QAM64</span>（最快，需要良好的訊號），每個都標有所需秒數。圖片以 320 x 240 的 JPEG 發出，以您的呼號命名，帶 Reed-Solomon 保護，並限制在<a href="#tx-limit">連續發射時間上限</a>之內。</li>
+                <li><strong>傳送</strong>：像 <span translate="no">SSTV</span> 中一樣載入圖片並按傳送。底部列的模式選擇器提供 <span translate="no">HamDRM B QAM4</span>（最穩健、最慢）、<span translate="no">QAM16</span> 和 <span translate="no">QAM64</span>（最快，需要良好的訊號），每個都標有所需秒數。圖片以 320 x 240 的 JPEG 發出，以您的呼號命名，帶 Reed-Solomon 保護，並限制在<a href="#tx-limit">連續發射時間上限</a>之內。</li>
+            </ul>
+        </section>
+
+        <section id="nds500-mode">
+            <h2><span translate="no">NDS-500</span>（500 Hz 頻寬的數位圖片，實驗性）</h2>
+            <p><span translate="no">NDS-500</span> 把一張小圖片當作檔案，用頻寬僅 500 Hz、時長一到兩分鐘的訊號傳送，訊號微弱或衰落時仍能運作。這是
+                <span translate="no">HG0MV</span> 推出的新模式，目前仍是草案：qFT8 遵循其說明的草案
+                0.2，以後的草案可能會改變訊號，因此雙方電台都需要使用遵循同一草案的程式。聽到其他版本的圖片時，訊息區會給出提示。</p>
+            <ul>
+                <li><strong>位置</strong>：在 HAM 分頁的圖像部分選擇 <strong><span translate="no">NDS-500</span></strong>：它使用
+                    <a href="#sstv-mode"><span translate="no">SSTV</span></a> 圖片面板。請使用
+                    <span translate="no">USB</span>；訊號位於 1500 Hz 附近。請確認您的執照和頻段規劃允許在您發射的頻率上使用這種頻寬的數位訊號。</li>
+                <li><strong>接收</strong>：訊息區顯示訊雜比、圖片已收到多少個資料區塊，以及對方傳送所用的檔位（<span translate="no">R, F, XR</span>）。只要收到足夠多的資料區塊（不論是哪些），圖片就會顯示；同一張圖片再次傳送時，新的資料區塊會加入已收到的資料區塊。</li>
+                <li><strong>傳送</strong>：圖片以不超過 3 kB 的 <span translate="no">JPEG</span> 發出，以您的呼號和時間命名。底部列的模式選擇器提供
+                    <span translate="no">NDS-500 R</span>（一般，約兩分鐘）、<span translate="no">F</span>（速度快一倍，適合良好的訊號）和
+                    <span translate="no">XR</span>（適合弱訊號，時長加倍），並限制在<a href="#tx-limit">連續發射時間上限</a>之內。</li>
             </ul>
         </section>
 
@@ -5608,8 +5682,7 @@
             <h3 id="meteor-showers">流星雨</h3>
             <p>
                 流星雨活躍期間，<strong><span translate="no">SPACE</span></strong> 也會在地圖上繪製它，一年中的每個流星雨都是這樣來去的：活躍時出現，活動結束時消失。流星雨繪製在它的<em>輻射點投影位置</em>（地球上流星雨輻射點正好位於頭頂的地方），顯示為三顆帶有流星雨代號的小流星，例如英仙座流星雨為 <span translate="no">PER</span>，雙子座流星雨為 <span translate="no">GEM</span>；該點每小時向西移動約 15 度。多個流星雨同時活躍時，每個都有自己的標記（點選之前只有標記和代碼）。點選某個流星雨即可選取。隨後它會像衛星一樣顯示它的軌跡（過去 6 小時為暗色，未來 12 小時為亮色，每小時一個點），同時從您的電台出發會有一支箭頭指向它的輻射點，並給出方位和仰角（例如 <span translate="no">PER  Az 52° El 61°</span>）：那就是該看的方向，流星看起來也是從那裡飛出來的。在該點周圍，虛線標出輻射點至少高出地平線 10 度的位置，實線標出至少 20 度的位置（最適合流星餘跡散射），而在您的電台周圍，一個綠色扇形顯示該流星雨此刻對 800 至 2,000 km 路徑所偏好的方向：流星餘跡只有橫在路徑上時才會反射訊號，所以最佳路徑位於輻射點方向的兩側，而不是正對著它。點選地圖上的其他位置，或關閉卡片，即可取消選取。流星雨卡片給出它目前的速率（<span translate="no">ZHR</span>）和距極大期的倒數計時、從這裡看輻射點在哪裡、波束該指向哪裡，以及 qFT8 在最近兩小時內聽到了多少個流星 ping（每 10 分鐘，來自它自己的 MSK144 和流星模式解碼）。
-                <strong><span translate="no">通聯</span></strong> 會設定流星餘跡散射：在您所在地區的呼叫頻率（歐洲 50.280 MHz，美洲 50.260 MHz）上，6 m、15 s 的 MSK144，依您方向的慣例規則在第一或第二個週期發射；其他按鈕選擇 2 m、10 m 或某個 METEOR 模式。TX 保持關閉：準備好後按 <strong><span translate="no">TX ON</span></strong>，
-                然後由 <span translate="no">AUTO</span> 進行 QSO。
+                <strong><span translate="no">通聯</span></strong> 會設定流星餘跡散射：在您所在地區的呼叫頻率（歐洲 50.280 MHz，美洲 50.260 MHz）上，6 m、15 s 的 MSK144，依您方向的慣例規則在第一或第二個週期發射；其他按鈕選擇 2 m、10 m 或某個 METEOR 模式。此按鈕從不開啟 TX，而在變更任何內容（模式、頻段、週期長度或您發射所用的週期）時會關閉 TX：準備好後按 <strong><span translate="no">TX ON</span></strong>，然後由 <span translate="no">AUTO</span> 進行 QSO。
             </p>
             <p>
                 觀星顯示每個活躍流星雨的輻射點及其代號（選取一個可查看方位、仰角和速率），並在輻射點位於地平線之上時，以目前速率顯示從它飛出的條紋組成的「流星雨」。
@@ -5640,6 +5713,7 @@
                 <li>電台以 CAT 連接時，qFT8 會在您通聯衛星期間依都卜勒頻移重新調諧電台：有兩個 VFO 的電台在 VFO A 接收、在 VFO B 發射；只有一個 VFO 的電台會在每次發射前重新調諧，發射後再調回。發射期間絕不更改發射頻率；當您按下 <strong><span translate="no">完成</span></strong> 或過境結束時，會恢復您原本的頻率。qFT8 絕不更改電台的功率。</li>
                 <li>沒有 CAT、經由沒有 CAT 的 bridge，或在 iPhone 上，qFT8 只顯示修正後的頻率，由您手動調諧電台。無法調諧到衛星頻段的電台也不會被重新調諧。</li>
                 <li>對於電台無法直接調諧的衛星（QO-100），請在 <strong>設定 &gt; 世界地圖</strong> 中設定轉頻器的本振頻率：接收轉頻器（LNB，若未更改則為 9750 MHz）與發射轉頻器。</li>
+                <li>如果都卜勒修正會使某次發射移到頻段之外，則不會傳送。對於 <span translate="no">QO-100</span>，如果 qFT8 無法識別電台且未填寫發射轉頻器，它會對每台電台詢問一次：該電台是否自行調諧到 2400 MHz。</li>
                 <li>在模式選擇器中勾選 <strong>實驗性</strong> 時，qFT8 也會在 IC-9700、IC-705、FT-991、TS-2000 與 FT-817 / FT-857 / FT-897 上設定 FM 衛星的 CTCSS 亞音（實驗性，尚未在實際電台上試過），並在您結束時再次關閉。</li>
                 <li>沒有可發射對象的衛星（信標、遙測）只能接收：通聯期間 <span translate="no">TX</span> 保持關閉，之後由您自己按 <span translate="no">TX ON</span>。</li>
                 <li>在沒有羅盤的電腦上，同一視窗顯示數值：請依這些數值指向天線。</li>
@@ -5741,7 +5815,7 @@
                 它的第二部分<strong>傳播預測</strong>回答這樣的問題：「我從這裡何時、在哪個頻段能聯到這個電台？」在<strong>呼號、網格或國家</strong>中輸入呼號、網格定位或國家：qFT8 會顯示它的理解（國家、網格定位、距離和方位，短路徑和長路徑）。如果無法理解輸入的文字，會在輸入方塊下方依名稱或前綴列出可能的國家：點按其中一個即可。接下來是<strong>目前最佳</strong>、<strong>今日最佳</strong>（頻段和 UTC 時段）和<strong>下次開通</strong>，以及一個依您的 HF 頻段（在設定中開啟的那些）排列的 24 小時網格：每個長條的高度表示路徑開通的可能性（良好、普通、不佳；關閉時顯示短橫線），兩端標示白天和黑夜、目前時間，並且在過去 7 天內 qFT8 自己在該頻段、該時刻聽到過該國家之處標一個圓點。點按一個方格可查看詳細資料：在您的模式下大約有多少 dB、跳數和 MUF。<strong>模式</strong>、<strong>功率</strong>（僅作為估算的假設：不會從電台讀取，也不會傳送給電台）和<strong>路徑</strong>會被記住；<strong>今天</strong>和<strong>明天</strong>用於選擇日期。
             </p>
             <p>
-                這項估算使用 qFT8 自己的模型，以 ITU 公布的 HF 方法為基礎，結合每月電離層圖以及當天的太陽通量和 Kp；地磁暴期間，靠近極區的路徑會顯示低一級，6 m 及以上頻段不提供估算。網格下方的<strong>流星雨</strong>列出未來 60 天的流星雨（UTC 極大期時間、ZHR 和活躍日期），以及每個輻射點何時在您所在位置升到地平線以上；如果在上方輸入了呼號或網格定位，它會給出即將到來的最強流星雨之輻射點在兩端都位於地平線以上的時段，以便安排流星餘跡通訊預約，並告訴您使用 <span translate="no">MSK144</span> 時在哪個 15 秒週期發射（長而弱的餘跡用 <span translate="no">FST4</span> 或 <span translate="no">Q65</span>）。電離層圖和流星雨清單（約 190 KB）從 qFT8 伺服器下載一次後儲存在本機，因此之後預測可以離線運作，前提是勾選了<strong>下載傳播預測工具的資料（電離層圖、流星雨）</strong>（位於設定 &gt; <strong>資料來源</strong>，預設勾選）；在資料下載到裝置之前，會顯示較簡單的估算。
+                這項估算使用 qFT8 自己的模型，以 ITU 公布的 HF 方法為基礎，結合每月電離層圖以及當天的太陽通量和 Kp；地磁暴期間，靠近極區的路徑會顯示低一級，6 m 及以上頻段不提供估算。它假定兩端都是普通電台：約 10 m 高的庭院天線和住宅的雜訊；天線更好，就能做到更多。目前和接下來兩小時依據最近一小時的 WSPR 報告。網格下方的<strong>流星雨</strong>列出未來 60 天的流星雨（UTC 極大期時間、ZHR 和活躍日期），以及每個輻射點何時在您所在位置升到地平線以上；如果在上方輸入了呼號或網格定位，它會給出即將到來的最強流星雨之輻射點在兩端都位於地平線以上的時段，以便安排流星餘跡通訊預約，並告訴您使用 <span translate="no">MSK144</span> 時在哪個 15 秒週期發射（長而弱的餘跡用 <span translate="no">FST4</span> 或 <span translate="no">Q65</span>）。電離層圖和流星雨清單（約 190 KB）從 qFT8 伺服器下載一次後儲存在本機，因此之後預測可以離線運作，前提是勾選了<strong>下載傳播預測工具的資料（電離層圖、流星雨、最近一小時的 WSPR 報告）</strong>（位於設定 &gt; <strong>資料來源</strong>，預設勾選）；在資料下載到裝置之前，會顯示較簡單的估算。
             </p>
 
             <h3 id="tool-band-simulator">頻段模擬器</h3>
@@ -6082,7 +6156,7 @@
 
             <h3 id="swl-devices">收聽裝置</h3>
             <p>
-                在設定 &gt; 電台<strong>設定 &gt; 裝置</strong>中選擇接收器。<span translate="no">SDR</span> 各列在該清單中有自己的分組；在您選擇的列下方，qFT8 會顯示該接收器所需的幾項設定和一行狀態（「正在連接到 ...」、「已連接到 ... (2.4 MS/s)」，或未連接的原因）。
+                在設定 &gt; 電台<strong>設定 &gt; 裝置</strong>中選擇接收器。<span translate="no">SDR</span> 各列在該清單中有自己的分組；在您選擇的列下方，qFT8 會顯示該接收器所需的幾項設定和一行狀態（「正在連接到 ...」、「已連接到 ... (2.4 MS/s)」，或未連接的原因）。當頻率超出接收器涵蓋的範圍時，qFT8 會保持連接，狀態行會顯示接收器涵蓋的範圍；調回該範圍內後，接收會繼續。
             </p>
             <dl class="rows">
                 <div>
@@ -6435,7 +6509,7 @@
                     信標、航空信標（<span translate="no">NDB</span>）、<span translate="no">ALE / ARDOP / PACTOR</span> 和
                     <span translate="no">APRS</span> 呼號、氣象傳真和氣象衛星圖片，以及依 <span translate="no">RDS</span> 代碼和名稱記錄的
                     <span translate="no">FM</span> 電台。它們計入 <span translate="no">SWL</span> 獎狀；它們從不傳送到 eQSL，也不在
-                    <span translate="no">ADIF</span> 匯出中（<span translate="no">CSV</span> 包含它們，最後一欄為收聽到的名稱）。</li>
+                    <span translate="no">ADIF</span> 匯出中（<span translate="no">CSV</span> 包含它們，最後一欄為收聽到的名稱）。您去看另一種訊號再回來時，訊號接收器的清單仍然在，保留 24 小時；<span translate="no">NAVTEX</span> 訊息和天氣公告在重新啟動後也還在。船舶呼叫（<span translate="no">DSC</span>）、呼叫器和飛機資料的清單在您離開時就會清除。</li>
                 <li>上傳遵循一條規則：eQSL <span translate="no">SWL</span> 帳戶把每個收聽到的電台都歸檔到該帳戶下（業餘 eQSL 帳戶會被拒絕）；<span translate="no">PSK Reporter</span> 和 <span translate="no">WSPRnet</span> 以您的呼號和您的 <span translate="no">SWL</span> id（已設定者）分別回報每個 spot；設定會在每個核取方塊下方顯示所用的名稱。</li>
                 <li><strong>別人的 <span translate="no">SDR</span>：</strong> 當您選擇網際網路位址上的網路接收機（公共的
                     <span translate="no">KiwiSDR</span> 或網頁接收機）時，qFT8 會詢問一次 <strong>這個 SDR
@@ -7048,6 +7122,9 @@
                     終端機會說明 qFT8 以無視窗方式執行、<span translate="no">TX</span> 已關閉、頁面是否要求密碼，並顯示網頁遙控的私密連結：請在同一網路的瀏覽器中開啟。<code>#k=</code> 之後的部分是連結的金鑰：請保密。它只顯示在終端機上，絕不會寫入 qFT8 的記錄檔。<code>Ctrl+C</code> 停止 qFT8，並讓電台回到接收狀態。
                 </p>
                 <p>
+                    關閉視窗、登出或關閉電腦時也是如此。如果程式被強制結束（例如在工作管理員中）或停電，它就無法再這樣做：這時只有電台本身的發射限時器（TOT）能結束發射，所以如果電台有這個功能，請在電台選單中開啟它。要在 Windows 中不帶視窗執行，請用工作排程器中一個無論您是否登入都會執行的工作來啟動它。
+                </p>
+                <p>
                     qFT8 以這種方式啟動時，<span translate="no">TX</span> 一律是關閉的。只有網頁遙控的 <span translate="no">TX</span> 按鈕才能開啟它。
                 </p>
 
@@ -7081,6 +7158,40 @@ cd qFT8
                     然後在手機上開啟它顯示的連結。Raspberry Pi 4 或 5 能及時解碼 <span translate="no">FT8</span>；更快的電腦能找到更多最微弱的訊號。
                 </p>
                 <a href="#top" class="back-to-toc">&uarr; 返回目錄</a>
+            </section>
+
+            <section id="decode-recording">
+                <h3>解碼錄音（命令列）</h3>
+                <p>
+                    在終端機中，電腦程式可以解碼一段錄音，並顯示其中的全部內容：
+                </p>
+                <pre><code>qFT8 --decode ft8 --decode-file band.wav</code></pre>
+                <p>
+                    它以最大深度使用 qFT8 的解碼器，沒有時間限制。在空中，解碼必須趕在下一次發射之前結束；在這裡需要多久就用多久，因此可能找到更多。不會開啟視窗，不使用也不變更您的設定和日誌，也不使用電台、音效裝置或網路。最後每則訊息顯示一行：
+                </p>
+                <pre><code># qFT8 3.52, FT8, band.wav, 15.00 s
+# UTC   SNR   DT Freq   Message
+000000   2 -0.1  612 ~  CQ K1ABC FN42
+000000  -9  0.0 1185 ~  W9XYZ K1XYZ -11
+000000  -3  0.1 1740 ~  CQ W1ABC EM10
+000000  -8  0.2 2233 ~  K1ABC W9ABC EN37
+# 4 messages in 1 slot</code></pre>
+                <p>
+                    依序是時間、訊號強度（dB）、時間偏差（秒）、音訊頻率（Hz）和訊息。
+                </p>
+                <ul>
+                    <li><strong>模式</strong>：<code>ft8</code>, <code>ft4</code>, <code>ft2</code>, <code>lq8</code>, <code>lq4</code>, <code>lq2</code>, <code>lq16</code>, <code>cw</code>, <code>rtty</code>, <code>sstv</code></li>
+                    <li><strong>檔案</strong>：任何常見取樣率的 WAV 檔案。立體聲檔案使用第一個聲道。</li>
+                    <li><strong>FT8、FT4、FT2 和 LQ 模式</strong>：錄音從第一個取樣開始切成時槽。如果您知道錄音何時開始，可加上例如 <code>--start 14:30:15</code>（UTC）：時槽便與時鐘對齊。名稱類似 <code>261224_143015.wav</code> 的檔案不需要 <code>--start</code>。在同一個檔案內，qFT8 會像在空中一樣記住前面時槽中聽到的電台；檔案結束後全部忘記。</li>
+                    <li><strong>CW 與 RTTY</strong>：讀取錄音中的每個電台。要調到其中一個，請加上它的音訊頻率：<code>--freq 700</code>。文字前的 <code>?</code> 表示它很可能是雜訊。</li>
+                    <li><strong>SSTV</strong>：圖片以 PNG 檔案儲存在錄音旁邊；<code>--picture picture.png</code> 可選擇其他位置。</li>
+                </ul>
+                <p>
+                    同一個檔案每次都給出相同的結果，慢的電腦和快的電腦都一樣。只有在處理器種類不同的電腦之間，非常弱的訊息才偶爾可能不同。<code>qFT8 --decode --help</code> 列出所有選項。
+                </p>
+                <p>
+                    在 Linux 中，在程式所在的資料夾裡用 <code>./qFT8</code> 呼叫。在 Windows 中是 <code>qFT8.exe</code>；在指令碼中請寫 <code>start /wait /b qFT8.exe</code>，讓 Windows 等待結果。在 macOS 中是 <code>/Applications/qFT8.app/Contents/MacOS/qFT8</code>。
+                </p>
             </section>
 
             <section id="bridge">
@@ -7147,6 +7258,9 @@ cd qFT8
                 </ul>
                 <p>
                     終端機在第一次啟動時顯示密碼，並為以後的啟動保留它。請讓終端機保持開啟：終端機開著，bridge 就一直執行。<code>Ctrl+C</code> 或關閉終端機會停止它，並讓電台回到接收狀態。
+                </p>
+                <p>
+                    關閉視窗、登出或關閉電腦時也是如此。如果程式被強制結束（例如在工作管理員中）或停電，它就無法再這樣做：這時只有電台本身的發射限時器（TOT）能結束發射，所以如果電台有這個功能，請在電台選單中開啟它。要在 Windows 中不帶視窗執行，請用工作排程器中一個無論您是否登入都會執行的工作來啟動它。
                 </p>
                 <p>可能用到的選項，加在 <code>--bridge</code> 後面：</p>
                 <ul>
@@ -8421,10 +8535,9 @@ cd qFT8
 </div>
 <div class="footer">
 <p>版權所有 &copy; 2026，<a href="https://www.luisquesada.com"><span translate="no">Luis Quesada Torres</span></a>（<a href="https://www.qrz.com/db/HB9IPH">HB9IPH</a>）。保留所有權利。</p>
-<p>包含來自 usb-serial-for-android（版權所有 &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause）、Roboto（版權所有 &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0）、Roboto Mono（版權所有 &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0）、Natural Earth（Public Domain）、hamradio-zones-geojson（版權所有 &copy; 2024 HB9HIL, HA8TKS, MIT license）、RADE V1 and V2 speech-codec model weights（版權所有 &copy; 2024, drowe67, BSD-2-Clause）、FARGAN vocoder and pitch estimator model weights（版權所有 &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause）、Big CTY（版權所有 &copy; Jim Reisert AD1C，免費提供給業餘無線電社群）、SatNOGS DB（CC BY-SA 4.0）、CelesTrak 以及 Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime（版權所有 &copy; Oracle and/or its affiliates and other contributors，GPLv2 with the Classpath Exception）的部分程式碼。這些第三方作者或專案均未對 qFT8 表示認可，也與 qFT8 沒有關聯。</p>
 <div class="footer-links">
-            <a href="../../zh-hant/">首頁</a> - <a href="../../privacy/">隱私權政策</a> -
-            <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">授權條款</a>
+            <a href="../../zh-hant/">首頁</a> - <a href="../../privacy/">隱私權政策</a>
+            <a href="../../license/" class="lic-btn">授權條款</a>
         </div>
 </div>
 </body>

@@ -178,6 +178,7 @@
                 <li><a href="#mode-beacons">Radiofarovi <span translate="no">NCDXF</span> (<span translate="no">BCN</span>)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (slike)</a></li>
                 <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (digitalne slike)</a></li>
+                <li><a href="#nds500-mode"><span translate="no">NDS-500</span> (digitalne slike u 500 Hz)</a></li>
                 <li><a href="#mfsk-pictures-mode">Slike u načinima <span translate="no">MFSK</span>, <span translate="no">THOR</span>, <span translate="no">IFKP</span> i <span translate="no">FSQ</span></a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (slike na vodopadu)</a></li>
                 <li><a href="#satellites">Sateliti i kompas karte</a></li>
@@ -194,6 +195,7 @@
                         <li><a href="#tx-limit">Ograničenje neprekidnog odašiljanja</a></li>
                         <li><a href="#remote-control">Web poslužitelj za daljinsko upravljanje</a></li>
                         <li><a href="#webserver-headless">Pokretanje qFT8 bez zaslona (web poslužitelj za daljinsko upravljanje)</a></li>
+                        <li><a href="#decode-recording">Dekodiranje snimke (naredbeni redak)</a></li>
                         <li><a href="#bridge">qFT8 most</a></li>
                         <li><a href="#info-server">qFT8 informacijski poslužitelj samo za čitanje</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
@@ -240,7 +242,7 @@
             </p>
 
             <p>
-                qFT8 je besplatna aplikacija i ne sadrži oglase. Licenca za njegov izvorni kôd bit će određena kad se izvorni kôd objavi (<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">LICENSE</a>).
+                qFT8 je besplatna aplikacija i ne sadrži oglase. Licenca za njegov izvorni kôd bit će određena kad se izvorni kôd objavi (<a href="../../license/">LICENSE</a>).
             </p>
 
             <p>
@@ -249,9 +251,6 @@
                 razvio je qFT8 2026. godine, vlasnik je autorskih prava i zadržava sva prava.
             </p>
 
-            <p>
-                qFT8 sadrži dijelove iz usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (javna domena), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT licenca), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, besplatno za radioamatersku zajednicu), SatNOGS DB (CC BY-SA 4.0), CelesTrak te Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle i/ili njegove podružnice i drugi suradnici, GPLv2 with the Classpath Exception). Nitko od tih trećih autora ili projekata ne podržava qFT8 niti je povezan s njim.
-            </p>
 
 
             <h3>Ključne značajke</h3>
@@ -632,7 +631,7 @@
                 <li>Prvi put kad odašiljete ili pritisnete TUNE nakon pokretanja qFT8, slika zvučnika i gumb
                     klizača uređaja pet sekundi blijede iz sive u bijelu i natrag, da vas podsjete da je to razina
                     koja odlučuje koliko se jako pobuđuje radio. Dodir to zaustavlja.</li>
-                <li>Dok povlačite klizač, njegova vrijednost u postocima prikazuje se pokraj njega.</li>
+                <li>Dok povlačite klizač, njegova vrijednost u postocima prikazuje se pokraj njega. Mali − i + pokraj svakog klizača pomiču ga za 3 boda po pritisku; držite za nastavak. U uskom prozoru se ne prikazuju.</li>
                 <li><strong>qFT8 ne mijenja ništa drugo u postavkama zvuka računala.</strong> Nikad ne mijenja format ni frekvenciju uzorkovanja zvučnog uređaja (u sustavu Windows <em>Zadani format</em> u svojstvima uređaja), njegova poboljšanja ni koji je uređaj zadani, a gumb koji nudi takvu promjenu napravi je samo kad ga pritisnete. Glasnoća koju postavite ovim klizačem ostaje takva kad se qFT8 zatvori, kao i kod kontrole glasnoće samog sustava. Ako drugi program nakon korištenja qFT8 pogrešno prikazuje zvuk radija, provjerite što je ručno promijenjeno za qFT8, i u izbornicima samog radija: neki radiji preko svoje USB zvučne kartice šalju ili običan zvuk (za programe poput qFT8) ili I/Q (za SDR programe).</li>
             </ul>
 
@@ -732,7 +731,7 @@
             <ul>
                 <li><strong>Tekstualna polja</strong> primaju svaku tipku kao i inače: upišite pozivni znak, poruku ili pretragu. Enter potvrđuje
                     tekstni okvir dijaloga. Kopiranje i lijepljenje rade: <strong>Ctrl</strong> na Windowsima i Linuxu, <strong>Cmd</strong>
-                    na macOS-u (tamo radi i Ctrl).</li>
+                    na macOS-u (tamo radi i Ctrl). Desni klik otvara izbornik: <strong>Izreži</strong>, <strong>Kopiraj</strong>, <strong>Zalijepi</strong>, <strong>Odaberi sve</strong>.</li>
                 <li><strong>Esc</strong> zatvara dijalog, prozor plohe, kartu preko cijelog zaslona te uređivač QSO-a ili
                     bilježnik.</li>
                 <li><strong>Ctrl-S</strong> (<strong>Cmd-S</strong> na macOS-u) sprema u uređivaču QSO-a.</li>
@@ -803,8 +802,7 @@
                 na računalo (e-pošta, oblak, kabel), uvezite je tamo; radi i obrnuto.
             </p>
             <ul>
-                <li>Pristupni podaci, zaporke i LoTW certifikat nalaze se u datoteci samo kada označite
-                    <strong>Uključi pristupne podatke i zaporke</strong>. Datoteka nije zaštićena: <strong>nikada je
+                <li>Pristupni podaci, zaporke i LoTW certifikat nalaze se u datoteci samo kada odaberete <strong>SA ZAPORKAMA</strong>. Datoteka nije zaštićena: <strong>nikada je
                     ne dijelite.</strong></li>
                 <li>Ne sadrži QSO-ove: dnevnik prenesite putem <a href="#adif-import-export">ADIF-a</a> ili neka ga
                     <a href="#qft8-log">qFT8 log poslužitelji</a> kopiraju.</li>
@@ -840,7 +838,7 @@
                     <code>--list-devices</code> ispisuje svaki serijski port i zvučni uređaj koji qFT8 vidi i izlazi; <code>--addresses</code> ispisuje mrežne adrese ovog računala (ono što <code>--bind</code> prihvaća: <code>all</code>, <code>localhost</code> i svaku adresu s njezinom mrežom) i izlazi;
                     <code>--port &lt;device&gt;</code> postavlja zadani serijski port (<code>COM3</code>,
                     <code>/dev/ttyACM0</code>); <code>--qft8_profile &lt;folder&gt;</code> bira mapu profila;
-                    <code>--bridge</code> pokreće bridge; <code>--webserver</code> pokreće qFT8 bez prozora, s otvorenim web daljinskim upravljanjem; <code>--video-mode=&lt;način&gt;</code> crta prozor na drugi način za taj rad, čak i kad se qFT8 ne može otvoriti dovoljno da bi se promijenio <strong>Način videa</strong> u Postavkama (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> crta prozor preko OpenGL-a (pogledajte
+                    <code>--bridge</code> pokreće bridge; <code>--webserver</code> pokreće qFT8 bez prozora, s otvorenim web daljinskim upravljanjem; <code>--decode</code> dekodira <a href="#decode-recording">snimku</a>; <code>--video-mode=&lt;način&gt;</code> crta prozor na drugi način za taj rad, čak i kad se qFT8 ne može otvoriti dovoljno da bi se promijenio <strong>Način videa</strong> u Postavkama (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> crta prozor preko OpenGL-a (pogledajte
                     <a href="#pc-trouble">Ako nešto ne radi</a>).</li>
             </ul>
 
@@ -934,6 +932,8 @@
                 <li><a href="#bridge">qFT8 most</a>: računalo, Raspberry Pi ili Android telefon ili tablet pokraj radija, s radijem priključenim na njega putem USB-a. qFT8 na iPhoneu ili iPadu tada upravlja radijem preko vaše vlastite mreže kao da je priključen, uključujući frekvenciju i odašiljanje. Računalo bez drugog posla, pa i poslužitelj bez zaslona, može pokrenuti bridge <a href="#bridge-headless">iz naredbenog retka, bez prozora</a>.</li>
             </ul>
 
+            <p id="iphone-qmx"><span translate="no">QMX</span> na kabelu treba ove postavke u vlastitim izbornicima: <span translate="no">VOX = on, CAT timeout = off, Rise threshold = 80, Fall threshold = 60, IQ Mode = DISABLED</span>. <span translate="no">qFT8</span>: <strong>Proizvedi ton glasnoćom</strong> 90-100 %.</p>
+
             <a href="#top" class="back-to-toc">&uarr; Natrag na sadržaj</a>
         </section>
 
@@ -985,7 +985,7 @@
             <div class="highlight">
                 <p><strong>Temeljno načelo:</strong> qFT8 radi na uređaju. Sam ide na internet samo da potraži noviju inačicu, namjesti sat, preuzme javne podatke, pita tko je čuo vaš pozivni znak i potraži imena postaja iz vašeg dnevnika. Svako od toga može se isključiti, ili sve odjednom opcijom <strong>Internetske značajke</strong> u postavkama. Veze, spotovi i izvještaji šalju se tek kad postavite uslugu, uključite opciju ili ih sami pošaljete.
                 </p>
-                <p>Za više pojedinosti pogledajte qFT8 <a href="../../privacy/">Pravila privatnosti</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Licencu</a>.</p>
+                <p>Za više pojedinosti pogledajte qFT8 <a href="../../privacy/">Pravila privatnosti</a> - <a href="../../license/">Licencu</a>.</p>
             </div>
 
             <h3 id="mandatory-callsign">Unesite pozivni znak</h3>
@@ -1181,6 +1181,14 @@
                         <a href="#late-decode">kasno dekodiranje</a>.</li>
                     <li><strong>Zovi postaje čak i ako nisu zvale CQ</strong> (Postavke &gt; Automatski rad): dopušta
                         AUTO-u da zove i postaje koje su se čule, ali ne zovu CQ.</li>
+                    <li><strong>Prikaži sljedeće pojaseve u biraču pojasa u donjoj traci</strong> (Postavke &gt;
+                        Odabir pojasa): ovdje možete uključiti druge pojaseve, na primjer 2 m i 70 cm. Na popisu pojaseva
+                        u početku su samo uobičajeni; označite druge koje želite: 2 m, 70 cm, 23 cm i 13 cm, 4 m (prikazan
+                        samo u Regiji 1 ITU) i 11 m (CB). Tada su na popisu gumba pojasa kao svaki drugi pojas, s
+                        uobičajenom frekvencijom trenutačnog načina rada, ako je on ondje ima, na primjer 144.174 i
+                        432.174 MHz za <span translate="no">FT8</span>. Za frekvenciju koje nema na popisu označite na
+                        istoj stranici jedan od pojaseva pod <strong>Vlastiti pojasevi</strong> (A do E) i unesite je u
+                        kHz. Vaš radio mora pokrivati taj pojas.</li>
                 </ul>
             </section>
 
@@ -1441,6 +1449,28 @@
                     CQ-u ili pozivu); izvješća se ne mogu razmijeniti s drugom nestandardnom pozivnom oznakom ni s
                     onom koja završava na /P ili /R.</li>
                 </ul>
+
+            <h4 id="prefix-callsign">Primjer: pozivna oznaka s prefiksom države</h4>
+            <p>ER1XYZ je u Rumunjskoj i zove CQ kao <code translate="no">YO/ER1XYZ</code>; HB9IPH odgovara. Pozivna oznaka u <code translate="no">&lt; &gt;</code> šalje se kao kratki kod.</p>
+            <ul>
+                <li><span translate="no">FT8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47</code><br>
+                    <code translate="no">HB9IPH &lt;YO/ER1XYZ&gt; -10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH R-12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; YO/ER1XYZ RR73</code><br>
+                    <code translate="no">YO/ER1XYZ &lt;HB9IPH&gt; 73</code></li>
+                <li><span translate="no">LQ8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ KN34</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47 -12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; &lt;YO/ER1XYZ&gt; R-10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH 73</code></li>
+            </ul>
+            <ul>
+                <li><span translate="no">FT8</span>: u CQ-u nema mjesta za lokator ni za dodatak kao što je POTA, a <code translate="no">YO/ER1XYZ</code> nikad ne šalje svoj lokator. Postaja koja još nije primila cijelu pozivnu oznaku umjesto nje vidi <code translate="no">&lt;...&gt;</code>.</li>
+                <li><span translate="no">LQ8</span>: CQ nosi lokator ili dodatak, ali ne oboje. Kad odgovara na CQ druge postaje, <code translate="no">YO/ER1XYZ</code> šalje izvješće, ali ne i lokator. To vrijedi za pozivne oznake do 9 znakova; ona od 10 do 13 može samo zvati CQ, bez lokatora i dodatka.</li>
+                <li>Ako obje postaje imaju takvu pozivnu oznaku, FT8 ne može razmijeniti izvješća o signalu, a LQ8 može.</li>
+            </ul>
 
             <h4 id="special-messages">Poruke koje ćete vidjeti, ali ih nikad ne šaljete</h4>
             <p>
@@ -1756,6 +1786,12 @@
                       <li>Uz <span translate="no">TX OFF</span> radio odašilje samo za ugađanje; nakon toga <span translate="no">TX</span> ostaje <span translate="no">OFF</span>.</li>
                       <li>Uz <span translate="no">TX ON</span>, <span translate="no">TUNE</span> najprije prebacuje na <span translate="no">TX OFF</span>, pa nijedno odašiljanje ne može početi tijekom ugađanja. Kad završite, ponovno pritisnite <span translate="no">TX ON</span>.</li>
                       <li>Dok je odašiljanje u eteru, ili s radijem koji se ne može ugađati iz qFT8, gumb je zatamnjen i ne radi ništa.</li>
+                      <li>S <span translate="no">QMX</span> firmverom novijim od
+                          <span dir="ltr" translate="no">1_04_010</span> <span translate="no">TUNE</span> se na Android
+                          telefonu ili tabletu ne pokreće, a kartica to kaže. Umjesto toga pokrenite
+                          <span translate="no">Tune SWR</span> u izborniku samog radija. Možete se vratiti na firmver
+                          <span dir="ltr" translate="no">1_04_010</span> kako biste mogli raditi
+                          <span translate="no">TUNE</span> iz aplikacije.</li>
                       <li>Pritisak na <span translate="no">TX</span> tijekom ugađanja zaustavlja ga (<span translate="no">TX OFF</span>).</li>
                       <li>Ugađanje se samo zaustavlja na ograničenju neprekidnog odašiljanja vašeg radija, kao i prije.</li>
                     </ul>
@@ -1901,12 +1937,7 @@
                         </li>
                         <li><strong>[vlastito]</strong> (posljednji redak): postaje koje odaberete na stranici <strong>Vlastiti cilj</strong>, koja se otvara kad odaberete ovaj redak (i ponovno kada ga odaberete dok je već odabran; nije u Postavkama). Na vrhu je <strong>Pozovi CQ kada nijedna postaja ne odgovara</strong> (na početku označeno): uklonite oznaku i <span translate="no">AUTO</span> sluša umjesto da poziva CQ kada nijedna od čutih postaja nije cilj. Pod <strong>Postaje za pozivanje</strong> nalaze se <strong>DXCC entiteti</strong>, <strong>Kontinenti</strong>, <strong>CQ zone</strong>, <strong>ITU zone</strong>, <strong>Prefiksi ili pozivni znakovi (odvojeni zarezima)</strong> i <strong>Lokatori (odvojeni zarezima)</strong>; svaki popis ima <strong>ODABERI SVE</strong> i <strong>PONIŠTI SVE</strong>. U početku je sve odabrano, pa je svaka postaja cilj; postaja mora odgovarati svakom popisu. <strong>Među njima daj prednost</strong> određuje redoslijed ciljeva, a <strong>Postaje za zanemarivanje</strong> <span translate="no">AUTO</span> nikad ne poziva niti im odgovara dok je odabran ovaj redak, čak ni kad vas pozivaju. Ciljevi su označeni ljubičasto, a ostale postaje prikazane su prigušeno ispod crte. Vaš se odabir čuva kad odaberete drugi redak.</li>
                     </ul>
-                    U svim slučajevima postaje koje zadovoljavaju iste kriterije poredane su po jakosti signala. Na primjer,
-                    <span translate="no">Bilo tko</span> će prvo dati prednost novim pozivnim znakovima,
-                    ali među njima će najjači signali biti na vrhu popisa.
-                    Postaje koje zadovoljavaju ciljne kriterije uvijek su navedene prve; kratki razmak s retkom
-                    "Postaje ispod ne zadovoljavaju ciljne kriterije" odvaja ih od ostalih. Kad nijedna postaja
-                    ne zadovoljava kriterije, na vrhu popisa prikazuje se redak "Nijedna postaja nije cilj".
+                    U svim slučajevima postaje koje zadovoljavaju iste kriterije poredane su po jakosti signala. Na primjer, <span translate="no">Bilo tko</span> će prvo dati prednost novim pozivnim znakovima, ali među njima će najjači signali biti na vrhu popisa. Postaje koje zadovoljavaju ciljne kriterije uvijek su navedene prve; kratki razmak s retkom "Postaje ispod: …" (s razlozima, na primjer "zauzete u QSO-u, već održana veza") odvaja ih od ostalih. Kad nijedna postaja ne zadovoljava kriterije, ovaj je redak na vrhu popisa.
                 </li>
                 <li><strong>Periodičnost</strong>: Koliko često kontaktirati taj cilj:
                     <ul>
@@ -2071,7 +2102,7 @@
                 <li>Postaja koju ste odabrali s <span translate="no">CALL</span>.</li>
                 <li>Postaje u QSO-u s vama, najdalje odmakle prve: one koje čekaju vaš 73, zatim one koje su vam poslale svoje izvješće, zatim one koje su vas pozvale.</li>
                 <li>Postaje na vašem pojasu koje zadovoljavaju ciljne kriterije, najbolje podudaranje prvo. Među jednakim podudaranjima prvo dolazi najjači signal; kod cilja udaljenosti prvo odlučuje udaljenost.</li>
-                <li>Redak “Postaje ispod ne zadovoljavaju ciljne kriterije”, zatim ostale postaje: prvo one koje <span translate="no">AUTO</span> još može pozvati, zatim zauzete i već odrađene, svaki dio poredan na isti način.</li>
+                <li>Redak “Postaje ispod: …”, zatim ostale postaje: prvo one koje <span translate="no">AUTO</span> još može pozvati, zatim zauzete i već odrađene, svaki dio poredan na isti način.</li>
                 <li>Postaje koje se više ne čuju (<span translate="no">GONE</span>), zatim, na samom dnu, postaje čiji pozivni znak i vaš ne mogu stati zajedno u jednu poruku (<span translate="no">TOO LONG</span>).</li>
             </ol>
             <p>
@@ -2250,6 +2281,10 @@
                 uključen, radio okrenut rukom vraća se na frekvenciju koju ste odabrali; isključen, qFT8 prati radio. Zatvara se kad dodirnete izvan njega.
                 U pomorskom <span translate="no">VHF</span>, zrakoplovnom pojasu, radiodifuziji i prijamnicima signala gumb samo prikazuje frekvenciju prijamnika (na
                 primjer 156.8) i ne otvara popis; odaberite amaterski način rada da biste promijenili pojas. U web daljinskom upravljanju svaki pojas popisa prikazuje iste gumbe frekvencija.
+                U načinima rada s tipkovnicom (<span translate="no">RTTY</span>, <span translate="no">PSK</span>,
+                <span translate="no">Olivia</span>, <span translate="no">THOR</span> i ostalima) frekvencija koju sami
+                upišete ili ugodite pamti se za taj način rada i pojas: qFT8 se vraća na nju, a popis je prikazuje
+                pokraj standardne.
             </p>
             <p>
                 Promjena pojasa dok qFT8 odašilje (biračem pojasa, okvirom pojasa na računalu, web daljinskim upravljanjem, frekvencijom upisanom na drugom pojasu ili promjenom načina rada koja preugađa radio) najprije završava to odašiljanje: radio se isključuje s odašiljanja i tek tada dobiva novu frekvenciju, tako da tuner ili pojačalo nikad ne dožive preugađanje pod snagom. <span translate="no">TX</span> ostaje <span translate="no">ON</span>, a sljedeće razdoblje odašilje na novom pojasu.
@@ -2389,7 +2424,7 @@
                 <li><strong>Interaktivna površina karte i kontrole</strong>:
                     <ul>
                         <li><strong>Kretanje</strong>: Povlačite za glatko pomicanje po globusu uz vodoravno omatanje preko antimeridijana. Štipanjem s dva prsta povećavate i smanjujete prikaz.</li>
-                        <li><strong>Teme karte</strong>: Prebacujte se među paletama boja karte (među njima <em>Svijetla budućnost</em>, <em>Zemlja</em>, <em>Ponoćno plava</em> i jednobojne) na gornjoj alatnoj traci.</li>
+                        <li><strong>Teme karte</strong>: odaberite izgled karte iz malih slika u njezinim postavkama: vidi <a href="#settings-themes">Teme</a>.</li>
                         <li><strong>HUD koordinate</strong>: Prikazuje zemljopisne koordinate u stvarnom vremenu (širina, dužina) i Maidenhead lokator ispod položaja vašeg dodira.</li>
                     </ul>
                 </li>
@@ -2481,7 +2516,7 @@
                             <span translate="no">SSTV</span> još ne („Ovaj način rada još ne može odašiljati preko
                             mrežnog radija.”). qFT8 nikada ne mijenja snagu radija, nikada ne uključuje na predaju poslužitelj koji
                             kaže da ne može odašiljati, a izgubljena veza prebacuje <span translate="no">TX</span> na
-                            <span translate="no">OFF</span>. Zasad je isprobano samo sa simuliranim poslužiteljima.</li>
+                            <span translate="no">OFF</span>. Zasad je isprobano samo sa simuliranim poslužiteljima. Uz <span translate="no">TCI</span>, <strong>NAĐI</strong> pokraj adrese prikazuje poslužitelje koji se objavljuju u vašoj mreži: dodirnite jedan da ga upotrijebite.</li>
                         <li><strong>Poslužitelji za upravljanje radijem i SDR programi</strong> (eksperimentalno, isti
                             redci, druga <strong>Metoda</strong>): <strong><span translate="no">Rig server (rigctl
                             protocol)</span></strong> i <strong><span translate="no">FLrig (XML-RPC)</span></strong>
@@ -2681,6 +2716,8 @@
                     ondje gdje je plan manje siguran vidite samo obavijest o dozvoli.</li>
                 <li>11 m (građanski radio, CB, oko 27 MHz) nije radioamaterski pojas. qFT8 ondje šalje samo ako vaša zemlja (prema vašoj pozivnoj oznaci ili lokaciji) dopušta CB u načinu rada koji koristite: govor (AM, FM, SSB) u zemljama čija CB pravila qFT8 poznaje (Sjedinjene Američke Države, Kanada, Francuska, Njemačka, Ujedinjeno Kraljevstvo, Španjolska, Austrija, Češka, Poljska, Švedska, Estonija, Belgija, Nizozemska, Irska, Danska, Finska, Norveška, Slovačka, Hrvatska, Švicarska, Portugal (AM i FM), Australija, Novi Zeland); načini podataka poput FT8 samo na kanalima koje zemlja izričito otvara za podatke (Njemačka i Portugal kanali 6, 7, 24, 25; Češka kanali 24, 25). Bilo gdje drugdje, i izvan CB kanala (na primjer 27.700 MHz), gumb prikazuje <span translate="no">NO HAM BAND</span>, a obavijest navodi razlog.</li>
                 <li>Kad prvi put uključite <span translate="no">TX</span> na 11 m, ili prijeđete na 11 m s uključenim <span translate="no">TX</span>, qFT8 vas jednom pita prihvaćate li da su CB kanali, načini rada, snaga i oprema vaša odgovornost (qFT8 nikad ne mijenja snagu vašeg radija). Dok ne odgovorite, ništa se ne šalje; prihvaćanje se pamti i <span translate="no">TX</span> ostaje uključen, odustajanje isključuje <span translate="no">TX</span>. Web daljinsko upravljanje prikazuje isto pitanje.</li>
+                <li><span translate="no">FM</span> se odašilje samo od 29 MHz naviše (FM govor, FM paket, <span translate="no">VardeFM</span>), osim na 11 m gdje to vaša zemlja dopušta. Na FM kanalima pojaseva 2 m i 70 cm cijeli FM signal, oko 6 kHz na svaku stranu, mora biti unutar pojasa. Nijedan plan pojaseva nema govora na 30 m: u SAD-u ga qFT8 ne odašilje, drugdje vam to jednom kaže i odašilje ga.</li>
+                <li id="tx-own-off">qFT8 sam prebacuje <span translate="no">TX</span> na OFF, a gumb kaže zašto, kada je priključen drugi radio umjesto onoga iz postavki (dok ne odgovorite na njegovu karticu), kada se javite na telefonski poziv, kada je telefon spavao dulje od jednog ciklusa i kada Bluetooth ili mrežni radio nije povezan na početku dva uzastopna odašiljanja. Nikada ga ne vraća na ON: pritisnite <span translate="no">TX ON</span>.</li>
                 <li>Uvijek ste sami odgovorni za svoju dozvolu i plan pojasa ondje gdje radite.</li>
             </ul>
 
@@ -2730,6 +2767,7 @@
                     interneta, ili inače s GPS-a). Bez interneta i GPS-a,
                     <strong>Hitna sinkronizacija iz poruka</strong> sluša pojas i postavlja sat prema vremenu
                     poruka koje dekodira.</li>
+                <li>Hitna sinkronizacija radi samo u načinima rada čiji ciklus traje najviše 2 minute.</li>
                 <li><strong>Lokacija (Maidenhead lokator)</strong>: vaš lokator, s tipkom <strong>GPS SINKR.</strong>,
                     i određuje se ažurira li se s GPS-a pri svakom pokretanju qFT8-a (zatim svakih 30 minuta).</li>
                 <li><strong>Zemlja</strong>: zemlja koju qFT8 koristi za pravila o tome što smijete primati i odašiljati (vidi <a href="#swl-legal">Slušanje i zakon</a> i <a href="#tx-legal">Odašiljanje i zakon</a>). U popisu prva stavka, <strong>Auto</strong>, koristi zemlju koju qFT8 otkrije (u zagradi), zatim dolaze najbliže zemlje i sve zemlje od A do Z. Odabir druge zemlje traži potvrdu, a odabrana zemlja se pamti.</li>
@@ -2773,6 +2811,19 @@
                 <li><strong>Nastavi raditi minimizirano/s ugašenim zaslonom</strong>: kad qFT8 nastavlja raditi u pozadini:
                     dok je CAT-om spojen na radio, dok je bridge uključen, dok je spojen audio uređaj (VOX),
                     dok je <span translate="no">TX</span> uključen, ili cijelo vrijeme. Uz <strong>Uvijek nastavi raditi</strong> (Android), qFT8 nastavlja i kad ga povlačenjem uklonite iz nedavnih aplikacija: ostaje povezan s radijem, dekodira i šalje spotove, a web upravljanje radi. <span translate="no">TX</span> prelazi na <span translate="no">OFF</span>, i samo ga gumb <span translate="no">TX</span> ponovno uključuje.</li>
+            </ul>
+
+            <h4 id="settings-themes">Teme</h4>
+            <p>
+                Pritisnite <strong>Paleta boja aplikacije</strong>, <strong>Paleta boja spektrograma</strong> ili <strong>Paleta boja karte</strong>: stranica prikazuje svaku temu kao malu sliku, po skupinama: <strong>Svakodnevne</strong>, <strong>Svijetle</strong>, <strong>Jedna boja</strong>, <strong>Sjajne</strong>, <strong>Materijali i stari zasloni</strong>; za spektrogram i <strong>Promjenjive boje</strong>. Jedan dodir primjenjuje temu; stranica ostaje otvorena pa ih možete isprobati više.</p>
+            <p>
+                Teme s istim imenom idu zajedno: uz <em>Plavi nacrt</em> ili <em>LED zaslon</em> na sva tri mjesta cijela aplikacija ima jedan izgled. Tema mijenja samo izgled; svaki gumb ostaje na svom mjestu.</p>
+            <ul>
+                <li><em>Ručna konzola, boja jajeta</em>, <em>Ručna konzola, prozirna</em> i još pet: aplikacija izgleda kao kućište stare ručne igraće konzole, a popisi su na njezinu zaslonu; kroz prozirna kućišta vidi se elektronika. Za spektrogram i kartu <em>Ručna konzola</em> i <em>Ručna konzola, siva</em> izgledaju kao taj zaslon.</li>
+                <li><em>Tekstualni način</em>, <em>Tekstualni način, crni</em>: slova i okviri kao na zaslonu starog računala.</li>
+                <li><em>LED zaslon</em>: tamna, s crvenim, jantarnim i zelenim svjetlima starog zaslona. Na karti su potvrđene zemlje zelene, a zapisane u dnevnik crvene.</li>
+                <li><em>Cijan konzola s bojama</em>, <em>Zelena konzola s bojama</em>, <em>Jantarna konzola s bojama</em>, <em>Crvena noć s bojama</em>: jedna boja, ali stanja i upozorenja zadržavaju crvenu, zelenu i jantarnu.</li>
+                <li>Spektrogram: u <em>Plava, zelena, crvena, bijela</em> s jačinom signala mijenja se sama boja: šum je tamnoplav, slab signal zelen, jači crven, najjači bijel. <em>ASCII</em>, <em>Tekstualni način</em>, <em>Zid svjetiljki</em>, <em>LED zaslon</em>, <em>Jedan bit</em>, <em>Stari televizor</em> crtaju sitan uzorak koji spaja susjedne frekvencije: da biste razlikovali vrlo bliske postaje, odaberite drugu temu.</li>
             </ul>
 
             <h4 id="settings-spectrogram">SPEKTROGRAM</h4>
@@ -2902,8 +2953,7 @@
             <p>
                 <strong>IZVEZI</strong> (također <strong>IZVEZI POSTAVKE</strong> pod Datoteke postavki): označite
                 profile koje treba spremiti u jednu datoteku (profil u upotrebi je označen) i po želji
-                <strong>Konfiguracija uređaja (radio i audio)</strong> i <strong>Uključi pristupne podatke i
-                zaporke</strong> (isprva oboje neoznačeno). Datoteka nije zaštićena: nikada je ne dijelite.
+                <strong>Konfiguracija uređaja (radio i audio)</strong> (isprva neoznačeno). qFT8 pita: „Uključiti pristupne podatke i zaporke?“ <strong>SA ZAPORKAMA</strong>: Datoteka nije zaštićena: nikada je ne dijelite.
                 <strong>IZVEZI SVE</strong> sprema sve profile i konfiguraciju uređaja.
                 <span translate="no">QSO</span> i <span translate="no">SWL</span> dnevnici nisu u datoteci
                 (<span translate="no">sprema</span> ih IZVOZ u odjeljku ADIF datoteke dnevnika).
@@ -2914,7 +2964,7 @@
 
             <h4 id="settings-files">Datoteke postavki</h4>
             <p>
-                <strong>IZVEZI POSTAVKE</strong> i <strong>UVEZI POSTAVKE</strong> otvaraju stranice Izvoz i Uvoz opisane u <a href="#settings-profiles">Profili</a>: profil u upotrebi (ili više njih, ili sve), konfiguracija uređaja ako je označite, pristupni podaci i zaporke samo ako ih označite. Odjeljak se prikazuje samo kad je označeno <strong>Prikaži napredne postavke</strong> (na kraju glavnog popisa postavki); s jednim profilom jednostavno spremaju i čitaju taj profil. Starije datoteke postavki i dalje se uvoze (u profil u upotrebi). Vidi i <a href="#pc-settings">Postavke: gdje se nalaze, prelazak s telefona</a>.
+                <strong>IZVEZI POSTAVKE</strong> i <strong>UVEZI POSTAVKE</strong> otvaraju stranice Izvoz i Uvoz opisane u <a href="#settings-profiles">Profili</a>: profil u upotrebi (ili više njih, ili sve), konfiguracija uređaja ako je označite, pristupni podaci i zaporke samo ako to odaberete. Odjeljak se prikazuje samo kad je označeno <strong>Prikaži napredne postavke</strong> (na kraju glavnog popisa postavki); s jednim profilom jednostavno spremaju i čitaju taj profil. Starije datoteke postavki i dalje se uvoze (u profil u upotrebi). Vidi i <a href="#pc-settings">Postavke: gdje se nalaze, prelazak s telefona</a>.
             </p>
 
             <h3 id="raw-message-logs">Neobrađeni zapisi poruka</h3>
@@ -3010,6 +3060,9 @@
                 taj poredani popis i pokušava pozvati prvu prikladnu postaju. Ako se ne nađe prikladan cilj,
                 automatski počinje zvati <strong>CQ</strong> da privuče pozivatelje. qFT8 u
                 AUTO načinu uvijek odgovara na pozive.
+                Jedina je iznimka postaja koju qFT8 nikad prije nije čuo i čija jedina, vrlo slaba poruka izgleda
+                nevjerojatno, na primjer s pozivnim znakom kakav nema nijedna zemlja: qFT8 prije odgovora čeka njezinu
+                drugu poruku. Vi joj sami možete odgovoriti u bilo kojem trenutku.
             </p>
 
             <h3>Kriteriji i filtri</h3>
@@ -3221,6 +3274,9 @@
             <p>
                 <strong>Pauziraj CQ kad nitko ne odgovara</strong> (<strong>Digitalni načini rada</strong>): U početku isključeno. Nakon 1 do 10 <span translate="no">CQ</span> bez odgovora (u početku 4) <span translate="no">AUTO</span> samo sluša 1 do 10 ciklusa (u početku 3), a polje poruke prikazuje <em>(auto: CQ pauziran)</em>; zatim ponovno zove <span translate="no">CQ</span>. <span translate="no">AUTO</span> i dalje sluša i odgovara svakome tko zove. Kod neparnog broja aplikacija nakon svake pauze mijenja sekvencu (0 / 1).
             </p>
+            <p id="auto-change">
+                <strong>Nakon … vlastitih odašiljanja bez napretka:</strong> <strong>Promijeni sekvencu (0 / 1)</strong>, <strong>Premjesti TX frekvenciju na slobodno mjesto</strong> (<strong>Prikaži napredne postavke</strong> &gt; <strong>Automatski rad</strong> &gt; <strong>Digitalni načini rada</strong>): Vrijedi probati. Kad nitko ne odgovara, <span translate="no">qFT8</span> može promijeniti sekvencu (0 / 1) ili potražiti mirnu frekvenciju. Radi u <span translate="no">AUTO</span> i dok sami ponavljate <span translate="no">CQ</span>, nikad tijekom <span translate="no">QSO</span>-a ili dok sami zovete postaju. Ako postaja odgovori, ništa se ne mijenja. Nakon 7 odašiljanja jedno se odašiljanje preskače radi slušanja. (<em>Promjena sekvence</em>, <em>Promjena frekvencije</em>; 1–12; <strong>Najniža TX frekvencija</strong>, <strong>Najviša TX frekvencija</strong>: 0–3000 Hz)
+            </p>
 
             <h3>Primjeri optimiziranih postavki</h3>
             <p>Evo nekoliko preporučenih kombinacija kriterija za uobičajene ciljeve:</p>
@@ -3340,6 +3396,13 @@
                 qFT8 sam bilježi QSO-ove koje ostvari u digitalnim načinima rada. Ovaj odjeljak obuhvaća tri stvari koje radite
                 ručno u kartici Dnevnik: ispravak QSO-a, bilježenje QSO-a koji ste ostvarili na drugi način (glas, Morse, drugi
                 radio) i rad na više QSO-ova odjednom.
+            </p>
+            <p>
+                QSO u kojem vam stigne završna poruka (<span translate="no">RR73</span>,
+                <span translate="no">RRR</span> ili <span translate="no">73</span>) bilježi se i kad sam qFT8 u njemu
+                nije ništa odaslao: ostvarili ste ga u drugom programu ili je qFT8 usred veze ponovno pokrenut.
+                Poslani je raport tada jačina signala koju je izmjerio qFT8. Ako nađete QSO koji nije vaš, izbrišite
+                ga u kartici Dnevnik.
             </p>
 
             <h3 id="qso-editor">Uređivač QSO-a</h3>
@@ -3598,7 +3661,10 @@
                     <strong>POŠALJI SAD</strong>, i tipku <strong>VRATI NA ZADANO</strong> (nikada ne briše
                     račun, ključ ili zaporku).</li>
                 <li>Kad servis nije bio dostupan otkad je zadnji put radio, njegov redak postaje crven i crvena linija ispod
-                    njega kaže <em>Spajanje nije uspjelo u</em> te datum i vrijeme.</li>
+                    njega kaže <em>Spajanje nije uspjelo u</em> te datum i vrijeme.
+                    Crvena boja nestaje kad pritisnete <strong>PROVJERI</strong> i provjera uspije, ili sama nakon
+                    sljedećeg uspješnog slanja. Servis koji odbija vaš ključ ili lozinku ostaje na popisu, crven, dok
+                    <strong>PROVJERI</strong> ne uspije.</li>
             </ul>
 
             <h3>Kada se QSO smatra poslanim?</h3>
@@ -3908,7 +3974,7 @@
             <ul>
                 <li>U <strong>Postavke</strong>, <strong>Izvori podataka</strong> ispunite polja <strong>QRZ korisničko ime</strong> i <strong>QRZ lozinka</strong> i pritisnite <strong>PROVJERI</strong>. Gumb postaje zelen kad <span translate="no">QRZ</span> prihvati prijavu, a crven kad je odbije; redak pokraj njega kaže ima li račun pretplatu na <span translate="no">QRZ XML</span> (do kojeg datuma) ili je besplatan.</li>
                 <li>Zatim označite <strong>Koristi QRZ za preuzimanje imena, savezne države i QTH</strong>. Okvir se može označiti tek nakon uspješnog pritiska na <span translate="no">PROVJERI</span>. Nakon promjene korisničkog imena ili lozinke treba ponovno pritisnuti <span translate="no">PROVJERI</span>.</li>
-                <li>Lozinka se čuva kao i lozinke ostalih usluga: nikad se ne pojavljuje na zaslonu ni u vlastitim datotekama zapisa qFT8-a, a izvoz postavki sadrži je samo ako označite opciju uključivanja lozinki.</li>
+                <li>Lozinka se čuva kao i lozinke ostalih usluga: nikad se ne pojavljuje na zaslonu ni u vlastitim datotekama zapisa qFT8-a, a izvoz postavki sadrži je samo ako odaberete <strong>SA ZAPORKAMA</strong>.</li>
             </ul>
             <h3>Što radi</h3>
             <ul>
@@ -4651,7 +4717,7 @@
             <p>
                 Nakon toga qFT8 ponovno objavljuje aktivaciju svakih 30 minuta (objave nestaju s popisa
                 nakon otprilike sat vremena; zupčanik pokraj <span translate="no">POTA AKTIVACIJA</span> postavlja
-                <strong>Ponovno spotaj svakih</strong>, od 20 do 60 minuta, i <strong>Ponovi neuspjeli spot nakon</strong>,
+                <strong>Ponovno spotaj, razmak</strong>, od 20 do 60 minuta, i <strong>Ponovi neuspjeli spot, čekanje</strong>,
                 5 ili 10 minuta), dokle god je aktivacija otvorena i qFT8 radi: na zaslonu ili minimiziran
                 uz qFT8 koji radi u pozadini i spojen radio. Staje kad završite
                 aktivaciju i nikada ne objavljuje sam kad je qFT8 bio zatvoren: pri sljedećem pokretanju, nakon što ste
@@ -5307,6 +5373,11 @@
                 dviju ručki na slici zvuka; <strong><span translate="no">PUSTI</span></strong> reproducira dio
                 koji ste zadržali, a ništa se ne mijenja dok ne spremite. Glasovne memorije dio su izvoza postavki, snimke
                 uključene. Glasovna memorija snima vaš vlastiti glas s vašeg mikrofona, ne zvuk radija. qFT8 snima vezu samo kad pritisnete <strong>ZAPOČNI SNIMANJE</strong>.
+                Umjesto snimanja, <strong>KORISTI ZVUČNU DATOTEKU (...)</strong> uzima gotovu snimku: datoteku
+                <span translate="no">WAV</span>, <span translate="no">MP3</span> ili <span translate="no">M4A</span>
+                na telefonu, iPhoneu i web daljinskom upravljanju, datoteku <span translate="no">WAV</span> na
+                računalu. Uzima se samo prvih 30 sekundi. Ako je to dulje od vašeg ograničenja neprekidnog
+                odašiljanja, snimka se skraćuje na to ograničenje; pomaknite dvije ručke da odaberete drugi dio.
             </p>
 
             <h3 id="ssb-settings">Postavke &gt; <span translate="no">SSB</span></h3>
@@ -5462,8 +5533,10 @@
                 koristiti isti podnačin.
             </p>
             <p>
-                <span translate="no">RADE V1</span> je prvi podnačin u izborniku i zadani: digitalni govor s radijskim autoenkoderom koji danas koristi većina <span translate="no">FreeDV</span> postaja. Prenosi širokopojasni govor (u qFT8 do 6 kHz) u oko 1,5 kHz RF-a i ostaje upotrebljiv do oko -2 dB SNR (3 kHz), s kašnjenjem od 120 ms. Gumb statusa prikazuje <span translate="no">RADE V1 NO SYNC</span> tijekom traženja i <span translate="no">RADE V1 SYNC 4 dB</span> (omjer signala i šuma) nakon sinkronizacije. Prijamnik, odašiljač, analiza govora i sintetizator vlastiti su u qFT8 i koriste objavljene podatke modela <span translate="no">RADE V1</span> (navedene u licencijama); vaš pozivni znak (iz Postavki) šalje se u okviru kraja odašiljanja svakog odašiljanja, kao što rade RADE postaje, a pozivni znak druge postaje, primljen na kraju njezina odašiljanja, prikazuje se na gumbu statusa jednu minutu (na primjer <span translate="no">RADE V1 NO SYNC HB9IPH</span>) i u sirovom dnevniku poruka. PTT, VOX i memorije rade s TX ON kao u drugim podnačinima, vrijede ista ograničenja odašiljanja, a obje postaje moraju koristiti isti podnačin. Eksperimentalan je, kao i <span translate="no">FreeDV</span>.
-                <span translate="no">RADE V2</span>, odmah ispod, sljedeća je verzija iste zamisli (uža, oko 0,9 kHz, i nekoliko dB osjetljivija); njegov objavljeni valni oblik još se razvija i može se promijeniti, pa je označen kao eksperimentalan i zahtijeva da i druga postaja koristi <span translate="no">RADE V2</span>.
+                <span translate="no">RADE V2</span> je prvi podnačin u izborniku i zadani: digitalni govor s radijskim autoenkoderom, uzak (oko 0,9 kHz) i nekoliko dB osjetljiviji od <span translate="no">RADE V1</span>. Sadašnji program <span translate="no">FreeDV</span> radi samo u <span translate="no">RADE V2</span>, a <span translate="no">RADE V1</span> i <span translate="no">RADE V2</span> međusobno se ne čuju. Vaš pozivni znak šalje se tijekom cijelog odašiljanja; pozivni znak druge postaje prikazuje se na gumbu statusa.
+            </p>
+            <p>
+                <span translate="no">RADE V1</span>, odmah ispod, prethodna je verzija, za postaje koje još nisu ažurirale svoj program. Prenosi širokopojasni govor (u qFT8 do 6 kHz) u oko 1,5 kHz RF-a i ostaje upotrebljiv do oko -2 dB SNR (3 kHz), s kašnjenjem od 120 ms. Gumb statusa prikazuje <span translate="no">RADE V1 NO SYNC</span> tijekom traženja i <span translate="no">RADE V1 SYNC 4 dB</span> (omjer signala i šuma) nakon sinkronizacije. Prijamnik, odašiljač, analiza govora i sintetizator vlastiti su u qFT8 i koriste objavljene podatke modela <span translate="no">RADE V1</span> (navedene u licencijama); vaš pozivni znak (iz Postavki) šalje se u okviru kraja odašiljanja svakog odašiljanja, kao što rade RADE postaje, a pozivni znak druge postaje, primljen na kraju njezina odašiljanja, prikazuje se na gumbu statusa jednu minutu (na primjer <span translate="no">RADE V1 NO SYNC HB9IPH</span>) i u sirovom dnevniku poruka. PTT, VOX i memorije rade s TX ON kao u drugim podnačinima, vrijede ista ograničenja odašiljanja, a obje postaje moraju koristiti isti podnačin. Eksperimentalan je, kao i <span translate="no">FreeDV</span>.
             </p>
             <p class="mode-specs"><strong>Specifikacije:</strong> <span translate="no">FreeDV 700D</span>: OFDM, 17 nosilaca podataka
                 razmaknutih 55,6 Hz (zvuk 1000-2000 Hz), koherentni QPSK s jednim pilotnim retkom svakih 8 simbola,
@@ -5556,6 +5629,7 @@
                     vaše tipkanje je vježba.</li>
                 <li><strong>Linija dekodera</strong>: Mjesto gdje je u FT8 birač poruka. Prikazuje tekst postaje unutar vašeg filtra bijelo, a ono što šaljete zeleno, najnovije desno. Dodir na pozivni znak nudi ga kao cilj; dodir bilo gdje drugdje stavlja cijeli razgovor na toj frekvenciji na mjesto spektrograma, najnovije na dnu (povucite da pročitate starije), dok linija dekodera postaje mali vodopad: kratak dodir na njega vraća spektrogram, a držanje i povlačenje u stranu ponovno ugađa.</li>
                 <li><strong>Dekodirani tekst na vodopadu</strong>: Svaki signal ima svoj tekst ispisan uz svoj trag, pa možete čitati cijeli pojas odjednom: postaja unutar vašeg filtra zeleno, cilj magenta, ostale bijelo, a ono što šaljete žuto; riječ koja se još ponovno čita ispisana je kosim slovima. Oznaka ispod prijamne trake pokazuje pozivni znak i brzinu postaje na kojoj ste.</li>
+                <li><strong>Siva slova</strong>: Slovo za koje qFT8 nije siguran da ga je ispravno pročitao sivo je u liniji dekodera i na vodopadu. Umjesto njega se ništa ne upisuje.</li>
                 <li><strong>Kotač za ugađanje</strong>: Skala frekvencija. Povucite po njoj da pomaknete odabranu traku (i
                     radio, kada traka dosegne rub). Dodir ili povlačenje na vodopadu pomiče traku
                     izravno.</li>
@@ -6063,7 +6137,9 @@
                     popisa.</li>
                 <li><strong>Linija dekodera</strong>: Tekst postaje ispod prijamne trake, zeleno; ono što
                     šaljete, crveno. Dodirnite je (bilo gdje osim na pozivnom znaku) da vidite cijeli razgovor na toj frekvenciji
-                    na mjestu spektrograma; dodirnite mali spektrogram koji zamjenjuje liniju da se vratite.</li>
+                    na mjestu spektrograma; dodirnite mali spektrogram koji zamjenjuje liniju da se vratite.
+                    Trenutak nakon što odašiljanje postaje završi, qFT8 ga čita drugi put u cijelosti i ispravlja
+                    tekst, pa se može promijeniti pokoje slovo.</li>
                 <li><strong>Prijamna traka i njezina oznaka</strong>: Oznaka prikazuje pozivni znak, brzinu i shift
                     postaje ispod trake. Dodir blizu signala stavlja traku na njegovo središte.</li>
                 <li><strong>Postaja s drugim postavkama</strong>: Kada postaja ispod trake koristi drukčiju
@@ -6380,7 +6456,7 @@
 
             <h3 id="meteor-settings">Postavke &gt; <span translate="no">METEOR</span></h3>
             <p>
-                <span translate="no">METEOR</span> (redak <span translate="no">METEOR</span> (eksperimentalno) u biraču načina rada) sadrži načine rada za meteorsko raspršenje opisane u <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorsko raspršenje</a>. QSO-ovi se zapisuju kao <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> s <span translate="no">SUBMODE=ISCAT-A</span> ili <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> s <span translate="no">SUBMODE=FSK315</span>, a brzi <span translate="no">CW</span> kao <span translate="no">MODE=CW</span>; spotovi idu na <span translate="no">PSKReporter</span> s vlastitim nazivom načina rada. Frekvencije (USB skala): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> u Regiji 1 i <span translate="no">144.140</span> u Regijama 2 i 3 MHz; svaka druga frekvencija s pojasom Ostalo.
+                <span translate="no">METEOR</span> (redak <span translate="no">METEOR</span> (eksperimentalno) u biraču načina rada) sadrži načine rada za meteorsko raspršenje opisane u <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorsko raspršenje</a>. QSO-ovi se zapisuju kao <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> s <span translate="no">SUBMODE=ISCAT-A</span> ili <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> s <span translate="no">SUBMODE=FSK315</span>, a brzi <span translate="no">CW</span> kao <span translate="no">MODE=CW</span>; njihovi se raporti zapisuju onako kako su razmijenjeni (<span translate="no">27</span>, <span translate="no">39</span>), a ne u dB; spotovi idu na <span translate="no">PSKReporter</span> s vlastitim nazivom načina rada. Frekvencije (USB skala): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> u Regiji 1 i <span translate="no">144.140</span> u Regijama 2 i 3 MHz; svaka druga frekvencija s pojasom Ostalo.
             </p>
             <ul>
                 <li>Podnačin (FSK441): podnačini birača u donjoj traci.</li>
@@ -7497,18 +7573,42 @@
                 poslana, ili uopće ne stiže, umjesto da stigne sa šumom kao u <span translate="no">SSTV</span>. Odaberite
                 <strong><span translate="no">HamDRM</span></strong> u odjeljku SLIKE kartice HAM: koristi
                 okno za slike <a href="#sstv-mode"><span translate="no">SSTV</span></a>, s istom slikom, stilovima,
-                trakom i galerijom. qFT8 radi s uobičajenim <span translate="no">HamDRM</span> signalom: način otpornosti A,
-                širok 2,5 kHz, na <span translate="no">USB</span> radija.</p>
+                trakom i galerijom. qFT8 radi s uobičajenim <span translate="no">HamDRM</span> signalom: način otpornosti A, B, E,
+                širok 2,5 / 2,3 kHz, na <span translate="no">USB</span> radija.</p>
             <ul>
                 <li><strong>Prijam</strong>: područje poruka kaže &bdquo;traženje&ldquo;, zatim omjer signala i šuma i koliko
                     je segmenata slike stiglo (i pozivni znak pošiljatelja). Slika se prikazuje, i čuva na
                     traci, kad je cijela datoteka stigla; uz uobičajenu Reed-Solomon zaštitu izgubljeni se segmenti obnavljaju.
                     Prikazuju se JPEG i JPEG 2000 slike; datoteka druge vrste najavljuje se, ali ne prikazuje.</li>
                 <li><strong>Slanje</strong>: učitajte sliku i pritisnite POŠALJI kao u <span translate="no">SSTV</span>.
-                    Birač načina rada u donjoj traci nudi <span translate="no">HamDRM QAM4</span> (najotporniji i
+                    Birač načina rada u donjoj traci nudi <span translate="no">HamDRM B QAM4</span> (najotporniji i
                     najsporiji), <span translate="no">QAM16</span> i <span translate="no">QAM64</span> (najbrži, treba dobar
                     signal), svaki sa svojim sekundama. Slika odlazi kao JPEG od 320 x 240 nazvan po vašem pozivnom znaku,
                     s Reed-Solomon zaštitom, unutar <a href="#tx-limit">ograničenja neprekidnog odašiljanja</a>.</li>
+            </ul>
+        </section>
+
+        <section id="nds500-mode">
+            <h2><span translate="no">NDS-500</span> (digitalne slike u 500 Hz, eksperimentalno)</h2>
+            <p><span translate="no">NDS-500</span> šalje malu sliku kao datoteku u signalu širokom samo 500 Hz i dugom
+                jednu do dvije minute, koji podnosi slab signal i feding. To je nov način rada čiji je autor
+                <span translate="no">HG0MV</span>, zasad još nacrt: qFT8 slijedi nacrt 0.2 njegova opisa, a kasniji nacrt
+                može promijeniti signal, pa obje postaje trebaju programe koji slijede isti nacrt. Kad se čuje slika u
+                drugoj verziji, područje poruka to kaže.</p>
+            <ul>
+                <li><strong>Gdje</strong>: odaberite <strong><span translate="no">NDS-500</span></strong> u odjeljku
+                    SLIKE kartice HAM: koristi okno za slike <a href="#sstv-mode"><span translate="no">SSTV</span></a>.
+                    Koristite <span translate="no">USB</span>; signal je oko 1500 Hz. Provjerite dopuštaju li vaša dozvola
+                    i plan pojasa digitalni signal te širine ondje gdje odašiljete.</li>
+                <li><strong>Prijam</strong>: područje poruka prikazuje omjer signala i šuma, koliko je blokova slike
+                    stiglo i inačicu u kojoj se šalje (<span translate="no">R, F, XR</span>). Slika se pojavljuje kad
+                    stigne dovoljno blokova, bez obzira na to koji su; kad se ista slika pošalje ponovno, novi se blokovi
+                    dodaju već primljenima.</li>
+                <li><strong>Slanje</strong>: slika odlazi kao <span translate="no">JPEG</span> od najviše 3 kB, a ime
+                    su joj vaš pozivni znak i vrijeme. Birač načina rada u donjoj traci nudi
+                    <span translate="no">NDS-500 R</span> (uobičajeni, oko dvije minute), <span translate="no">F</span>
+                    (dvaput brži, za dobar signal) i <span translate="no">XR</span> (za slabe signale, dvaput dulji),
+                    unutar <a href="#tx-limit">ograničenja neprekidnog odašiljanja</a>.</li>
             </ul>
         </section>
 
@@ -7789,9 +7889,7 @@
                 je meteorskih pingova qFT8 čuo u posljednja dva sata (po 10 minuta, iz vlastitih MSK144 i meteorskih dekodiranja).
                 <strong><span translate="no">KORISTI GA</span></strong> postavlja meteorski scatter: MSK144 na 6 m uz 15 s na pozivnoj
                 frekvenciji vaše regije (50,280 MHz u Europi, 50,260 MHz u Americi), s odašiljanjem u prvom ili drugom razdoblju prema
-                uobičajenom pravilu za vaš smjer; ostali gumbi biraju 2 m, 10 m ili jedan od METEOR načina. TX ostaje isključen:
-                pritisnite <strong><span translate="no">TX ON</span></strong> kad budete spremni, a <span translate="no">AUTO</span>
-                vodi QSO.
+                uobičajenom pravilu za vaš smjer; ostali gumbi biraju 2 m, 10 m ili jedan od METEOR načina. Gumb nikad ne uključuje TX, a isključuje ga kad nešto promijeni (način rada, pojas, trajanje razdoblja ili razdoblje u kojem odašiljete): pritisnite <strong><span translate="no">TX ON</span></strong> kad budete spremni, a <span translate="no">AUTO</span> vodi QSO.
             </p>
             <p>
                 Promatrač neba prikazuje radijant svakog aktivnog roja s njegovim kodom (odaberite jedan za njegov smjer, visinu i
@@ -7844,6 +7942,7 @@
                 <li>Za satelit koji vaš radio ne može izravno ugoditi (QO-100), postavite oscilatore konvertera u
                     <strong>Postavke &gt; Karta svijeta</strong>: prijamni konverter (LNB, 9750 MHz ako ga ne
                     promijenite) i odašiljački konverter.</li>
+                <li>Odašiljanje koje bi Dopplerova korekcija pomaknula izvan pojasa ne šalje se. Za <span translate="no">QO-100</span> s radijem koji qFT8 ne može prepoznati i bez unesenog odašiljačkog konvertera, jednom po radiju pita ugađa li se radio sam na 2400 MHz.</li>
                 <li>Kad je <strong>Eksperimentalno</strong> označeno u izborniku načina rada, qFT8 također postavlja
                     CTCSS ton FM satelita na IC-9700, IC-705, FT-991, TS-2000 i FT-817 / FT-857 / FT-897
                     (eksperimentalno, još nije isprobano na stvarnom radiju) i ponovno ga isključuje kad završite.</li>
@@ -8037,13 +8136,13 @@
             <p>
                 Procjena je vlastiti model qFT8, temeljen na objavljenoj KV metodi ITU-a s mjesečnim kartama ionosfere te današnjim
                 Sunčevim tokom i Kp; tijekom geomagnetske oluje putovi blizu polova prikazuju se jednu razinu niže, a za 6 m i više
-                nema procjene. <strong>METEORSKI ROJEVI</strong>, ispod mreže, navodi rojeve u sljedećih 60 dana (vrhunac
+                nema procjene. Pretpostavlja običnu postaju na oba kraja: vrtnu antenu visoku oko 10 m i šum jedne kuće; s boljim antenama moguće je više. Trenutačni sat i sljedeća dva prilagođeni su WSPR izvješćima iz posljednjeg sata. <strong>METEORSKI ROJEVI</strong>, ispod mreže, navodi rojeve u sljedećih 60 dana (vrhunac
                 u UTC, ZHR i datume aktivnosti) i kada je svaki radijant iznad obzora na vašem mjestu; s pozivnim znakom ili
                 lokatorom upisanim iznad daje sate kada je radijant najjačeg nadolazećeg roja iznad obzora na oba kraja,
                 za dogovorenu meteor scatter vezu, i u kojem 15-sekundnom razdoblju odašiljete s <span translate="no">MSK144</span>
                 (<span translate="no">FST4</span> ili <span translate="no">Q65</span> za duge, slabe tragove). Karte
                 ionosfere i popis rojeva (oko 190 KB) preuzimaju se jednom s qFT8 poslužitelja i čuvaju, pa prognoza
-                poslije radi i bez veze, dok je označeno <strong>Preuzimaj podatke alata Prognoza (karte ionosfere, meteorski rojevi)</strong> u Postavke &gt; <strong>Izvori podataka</strong> (u početku jest); dok nisu na
+                poslije radi i bez veze, dok je označeno <strong>Preuzimaj podatke alata Prognoza (karte ionosfere, meteorski rojevi, WSPR izvješća iz posljednjeg sata)</strong> u Postavke &gt; <strong>Izvori podataka</strong> (u početku jest); dok nisu na
                 uređaju, prikazuje se jednostavnija procjena.
             </p>
 
@@ -8519,6 +8618,8 @@
                 Prijamnik birate u <strong>Postavke &gt; Konfiguracija radija &gt; Uređaj</strong>. Redovi <span translate="no">SDR</span> imaju
                 vlastitu skupinu na tom popisu; ispod odabranog reda qFT8 prikazuje nekoliko postavki koje taj prijamnik treba i statusni redak
                 (&ldquo;Povezivanje na ...&rdquo;, &ldquo;Spojen na ... (2.4 MS/s)&rdquo; ili zašto veza nije uspostavljena).
+                Kad je frekvencija izvan raspona koji prijamnik pokriva, qFT8 ostaje spojen, a statusni redak kaže
+                koji raspon prijamnik pokriva; prijam se nastavlja kad se vratite u taj raspon.
             </p>
             <dl class="rows">
                 <div>
@@ -8961,7 +9062,11 @@
                     satelita, te postaje <span translate="no">FM</span> po svom kodu <span translate="no">RDS</span> i
                     imenu. Računaju se za diplome <span translate="no">SWL</span>; nikad se ne šalju na eQSL i nisu u
                     izvozu <span translate="no">ADIF</span> (<span translate="no">CSV</span> ih ima, s primljenim
-                    imenom u zadnjoj koloni).</li>
+                    imenom u zadnjoj koloni).
+                    Popis prijamnika signala ostaje sačuvan 24 sata kad otvorite drugi signal i vratite se; poruke
+                    <span translate="no">NAVTEX</span> i vremenski bilteni i nakon ponovnog pokretanja. Popisi poziva
+                    brodova (<span translate="no">DSC</span>), dojavljivača i podataka iz zrakoplova nestaju kad iz
+                    njih izađete.</li>
                 <li>Slanja slijede jedno pravilo: eQSL račun <span translate="no">SWL</span> upisuje svaku primljenu postaju pod tim računom (amaterski eQSL račun se odbija); <span translate="no">PSK Reporter</span> i <span translate="no">WSPRnet</span> prijavljuju svaki spot pod vašim pozivnim znakom i pod vašim ID-om <span translate="no">SWL</span>, svakim koji je postavljen; Postavke prikazuju imena ispod svakog okvira.</li>
                 <li><strong>Tuđi <span translate="no">SDR</span>:</strong> kada odaberete mrežni prijamnik na
                     internetskoj adresi (javni <span translate="no">KiwiSDR</span> ili web prijamnik), qFT8 jednom
@@ -9838,6 +9943,9 @@
                     Terminal javlja da qFT8 radi bez prozora, da je <span translate="no">TX</span> isključen i traži li stranica lozinku, te prikazuje privatnu poveznicu web daljinskog upravljanja: otvorite je u pregledniku na istoj mreži. Dio iza <code>#k=</code> je ključ poveznice: čuvajte ga privatnim. Prikazuje se samo na terminalu i nikad se ne zapisuje u datoteku dnevnika qFT8. <code>Ctrl+C</code> zaustavlja qFT8 i vraća radio na prijam.
                 </p>
                 <p>
+                    Isto se događa kad se prozor zatvori, kad se odjavite ili kad se računalo isključi. Ako se program prekine silom (na primjer u Upravitelju zadataka) ili nestane struje, to više ne može učiniti: tada odašiljanje prekida samo vlastiti tajmer radija (TOT), pa ga uključite u izborniku radija ako ga ima. Da u Windowsima radi bez prozora, pokrenite ga zadatkom u Planeru zadataka koji se izvršava bez obzira na to jeste li prijavljeni.
+                </p>
+                <p>
                     <span translate="no">TX</span> je uvijek isključen kad se qFT8 pokrene ovako. Uključuje ga samo tipka <span translate="no">TX</span> web daljinskog upravljanja.
                 </p>
 
@@ -9871,6 +9979,40 @@ cd qFT8
                     Zatim na telefonu otvorite poveznicu koju prikaže. Raspberry Pi 4 ili 5 dekodira <span translate="no">FT8</span> na vrijeme; brže računalo nalazi više najslabijih signala.
                 </p>
                 <a href="#top" class="back-to-toc">&uarr; Natrag na sadržaj</a>
+            </section>
+
+            <section id="decode-recording">
+                <h3>Dekodiranje snimke (naredbeni redak)</h3>
+                <p>
+                    U terminalu računalni program može dekodirati jednu zvučnu snimku i ispisati sve što je u njoj:
+                </p>
+                <pre><code>qFT8 --decode ft8 --decode-file band.wav</code></pre>
+                <p>
+                    Koristi qFT8 dekodere u punoj dubini i bez vremenskog ograničenja. U eteru dekodiranje mora završiti na vrijeme za sljedeće odašiljanje; ovdje traje koliko treba, pa može pronaći više. Ne otvara se prozor, vaše postavke i dnevnici se ne koriste niti mijenjaju, i ne koristi se radio, zvučni uređaj ni mreža. Na kraju ispisuje jedan redak po poruci:
+                </p>
+                <pre><code># qFT8 3.52, FT8, band.wav, 15.00 s
+# UTC   SNR   DT Freq   Message
+000000   2 -0.1  612 ~  CQ K1ABC FN42
+000000  -9  0.0 1185 ~  W9XYZ K1XYZ -11
+000000  -3  0.1 1740 ~  CQ W1ABC EM10
+000000  -8  0.2 2233 ~  K1ABC W9ABC EN37
+# 4 messages in 1 slot</code></pre>
+                <p>
+                    To su vrijeme, jačina signala u dB, vremenski pomak u sekundama, zvučna frekvencija u Hz i poruka.
+                </p>
+                <ul>
+                    <li><strong>Načini rada</strong>: <code>ft8</code>, <code>ft4</code>, <code>ft2</code>, <code>lq8</code>, <code>lq4</code>, <code>lq2</code>, <code>lq16</code>, <code>cw</code>, <code>rtty</code>, <code>sstv</code></li>
+                    <li><strong>Datoteka</strong>: WAV datoteka s bilo kojom uobičajenom frekvencijom uzorkovanja. Od stereo datoteke koristi se prvi kanal.</li>
+                    <li><strong>FT8, FT4, FT2 i LQ načini rada</strong>: snimka se dijeli na odsječke od svojeg prvog uzorka. Ako znate kada je počela, dodajte primjerice <code>--start 14:30:15</code> (UTC): odsječci tada prate sat. Datoteka s imenom poput <code>261224_143015.wav</code> ne treba <code>--start</code>. Unutar jedne datoteke qFT8 pamti postaje koje je čuo u ranijim odsječcima, kao u eteru; nakon nje sve se zaboravlja.</li>
+                    <li><strong>CW i RTTY</strong>: čita se svaka postaja u snimci. Za ugađanje na jednu od njih dodajte njezinu zvučnu frekvenciju: <code>--freq 700</code>. Znak <code>?</code> ispred teksta znači da je to vjerojatno šum.</li>
+                    <li><strong>SSTV</strong>: slika se sprema pokraj snimke kao PNG datoteka; <code>--picture picture.png</code> odabire drugo mjesto.</li>
+                </ul>
+                <p>
+                    Ista datoteka svaki put daje isti rezultat, na sporom računalu kao i na brzom. Samo između računala s različitim vrstama procesora vrlo slaba poruka povremeno se može razlikovati. <code>qFT8 --decode --help</code> ispisuje sve opcije.
+                </p>
+                <p>
+                    U Linuxu se program u svojoj mapi poziva kao <code>./qFT8</code>. U Windowsima je to <code>qFT8.exe</code>; u skripti napišite <code>start /wait /b qFT8.exe</code>, da Windows pričeka rezultat. U macOS-u je to <code>/Applications/qFT8.app/Contents/MacOS/qFT8</code>.
+                </p>
             </section>
 
             <section id="bridge">
@@ -9967,6 +10109,9 @@ cd qFT8
                     Terminal prikazuje zaporku pri prvom pokretanju i pamti je za sljedeća. Ostavite
                     terminal otvorenim: most radi koliko i on. <code>Ctrl+C</code> ili zatvaranje terminala
                     ga zaustavlja i vraća radio na primanje.
+                </p>
+                <p>
+                    Isto se događa kad se prozor zatvori, kad se odjavite ili kad se računalo isključi. Ako se program prekine silom (na primjer u Upravitelju zadataka) ili nestane struje, to više ne može učiniti: tada odašiljanje prekida samo vlastiti tajmer radija (TOT), pa ga uključite u izborniku radija ako ga ima. Da u Windowsima radi bez prozora, pokrenite ga zadatkom u Planeru zadataka koji se izvršava bez obzira na to jeste li prijavljeni.
                 </p>
                 <p>Mogućnosti koje biste mogli željeti, dodane iza <code>--bridge</code>:</p>
                 <ul>
@@ -11449,11 +11594,9 @@ cd qFT8
             Copyright &copy; 2026, <a href="https://www.luisquesada.com"><span translate="no">Luis Quesada Torres</span></a> (<a
                 href="https://www.qrz.com/db/HB9IPH">HB9IPH</a>). Sva prava pridržana.
         </p>
-        <p>
-            Sadrži dijelove iz usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, besplatno za radioamatersku zajednicu), SatNOGS DB (CC BY-SA 4.0), CelesTrak, i Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Nitko od tih trećih autora ili projekata ne podržava qFT8 niti je povezan s njim.
-        </p>
         <div class="footer-links">
-            <a href="../../hr/">Glavna stranica</a> - <a href="../../privacy/">Pravila privatnosti</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Licenca</a>
+            <a href="../../hr/">Glavna stranica</a> - <a href="../../privacy/">Pravila privatnosti</a>
+            <a href="../../license/" class="lic-btn">Licenca</a>
         </div>
     </div>
 

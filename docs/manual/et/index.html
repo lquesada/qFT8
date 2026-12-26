@@ -179,6 +179,7 @@
                 <li><a href="#mode-beacons"><span translate="no">NCDXF</span> majakad (<span translate="no">BCN</span>)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (pildid)</a></li>
                 <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (digitaalsed pildid)</a></li>
+                <li><a href="#nds500-mode"><span translate="no">NDS-500</span> (digitaalsed pildid 500 Hz ribas)</a></li>
                 <li><a href="#mfsk-pictures-mode">Pildid režiimides <span translate="no">MFSK</span>, <span translate="no">THOR</span>, <span translate="no">IFKP</span> ja <span translate="no">FSQ</span></a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (pildid juga-spektril)</a></li>
                 <li><a href="#satellites">Satelliidid ja kaardi kompass</a></li>
@@ -195,6 +196,7 @@
                         <li><a href="#tx-limit">Pideva saate piirang</a></li>
                         <li><a href="#remote-control">Kaugjuhtimise veebiserver</a></li>
                         <li><a href="#webserver-headless">qFT8 kasutamine ilma ekraanita (veebipuldi server)</a></li>
+                        <li><a href="#decode-recording">Salvestise dekodeerimine (käsurida)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
                         <li><a href="#info-server">qFT8 infoserver (ainult lugemiseks)</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
@@ -242,7 +244,7 @@
             </p>
 
             <p>
-                qFT8 on tasuta rakendus ja ei sisalda reklaame. Selle lähtekoodi litsents otsustatakse lähtekoodi avaldamisel (<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">LICENSE</a>).
+                qFT8 on tasuta rakendus ja ei sisalda reklaame. Selle lähtekoodi litsents otsustatakse lähtekoodi avaldamisel (<a href="../../license/">LICENSE</a>).
             </p>
 
             <p>
@@ -251,9 +253,6 @@
                 töötas qFT8 välja 2026. aastal, omab autoriõigust ja jätab endale kõik õigused.
             </p>
 
-            <p>
-                qFT8 sisaldab osi järgmistest: usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, tasuta raadioamatööride kogukonnale), SatNOGS DB (CC BY-SA 4.0), CelesTrak ning Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Ükski neist kolmandate osapoolte autoritest või projektidest ei toeta qFT8 ega ole sellega seotud.
-            </p>
 
 
             <h3>Põhifunktsioonid</h3>
@@ -633,7 +632,7 @@
                 <li>Esimesel saatmisel või TUNE vajutamisel pärast qFT8 käivitamist hakkavad seadme liuguri kõlaripilt ja nupp
                     viis sekundit hallist valgeks ja tagasi hajuma, et meelde tuletada, et see on tase,
                     mis otsustab, kui tugevalt raadiot juhitakse. Selle puudutamine lõpetab selle.</li>
-                <li>Liugurit lohistades kuvatakse selle väärtus protsentides selle kõrval.</li>
+                <li>Liugurit lohistades kuvatakse selle väärtus protsentides selle kõrval. Väikesed − ja + iga liuguri kõrval liigutavad seda 3 punkti vajutuse kohta; jätkamiseks hoidke all. Kitsas aknas neid ei kuvata.</li>
                 <li><strong>qFT8 ei muuda arvuti heliseadetes midagi muud.</strong> See ei muuda kunagi heliseadme vormingut ega diskreetimissagedust (Windowsis seadme atribuutides olevat <em>Vaikevormingut</em>), selle täiustusi ega seda, milline seade on vaikeseade, ja nupp, mis sellist muudatust pakub, teeb selle ainult siis, kui seda vajutate. Selle liuguriga seatud helitugevus jääb samaks ka pärast qFT8 sulgemist, nagu süsteemi enda helitugevuse juhtimisega. Kui mõni teine programm näitab pärast qFT8 kasutamist raadio heli valesti, kontrollige, mida qFT8 jaoks käsitsi muudeti, ka raadio enda menüüdes: mõned raadiod saadavad oma USB-helikaardi kaudu kas tavalist heli (qFT8 sarnastele programmidele) või I/Q-d (SDR-programmidele).</li>
             </ul>
 
@@ -733,7 +732,7 @@
             <ul>
                 <li><strong>Tekstiväljad</strong> võtavad vastu iga klahvi nagu tavaliselt: sisesta kutsung, sõnum või otsing. Enter kinnitab
                     dialoogi tekstikasti. Kopeerimine ja kleepimine töötavad: <strong>Ctrl</strong> Windowsis ja Linuxis, <strong>Cmd</strong>
-                    macOS-is (Ctrl töötab seal samuti).</li>
+                    macOS-is (Ctrl töötab seal samuti). Paremklõps avab menüü: <strong>Lõika</strong>, <strong>Kopeeri</strong>, <strong>Kleebi</strong>, <strong>Vali kõik</strong>.</li>
                 <li><strong>Esc</strong> sulgeb dialoogi, paaniakna, täisekraanil kaardi ning QSO redaktori või
                     logija.</li>
                 <li><strong>Ctrl-S</strong> (<strong>Cmd-S</strong> macOS-is) salvestab QSO redaktoris.</li>
@@ -803,7 +802,7 @@
             </p>
             <ul>
                 <li>Sisselogimisandmed, paroolid ja <span translate="no">LoTW</span> sertifikaat on failis ainult
-                    siis, kui märgid <strong>Lisa sisselogimisandmed ja paroolid</strong>. Fail ei ole kaitstud:
+                    siis, kui valid <strong>PAROOLIDEGA</strong>. Fail ei ole kaitstud:
                     <strong>ära jaga faili kunagi.</strong></li>
                 <li>See ei sisalda QSO-sid: kolime logi <a href="#adif-import-export">ADIF</a>-iga või lase
                     <a href="#qft8-log">qFT8 logiserveritel</a> see kopeerida.</li>
@@ -839,7 +838,7 @@
                     <code>--list-devices</code> loetleb iga jadapordi ja heliseadme, mida qFT8 näeb, ning lõpetab; <code>--addresses</code> loetleb selle arvuti võrguaadressid (mida <code>--bind</code> aktsepteerib: <code>all</code>, <code>localhost</code> ja iga aadress koos oma võrguga) ning lõpetab;
                     <code>--port &lt;device&gt;</code> määrab vaikimisi jadapordi (<code>COM3</code>,
                     <code>/dev/ttyACM0</code>); <code>--qft8_profile &lt;folder&gt;</code> valib profiilikausta;
-                    <code>--bridge</code> käivitab silla; <code>--webserver</code> käivitab qFT8 ilma aknata, veebipult avatud; <code>--video-mode=&lt;mode&gt;</code> joonistab akna selleks käivituseks teisiti, isegi kui qFT8 ei õnnestu avada nii kaugele, et Seadetes <strong>Videorežiim</strong> muuta (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> joonistab akna OpenGL-i kaudu (vaata
+                    <code>--bridge</code> käivitab silla; <code>--webserver</code> käivitab qFT8 ilma aknata, veebipult avatud; <code>--decode</code> dekodeerib <a href="#decode-recording">salvestise</a>; <code>--video-mode=&lt;mode&gt;</code> joonistab akna selleks käivituseks teisiti, isegi kui qFT8 ei õnnestu avada nii kaugele, et Seadetes <strong>Videorežiim</strong> muuta (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> joonistab akna OpenGL-i kaudu (vaata
                     <a href="#pc-trouble">Kui miski ei tööta</a>).</li>
             </ul>
 
@@ -933,6 +932,8 @@
                 <li><a href="#bridge">qFT8 bridge</a>: raadio kõrval olev arvuti, Raspberry Pi või Androidi telefon või tahvelarvuti, millega raadio on USB-ga ühendatud. iPhone'i või iPadi qFT8 juhib siis raadiot sinu enda võrgu kaudu, justkui oleks see ühendatud, sagedus ja saatmine kaasa arvatud. Arvuti, millel pole muud ülesannet, ka ekraanita server, saab silda käitada <a href="#bridge-headless">käsurealt, ilma aknata</a>.</li>
             </ul>
 
+            <p id="iphone-qmx">Kaabliga ühendatud <span translate="no">QMX</span> vajab oma menüüdes neid seadeid: <span translate="no">VOX = on, CAT timeout = off, Rise threshold = 80, Fall threshold = 60, IQ Mode = DISABLED</span>. <span translate="no">qFT8</span>: <strong>Tekita toon helitugevusega</strong> 90-100 %.</p>
+
             <a href="#top" class="back-to-toc">&uarr; Tagasi sisukorda</a>
         </section>
 
@@ -984,7 +985,7 @@
             <div class="highlight">
                 <p><strong>Põhiprintsiip:</strong> qFT8 töötab seadmes. Ise läheb see võrku ainult selleks, et otsida uuemat versiooni, seada kella, laadida alla avalikke andmeid, küsida, kes on teie kutsungit kuulnud, ja otsida teie logi jaamade nimesid. Igaühe neist saab välja lülitada või kõik korraga seadete valikuga <strong>Interneti funktsioonid</strong>. Sidesid, spotte ja aruandeid saadetakse alles siis, kui seadistate teenuse, lülitate valiku sisse või saadate need ise.
                 </p>
-                <p>Lisateabe saamiseks vaata qFT8 <a href="../../privacy/">privaatsuspoliitikat</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">litsentsi</a>.</p>
+                <p>Lisateabe saamiseks vaata qFT8 <a href="../../privacy/">privaatsuspoliitikat</a> - <a href="../../license/">litsentsi</a>.</p>
             </div>
 
             <h3 id="mandatory-callsign">Sisesta kutsung</h3>
@@ -1179,6 +1180,14 @@
                         dekodeerimine</a>.</li>
                     <li><strong>Kutsu jaamu ka siis, kui nad ei kutsunud CQ-d</strong> (Seaded &gt; Automaatne töö):
                         laseb AUTO-l kutsuda ka jaamu, mida on kuuldud, kuid mis ei kutsu CQ-d.</li>
+                    <li><strong>Näita alumise riba sagedusalade valijas järgmisi sagedusalasid</strong> (Seaded &gt;
+                        Sagedusalade valik): siin saad lubada teisi sagedusalasid, näiteks 2 m ja 70 cm. Sagedusalade
+                        loendis on alguses ainult levinud sagedusalad; märgi teised, mida soovid: 2 m, 70 cm, 23 cm ja 13
+                        cm, 4 m (näidatakse ainult ITU 1. piirkonnas) ja 11 m (CB). Need on siis sagedusalanupu loendis
+                        nagu iga teine sagedusala, kasutatava režiimi tavalise sagedusega, kui tal seal selline on,
+                        näiteks 144.174 ja 432.174 MHz <span translate="no">FT8</span> jaoks. Sageduse jaoks, mida loendis
+                        pole, märgi samal lehel üks valikutest <strong>Kohandatud sagedusalad</strong> (A kuni E) ja
+                        sisesta sagedus kHz-des. Sinu raadio peab seda sagedusala katma.</li>
                 </ul>
             </section>
 
@@ -1438,6 +1447,28 @@
                     võtnud (sinu CQ-s või sinu kutses); raporteid ei saa vahetada teise mittestandardse kutsungiga ega
                     kutsungiga, mille lõpus on /P või /R.</li>
                 </ul>
+
+            <h4 id="prefix-callsign">Näide: riigi prefiksiga kutsung</h4>
+            <p>ER1XYZ on Rumeenias ja kutsub CQ-d kutsungiga <code translate="no">YO/ER1XYZ</code>; HB9IPH vastab. Kutsung märkide <code translate="no">&lt; &gt;</code> vahel saadetakse lühikese koodina.</p>
+            <ul>
+                <li><span translate="no">FT8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47</code><br>
+                    <code translate="no">HB9IPH &lt;YO/ER1XYZ&gt; -10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH R-12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; YO/ER1XYZ RR73</code><br>
+                    <code translate="no">YO/ER1XYZ &lt;HB9IPH&gt; 73</code></li>
+                <li><span translate="no">LQ8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ KN34</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47 -12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; &lt;YO/ER1XYZ&gt; R-10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH 73</code></li>
+            </ul>
+            <ul>
+                <li><span translate="no">FT8</span>: CQ-s pole ruumi lokaatorile ega täpsustusele, nagu POTA, ja <code translate="no">YO/ER1XYZ</code> ei saada oma lokaatorit kunagi. Jaam, mis pole täielikku kutsungit veel vastu võtnud, näeb selle asemel <code translate="no">&lt;...&gt;</code>.</li>
+                <li><span translate="no">LQ8</span>: CQ kannab kas lokaatorit või täpsustust, mitte mõlemat. Kui <code translate="no">YO/ER1XYZ</code> vastab teise jaama CQ-le, saadetakse tema raport, kuid mitte lokaator. See kehtib kuni 9 märgi pikkuste kutsungite kohta; 10–13 märgi pikkune kutsung saab ainult CQ-d kutsuda, ilma lokaatori ja täpsustuseta.</li>
+                <li>Kui mõlemal jaamal on selline kutsung, ei saa FT8 signaaliraporteid vahetada; LQ8 saab.</li>
+            </ul>
 
             <h4 id="special-messages">Sõnumid, mida näed, kuid ei saada kunagi</h4>
             <p>
@@ -1754,6 +1785,12 @@
                       <li><span translate="no">TX OFF</span> korral lülitatakse raadio saatele ainult häälestuseks; <span translate="no">TX</span> jääb pärast seda <span translate="no">OFF</span> olekusse.</li>
                       <li><span translate="no">TX ON</span> korral lülitab <span translate="no">TUNE</span> esmalt <span translate="no">TX OFF</span>, nii et häälestuse ajal ei saa ükski saade alata. Kui oled valmis, vajuta uuesti <span translate="no">TX ON</span>.</li>
                       <li>Kui saade on eetris või raadio ei saa qFT8-st häälestada, on nupp tuhm ega tee midagi.</li>
+                      <li>Kui <span translate="no">QMX</span>-i püsivara on uuem kui
+                          <span dir="ltr" translate="no">1_04_010</span>, siis <span translate="no">TUNE</span> Androidi
+                          telefonis või tahvelarvutis ei käivitu ja kaart ütleb seda. Käivita selle asemel
+                          <span translate="no">Tune SWR</span> raadio enda menüüst. Võid minna tagasi püsivarale
+                          <span dir="ltr" translate="no">1_04_010</span>, et saaksid <span translate="no">TUNE</span>'i
+                          rakendusest teha.</li>
                       <li><span translate="no">TX</span> vajutamine häälestuse ajal lõpetab selle (<span translate="no">TX OFF</span>).</li>
                       <li>Häälestus lõpeb ise sinu raadio pideva saatmise piirangu juures, nagu varem.</li>
                     </ul>
@@ -1902,12 +1939,7 @@
                         </li>
                         <li><strong>[oma]</strong> (viimane rida): jaamad, mille valid lehel <strong>Oma sihtmärk</strong>, mis avaneb selle rea valimisel (ja uuesti, kui valite selle, kui see on juba valitud; seda pole seadetes). Ülal on <strong>Kutsu CQ, kui ükski jaam ei sobi</strong> (alguses märgitud): eemaldage märge ja <span translate="no">AUTO</span> kuulab CQ kutsumise asemel, kui ükski kuuldud jaam ei ole sihtmärk. Pealkirja <strong>Kutsutavad jaamad</strong> all on <strong>DXCC üksused</strong>, <strong>Mandrid</strong>, <strong>CQ vööndid</strong>, <strong>ITU vööndid</strong>, <strong>Prefiksid või kutsungid (komadega eraldatud)</strong> ja <strong>Lokaatorid (komadega eraldatud)</strong>; igal loendil on <strong>VALI KÕIK</strong> ja <strong>TÜHISTA KÕIK</strong>. Alguses on kõik valitud, nii et iga jaam on sihtmärk; jaam peab sobima igasse loendisse. <strong>Nende seast eelista</strong> järjestab sihtmärgid ning loendi <strong>Eiratavad jaamad</strong> jaamu ei kutsu <span translate="no">AUTO</span> kunagi ega vasta neile, kui see rida on valitud, isegi kui nad kutsuvad sind. Sihtmärgid on märgitud lillaga ja teised jaamad on joone all tuhmistatud. Sinu valik säilib, kui valid teise rea.</li>
                     </ul>
-                    Kõigil juhtudel järjestatakse samadele kriteeriumidele vastavad jaamad signaali tugevuse järgi. Näiteks
-                    <span translate="no">Kõik</span> eelistab esmalt uusi kutsungeid,
-                    kuid nende hulgas on tugevaimad signaalid loendi ülaosas.
-                    Sihtmärgi kriteeriumidele vastavad jaamad loetletakse alati esimesena; lühike vahe reaga
-                    &bdquo;Allpool olevad jaamad ei vasta sihtkriteeriumidele&ldquo; eraldab need ülejäänutest. Kui ükski jaam
-                    kriteeriumidele ei vasta, kuvatakse loendi ülaosas rida &bdquo;Ükski jaam pole sihtmärk – vaata neid allpool&ldquo;.
+                    Kõigil juhtudel järjestatakse samadele kriteeriumidele vastavad jaamad signaali tugevuse järgi. Näiteks <span translate="no">Kõik</span> eelistab esmalt uusi kutsungeid, kuid nende hulgas on tugevaimad signaalid loendi ülaosas. Sihtmärgi kriteeriumidele vastavad jaamad loetletakse alati esimesena; lühike vahe reaga &bdquo;Allpool olevad jaamad: …&ldquo; (koos põhjustega, näiteks &bdquo;hõivatud QSO-ga, juba töötatud&ldquo;) eraldab need ülejäänutest. Kui ükski jaam kriteeriumidele ei vasta, on see rida loendi ülaosas.
                 </li>
                 <li><strong>Perioodilisus</strong>: Kui sageli seda sihtmärki kontakteerida:
                     <ul>
@@ -2066,7 +2098,7 @@
                 <li>Jaam, mille valisid nupuga <span translate="no">CALL</span>.</li>
                 <li>Jaamad QSO-s sinuga, kõige kaugemale jõudnud esimesena: need, kes ootavad sinu 73, siis need, kes saatsid sulle oma raporti, siis need, kes sind kutsusid.</li>
                 <li>Sinu sagedusalal olevad jaamad, mis vastavad sihtkriteeriumidele, parim vaste esimesena. Võrdsete vastete seas tuleb esimesena tugevaim signaal; kaugusesihtmärgi korral otsustab esmalt kaugus.</li>
-                <li>Rida „Allpool olevad jaamad ei vasta sihtkriteeriumidele“, seejärel teised jaamad: kõigepealt need, keda <span translate="no">AUTO</span> saab veel kutsuda, siis hõivatud ja juba töötatud jaamad, iga osa samamoodi järjestatud.</li>
+                <li>Rida „Allpool olevad jaamad: …“, seejärel teised jaamad: kõigepealt need, keda <span translate="no">AUTO</span> saab veel kutsuda, siis hõivatud ja juba töötatud jaamad, iga osa samamoodi järjestatud.</li>
                 <li>Jaamad, mida enam ei kuule (<span translate="no">GONE</span>), seejärel päris all jaamad, mille kutsung ja sinu oma ei mahu ühte sõnumisse (<span translate="no">TOO LONG</span>).</li>
             </ol>
             <p>
@@ -2245,6 +2277,10 @@
                 sees viiakse käsitsi keeratud raadio tagasi sinu valitud sagedusele; väljas järgib qFT8 raadiot. Valija sulgub, kui puudutad sellest väljaspool. Mere-<span translate="no">VHF</span>-is,
                 lennuribas, ringhäälinguraadios ja signaalivastuvõtjates näitab nupp ainult vastuvõtja sagedust (näiteks
                 156.8) ega ava loendit; sagedusala vahetamiseks vali amatöörraadio režiim. Veebipuldis näitab iga loendi sagedusala samu sagedusnuppe.
+                Klaviatuurirežiimides (<span translate="no">RTTY</span>, <span translate="no">PSK</span>,
+                <span translate="no">Olivia</span>, <span translate="no">THOR</span> ja teised) jäetakse sagedus,
+                mille sa ise sisestad või häälestad, selle režiimi ja sagedusala jaoks meelde: qFT8 läheb sinna tagasi
+                ja loend näitab seda tavalise kõrval.
             </p>
             <p>
                 Bändi vahetamine ajal, mil qFT8 saadab (bändivalijaga, arvuti bändikastist, veebipuldist, teisele bändile sisestatud sagedusega või ümberhäälestava režiimivahetusega), lõpetab kõigepealt selle saate: raadio manipulatsioon vabastatakse ja alles siis saab see uue sageduse, nii et tuuner või võimendi ei näe kunagi ümberhäälestamist võimsuse all. <span translate="no">TX</span> jääb <span translate="no">ON</span> ja järgmine periood saadab uuel bändil.
@@ -2383,7 +2419,7 @@
                 <li><strong>Interaktiivne kaardilõuend ja juhtelemendid</strong>:
                     <ul>
                         <li><strong>Navigeerimine</strong>: Lohista, et sujuvalt maakeral liikuda, horisontaalse ümberpöördumisega üle antimeridiaani. Kahe sõrmega näpistades suurendad ja vähendad.</li>
-                        <li><strong>Kaarditeemad</strong>: Vaheta kaardi värvipalettide vahel (nende seas <em>Bright Future</em>, <em>Earth</em>, <em>Midnight Navy</em> ja ühevärvilised) ülemiselt tööriistaribalt.</li>
+                        <li><strong>Kaarditeemad</strong>: vali kaardi välimus väikeste piltide seast selle seadetes: vaata <a href="#settings-themes">Teemad</a>.</li>
                         <li><strong>HUD koordinaadid</strong>: Kuvab reaalajas geograafilised koordinaadid (laius- ja pikkuskraad) ning Maidenheadi ruudu lokaatori sinu puute asukoha all.</li>
                     </ul>
                 </li>
@@ -2476,7 +2512,7 @@
                             („See režiim ei saa veel võrgu raadiojaama kaudu saata.“). qFT8 ei muuda kunagi raadio
                             võimsust ega lülita kunagi saatele serverit, mis ütleb, et ta ei saa saata, ning katkenud
                             ühendus viib <span translate="no">TX</span>-i olekusse <span translate="no">OFF</span>.
-                            Seni on seda proovitud ainult simuleeritud serveritega.</li>
+                            Seni on seda proovitud ainult simuleeritud serveritega. <span translate="no">TCI</span> puhul näitab <strong>OTSI</strong> aadressi kõrval servereid, mis end sinu võrgus teatavad: puuduta üht, et seda kasutada.</li>
                         <li><strong>Rig-serverid ja SDR-programmid</strong> (eksperimentaalne, samad read, teine
                             <strong>Meetod</strong>): <strong><span translate="no">Rig server (rigctl
                             protocol)</span></strong> ja <strong><span translate="no">FLrig (XML-RPC)</span></strong>
@@ -2675,6 +2711,8 @@
                     vähem kindel, näete ainult litsentsiteadet.</li>
                 <li>11 m (kodanikuraadio ehk CB, umbes 27 MHz) ei ole amatöörsagedusala. qFT8 saadab seal ainult siis, kui sinu riik (kutsungi või asukoha järgi) lubab CB-d sinu kasutatavas tööliigis: kõne (AM, FM, SSB) riikides, mille CB-reegleid qFT8 tunneb (Ameerika Ühendriigid, Kanada, Prantsusmaa, Saksamaa, Ühendkuningriik, Hispaania, Austria, Tšehhi, Poola, Rootsi, Eesti, Belgia, Holland, Iirimaa, Taani, Soome, Norra, Slovakkia, Horvaatia, Šveits, Portugal (AM ja FM), Austraalia, Uus-Meremaa); andmeliigid nagu FT8 ainult kanalitel, mille riik on andmetele selgesõnaliselt avanud (Saksamaa ja Portugal kanalid 6, 7, 24, 25; Tšehhi kanalid 24, 25). Mujal ja väljaspool CB-kanaleid (näiteks 27.700 MHz) näitab nupp <span translate="no">NO HAM BAND</span> ja teade ütleb, miks.</li>
                 <li>Kui lülitad <span translate="no">TX</span> esimest korda 11 m-l sisse või liigud 11 m-le sisselülitatud <span translate="no">TX</span>-iga, küsib qFT8 sinult ühe korra, kas nõustud, et CB-kanalid, tööliigid, võimsus ja seadmed on sinu vastutusel (qFT8 ei muuda kunagi sinu raadio võimsust). Kuni sa ei vasta, ei saadeta midagi; nõustumine jäetakse meelde ja <span translate="no">TX</span> jääb sisse, tühistamine lülitab <span translate="no">TX</span> välja. Veebipult näitab sama küsimust.</li>
+                <li><span translate="no">FM</span>-i saadetakse ainult alates 29 MHz-ist ülespoole (FM-kõneside, FM-pakettside, <span translate="no">VardeFM</span>), välja arvatud 11 m peal, kus teie riik seda lubab. 2 m ja 70 cm FM-kanalitel peab kogu FM-signaal, umbes 6 kHz kummalegi poole, jääma sagedusala sisse. Üheski sagedusplaanis pole 30 m peal kõnesidet: USA-s qFT8 seda ei saada, mujal teatab ta sellest üks kord ja saadab.</li>
+                <li id="tx-own-off">qFT8 lülitab <span translate="no">TX</span>-i ise OFF-i ja nupp ütleb, miks: kui ühendatud on muu raadio kui seadetes (kuni vastate selle kaardile), kui vastate telefonikõnele, kui telefon oli unerežiimis kauem kui üks tsükkel ja kui Bluetoothi- või võrguraadio ei ole kahe järjestikuse saate alguses ühendatud. Ta ei lülita seda kunagi uuesti ON-i: vajutage <span translate="no">TX ON</span>.</li>
                 <li>Vastutate alati ise oma litsentsi ja selle koha sagedusplaani eest, kus töötate.</li>
             </ul>
 
@@ -2724,6 +2762,7 @@
                     järel internetist või muidu GPS-ist). Kui pole internetti ega GPS-i, kuulab
                     <strong>Hädasünkroonimine sõnumitest</strong> sagedusala ja seab kella dekodeeritud
                     sõnumite ajastuse järgi.</li>
+                <li>Hädasünkroonimine töötab ainult režiimides, mille tsükkel on kuni 2 minutit.</li>
                 <li><strong>Asukoht (Maidenheadi ruut)</strong>: sinu lokaator, koos nupuga <strong>GPS SÜNK</strong>,
                     ning see, kas seda värskendatakse GPS-ist iga kord, kui qFT8 käivitub (seejärel iga 30 minuti järel).</li>
                 <li><strong>Riik</strong>: riik, mida qFT8 kasutab reeglite jaoks, mida tohite vastu võtta ja saata (vt <a href="#swl-legal">Kuulamine ja seadus</a> ja <a href="#tx-legal">Saatmine ja seadus</a>). Loendis kasutab esimene valik, <strong>Auto</strong>, riiki, mille qFT8 tuvastab (sulgudes), seejärel tulevad lähimad riigid ja kõik riigid A-st Z-ni. Teise riigi valimisel küsitakse kinnitust ja valitud riik jäetakse meelde.</li>
@@ -2771,6 +2810,19 @@
                 <li><strong>Jätka tööd minimeerituna/ekraan väljas</strong>: millal qFT8 töötab taustal edasi:
                     kui raadioga on CAT-ühendus, kui bridge on sees, kui heliseade on ühendatud (VOX),
                     kui <span translate="no">TX</span> on sees, või kogu aeg. Kui <strong>Jätka tööd kogu aeg</strong> (Android) on sees, jätkab qFT8 ka siis, kui pühid selle hiljutiste rakenduste seast ära: see jääb raadioga ühendatuks, dekodeerib ja saadab spotte ning veebikaugjuhtimine töötab. <span translate="no">TX</span> lülitatakse olekusse <span translate="no">OFF</span> ja ainult <span translate="no">TX</span>-nupp lülitab selle uuesti sisse.</li>
+            </ul>
+
+            <h4 id="settings-themes">Teemad</h4>
+            <p>
+                Vajuta <strong>Rakenduse värvipalett</strong>, <strong>Spektrogrammi värvipalett</strong> või <strong>Kaardi värvipalett</strong>: leht näitab iga teemat väikese pildina, rühmades: <strong>Igapäevased</strong>, <strong>Heledad</strong>, <strong>Üks värv</strong>, <strong>Helendavad</strong>, <strong>Materjalid ja vanad ekraanid</strong>; spektrogrammi jaoks ka <strong>Muutuvad värvid</strong>. Üks puudutus võtab teema kasutusele; leht jääb avatuks, nii saad proovida mitut.</p>
+            <p>
+                Sama nimega teemad sobivad kokku: kui kõigis kolmes kohas on <em>Sinikoopia</em> või <em>LED-paneel</em>, on kogu rakendusel üks välimus. Teema muudab ainult välimust; iga nupp jääb oma kohale.</p>
+            <ul>
+                <li><em>Käsikonsool, munakoor</em>, <em>Käsikonsool, läbipaistev</em> ja veel viis: rakendus on nagu vana käsimängukonsooli korpus ja loendid on selle ekraanil; läbipaistvate korpuste seest paistab elektroonika. Spektrogrammi ja kaardi jaoks näevad <em>Käsikonsool</em> ja <em>Käsikonsool, hall</em> välja nagu see ekraan.</li>
+                <li><em>Tekstirežiim</em>, <em>Tekstirežiim, must</em>: tähed ja raamid nagu vana arvuti ekraanil.</li>
+                <li><em>LED-paneel</em>: tume, vana tabloo punaste, merevaigukollaste ja roheliste tuledega. Kaardil on kinnitatud riigid rohelised ja logitud riigid punased.</li>
+                <li><em>Tsüaan konsool värvidega</em>, <em>Roheline konsool värvidega</em>, <em>Merevaigu konsool värvidega</em>, <em>Punane öö värvidega</em>: üks värv, kuid olekud ja hoiatused jäävad punaseks, roheliseks ja merevaigukollaseks.</li>
+                <li>Spektrogramm: teemas <em>Sinine, roheline, punane, valge</em> muutub signaali tugevusega värv ise: müra on tumesinine, nõrk signaal roheline, tugevam punane, kõige tugevam valge. <em>ASCII</em>, <em>Tekstirežiim</em>, <em>Lambisein</em>, <em>LED-paneel</em>, <em>Üks bitt</em>, <em>Vana teler</em> joonistavad väikese mustri, mis ühendab naabersagedusi: väga lähestikku jaamade eristamiseks vali teine teema.</li>
             </ul>
 
             <h4 id="settings-spectrogram">SPEKTROGRAMM</h4>
@@ -2914,8 +2966,7 @@
             <p>
                 <strong>EKSPORT</strong> (ka <strong>EKSPORDI SEADED</strong> jaotise Seadete failid all): märgi
                 profiilid, mis ühte faili salvestada (kasutusel olev profiil on märgitud), ning soovi korral
-                <strong>Seadme konfiguratsioon (raadio ja heli)</strong> ja <strong>Lisa sisselogimisandmed ja
-                paroolid</strong> (mõlemad on alguses märkimata). Sisselogimisandmed, paroolid ja LoTW sertifikaat on siis failis sellisena, nagu need on, kaitsmata: ära jaga seda kunagi.
+                <strong>Seadme konfiguratsioon (raadio ja heli)</strong> (alguses märkimata). qFT8 küsib: „Kas lisada sisselogimisandmed ja paroolid?“ <strong>PAROOLIDEGA</strong>: Sisselogimisandmed, paroolid ja LoTW sertifikaat on siis failis sellistena, nagu need on, kaitsmata: ära jaga seda kunagi.
                 <strong>EKSPORDI KÕIK</strong> salvestab iga profiili ja seadme konfiguratsiooni.
                 <span translate="no">QSO</span>- ja <span translate="no">SWL</span>-logid ei ole failis
                 (<span translate="no">need</span> salvestab EKSPORT jaotises ADIF logifailid).
@@ -2926,7 +2977,7 @@
 
             <h4 id="settings-files">Seadete failid</h4>
             <p>
-                <strong>EKSPORDI SEADED</strong> ja <strong>IMPORDI SEADED</strong> avavad ekspordi- ja impordilehe, mida kirjeldab <a href="#settings-profiles">Profiilid</a>: kasutusel olev profiil (või mitu, või kõik), seadme konfiguratsioon, kui selle märgid, sisselogimisandmed ja paroolid ainult siis, kui need märgid. See jaotis on nähtav ainult siis, kui <strong>Näita täpsemaid seadeid</strong> on märgitud (Seadete põhiloendi lõpus); ühe profiili korral salvestavad ja loevad nad lihtsalt seda profiili. Vanad seadete failid imporditakse endiselt (kasutusel olevasse profiili). Vt ka <a href="#pc-settings">Seaded: kus need asuvad, telefonist ülekolimine</a>.
+                <strong>EKSPORDI SEADED</strong> ja <strong>IMPORDI SEADED</strong> avavad ekspordi- ja impordilehe, mida kirjeldab <a href="#settings-profiles">Profiilid</a>: kasutusel olev profiil (või mitu, või kõik), seadme konfiguratsioon, kui selle märgid, sisselogimisandmed ja paroolid ainult siis, kui nii valid. See jaotis on nähtav ainult siis, kui <strong>Näita täpsemaid seadeid</strong> on märgitud (Seadete põhiloendi lõpus); ühe profiili korral salvestavad ja loevad nad lihtsalt seda profiili. Vanad seadete failid imporditakse endiselt (kasutusel olevasse profiili). Vt ka <a href="#pc-settings">Seaded: kus need asuvad, telefonist ülekolimine</a>.
             </p>
 
             <h3 id="raw-message-logs">Töötlemata sõnumilogid</h3>
@@ -3028,6 +3079,9 @@
                 sorditud nimekirja ja püüab kutsuda esimest sobivat jaama. Kui sobivat sihtmärki ei leita,
                 hakkab ta automaatselt kutsuma <strong>CQ</strong>-d, et kutsujaid ligi meelitada. qFT8 vastab AUTO
                 režiimis alati talle tehtud kõnedele.
+                Ainus erand on jaam, mida ta pole kunagi varem kuulnud ja mille ainus, väga nõrk sõnum näib
+                ebatõenäoline, näiteks kutsungiga, mida ühelgi riigil pole: qFT8 ootab enne vastamist sellelt jaamalt
+                teist sõnumit. Sa võid talle igal ajal ise vastata.
             </p>
 
             <h3>Kriteeriumid ja filtrid</h3>
@@ -3238,6 +3292,9 @@
             <p>
                 <strong>Peata CQ, kui keegi ei vasta</strong> (<strong>Digirežiimid</strong>): Alguses väljas. Pärast 1 kuni 10 vastuseta <span translate="no">CQ</span>-d (alguses 4) <span translate="no">AUTO</span> ainult kuulab 1 kuni 10 tsüklit (alguses 3) ja sõnumiväli näitab <em>(auto: CQ pausil)</em>; seejärel kutsub see uuesti <span translate="no">CQ</span>-d. <span translate="no">AUTO</span> kuulab edasi ja vastab igaühele, kes kutsub. Paaritu arvu korral vahetab rakendus pärast iga pausi järjestust (0 / 1).
             </p>
+            <p id="auto-change">
+                <strong>Pärast … oma saadet ilma edenemiseta:</strong> <strong>Vaheta järjestust (0 / 1)</strong>, <strong>Vii TX-sagedus vabale kohale</strong> (<strong>Näita täpsemaid seadeid</strong> &gt; <strong>Automaatne töö</strong> &gt; <strong>Digirežiimid</strong>): Tasub proovida. Kui keegi ei vasta, saab <span translate="no">qFT8</span> vahetada järjestust (0 / 1) või otsida vaikset sagedust. Töötab <span translate="no">AUTO</span>-režiimis ja siis, kui kordad ise <span translate="no">CQ</span>-d, mitte kunagi <span translate="no">QSO</span> ajal ega siis, kui kutsud ise jaama. Kui jaam vastab, ei muutu midagi. Pärast 7 saadet jäetakse üks saade vahele, et kuulata. (<em>Järjestuse vahetus</em>, <em>Sageduse vahetus</em>; 1–12; <strong>Madalaim TX-sagedus</strong>, <strong>Kõrgeim TX-sagedus</strong>: 0–3000 Hz)
+            </p>
 
             <h3>Näited optimeeritud seadistustest</h3>
             <p>Siin on mõned soovitatavad kriteeriumide kombinatsioonid levinud eesmärkide jaoks:</p>
@@ -3353,6 +3410,12 @@
                 qFT8 logib digirežiimides tehtud QSO-d ise. See jaotis käsitleb kolme asja, mida teed
                 käsitsi Logi vahelehel: QSO parandamine, QSO logimine, mille tegid muul viisil (hääl, Morse, teine
                 raadio), ja mitme QSO-ga korraga töötamine.
+            </p>
+            <p>
+                QSO, mille lõpusõnum sulle (<span translate="no">RR73</span>, <span translate="no">RRR</span> või
+                <span translate="no">73</span>) saabub, logitakse ka siis, kui qFT8 ise selles midagi ei saatnud:
+                tegid selle teises programmis või käivitati qFT8 poole peal uuesti. Saadetud raport on siis signaali
+                tugevus, mille qFT8 mõõtis. Kui leiad sellise, mis pole sinu oma, kustuta see Logi vahelehel.
             </p>
 
             <h3 id="qso-editor">QSO redaktor</h3>
@@ -3607,7 +3670,10 @@
                     <strong>LAADI NÜÜD ÜLES</strong>, ja nuppu <strong>TAASTA VAIKESEADED</strong> (see ei tühjenda kunagi
                     kontot, võtit ega parooli).</li>
                 <li>Kui teenusega ei saanud pärast viimast töötamist ühendust, muutub selle rida punaseks ja selle all olev punane rida
-                    ütleb <em>Ei saanud ühendust seisuga</em> ning kuupäeva ja kellaaja.</li>
+                    ütleb <em>Ei saanud ühendust seisuga</em> ning kuupäeva ja kellaaja.
+                    Punane kaob, kui vajutad <strong>KONTROLLI</strong> ja see õnnestub, või iseenesest pärast
+                    järgmist õnnestunud üleslaadimist. Teenus, mis lükkab sinu võtme või parooli tagasi, jääb
+                    loendisse punasena, kuni <strong>KONTROLLI</strong> õnnestub.</li>
             </ul>
 
             <h3>Millal loetakse QSO üleslaaditud olevaks?</h3>
@@ -3911,7 +3977,7 @@
             <ul>
                 <li>Sisesta jaotises <strong>Seaded</strong>, <strong>Andmeallikad</strong> väljad <strong>QRZ kasutajanimi</strong> ja <strong>QRZ parool</strong> ning vajuta <strong>KONTROLLI</strong>. Nupp muutub roheliseks, kui <span translate="no">QRZ</span> sisselogimise vastu võtab, ja punaseks, kui see keeldub; kõrvalolev rida ütleb, kas kontol on <span translate="no">QRZ XML</span> tellimus (mis kuupäevani) või on see tasuta konto.</li>
                 <li>Seejärel märgi <strong>Kasuta QRZ-i nimede, osariigi ja QTH hankimiseks</strong>. Kasti saab märkida alles pärast õnnestunud <span translate="no">KONTROLLI</span>. Kasutajanime või parooli muutmise järel on vaja uuesti <span translate="no">KONTROLLI</span>.</li>
-                <li>Parooli hoitakse nagu teiste teenuste paroole: see ei ilmu kunagi ekraanile ega qFT8 enda logifailidesse ning seadete eksport sisaldab seda ainult siis, kui märgid paroolide kaasamise valiku.</li>
+                <li>Parooli hoitakse nagu teiste teenuste paroole: see ei ilmu kunagi ekraanile ega qFT8 enda logifailidesse ning seadete eksport sisaldab seda ainult siis, kui valid <strong>PAROOLIDEGA</strong>.</li>
             </ul>
             <h3>Mida see teeb</h3>
             <ul>
@@ -4656,7 +4722,7 @@
             <p>
                 Pärast seda teavitab qFT8 aktiveerimisest uuesti iga 30 minuti järel (teavitused kaovad nimekirjast
                 umbes tunni pärast; hammasratas <span translate="no">POTA ACTIVATION</span> kõrval seab
-                <strong>Spoti uuesti iga</strong>, 20 kuni 60 minutit, ja <strong>Proovi ebaõnnestunud spotti uuesti pärast</strong>,
+                <strong>Uuesti spottimise intervall</strong>, 20 kuni 60 minutit, ja <strong>Proovi ebaõnnestunud spotti uuesti pärast</strong>,
                 5 või 10 minutit), kuni aktiveerimine on avatud ja qFT8 töötab: ekraanil või minimeerituna,
                 kui qFT8 jookseb taustal ja raadio on ühendatud. See peatub, kui aktiveerimise lõpetad, ja
                 ei teavita iial ise, kui qFT8 oli suletud: järgmisel käivitamisel, kui oled
@@ -5308,6 +5374,12 @@
                 heli pildil kahte käepidet; <strong>ESITA</strong> esitab osa,
                 mille jätsid, ja miski ei muutu enne salvestamist. Häälmälud on seadete ekspordi osa, salvestused
                 kaasa arvatud. Häälmälu salvestab sinu enda hääle sinu mikrofonist, mitte raadio heli. qFT8 lindistab sidet ainult siis, kui vajutate <strong>ALUSTA SALVESTAMIST</strong>.
+                Salvestamise asemel võtab <strong>KASUTA HELIFAILI (...)</strong> valmis salvestuse:
+                <span translate="no">WAV</span>-, <span translate="no">MP3</span>- või
+                <span translate="no">M4A</span>-faili telefonis, iPhone'is ja veebipuldis,
+                <span translate="no">WAV</span>-faili arvutis. Võetakse ainult selle esimesed 30 sekundit. Kui see on
+                pikem kui sinu pideva saate piirang, lõigatakse see piirangu pikkuseks; mõne teise osa valimiseks
+                nihuta kahte käepidet.
             </p>
 
             <h3 id="ssb-settings">Seaded &gt; <span translate="no">SSB</span></h3>
@@ -5463,8 +5535,10 @@
                 valik jäetakse meelde. Mõlemad jaamad peavad kasutama sama alarežiimi.
             </p>
             <p>
-                <span translate="no">RADE V1</span> on valija esimene alamrežiim ja vaikimisi: raadio-autoenkooderiga digitaalne kõne, mida enamik <span translate="no">FreeDV</span> jaamu praegu kasutab. See edastab lairiba kõnet (qFT8-s kuni 6 kHz) ligikaudu 1,5 kHz RF ribas ja on kasutatav kuni umbes -2 dB SNR-ini (3 kHz), viivitusega 120 ms. Olekunupp näitab otsimisel <span translate="no">RADE V1 NO SYNC</span> ja lukustumise järel <span translate="no">RADE V1 SYNC 4 dB</span> (signaali ja müra suhe). Vastuvõtja, saatja, kõneanalüüs ja süntesaator on qFT8 enda ning kasutavad avaldatud <span translate="no">RADE V1</span> mudeliandmeid (nimetatud litsentsides); teie kutsung (Seadetest) saadetakse iga saate lõpukaadris, nagu RADE jaamad teevad, ning teise jaama kutsung, mis võeti vastu tema saate lõpus, kuvatakse olekunupul minut aega (näiteks <span translate="no">RADE V1 NO SYNC HB9IPH</span>) ja toorsõnumilogis. PTT, VOX ja mälud töötavad TX ON korral nagu teistes alamrežiimides, kehtivad samad saatepiirangud ning mõlemad jaamad peavad kasutama sama alamrežiimi. See on eksperimentaalne, nagu <span translate="no">FreeDV</span>.
-                <span translate="no">RADE V2</span>, selle all, on sama idee järgmine versioon (kitsam, umbes 0,9 kHz, ja paar dB tundlikum); selle avaldatud lainekuju on veel arendamisel ja võib muutuda, seetõttu on see märgitud eksperimentaalseks ja vajab, et ka teine jaam kasutaks <span translate="no">RADE V2</span>.
+                <span translate="no">RADE V2</span> on valija esimene alamrežiim ja vaikimisi valik: raadio-autoenkooderiga digitaalne kõne, kitsas (umbes 0,9 kHz) ja paar dB tundlikum kui <span translate="no">RADE V1</span>. Praegune <span translate="no">FreeDV</span> programm kasutab ainult režiimi <span translate="no">RADE V2</span>; <span translate="no">RADE V1</span> ja <span translate="no">RADE V2</span> ei kuule teineteist. Sinu kutsung saadetakse kogu saate vältel; teise jaama kutsung kuvatakse olekunupul.
+            </p>
+            <p>
+                <span translate="no">RADE V1</span>, kohe selle all, on varasem versioon jaamadele, kes pole oma programmi veel uuendanud. See edastab lairiba kõnet (qFT8-s kuni 6 kHz) ligikaudu 1,5 kHz RF ribas ja on kasutatav kuni umbes -2 dB SNR-ini (3 kHz), viivitusega 120 ms. Olekunupp näitab otsimisel <span translate="no">RADE V1 NO SYNC</span> ja lukustumise järel <span translate="no">RADE V1 SYNC 4 dB</span> (signaali ja müra suhe). Vastuvõtja, saatja, kõneanalüüs ja süntesaator on qFT8 enda ning kasutavad avaldatud <span translate="no">RADE V1</span> mudeliandmeid (nimetatud litsentsides); teie kutsung (Seadetest) saadetakse iga saate lõpukaadris, nagu RADE jaamad teevad, ning teise jaama kutsung, mis võeti vastu tema saate lõpus, kuvatakse olekunupul minut aega (näiteks <span translate="no">RADE V1 NO SYNC HB9IPH</span>) ja toorsõnumilogis. PTT, VOX ja mälud töötavad TX ON korral nagu teistes alamrežiimides, kehtivad samad saatepiirangud ning mõlemad jaamad peavad kasutama sama alamrežiimi. See on eksperimentaalne, nagu <span translate="no">FreeDV</span>.
             </p>
             <p class="mode-specs"><strong>Tehnilised andmed:</strong> <span translate="no">FreeDV 700D</span>: OFDM, 17 andmekandjat
                 vahega 55,6 Hz (heli 1000-2000 Hz), koherentne QPSK ühe piloodireaga iga 8 sümboli järel, 20 ms
@@ -5555,6 +5629,7 @@
                     on sinu klahvimine harjutus.</li>
                 <li><strong>Dekooderirida</strong>: Kus FT8-s on sõnumivalija. See näitab sinu filtris oleva jaama teksti valgena ja seda, mida saadad, rohelisena, uusim paremal. Puudutus kutsungil pakub seda sihtmärgiks; puudutus mujal paneb kogu vestluse sellel sagedusel spektrogrammi asemele, uusim all (lohista vanema teksti lugemiseks), samal ajal kui dekooderirida muutub väikeseks koskpildiks: lühike puudutus sellel toob spektrogrammi tagasi ning selle all hoidmine ja küljele lohistamine häälestab ümber.</li>
                 <li><strong>Dekodeeritud tekst koskpildil</strong>: Igal signaalil on tekst kirjutatud mööda tema enda jälge, nii et saad lugeda kogu sagedusriba korraga: sinu filtris olev jaam rohelisena, sihtmärk magentana, teised valgena ja see, mida saadad, kollasena; sõna, mida alles uuesti loetakse, on kirjutatud kaldkirjas. Vastuvõturiba all olev silt näitab jaama kutsungit ja kiirust, millel oled.</li>
+                <li><strong>Hallid tähed</strong>: Täht, mille õiges lugemises qFT8 kindel ei ole, on dekooderireal ja koskpildil hall. Selle asemele ei panda midagi.</li>
                 <li><strong>Häälestusratas</strong>: Sageduse skaala. Pühi mööda seda, et liigutada valitud riba (ja
                     raadiot, kui riba jõuab servani). Puudutus või lohistamine koskpildil liigutab riba
                     otse.</li>
@@ -6061,7 +6136,9 @@
                     lõpus.</li>
                 <li><strong>Dekooderirida</strong>: Vastuvõturiba all oleva jaama tekst rohelisena; see, mida sa
                     saadad, punasena. Puuduta seda (kuskil mujal kui kutsungil), et näha kogu vestlust sellel sagedusel
-                    spektrogrammi asemel; puuduta väikest spektrogrammi, mis rea asendab, et tagasi minna.</li>
+                    spektrogrammi asemel; puuduta väikest spektrogrammi, mis rea asendab, et tagasi minna.
+                    Hetk pärast saatekorra lõppu loeb qFT8 selle teist korda tervikuna läbi ja parandab teksti, nii et
+                    mõni täht võib muutuda.</li>
                 <li><strong>Vastuvõturiba ja selle silt</strong>: Silt näitab riba all oleva jaama kutsungit, kiirust ja nihet. Puudutus signaali lähedal paneb riba selle keskele.</li>
                 <li><strong>Teiste seadetega jaam</strong>: Kui riba all olev jaam kasutab sinu omast erinevat
                     kiirust, nihet või toonide järjekorda, muutub selle silt merevaigukollaseks ja
@@ -6379,7 +6456,7 @@
 
             <h3 id="meteor-settings">Seaded &gt; <span translate="no">METEOR</span></h3>
             <p>
-                <span translate="no">METEOR</span> (režiimivalija rida <span translate="no">METEOR</span> (eksperimentaalne)) sisaldab meteoorhajumise režiime, mida kirjeldatakse jaotises <a href="#mode-meteor"><span translate="no">METEOR</span>: meteoorhajumine</a>. QSO-d logitakse kujul <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> koos <span translate="no">SUBMODE=ISCAT-A</span> või <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> koos <span translate="no">SUBMODE=FSK315</span> ning kiir-<span translate="no">CW</span> kujul <span translate="no">MODE=CW</span>; spotid lähevad <span translate="no">PSKReporter</span>isse režiimi oma nimega. Sagedused (USB): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> 1. regioonis ja <span translate="no">144.140</span> 2. ja 3. regioonis MHz; mis tahes muu sagedus sagedusalaga Muu.
+                <span translate="no">METEOR</span> (režiimivalija rida <span translate="no">METEOR</span> (eksperimentaalne)) sisaldab meteoorhajumise režiime, mida kirjeldatakse jaotises <a href="#mode-meteor"><span translate="no">METEOR</span>: meteoorhajumine</a>. QSO-d logitakse kujul <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> koos <span translate="no">SUBMODE=ISCAT-A</span> või <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> koos <span translate="no">SUBMODE=FSK315</span> ning kiir-<span translate="no">CW</span> kujul <span translate="no">MODE=CW</span>; nende raportid logitakse nii, nagu need vahetati (<span translate="no">27</span>, <span translate="no">39</span>), mitte dB-des; spotid lähevad <span translate="no">PSKReporter</span>isse režiimi oma nimega. Sagedused (USB): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> 1. regioonis ja <span translate="no">144.140</span> 2. ja 3. regioonis MHz; mis tahes muu sagedus sagedusalaga Muu.
             </p>
             <ul>
                 <li>Alarežiim (FSK441): alumise riba valija alarežiimid.</li>
@@ -7469,18 +7546,43 @@
                 saadeti, või üldse mitte, selle asemel et jõuda kohale mürasena nagu <span translate="no">SSTV</span>-s. Vali
                 <strong><span translate="no">HamDRM</span></strong> HAM-vahekaardi jaotisest PILDID: see kasutab
                 <a href="#sstv-mode"><span translate="no">SSTV</span></a> pildipaneeli sama pildi, stiilide,
-                riba ja galeriiga. qFT8 töötab tavalise <span translate="no">HamDRM</span> signaaliga: töökindlusrežiim A,
-                2,5 kHz lai, raadio <span translate="no">USB</span>-s.</p>
+                riba ja galeriiga. qFT8 töötab tavalise <span translate="no">HamDRM</span> signaaliga: töökindlusrežiim A, B, E,
+                2,5 / 2,3 kHz lai, raadio <span translate="no">USB</span>-s.</p>
             <ul>
                 <li><strong>Vastuvõtt</strong>: sõnumiala näitab „otsin“, seejärel signaali-müra suhet ja seda, mitu
                     pildi segmenti on saabunud (ning saatja kutsungit). Pilt kuvatakse ja hoitakse
                     ribas, kui kogu fail on kohal; tavalise Reed-Solomoni kaitsega taastatakse kaotatud segmendid.
                     JPEG ja JPEG 2000 pildid kuvatakse; muud tüüpi failist teatatakse, kuid seda ei kuvata.</li>
                 <li><strong>Saatmine</strong>: laadi pilt ja vajuta SAADA nagu <span translate="no">SSTV</span>-s.
-                    Alumise riba režiimivalija pakub <span translate="no">HamDRM QAM4</span> (kõige töökindlam ja
+                    Alumise riba režiimivalija pakub <span translate="no">HamDRM B QAM4</span> (kõige töökindlam ja
                     aeglasem), <span translate="no">QAM16</span> ja <span translate="no">QAM64</span> (kiireim, vajab head
                     signaali), igaüks oma sekunditega. Pilt läheb välja 320 x 240 JPEG-ina, mis on nimetatud sinu kutsungi järgi,
                     Reed-Solomoni kaitsega, <a href="#tx-limit">pideva saatmise piirangu</a> piires.</li>
+            </ul>
+        </section>
+
+        <section id="nds500-mode">
+            <h2><span translate="no">NDS-500</span> (digitaalsed pildid 500 Hz ribas, eksperimentaalne)</h2>
+            <p><span translate="no">NDS-500</span> saadab väikese pildi failina signaalis, mis on ainult 500 Hz lai ja
+                kestab ühe või kaks minutit ning töötab ka siis, kui signaal on nõrk või hääbub. See on
+                <span translate="no">HG0MV</span> uus režiim, alles kavand: qFT8 järgib kirjelduse kavandit 0.2 ja hilisem
+                kavand võib signaali muuta, seega vajavad mõlemad jaamad programme, mis järgivad sama kavandit. Kui
+                kuuldakse teises versioonis pilti, annab sõnumiala sellest teada.</p>
+            <ul>
+                <li><strong>Kus</strong>: vali <strong><span translate="no">NDS-500</span></strong> HAM-vahekaardi
+                    jaotisest PILDID: see kasutab <a href="#sstv-mode"><span translate="no">SSTV</span></a> pildipaneeli.
+                    Kasuta <span translate="no">USB</span>-d; signaal asub umbes 1500 Hz juures. Kontrolli, et sinu luba
+                    ja sagedusplaan lubavad sellise laiusega digitaalset signaali seal, kus sa saadad.</li>
+                <li><strong>Vastuvõtt</strong>: sõnumiala näitab signaali-müra suhet, mitu pildi plokki on saabunud ja
+                    millises variandis seda saadetakse (<span translate="no">R, F, XR</span>). Pilt ilmub, kui piisavalt
+                    plokke on kohal, ükskõik millised; kui sama pilt saadetakse uuesti, lisatakse uued plokid juba
+                    vastuvõetutele.</li>
+                <li><strong>Saatmine</strong>: pilt läheb välja kuni 3 kB suuruse
+                    <span translate="no">JPEG</span>-ina, mille nimeks on sinu kutsung ja kellaaeg. Alumise riba
+                    režiimivalija pakub <span translate="no">NDS-500 R</span> (tavaline, umbes kaks minutit),
+                    <span translate="no">F</span> (kaks korda kiirem, hea signaali jaoks) ja
+                    <span translate="no">XR</span> (nõrgad signaalid, kaks korda pikem), <a href="#tx-limit">pideva
+                    saatmise piirangu</a> piires.</li>
             </ul>
         </section>
 
@@ -7765,7 +7867,7 @@
                 dekodeerimistest).
                 <strong>TÖÖTA SELLEGA</strong> seadistab meteoorhajumi: MSK144 6 m-l 15 s perioodiga teie piirkonna kutsesagedusel (50.280 MHz Euroopas,
                 50.260 MHz Ameerikas), saates esimeses või teises perioodis teie suuna tavapärase reegli järgi; teised nupud valivad
-                2 m, 10 m või ühe METEOR-režiimidest. TX jääb välja: vajutage <strong><span translate="no">TX ON</span></strong>, kui olete valmis, ja <span translate="no">AUTO</span> peab QSO.
+                2 m, 10 m või ühe METEOR-režiimidest. Nupp ei lülita TX-i kunagi sisse ja lülitab selle välja, kui see midagi muudab (režiimi, sagedusala, perioodi või seda, millises perioodis te saadate): vajutage <strong><span translate="no">TX ON</span></strong>, kui olete valmis, ja <span translate="no">AUTO</span> peab QSO.
             </p>
             <p>
                 Taevavaatleja näitab iga aktiivse voo radianti selle koodiga (valige üks, et näha suunda, kõrgust ja tihedust) ja
@@ -7819,6 +7921,7 @@
                 <li>Satelliidi jaoks, millele sinu raadio otse häälestuda ei saa (QO-100), seadista muundurite
                     ostsillaatorid jaotises <strong>Seaded &gt; Maailmakaart</strong>: vastuvõtu muundur (LNB, 9750 MHz,
                     kui sa seda ei muuda) ja saate muundur.</li>
+                <li>Saadet, mille Doppleri korrektsioon viiks sagedusalast välja, ei saadeta. <span translate="no">QO-100</span> puhul raadioga, mida qFT8 ei suuda tuvastada, ja ilma sisestatud saatemuundurita küsib ta iga raadio kohta üks kord, kas raadio häälestub 2400 MHz-ile ise.</li>
                 <li>Kui režiimivalijas on <strong>Katsetuslik</strong> märgitud, seab qFT8 ka FM-satelliidi CTCSS-tooni
                     raadiotel IC-9700, IC-705, FT-991, TS-2000 ja FT-817 / FT-857 / FT-897 (katsetuslik, pole veel päris
                     raadiol proovitud) ja lülitab selle lõpetamisel jälle välja.</li>
@@ -8012,13 +8115,13 @@
             <p>
                 Hinnang on qFT8 enda mudel, mis põhineb ITU avaldatud HF-meetodil igakuiste ionosfäärikaartidega ning tänase
                 päikesevoo ja Kp-ga; geomagnetilise tormi ajal näidatakse pooluste lähedasi teid ühe taseme võrra madalamalt, ning 6 m ja kõrgemad
-                ei saa hinnangut. <strong>METEOORIVOOLUD</strong> võrgustiku all loetleb järgmise 60 päeva meteoorivood (maksimum
+                ei saa hinnangut. See eeldab mõlemas otsas tavalist jaama: umbes 10 m kõrgust aiaantenni ja kodu mürataset; paremate antennidega on võimalik rohkem. Praegune ja kaks järgmist tundi järgivad viimase tunni WSPR-i raporteid. <strong>METEOORIVOOLUD</strong> võrgustiku all loetleb järgmise 60 päeva meteoorivood (maksimum
                 UTC-s, ZHR ja aktiivsed kuupäevad) ja millal iga radiant on sinu asukohas taevas; kui üleval on sisestatud kutsung või
                 lokaator, annab see tunnid, mil tugevaima tuleva voo radiant on taevas mõlemas otsas,
                 meteoorhajumise skedi jaoks, ning millises 15-sekundilises perioodis sa <span translate="no">MSK144</span>-ga saadad
                 (<span translate="no">FST4</span> või <span translate="no">Q65</span> pikkade, nõrkade jälgede jaoks). Ionosfäärikaardid
                 ja voogude loend (umbes 190 KB) laaditakse qFT8 serverist üks kord alla ja hoitakse alles, nii et prognoos
-                töötab seejärel ka ilma võrguühenduseta, kui <strong>Laadi alla tööriista Prognoos andmed (ionosfäärikaardid, meteoorivoolud)</strong> on märgitud jaotises Seaded &gt; <strong>Andmeallikad</strong> (alguses on); kuni need pole
+                töötab seejärel ka ilma võrguühenduseta, kui <strong>Laadi alla tööriista Prognoos andmed (ionosfäärikaardid, meteoorivoolud, viimase tunni WSPR-i raportid)</strong> on märgitud jaotises Seaded &gt; <strong>Andmeallikad</strong> (alguses on); kuni need pole
                 seadmes, näidatakse lihtsamat hinnangut.
             </p>
 
@@ -8500,6 +8603,8 @@
                 Vali vastuvõtja kohas <strong>Seaded &gt; Raadio seadistus &gt; Seade</strong>. <span translate="no">SDR</span>-ridadel on selles loendis
                 oma rühm; valitud rea all näitab qFT8 mõnda seadet, mida see vastuvõtja vajab, ja olekurida
                 (&ldquo;Connecting to ...&rdquo;, &ldquo;Connected to ... (2.4 MS/s)&rdquo; või miks ühendus puudub).
+                Kui sagedus on väljaspool vahemikku, mida vastuvõtja katab, jääb qFT8 ühendatuks ja olekurida ütleb,
+                millist vahemikku see katab; vastuvõtt jätkub, kui häälestad sagedusele selles vahemikus.
             </p>
             <dl class="rows">
                 <div>
@@ -8935,7 +9040,11 @@
                     <span translate="no">FM</span> jaamad nende <span translate="no">RDS</span> koodi ja nime järgi.
                     Need loevad <span translate="no">SWL</span> auhindade jaoks; neid ei saadeta kunagi eQSL-i ja neid
                     pole <span translate="no">ADIF</span> ekspordis (<span translate="no">CSV</span> sisaldab neid,
-                    kuuldud nimega viimases veerus).</li>
+                    kuuldud nimega viimases veerus).
+                    Signaalivastuvõtja loend on alles, kui vaatad teist signaali ja tuled tagasi, 24 tunni jooksul;
+                    <span translate="no">NAVTEX</span> sõnumid ja ilmateated ka pärast taaskäivitust. Laevade kutsete
+                    (<span translate="no">DSC</span>), piiparite ja õhusõidukite andmete loendid kaovad, kui neist
+                    lahkud.</li>
                 <li>Üleslaadimised järgivad ühte reeglit: eQSL <span translate="no">SWL</span> konto logib iga kuuldud jaama selle konto alla (raadioamatööri eQSL konto lükatakse tagasi); <span translate="no">PSK Reporter</span> ja <span translate="no">WSPRnet</span> annavad iga spoti kohta aru sinu kutsungi ja sinu <span translate="no">SWL</span> ID all, kumbki, mis on määratud; Seaded näitavad nimesid iga kasti all.</li>
                 <li><strong>Kellegi teise <span translate="no">SDR</span>:</strong> kui valid võrguvastuvõtja, mis
                     asub interneti aadressil (avalik <span translate="no">KiwiSDR</span> või veebivastuvõtja), küsib
@@ -9812,6 +9921,9 @@
                     Terminal ütleb, et qFT8 töötab ilma aknata, et <span translate="no">TX</span> on väljas ja kas leht küsib parooli, ning näitab veebipuldi privaatset linki: ava see samas võrgus brauseris. Osa pärast <code>#k=</code> on lingi võti: hoia see privaatsena. Seda näidatakse ainult terminalis ja seda ei kirjutata kunagi qFT8 logifaili. <code>Ctrl+C</code> peatab qFT8 ja viib raadio tagasi vastuvõttu.
                 </p>
                 <p>
+                    Sama juhtub, kui aken suletakse, sa välja logid või arvuti välja lülitatakse. Kui programm lõpetatakse jõuga (näiteks tegumihalduris) või kaob vool, ei saa see seda enam teha: siis lõpetab saate ainult raadio enda saateaja piiraja (TOT), nii et lülita see raadio menüüs sisse, kui see on olemas. Et see töötaks Windowsis ilma aknata, käivita see tegumiajasti ülesandega, mis töötab sõltumata sellest, kas oled sisse logitud.
+                </p>
+                <p>
                     <span translate="no">TX</span> on sellise käivituse korral alati väljas. Selle lülitab sisse ainult veebipuldi <span translate="no">TX</span>-nupp.
                 </p>
 
@@ -9845,6 +9957,40 @@ cd qFT8
                     Seejärel ava näidatud link telefonis. Raspberry Pi 4 või 5 dekodeerib <span translate="no">FT8</span> õigeaegselt; kiirem arvuti leiab rohkem kõige nõrgemaid signaale.
                 </p>
                 <a href="#top" class="back-to-toc">&uarr; Tagasi sisukorda</a>
+            </section>
+
+            <section id="decode-recording">
+                <h3>Salvestise dekodeerimine (käsurida)</h3>
+                <p>
+                    Terminalis saab arvutiprogramm dekodeerida ühe helisalvestise ja kuvada kõik, mis selles on:
+                </p>
+                <pre><code>qFT8 --decode ft8 --decode-file band.wav</code></pre>
+                <p>
+                    See kasutab qFT8 dekoodereid täies sügavuses ja ilma ajapiiranguta. Eetris peab dekodeerimine lõppema enne järgmist saadet; siin võtab see nii kaua, kui vaja, ja võib seetõttu leida rohkem. Akent ei avata, sinu seadeid ja logisid ei kasutata ega muudeta ning raadiot, heliseadet ega võrku ei kasutata. Lõpus kuvab see iga sõnumi kohta ühe rea:
+                </p>
+                <pre><code># qFT8 3.52, FT8, band.wav, 15.00 s
+# UTC   SNR   DT Freq   Message
+000000   2 -0.1  612 ~  CQ K1ABC FN42
+000000  -9  0.0 1185 ~  W9XYZ K1XYZ -11
+000000  -3  0.1 1740 ~  CQ W1ABC EM10
+000000  -8  0.2 2233 ~  K1ABC W9ABC EN37
+# 4 messages in 1 slot</code></pre>
+                <p>
+                    Need on kellaaeg, signaali tugevus dB-des, ajanihe sekundites, helisagedus Hz-des ja sõnum.
+                </p>
+                <ul>
+                    <li><strong>Režiimid</strong>: <code>ft8</code>, <code>ft4</code>, <code>ft2</code>, <code>lq8</code>, <code>lq4</code>, <code>lq2</code>, <code>lq16</code>, <code>cw</code>, <code>rtty</code>, <code>sstv</code></li>
+                    <li><strong>Fail</strong>: WAV-fail mis tahes tavalise diskreetimissagedusega. Stereofailist kasutatakse esimest kanalit.</li>
+                    <li><strong>FT8, FT4, FT2 ja LQ-režiimid</strong>: salvestis jagatakse alates esimesest näidisest ajapiludeks. Kui tead, millal see algas, lisa näiteks <code>--start 14:30:15</code> (UTC): siis järgivad ajapilud kella. Fail nimega nagu <code>261224_143015.wav</code> <code>--start</code> ei vaja. Ühe faili piires mäletab qFT8 varasemates ajapiludes kuuldud jaamu nagu eetris; pärast faili unustatakse kõik.</li>
+                    <li><strong>CW ja RTTY</strong>: loetakse kõik salvestise jaamad. Ühele neist häälestamiseks lisa selle helisagedus: <code>--freq 700</code>. <code>?</code> teksti ees tähendab, et see on tõenäoliselt müra.</li>
+                    <li><strong>SSTV</strong>: pilt salvestatakse salvestise kõrvale PNG-failina; <code>--picture picture.png</code> valib muu koha.</li>
+                </ul>
+                <p>
+                    Sama fail annab iga kord sama tulemuse, nii aeglases kui kiires arvutis. Ainult eri liiki protsessoriga arvutite vahel võib väga nõrk sõnum aeg-ajalt erineda. <code>qFT8 --decode --help</code> loetleb kõik valikud.
+                </p>
+                <p>
+                    Linuxis kutsutakse programm selle kaustas käsuga <code>./qFT8</code>. Windowsis on see <code>qFT8.exe</code>; skripti kirjuta <code>start /wait /b qFT8.exe</code>, et Windows tulemust ootaks. macOS-is on see <code>/Applications/qFT8.app/Contents/MacOS/qFT8</code>.
+                </p>
             </section>
 
             <section id="bridge">
@@ -9940,6 +10086,9 @@ cd qFT8
                     Terminal näitab parooli esimesel käivitusel ja hoiab seda järgmisteks. Jäta
                     terminal avatuks: sild töötab niikaua kui see. <code>Ctrl+C</code> või terminali sulgemine
                     peatab selle ja viib raadio tagasi vastuvõtule.
+                </p>
+                <p>
+                    Sama juhtub, kui aken suletakse, sa välja logid või arvuti välja lülitatakse. Kui programm lõpetatakse jõuga (näiteks tegumihalduris) või kaob vool, ei saa see seda enam teha: siis lõpetab saate ainult raadio enda saateaja piiraja (TOT), nii et lülita see raadio menüüs sisse, kui see on olemas. Et see töötaks Windowsis ilma aknata, käivita see tegumiajasti ülesandega, mis töötab sõltumata sellest, kas oled sisse logitud.
                 </p>
                 <p>Valikud, mida võid vajada, lisatakse pärast <code>--bridge</code>:</p>
                 <ul>
@@ -11408,11 +11557,9 @@ cd qFT8
             Copyright &copy; 2026, <a href="https://www.luisquesada.com"><span translate="no">Luis Quesada Torres</span></a> (<a
                 href="https://www.qrz.com/db/HB9IPH">HB9IPH</a>). Kõik õigused kaitstud.
         </p>
-        <p>
-            Sisaldab osi järgmistest usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, tasuta raadioamatööride kogukonnale), SatNOGS DB (CC BY-SA 4.0), CelesTrak, ja Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Ükski neist kolmandate osapoolte autoritest või projektidest ei toeta qFT8 ega ole sellega seotud.
-        </p>
         <div class="footer-links">
-            <a href="../../et/">Avaleht</a> - <a href="../../privacy/">Privaatsuspoliitika</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Litsents</a>
+            <a href="../../et/">Avaleht</a> - <a href="../../privacy/">Privaatsuspoliitika</a>
+            <a href="../../license/" class="lic-btn">Litsents</a>
         </div>
     </div>
 

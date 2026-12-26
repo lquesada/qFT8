@@ -179,6 +179,7 @@
                 <li><a href="#mode-beacons"><span translate="no">NCDXF</span>-vitar (<span translate="no">BCN</span>)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (myndir)</a></li>
                 <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (stafrænar myndir)</a></li>
+                <li><a href="#nds500-mode"><span translate="no">NDS-500</span> (stafrænar myndir á 500 Hz)</a></li>
                 <li><a href="#mfsk-pictures-mode">Myndir í <span translate="no">MFSK</span>, <span translate="no">THOR</span>, <span translate="no">IFKP</span> og <span translate="no">FSQ</span></a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (myndir á fossinum)</a></li>
                 <li><a href="#satellites">Gervitungl og kortaáttavitinn</a></li>
@@ -195,6 +196,7 @@
                         <li><a href="#tx-limit">Takmörkun samfelldrar sendingar</a></li>
                         <li><a href="#remote-control">Vefþjónn fyrir fjarstýringu</a></li>
                         <li><a href="#webserver-headless">qFT8 keyrt án skjás (vefþjónn fyrir fjarstýringu)</a></li>
+                        <li><a href="#decode-recording">Afkóðun upptöku (skipanalína)</a></li>
                         <li><a href="#bridge">qFT8-brúin</a></li>
                         <li><a href="#info-server">Upplýsingaþjónn qFT8 (aðeins til lestrar)</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
@@ -241,7 +243,7 @@
             </p>
 
             <p>
-                qFT8 er ókeypis forrit og inniheldur engar auglýsingar. Ákveðið verður um leyfi fyrir frumkóða þess þegar frumkóðinn verður gefinn út (<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">LICENSE</a>).
+                qFT8 er ókeypis forrit og inniheldur engar auglýsingar. Ákveðið verður um leyfi fyrir frumkóða þess þegar frumkóðinn verður gefinn út (<a href="../../license/">LICENSE</a>).
             </p>
 
             <p>
@@ -250,9 +252,6 @@
                 þróaði qFT8 árið 2026, á höfundarréttinn og áskilur sér öll réttindi.
             </p>
 
-            <p>
-                qFT8 inniheldur hluta úr usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, ókeypis fyrir radíóáhugafólk), SatNOGS DB (CC BY-SA 4.0), CelesTrak og Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Enginn þessara þriðju aðila né verkefna mælir með qFT8 eða tengist því.
-            </p>
 
 
             <h3>Helstu eiginleikar</h3>
@@ -632,7 +631,7 @@
                 <li>Í fyrsta skipti sem þú sendir eða ýtir á TUNE eftir að qFT8 er ræst dofna hátalaramyndin og hnúður
                     sleða tækisins úr gráu í hvítt og aftur til baka í fimm sekúndur, til að minna þig á að þetta er stigið
                     sem ræður því hversu fast talstöðin er keyrð. Ef þú snertir hann hættir það.</li>
-                <li>Á meðan þú dregur sleða sést gildi hans í prósentum við hliðina á honum.</li>
+                <li>Á meðan þú dregur sleða sést gildi hans í prósentum við hliðina á honum. Litlu − og + við hlið hvers sleða færa hann um 3 stig við hverja ýtingu; haltu inni til að halda áfram. Þröngur gluggi sýnir þá ekki.</li>
                 <li><strong>qFT8 breytir engu öðru í hljóðstillingum tölvunnar.</strong> Það breytir aldrei sniði eða söfnunartíðni hljóðtækis (í Windows <em>Sjálfgefnu sniði</em> í eiginleikum tækisins), endurbótum þess eða því hvaða tæki er sjálfgefið, og hnappur sem býður slíka breytingu gerir hana aðeins þegar þú ýtir á hann. Hljóðstyrkurinn sem þú stillir með þessum sleða helst þegar qFT8 lokast, eins og með hljóðstyrksstýringu kerfisins sjálfs. Ef annað forrit sýnir hljóð stöðvarinnar rangt eftir að þú notaðir qFT8 skaltu athuga hverju var breytt handvirkt fyrir qFT8, líka í valmyndum stöðvarinnar sjálfrar: sumar stöðvar senda um USB-hljóðkortið annaðhvort venjulegt hljóð (fyrir forrit eins og qFT8) eða I/Q (fyrir SDR-forrit).</li>
             </ul>
 
@@ -732,7 +731,7 @@
             <ul>
                 <li><strong>Textareitir</strong> taka við öllum lyklum eins og venjulega: sláðu inn kallmerki, skilaboð eða leit. Enter staðfestir
                     textareit í glugga. Afrita og líma virka: <strong>Ctrl</strong> í Windows og Linux, <strong>Cmd</strong>
-                    í macOS (Ctrl virkar þar líka).</li>
+                    í macOS (Ctrl virkar þar líka). Hægrismellur opnar valmynd: <strong>Klippa</strong>, <strong>Afrita</strong>, <strong>Líma</strong>, <strong>Velja allt</strong>.</li>
                 <li><strong>Esc</strong> lokar glugga, svæðisglugga, kortinu á fullum skjá og QSO-ritlinum eða
                     skráningartólinu.</li>
                 <li><strong>Ctrl-S</strong> (<strong>Cmd-S</strong> í macOS) vistar í QSO-ritlinum.</li>
@@ -803,9 +802,8 @@
                 þar; það virkar líka á hinn veginn.
             </p>
             <ul>
-                <li>Innskráningar, lykilorð og LoTW-vottorðið eru aðeins í skránni ef þú hakar við <strong>Hafa með
-                    innskráningar og lykilorð</strong>. Skráin er ekki varin: <strong>deildu henni aldrei.</strong></li>
-                <li>Hún inniheldur ekki QSO: fluttu skrána með <a href="#adif-import-export">ADIF</a>, eða láttu
+                <li>Innskráningar, lykilorð og LoTW-vottorðið eru aðeins í skránni ef þú velur <strong>MEÐ LYKILORÐUM</strong>. Skráin er ekki varin: <strong>deildu henni aldrei.</strong></li>
+                <li>Hún inniheldur ekki QSO: fluttu dagbókina með <a href="#adif-import-export">ADIF</a>, eða láttu
                     <a href="#qft8-log">qFT8 log-þjónana</a> afrita hana.</li>
                 <li>Hún inniheldur ekki það sem snertir aðeins þessa tölvu: val á hljóðtækjum (þau eru önnur tæki),
                     skipulagið og gluggana. Veldu þetta aftur í tölvunni.</li>
@@ -839,7 +837,7 @@
                     með þeim): <code>--list-devices</code> sýnir hvert raðtengi og hljóðtæki sem qFT8 sér og hættir; <code>--addresses</code> sýnir netföng þessarar tölvu (það sem <code>--bind</code> tekur við: <code>all</code>, <code>localhost</code> og hvert vistfang með sínu neti) og hættir;
                     <code>--port &lt;device&gt;</code> stillir sjálfgefið raðtengi (<code>COM3</code>,
                     <code>/dev/ttyACM0</code>); <code>--qft8_profile &lt;folder&gt;</code> velur notandamöppuna;
-                    <code>--bridge</code> ræsir brú; <code>--webserver</code> keyrir qFT8 án glugga, með vefstýringuna opna; <code>--video-mode=&lt;mode&gt;</code> teiknar gluggann á annan hátt í þeirri keyrslu, jafnvel þegar ekki er hægt að opna qFT8 nógu langt til að breyta <strong>Myndhamur</strong> í Stillingum (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> teiknar gluggann í gegnum OpenGL (sjá
+                    <code>--bridge</code> ræsir brú; <code>--webserver</code> keyrir qFT8 án glugga, með vefstýringuna opna; <code>--decode</code> afkóðar <a href="#decode-recording">upptöku</a>; <code>--video-mode=&lt;mode&gt;</code> teiknar gluggann á annan hátt í þeirri keyrslu, jafnvel þegar ekki er hægt að opna qFT8 nógu langt til að breyta <strong>Myndhamur</strong> í Stillingum (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> teiknar gluggann í gegnum OpenGL (sjá
                     <a href="#pc-trouble">Ef eitthvað virkar ekki</a>).</li>
             </ul>
 
@@ -933,6 +931,8 @@
                 <li><a href="#bridge">qFT8-brúin</a>: tölva, Raspberry Pi eða Android-sími eða -spjaldtölva við hliðina á talstöðinni, með talstöðina tengda við hana með USB. qFT8 í iPhone eða iPad stýrir þá talstöðinni yfir þitt eigið net eins og hún væri tengd beint, þar með talið tíðni og sendingu. Tölva sem hefur ekkert annað hlutverk, einnig netþjónn án skjás, getur keyrt brúna <a href="#bridge-headless">úr skipanalínunni, án glugga</a>.</li>
             </ul>
 
+            <p id="iphone-qmx"><span translate="no">QMX</span> á snúrunni þarf þessar stillingar í eigin valmyndum: <span translate="no">VOX = on, CAT timeout = off, Rise threshold = 80, Fall threshold = 60, IQ Mode = DISABLED</span>. <span translate="no">qFT8</span>: <strong>Framleiða tón með hljóðstyrk</strong> 90-100 %.</p>
+
             <a href="#top" class="back-to-toc">&uarr; Aftur í efnisyfirlit</a>
         </section>
 
@@ -984,7 +984,7 @@
             <div class="highlight">
                 <p><strong>Meginregla:</strong> qFT8 vinnur á tækinu. Af sjálfsdáðum fer það aðeins á netið til að leita að nýrri útgáfu, stilla klukkuna, sækja opinber gögn, spyrja hver heyrði kallmerkið þitt og fletta upp nöfnum stöðvanna í loggnum þínum. Hægt er að slökkva á hverju þessara atriða, eða öllum í einu með <strong>Netaðgerðir</strong> í stillingum. Sambönd, spottar og skýrslur eru aðeins send eftir að þú setur upp þjónustu, kveikir á valkosti eða sendir þau sjálf(ur).
                 </p>
-                <p>Nánari upplýsingar er að finna í <a href="../../privacy/">persónuverndarstefnu</a> qFT8 - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">leyfinu</a>.</p>
+                <p>Nánari upplýsingar er að finna í <a href="../../privacy/">persónuverndarstefnu</a> qFT8 - <a href="../../license/">leyfinu</a>.</p>
             </div>
 
             <h3 id="mandatory-callsign">Slá inn kallmerki</h3>
@@ -1182,6 +1182,14 @@
                     <li><strong>Kalla á stöðvar jafnvel þótt þær hafi ekki kallað CQ</strong> (Stillingar &gt;
                         Sjálfvirk notkun): leyfir AUTO að kalla líka á stöðvar sem heyrst hafa en eru ekki að kalla
                         CQ.</li>
+                    <li><strong>Sýna eftirfarandi bönd í bandvali neðstu stikunnar</strong> (Stillingar &gt; Val á
+                        böndum): hér geturðu bætt við öðrum böndum, til dæmis 2 m og 70 cm. Í byrjun eru aðeins algengu
+                        böndin á bandalistanum; hakaðu við hin sem þú vilt: 2 m, 70 cm, 23 cm og 13 cm, 4 m (aðeins sýnt á
+                        ITU-svæði 1) og 11 m (CB). Þau eru þá á lista bandahnappsins eins og hvert annað band, með
+                        venjulegri tíðni hamsins sem þú ert í ef hann á sér tíðni þar, til dæmis 144.174 og 432.174 MHz
+                        fyrir <span translate="no">FT8</span>. Fyrir tíðni sem er ekki á listanum skaltu haka við eitt af
+                        <strong>Sérsniðin bönd</strong> (A til E) á sömu síðu og slá hana inn í kHz. Talstöðin þín þarf að
+                        ná yfir bandið.</li>
                 </ul>
             </section>
 
@@ -1440,6 +1448,28 @@
                     CQ-inu þínu eða kallinu þínu); ekki er hægt að skiptast á skýrslum við annað óstaðlað kallmerki
                     eða kallmerki sem endar á /P eða /R.</li>
                 </ul>
+
+            <h4 id="prefix-callsign">Dæmi: kallmerki með landsforskeyti</h4>
+            <p>ER1XYZ er í Rúmeníu og kallar CQ sem <code translate="no">YO/ER1XYZ</code>; HB9IPH svarar. Kallmerki innan <code translate="no">&lt; &gt;</code> er sent sem stuttur kóði.</p>
+            <ul>
+                <li><span translate="no">FT8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47</code><br>
+                    <code translate="no">HB9IPH &lt;YO/ER1XYZ&gt; -10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH R-12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; YO/ER1XYZ RR73</code><br>
+                    <code translate="no">YO/ER1XYZ &lt;HB9IPH&gt; 73</code></li>
+                <li><span translate="no">LQ8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ KN34</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47 -12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; &lt;YO/ER1XYZ&gt; R-10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH 73</code></li>
+            </ul>
+            <ul>
+                <li><span translate="no">FT8</span>: í CQ er ekki pláss fyrir staðsetningarreitinn eða breyti eins og POTA, og <code translate="no">YO/ER1XYZ</code> sendir aldrei staðsetningarreitinn sinn. Stöð sem hefur ekki enn tekið á móti öllu kallmerkinu sér <code translate="no">&lt;...&gt;</code> í staðinn.</li>
+                <li><span translate="no">LQ8</span>: CQ ber staðsetningarreitinn eða breyti, ekki hvort tveggja. Þegar <code translate="no">YO/ER1XYZ</code> svarar CQ annarrar stöðvar er skýrslan send en staðsetningarreiturinn ekki. Þetta á við um kallmerki sem eru allt að 9 stafir; kallmerki með 10 til 13 stöfum getur aðeins kallað CQ, án staðsetningarreits og breytis.</li>
+                <li>Ef báðar stöðvarnar hafa slíkt kallmerki er ekki hægt að skiptast á merkisskýrslum í FT8; í LQ8 er það hægt.</li>
+            </ul>
 
             <h4 id="special-messages">Skilaboð sem þú sérð en sendir aldrei</h4>
             <p>
@@ -1754,6 +1784,12 @@
                       <li>Með <span translate="no">TX OFF</span> sendir talstöðin aðeins fyrir stillinguna; á eftir er <span translate="no">TX</span> áfram <span translate="no">OFF</span>.</li>
                       <li>Með <span translate="no">TX ON</span> setur <span translate="no">TUNE</span> fyrst á <span translate="no">TX OFF</span>, svo engin sending getur hafist á meðan stillt er. Ýttu aftur á <span translate="no">TX ON</span> þegar þú ert búin(n).</li>
                       <li>Á meðan sending er í loftinu, eða með talstöð sem ekki er hægt að stilla úr qFT8, er hnappurinn deyfður og gerir ekkert.</li>
+                      <li>Með <span translate="no">QMX</span>-fastbúnaði nýrri en
+                          <span dir="ltr" translate="no">1_04_010</span> fer <span translate="no">TUNE</span> ekki í gang
+                          í Android-síma eða -spjaldtölvu og spjald segir frá því. Ræstu þá
+                          <span translate="no">Tune SWR</span> í valmynd stöðvarinnar sjálfrar. Þú getur farið aftur í
+                          fastbúnað <span dir="ltr" translate="no">1_04_010</span> til að geta notað
+                          <span translate="no">TUNE</span> úr forritinu.</li>
                       <li>Ef ýtt er á <span translate="no">TX</span> meðan stillt er stöðvast stillingin (<span translate="no">TX OFF</span>).</li>
                       <li>Stillingin stöðvast sjálf við takmörk samfelldrar sendingar talstöðvarinnar, eins og áður.</li>
                     </ul>
@@ -1900,12 +1936,7 @@
                         </li>
                         <li><strong>[eigið]</strong> (síðasta línan): stöðvarnar sem þú velur á síðunni <strong>Eigið mark</strong>, sem opnast þegar þú velur þessa línu (og aftur þegar þú velur hana meðan hún er þegar valin; hún er ekki í Stillingum). Efst: <strong>Kalla CQ þegar engin stöð passar</strong> (hakað í byrjun): taktu hakið af og <span translate="no">AUTO</span> hlustar í stað þess að kalla CQ þegar engin heyrðra stöðva er markmið. Undir <strong>Stöðvar til að kalla á</strong> eru <strong>DXCC-svæði</strong>, <strong>Heimsálfur</strong>, <strong>CQ-svæði</strong>, <strong>ITU-svæði</strong>, <strong>Forskeyti eða kallmerki (aðskilin með kommum)</strong> og <strong>Staðsetningarreitir (aðskildir með kommum)</strong>; hver listi hefur <strong>VELJA ALLT</strong> og <strong>AFVELJA ALLT</strong>. Allt er valið í upphafi, svo hver stöð er mark; stöð verður að passa við alla listana. <strong>Af þeim, kjósa</strong> raðar mörkunum, og á <strong>Stöðvar til að hunsa</strong> kallar <span translate="no">AUTO</span> aldrei né svarar þeim meðan þessi lína er valin, jafnvel þegar þær kalla á þig. Mörkin eru merkt með fjólubláu og hinar stöðvarnar eru deyfðar fyrir neðan línuna. Val þitt helst þegar þú velur aðra línu.</li>
                     </ul>
-                    Í öllum tilvikum eru stöðvar sem uppfylla sömu skilyrði raðaðar eftir merkisstyrk. Til dæmis
-                    mun „<span translate="no">Hvern sem er</span>“ forgangsraða nýjum kallmerkjum fyrst,
-                    en meðal þeirra verða sterkustu merkin efst á listanum.
-                    Stöðvarnar sem uppfylla markskilyrðin eru alltaf taldar upp fyrst; stutt bil með línunni
-                    „Stöðvarnar hér að neðan uppfylla ekki markskilyrðin“ skilur þær frá hinum. Þegar engin stöð
-                    uppfyllir skilyrðin birtist línan „Engin stöðvanna uppfyllir skilyrðin – sjá þær hér að neðan“ efst á listanum.
+                    Í öllum tilvikum eru stöðvar sem uppfylla sömu skilyrði raðaðar eftir merkisstyrk. Til dæmis mun „<span translate="no">Hvern sem er</span>“ forgangsraða nýjum kallmerkjum fyrst, en meðal þeirra verða sterkustu merkin efst á listanum. Stöðvarnar sem uppfylla markskilyrðin eru alltaf taldar upp fyrst; stutt bil með línunni „Stöðvar hér að neðan: …“ (með ástæðunum, til dæmis „uppteknar í QSO, þegar haft samband“) skilur þær frá hinum. Þegar engin stöð uppfyllir skilyrðin er þessi lína efst á listanum.
                 </li>
                 <li><strong>Tíðni</strong>: Hversu oft á að hafa samband við það skotmark:
                     <ul>
@@ -2068,7 +2099,7 @@
                 <li>Stöðin sem þú valdir með <span translate="no">CALL</span>.</li>
                 <li>Stöðvar í QSO við þig, þær lengst komnu fyrst: þær sem bíða eftir 73 frá þér, síðan þær sem sendu þér skýrsluna sína, síðan þær sem kölluðu í þig.</li>
                 <li>Stöðvar á þínu bandi sem uppfylla markskilyrðin, best samsvörun fyrst. Meðal jafnra samsvarana kemur sterkasta merkið fyrst; með fjarlægðarskotmark ræður fjarlægðin fyrst.</li>
-                <li>Línan „Stöðvarnar hér að neðan uppfylla ekki markskilyrðin“, síðan hinar stöðvarnar: fyrst þær sem <span translate="no">AUTO</span> getur enn kallað á, svo uppteknar stöðvar og þær sem þegar hefur verið unnið, hver hluti raðaður á sama hátt.</li>
+                <li>Línan „Stöðvar hér að neðan: …“, síðan hinar stöðvarnar: fyrst þær sem <span translate="no">AUTO</span> getur enn kallað á, svo uppteknar stöðvar og þær sem þegar hefur verið unnið, hver hluti raðaður á sama hátt.</li>
                 <li>Stöðvar sem heyrast ekki lengur (<span translate="no">GONE</span>), síðan, alveg neðst, stöðvar þar sem kallmerki þeirra og þitt komast ekki fyrir saman í einum skilaboðum (<span translate="no">TOO LONG</span>).</li>
             </ol>
             <p>
@@ -2244,6 +2275,10 @@
                 á er talstöð sem snúið er með höndunum færð aftur á tíðnina sem þú valdir; af fylgir qFT8 talstöðinni. Valið lokast þegar þú ýtir utan við það. Í
                 <span translate="no">VHF</span> fyrir sjófarendur, flugbandinu, útvarpsviðtækinu og merkjamóttökurunum sýnir hnappurinn aðeins tíðni móttakarans (til
                 dæmis 156.8) og opnar ekki listann; veldu áhugamannaham til að skipta um band. Í vefstýringunni sýnir hvert band listans sömu tíðnihnappa.
+                Í lyklaborðshömunum (<span translate="no">RTTY</span>, <span translate="no">PSK</span>,
+                <span translate="no">Olivia</span>, <span translate="no">THOR</span> og hinum) er tíðni sem þú slærð
+                inn eða stillir á sjálf(ur) geymd fyrir þann ham og það band: qFT8 fer aftur á hana og listinn sýnir
+                hana við hliðina á þeirri stöðluðu.
             </p>
             <p>
                 Ef skipt er um band meðan qFT8 sendir (með bandavalinu, bandareit tölvunnar, vefþjóninum fyrir fjarstýringu, tíðni sem slegin er inn á öðru bandi eða hamaskiptum sem stilla tíðnina upp á nýtt) lýkur sú sending fyrst: stöðin er aflykluð og fær aðeins þá nýju tíðnina, svo loftnetsaðlögun eða magnari verður aldrei fyrir tíðnibreytingu undir afli. <span translate="no">TX</span> helst <span translate="no">ON</span> og næsta tímabil sendir á nýja bandinu.
@@ -2381,7 +2416,7 @@
                 <li><strong>Gagnvirkur kortaflötur og stjórntæki</strong>:
                     <ul>
                         <li><strong>Leiðsögn</strong>: Dragðu til að renna mjúklega yfir hnöttinn með láréttri hringtengingu yfir daglínuna. Klíptu með tveimur fingrum til að stækka og minnka.</li>
-                        <li><strong>Kortaþemu</strong>: Skiptu á milli litaspjalda kortsins (þar á meðal <em>Björt framtíð</em>, <em>Jörð</em>, <em>Miðnæturblár</em> og einlit) í efri verkfærastikunni.</li>
+                        <li><strong>Kortaþemu</strong>: veldu útlit kortsins út frá litlum myndum í stillingum þess: sjá <a href="#settings-themes">Þemu</a>.</li>
                         <li><strong>HUD-hnit</strong>: Sýnir landfræðileg hnit (breiddargráðu, lengdargráðu) og Maidenhead-reit í rauntíma undir snertistaðnum þínum.</li>
                     </ul>
                 </li>
@@ -2475,7 +2510,7 @@
                             gegnum netstöð.“). qFT8 breytir aldrei afli talstöðvarinnar, setur aldrei í sendingu
                             netþjón sem segist ekki geta sent, og rofin tenging setur <span translate="no">TX</span> á
                             <span translate="no">OFF</span>. Þetta hefur hingað til aðeins verið prófað með hermdum
-                            netþjónum.</li>
+                            netþjónum. Með <span translate="no">TCI</span> sýnir <strong>LEITA</strong> við hlið vistfangsins þjóna sem tilkynna sig á netinu þínu: ýttu á einn til að nota hann.</li>
                         <li><strong>Rig-þjónar og SDR-forrit</strong> (á tilraunastigi, sömu línur, önnur
                             <strong>Aðferð</strong>): <strong><span translate="no">Rig server (rigctl
                             protocol)</span></strong> og <strong><span translate="no">FLrig (XML-RPC)</span></strong>
@@ -2673,6 +2708,8 @@
                     sérðu aðeins tilkynninguna um leyfi.</li>
                 <li>11 m (borgarabylgjan, CB, um 27 MHz) er ekki radíóamatörband. qFT8 sendir þar aðeins þar sem landið þitt (samkvæmt kallmerkinu eða staðsetningunni) leyfir CB í þeim ham sem þú notar: tal (AM, FM, SSB) í þeim löndum sem qFT8 þekkir CB-reglur fyrir (Bandaríkin, Kanada, Frakkland, Þýskaland, Bretland, Spánn, Austurríki, Tékkland, Pólland, Svíþjóð, Eistland, Belgía, Holland, Írland, Danmörk, Finnland, Noregur, Slóvakía, Króatía, Sviss, Portúgal (AM og FM), Ástralía, Nýja-Sjáland); gagnahamir eins og FT8 aðeins á þeim rásum sem land opnar sérstaklega fyrir gögn (Þýskaland og Portúgal rásir 6, 7, 24, 25; Tékkland rásir 24, 25). Annars staðar, og utan CB-rásanna (til dæmis 27.700 MHz), stendur <span translate="no">NO HAM BAND</span> á hnappnum og tilkynning segir af hverju.</li>
                 <li>Í fyrsta skipti sem þú kveikir á <span translate="no">TX</span> á 11 m, eða ferð á 11 m með <span translate="no">TX</span> á, biður qFT8 þig einu sinni um að samþykkja að CB-rásirnar, hamirnir, aflið og búnaðurinn séu á þinni ábyrgð (qFT8 breytir aldrei afli talstöðvarinnar). Þar til þú svarar er ekkert sent; samþykki er munað og áfram er kveikt á <span translate="no">TX</span>, ef hætt er við slokknar á <span translate="no">TX</span>. Vefstýringin sýnir sömu spurningu.</li>
+                <li><span translate="no">FM</span> er aðeins sent frá 29 MHz og upp úr (FM-tal, FM-pakkar, <span translate="no">VardeFM</span>), nema á 11 m þar sem landið þitt leyfir það. Á FM-rásum 2 m og 70 cm verður allt FM-merkið, um 6 kHz til hvorrar hliðar, að vera innan bandsins. Engin bandáætlun er með tal á 30 m: í Bandaríkjunum sendir qFT8 það ekki, annars staðar lætur það þig vita einu sinni og sendir það.</li>
+                <li id="tx-own-off">qFT8 setur <span translate="no">TX</span> sjálft á OFF, og hnappurinn segir hvers vegna, þegar önnur talstöð en sú í stillingunum er tengd (þar til þú svarar spjaldi hennar), þegar þú svarar símtali, þegar síminn svaf lengur en eina lotu og þegar Bluetooth- eða nettengd talstöð er ekki tengd við upphaf tveggja sendinga í röð. Það setur það aldrei aftur á ON: ýttu á <span translate="no">TX ON</span>.</li>
                 <li>Þú berð alltaf ábyrgð á leyfinu þínu og bandaskipulaginu þar sem þú starfar.</li>
             </ul>
 
@@ -2722,6 +2759,7 @@
                     internetinu eða annars GPS). Án internets og GPS
                     hlustar <strong>Neyðarsamstilling út frá skilaboðum</strong> á bandið og stillir klukkuna út frá tímasetningu
                     skilaboðanna sem hún afkóðar.</li>
+                <li>Neyðarsamstilling virkar aðeins í hömum þar sem lotan er í mesta lagi 2 mínútur.</li>
                 <li><strong>Staðsetning (Maidenhead-reitur)</strong>: staðsetningarreiturinn þinn, með <strong>GPS SAMST.</strong>,
                     og hvort hann er uppfærður úr GPS í hvert sinn sem qFT8 ræsist (síðan á 30 mínútna fresti).</li>
                 <li><strong>Land</strong>: landið sem qFT8 notar fyrir reglurnar um hvað þú mátt taka á móti og senda (sjá <a href="#swl-legal">Hlustun og lögin</a> og <a href="#tx-legal">Sending og lögin</a>). Í listanum notar fyrsta færslan, <strong>Sjálfv.</strong>, landið sem qFT8 greinir (innan sviga), svo koma næstu lönd og öll lönd frá A til Z. Ef þú velur annað land ertu beðinn að staðfesta það og valda landið er munað.</li>
@@ -2768,6 +2806,19 @@
                 <li><strong>Halda áfram að keyra lágmarkað/með slökkt á skjá</strong>: hvenær qFT8 heldur áfram að vinna í bakgrunni:
                     meðan það er tengt talstöð með CAT, meðan bridge er í gangi, meðan hljóðtæki er tengt (VOX),
                     meðan <span translate="no">TX</span> er í gangi, eða alltaf. Með <strong>Halda áfram að keyra alltaf</strong> (Android) heldur qFT8 líka áfram þegar þú strýkur því burt úr nýlegum forritum: það er áfram tengt við talstöðina, afkóðar og tilkynnir stöðvar, og vefstýringin virkar. <span translate="no">TX</span> er sett á <span translate="no">OFF</span>, og aðeins <span translate="no">TX</span>-hnappurinn kveikir aftur á því.</li>
+            </ul>
+
+            <h4 id="settings-themes">Þemu</h4>
+            <p>
+                Ýttu á <strong>Litaspjald forrits</strong>, <strong>Litaspjald litrófsrits</strong> eða <strong>Litaspjald korts</strong>: síða sýnir hvert þema sem litla mynd, í flokkum: <strong>Hversdags</strong>, <strong>Ljós</strong>, <strong>Einn litur</strong>, <strong>Glóandi</strong>, <strong>Efni og gamlir skjáir</strong>; fyrir litrófsritið líka <strong>Breytilegir litir</strong>. Ein snerting velur þema; síðan helst opin svo þú getur prófað nokkur.</p>
+            <p>
+                Þemu með sama nafni eiga saman: með <em>Blár uppdráttur</em> eða <em>LED-skjár</em> á öllum þremur stöðum hefur allt forritið eitt útlit. Þema breytir aðeins útlitinu; hver hnappur er áfram á sínum stað.</p>
+            <ul>
+                <li><em>Handtölva, eggjaskurn</em>, <em>Handtölva, gegnsæ</em> og fimm til viðbótar: forritið eins og hulstur gamallar handleikjatölvu, með listana á skjá hennar; í gegnum gegnsæju hulstrin sjást rafeindahlutirnir. Fyrir litrófsritið og kortið líkjast <em>Handtölva</em> og <em>Handtölva, grá</em> þeim skjá.</li>
+                <li><em>Textahamur</em>, <em>Textahamur, svartur</em>: stafir og rammar eins og á skjá gamallar tölvu.</li>
+                <li><em>LED-skjár</em>: dökkt, með rauðum, gulbrúnum og grænum ljósum gamals ljósaskiltis. Á kortinu eru staðfest lönd græn og skráð lönd rauð.</li>
+                <li><em>Blágrænn skjár með litum</em>, <em>Grænn skjár með litum</em>, <em>Gulbrúnn skjár með litum</em>, <em>Rauð nótt með litum</em>: einn litur, en stöður og viðvaranir halda rauðum, grænum og gulbrúnum lit.</li>
+                <li>Litrófsrit: í <em>Blár, grænn, rauður, hvítur</em> breytist liturinn sjálfur með styrk merkisins: suðið er dökkblátt, veikt merki grænt, sterkara rautt, það sterkasta hvítt. <em>ASCII</em>, <em>Textahamur</em>, <em>Lampaveggur</em>, <em>LED-skjár</em>, <em>Einn biti</em>, <em>Gamalt sjónvarp</em> teikna lítið mynstur sem sameinar nálægar tíðnir: veldu annað þema til að greina að stöðvar sem eru mjög þétt saman.</li>
             </ul>
 
             <h4 id="settings-spectrogram">LITRÓFSRIT</h4>
@@ -2914,8 +2965,7 @@
             <p>
                 <strong>FLYTJA ÚT</strong> (einnig <strong>FLYTJA ÚT STILLINGAR</strong> undir Stillingaskrár): hakaðu
                 við notendurna sem á að vista í eina skrá (notandinn sem er í notkun er merktur) og valfrjálst
-                <strong>Uppsetning tækja (talstöð og hljóð)</strong> og <strong>Hafa með innskráningar og
-                lykilorð</strong> (hvort tveggja ómerkt í upphafi). Innskráningar, lykilorð og LoTW-vottorðið eru þá í skránni eins og þau eru, óvarin: deildu henni aldrei.
+                <strong>Uppsetning tækja (talstöð og hljóð)</strong> (ómerkt í upphafi). qFT8 spyr: „Hafa innskráningar og lykilorð með?“ <strong>MEÐ LYKILORÐUM</strong>: Innskráningar, lykilorð og LoTW-vottorðið eru þá í skránni eins og þau eru, óvarin: deildu henni aldrei.
                 <strong>FLYTJA ALLT ÚT</strong> vistar alla notendur og uppsetningu tækja.
                 <span translate="no">QSO</span>- og <span translate="no">SWL</span>-skrárnar eru ekki í skránni
                 (ÚTFLUTN. undir <span translate="no">ADIF-skrár</span> vistar þær).
@@ -2926,7 +2976,7 @@
 
             <h4 id="settings-files">Stillingaskrár</h4>
             <p>
-                <strong>FLYTJA ÚT STILLINGAR</strong> og <strong>FLYTJA INN STILLINGAR</strong> opna útflutnings- og innflutningssíðurnar sem lýst er í <a href="#settings-profiles">Notendur</a>: notandann sem er í notkun (eða fleiri, eða alla), uppsetningu tækja ef þú hakar við hana, innskráningar og lykilorð aðeins ef þú hakar við þau. Hlutinn birtist aðeins þegar hakað er við <strong>Sýna ítarlegar stillingar</strong> (neðst í aðalstillingalistanum); með einn notanda vista þeir og lesa bara þann notanda. Eldri stillingaskrár flytjast enn inn (í notandann sem er í notkun). Sjá einnig <a href="#pc-settings">Stillingar: hvar þær eru geymdar og flutningur úr síma</a>.
+                <strong>FLYTJA ÚT STILLINGAR</strong> og <strong>FLYTJA INN STILLINGAR</strong> opna útflutnings- og innflutningssíðurnar sem lýst er í <a href="#settings-profiles">Notendur</a>: notandann sem er í notkun (eða fleiri, eða alla), uppsetningu tækja ef þú hakar við hana, innskráningar og lykilorð aðeins ef þú velur það. Hlutinn birtist aðeins þegar hakað er við <strong>Sýna ítarlegar stillingar</strong> (neðst í aðalstillingalistanum); með einn notanda vista þeir og lesa bara þann notanda. Eldri stillingaskrár flytjast enn inn (í notandann sem er í notkun). Sjá einnig <a href="#pc-settings">Stillingar: hvar þær eru geymdar og flutningur úr síma</a>.
             </p>
 
             <h3 id="raw-message-logs">Hrá skilaboðaskrá</h3>
@@ -3022,6 +3072,9 @@
                 þennan raðaða lista og reynir að kalla á fyrstu gjaldgengu stöðina. Finnist ekkert gjaldgengt skotmark
                 byrjar það sjálfkrafa að kalla <strong>CQ</strong> til að laða að kallendur. qFT8 svarar alltaf kalli í
                 AUTO-ham.
+                Eina undantekningin er stöð sem það hefur aldrei heyrt í áður og á aðeins ein, mjög veik skilaboð sem
+                virðast ólíkleg, til dæmis með kallmerki sem ekkert land á: qFT8 bíður þá eftir öðrum skilaboðum frá
+                henni áður en það svarar. Þú getur alltaf svarað henni sjálf(ur).
             </p>
 
             <h3>Viðmið og síur</h3>
@@ -3233,6 +3286,9 @@
             <p>
                 <strong>Gera hlé á CQ þegar enginn svarar</strong> (<strong>Stafrænir hamir</strong>): Slökkt í byrjun. Eftir 1 til 10 <span translate="no">CQ</span> án svars (4 í byrjun) hlustar <span translate="no">AUTO</span> aðeins í 1 til 10 lotur (3 í byrjun) og skilaboðareiturinn sýnir <em>(sjálfvirkt: hlé á CQ)</em>; síðan kallar það <span translate="no">CQ</span> aftur. <span translate="no">AUTO</span> hlustar áfram og svarar öllum sem kalla. Með oddatölu skiptir forritið um röð (0 / 1) eftir hvert hlé.
             </p>
+            <p id="auto-change">
+                <strong>Eftir … eigin sendingar án framvindu:</strong> <strong>Skipta um röð (0 / 1)</strong>, <strong>Færa TX-tíðnina á laust pláss</strong> (<strong>Sýna ítarlegar stillingar</strong> &gt; <strong>Sjálfvirk notkun</strong> &gt; <strong>Stafrænir hamir</strong>): Þess virði að prófa. Ef enginn svarar getur <span translate="no">qFT8</span> skipt um röð (0 / 1) eða leitað að kyrrlátri tíðni. Virkar í <span translate="no">AUTO</span> og þegar þú endurtekur <span translate="no">CQ</span> sjálf(ur), aldrei á meðan <span translate="no">QSO</span> stendur eða þegar þú kallar sjálf(ur) á stöð. Ef stöð svarar breytist ekkert. Eftir 7 sendingar er einni sendingu sleppt til að hlusta. (<em>Skipt um röð</em>, <em>Skipt um tíðni</em>; 1–12; <strong>Lægsta TX-tíðni</strong>, <strong>Hæsta TX-tíðni</strong>: 0–3000 Hz)
+            </p>
 
             <h3>Dæmi um bestu uppsetningar</h3>
             <p>Hér eru nokkrar ráðlagðar samsetningar viðmiða fyrir algeng markmið:</p>
@@ -3349,6 +3405,12 @@
                 qFT8 skráir sjálft QSO sem það gerir í stafrænu hömunum. Þessi hluti fjallar um þrennt sem þú gerir
                 í höndunum í skráarflipanum: að leiðrétta QSO, skrá QSO sem þú gerðir á annan hátt (tal, morse, önnur
                 talstöð) og að vinna með mörg QSO í einu.
+            </p>
+            <p>
+                QSO þar sem lokaskilaboðin til þín (<span translate="no">RR73</span>, <span translate="no">RRR</span>
+                eða <span translate="no">73</span>) berast er líka skráð þegar qFT8 sendi sjálft ekkert í því: þú
+                gerðir það í öðru forriti, eða qFT8 var ræst aftur í miðju kafi. Senda merkisskýrslan er þá
+                merkisstyrkurinn sem qFT8 mældi. Ef þú finnur eitt sem er ekki þitt skaltu eyða því í skráarflipanum.
             </p>
 
             <h3 id="qso-editor">QSO-ritillinn</h3>
@@ -3604,7 +3666,10 @@
                     <strong>HLAÐA UPP NÚNA</strong>, og hnappinn <strong>ENDURSETJA Í SJÁLFGEFIÐ</strong> (hann hreinsar aldrei
                     aðgang, lykil eða lykilorð).</li>
                 <li>Þegar ekki náðist samband við þjónustu síðan hún virkaði síðast verður lína hennar rauð og rauð lína undir
-                    henni segir <em>„Tenging</em> mistókst“ ásamt dagsetningu og tíma.</li>
+                    henni segir <em>„Tenging mistókst“</em> ásamt dagsetningu og tíma.
+                    Rauði liturinn hverfur þegar þú ýtir á <strong>STAÐFESTA</strong> og það tekst, eða af sjálfu sér
+                    eftir næstu upphleðslu sem heppnast. Þjónusta sem hafnar lyklinum þínum eða lykilorðinu er áfram á
+                    listanum, með rauðu, þar til <strong>STAÐFESTA</strong> tekst.</li>
             </ul>
 
             <h3>Hvenær telst QSO sent?</h3>
@@ -3909,7 +3974,7 @@
             <ul>
                 <li>Í <strong>Stillingar</strong>, <strong>Gagnalindir</strong> slærðu inn <strong>QRZ-notandanafn</strong> og <strong>QRZ-lykilorð</strong> og ýtir á <strong>STAÐFESTA</strong>. Hnappurinn verður grænn þegar <span translate="no">QRZ</span> samþykkir innskráninguna og rauður þegar henni er hafnað; línan við hliðina segir hvort reikningurinn er með <span translate="no">QRZ XML</span>-áskrift (til hvaða dags) eða er ókeypis reikningur.</li>
                 <li>Hakaðu síðan við <strong>Nota QRZ til að sækja nöfn, fylki og QTH</strong>. Aðeins er hægt að haka við reitinn eftir að <span translate="no">STAÐFESTA</span> hefur tekist. Breytirðu notandanafni eða lykilorði þarf að ýta aftur á <span translate="no">STAÐFESTA</span>.</li>
-                <li>Lykilorðið er geymt eins og lykilorð hinna þjónustanna: það birtist aldrei á skjánum eða í eigin skráarskrám qFT8, og útflutningur stillinga inniheldur það aðeins ef þú hakar við valkostinn um að taka lykilorð með.</li>
+                <li>Lykilorðið er geymt eins og lykilorð hinna þjónustanna: það birtist aldrei á skjánum eða í eigin skráarskrám qFT8, og útflutningur stillinga inniheldur það aðeins ef þú velur <strong>MEÐ LYKILORÐUM</strong>.</li>
             </ul>
             <h3>Hvað það gerir</h3>
             <ul>
@@ -5306,6 +5371,12 @@
                 handföngin tvö á myndinni af hljóðinu; <strong>SPILA</strong> spilar hlutann
                 sem þú hélst eftir, og ekkert breytist fyrr en þú vistar. Raddminni eru hluti af útflutningi stillinga, upptökur
                 meðtaldar. Raddminni tekur upp þína eigin rödd úr hljóðnemanum þínum, ekki hljóð talstöðvarinnar. qFT8 tekur samband aðeins upp þegar þú ýtir á <strong>HEFJA UPPTÖKU</strong>.
+                Í stað þess að taka upp notar <strong>NOTA HLJÓÐSKRÁ (...)</strong> tilbúna upptöku:
+                <span translate="no">WAV</span>-, <span translate="no">MP3</span>- eða
+                <span translate="no">M4A</span>-skrá í símanum, iPhone og vefstýringunni,
+                <span translate="no">WAV</span>-skrá í tölvunni. Aðeins fyrstu 30 sekúndur hennar eru notaðar. Ef það
+                er lengra en takmörkun þín á samfelldri sendingu er það klippt að þeirri takmörkun; færðu handföngin
+                tvö til að velja annan hluta.
             </p>
 
             <h3 id="ssb-settings">Stillingar &gt; <span translate="no">SSB</span></h3>
@@ -5460,8 +5531,10 @@
                 valið er munað. Báðar stöðvar verða að nota sama undirham.
             </p>
             <p>
-                <span translate="no">RADE V1</span> er fyrsti undirhamurinn í valinu og sjálfgefinn: stafræna talið með útvarps-sjálfkóðara sem flestar <span translate="no">FreeDV</span>-stöðvar nota í dag. Það flytur breiðbandstal (allt að 6 kHz í qFT8) á um 1,5 kHz RF og nothæft niður í um -2 dB SNR (3 kHz), með 120 ms töf. Stöðuhnappurinn sýnir <span translate="no">RADE V1 NO SYNC</span> meðan leitað er og <span translate="no">RADE V1 SYNC 4 dB</span> (merki/suð-hlutfall) þegar það hefur læst. Móttakari, sendir, talgreining og hljóðgervill eru qFT8 eigin og nota útgefin <span translate="no">RADE V1</span> líkangögn (getið í leyfunum); kallmerkið þitt (úr Stillingum) er sent í lokaramma hverrar sendingar, eins og RADE-stöðvar gera, og kallmerki hinnar stöðvarinnar, móttekið í lok sendingar hennar, birtist á stöðuhnappnum í eina mínútu (til dæmis <span translate="no">RADE V1 NO SYNC HB9IPH</span>) og í hráa skilaboðaskránni. PTT, VOX og minnin virka með TX ON eins og í öðrum undirhömum, sömu sendingartakmörk gilda og báðar stöðvar verða að nota sama undirham. Það er tilraunakennt, eins og <span translate="no">FreeDV</span>.
-                <span translate="no">RADE V2</span>, rétt fyrir neðan, er næsta útgáfa af sömu hugmynd (mjórri, um 0,9 kHz, og nokkrum dB næmari); útgefna bylgjuformið er enn í þróun og getur breyst, því er hún merkt tilraunakennd og krefst þess að hin stöðin noti líka <span translate="no">RADE V2</span>.
+                <span translate="no">RADE V2</span> er fyrsti undirhamurinn í valinu og sjálfgefinn: stafrænt tal með útvarps-sjálfkóðara, mjótt (um 0,9 kHz) og nokkrum dB næmara en <span translate="no">RADE V1</span>. Núverandi <span translate="no">FreeDV</span>-forrit notar aðeins <span translate="no">RADE V2</span>, og <span translate="no">RADE V1</span> og <span translate="no">RADE V2</span> heyra ekki hvor í öðrum. Kallmerkið þitt er sent alla sendinguna; kallmerki hinnar stöðvarinnar birtist á stöðuhnappnum.
+            </p>
+            <p>
+                <span translate="no">RADE V1</span>, rétt fyrir neðan, er fyrri útgáfan, fyrir stöðvar sem hafa ekki enn uppfært forritið sitt. Það flytur breiðbandstal (allt að 6 kHz í qFT8) á um 1,5 kHz RF og nothæft niður í um -2 dB SNR (3 kHz), með 120 ms töf. Stöðuhnappurinn sýnir <span translate="no">RADE V1 NO SYNC</span> meðan leitað er og <span translate="no">RADE V1 SYNC 4 dB</span> (merki/suð-hlutfall) þegar það hefur læst. Móttakari, sendir, talgreining og hljóðgervill eru qFT8 eigin og nota útgefin <span translate="no">RADE V1</span> líkangögn (getið í leyfunum); kallmerkið þitt (úr Stillingum) er sent í lokaramma hverrar sendingar, eins og RADE-stöðvar gera, og kallmerki hinnar stöðvarinnar, móttekið í lok sendingar hennar, birtist á stöðuhnappnum í eina mínútu (til dæmis <span translate="no">RADE V1 NO SYNC HB9IPH</span>) og í hráa skilaboðaskránni. PTT, VOX og minnin virka með TX ON eins og í öðrum undirhömum, sömu sendingartakmörk gilda og báðar stöðvar verða að nota sama undirham. Það er tilraunakennt, eins og <span translate="no">FreeDV</span>.
             </p>
             <p class="mode-specs"><strong>Tæknilýsing:</strong> <span translate="no">FreeDV 700D</span>: OFDM, 17 gagnaburðarbylgjur með
                 55,6 Hz bili (hljóð 1000-2000 Hz), samfasa QPSK með einni leiðsagnarröð á 8 tákna fresti, 20 ms tákn
@@ -5552,6 +5625,7 @@
                     er lyklunin þín æfing.</li>
                 <li><strong>Afkóðunarlínan</strong>: Þar sem skilaboðavalið er í FT8. Hún sýnir texta stöðvarinnar innan síunnar þinnar með hvítu og það sem þú sendir með grænu, nýjast til hægri. Ýtt á kallmerki býður það sem skotmark; ýtt hvar sem er annars staðar setur allt samtalið á þeirri tíðni í stað litrófsritsins, nýjast neðst (dragðu til að lesa eldri texta), meðan afkóðunarlínan verður að litlum fossi: stutt ýting á hana kemur litrófsritinu aftur, og að halda henni og draga til hliðar stillir tíðnina upp á nýtt.</li>
                 <li><strong>Afkóðaður texti á fossinum</strong>: Hvert merki hefur texta sinn skrifaðan meðfram eigin slóð, svo þú getur lesið allt bandið í einu: stöðin innan síunnar þinnar með grænu, skotmarkið með magenta, hinar með hvítu og það sem þú sendir með gulu; orð sem enn er verið að lesa aftur er skrifað skáletrað. Merkið undir móttökustikunni sýnir kallmerki og hraða stöðvarinnar sem þú ert á.</li>
+                <li><strong>Gráir stafir</strong>: Stafur sem qFT8 er ekki visst um að hafa lesið rétt er grár, í afkóðunarlínunni og á fossinum. Ekkert er sett í staðinn fyrir hann.</li>
                 <li><strong>Stillihjólið</strong>: Tíðniskalinn. Strjúktu eftir honum til að færa valda stiku (og
                     talstöðina, þegar stikan nær jaðrinum). Ýtt eða dregið á fossinum færir stikuna
                     beint.</li>
@@ -6060,7 +6134,9 @@
                     listanum.</li>
                 <li><strong>Afkóðunarlínan</strong>: Texti stöðvarinnar undir móttökustikunni, með grænu; það sem þú
                     sendir, með rauðu. Ýttu á hana (hvar sem er nema á kallmerki) til að sjá allt samtalið á þeirri tíðni
-                    í stað litrófsritsins; ýttu á litla litrófsritið sem kemur í stað línunnar til að fara til baka.</li>
+                    í stað litrófsritsins; ýttu á litla litrófsritið sem kemur í stað línunnar til að fara til baka.
+                    Andartaki eftir að sendingu lýkur les qFT8 hana í annað sinn í heild og leiðréttir textann, svo
+                    einn eða tveir stafir geta breyst.</li>
                 <li><strong>Móttökustikan og merki hennar</strong>: Merkið sýnir kallmerki, hraða og sveiflubil
                     stöðvarinnar undir stikunni. Ýtt nálægt merki setur stikuna á miðju þess.</li>
                 <li><strong>Stöð með aðrar stillingar</strong>: Þegar stöðin undir stikunni notar annan
@@ -6380,7 +6456,7 @@
 
             <h3 id="meteor-settings">Stillingar &gt; <span translate="no">METEOR</span></h3>
             <p>
-                <span translate="no">METEOR</span> (línan <span translate="no">METEOR</span> (tilraun) í hamavalinu) geymir hamina fyrir loftsteinadreifingu sem lýst er í <a href="#mode-meteor"><span translate="no">METEOR</span>: loftsteinadreifing</a>. QSO eru skráð sem <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> með <span translate="no">SUBMODE=ISCAT-A</span> eða <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> með <span translate="no">SUBMODE=FSK315</span>, og háhraða-<span translate="no">CW</span> sem <span translate="no">MODE=CW</span>; tilkynningar fara til <span translate="no">PSKReporter</span> með eigin heiti hamsins. Tíðnir (USB): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> á svæði 1 og <span translate="no">144.140</span> á svæðum 2 og 3 MHz; hvaða önnur tíðni sem er með bandinu Annað.
+                <span translate="no">METEOR</span> (línan <span translate="no">METEOR</span> (tilraun) í hamavalinu) geymir hamina fyrir loftsteinadreifingu sem lýst er í <a href="#mode-meteor"><span translate="no">METEOR</span>: loftsteinadreifing</a>. QSO eru skráð sem <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> með <span translate="no">SUBMODE=ISCAT-A</span> eða <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> með <span translate="no">SUBMODE=FSK315</span>, og háhraða-<span translate="no">CW</span> sem <span translate="no">MODE=CW</span>; merkisskýrslur þeirra eru skráðar eins og skipst var á þeim (<span translate="no">27</span>, <span translate="no">39</span>), ekki í dB; tilkynningar fara til <span translate="no">PSKReporter</span> með eigin heiti hamsins. Tíðnir (USB): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> á svæði 1 og <span translate="no">144.140</span> á svæðum 2 og 3 MHz; hvaða önnur tíðni sem er með bandinu Annað.
             </p>
             <ul>
                 <li>Undirhamur (FSK441): undirhamirnir í vali neðri stikunnar.</li>
@@ -7498,18 +7574,42 @@
                 send, eða alls ekki, í stað þess að berast með suði eins og í <span translate="no">SSTV</span>. Veldu
                 <strong><span translate="no">HamDRM</span></strong> í kaflanum MYNDIR á HAM-flipanum: hann notar
                 myndrúðu <a href="#sstv-mode"><span translate="no">SSTV</span></a>, með sömu mynd, stílum,
-                ræmu og myndasafni. qFT8 vinnur með venjulega <span translate="no">HamDRM</span>-merkinu: þolhamur A,
-                2,5 kHz breitt, á <span translate="no">USB</span> talstöðvarinnar.</p>
+                ræmu og myndasafni. qFT8 vinnur með venjulega <span translate="no">HamDRM</span>-merkinu: þolhamur A, B, E,
+                2,5 / 2,3 kHz breitt, á <span translate="no">USB</span> talstöðvarinnar.</p>
             <ul>
                 <li><strong>Móttaka</strong>: skilaboðasvæðið segir „leitar“, síðan hlutfall merkis og suðs og hversu
                     margir hlutar myndarinnar hafa borist (og kallmerki sendandans). Mynd er sýnd, og geymd í
                     ræmunni, þegar öll skráin er komin; með venjulegu Reed-Solomon-vörninni eru týndir hlutar endurbyggðir.
                     JPEG- og JPEG 2000-myndir eru sýndar; skrá af annarri gerð er tilkynnt en ekki sýnd.</li>
                 <li><strong>Sending</strong>: hlaðaðu inn mynd og ýttu á SENDA eins og í <span translate="no">SSTV</span>.
-                    Hamavalið í neðri stikunni býður upp á <span translate="no">HamDRM QAM4</span> (þolnasta og
+                    Hamavalið í neðri stikunni býður upp á <span translate="no">HamDRM B QAM4</span> (þolnasta og
                     hægasta), <span translate="no">QAM16</span> og <span translate="no">QAM64</span> (hraðasta, þarf gott
                     merki), hvert með sínum sekúndufjölda. Myndin fer út sem 320 x 240 JPEG nefnd eftir kallmerki þínu,
                     með Reed-Solomon-vörn, innan <a href="#tx-limit">takmörkunar samfelldrar sendingar</a>.</li>
+            </ul>
+        </section>
+
+        <section id="nds500-mode">
+            <h2><span translate="no">NDS-500</span> (stafrænar myndir á 500 Hz, tilraunaútgáfa)</h2>
+            <p><span translate="no">NDS-500</span> sendir litla mynd sem skrá í merki sem er aðeins 500 Hz breitt og
+                ein til tvær mínútur að lengd, og virkar líka þegar merkið er veikt eða dofnar. Þetta er nýr hamur eftir
+                <span translate="no">HG0MV</span>, enn drög: qFT8 fylgir drögum 0.2 að lýsingunni og síðari drög geta
+                breytt merkinu, svo báðar stöðvar þurfa forrit sem fylgja sömu drögunum. Þegar mynd í annarri útgáfu
+                heyrist segir skilaboðasvæðið frá því.</p>
+            <ul>
+                <li><strong>Hvar</strong>: veldu <strong><span translate="no">NDS-500</span></strong> í kaflanum
+                    MYNDIR á HAM-flipanum: hann notar myndrúðu <a href="#sstv-mode"><span translate="no">SSTV</span></a>.
+                    Notaðu <span translate="no">USB</span>; merkið er í kringum 1500 Hz. Gættu þess að leyfið þitt og
+                    bandáætlunin heimili stafrænt merki af þessari breidd þar sem þú sendir.</li>
+                <li><strong>Móttaka</strong>: skilaboðasvæðið sýnir hlutfall merkis og suðs, hversu margar blokkir
+                    myndarinnar hafa borist og í hvaða gerð hún er send (<span translate="no">R, F, XR</span>). Myndin
+                    birtist þegar nógu margar blokkir eru komnar, sama hverjar þær eru; þegar sama mynd er send aftur
+                    bætast nýjar blokkir við þær sem þegar hafa borist.</li>
+                <li><strong>Sending</strong>: myndin fer út sem <span translate="no">JPEG</span>, mest 3 kB, með
+                    kallmerki þínu og tímanum sem nafni. Hamavalið í neðri stikunni býður upp á
+                    <span translate="no">NDS-500 R</span> (það venjulega, um tvær mínútur), <span translate="no">F</span>
+                    (tvöfalt hraðara, fyrir gott merki) og <span translate="no">XR</span> (veik merki, tvöfalt lengra),
+                    innan <a href="#tx-limit">takmörkunar samfelldrar sendingar</a>.</li>
             </ul>
         </section>
 
@@ -7794,8 +7894,7 @@
                 MSK144- og loftsteinaham-afkóðunum). <strong><span translate="no">VINNA ÞENNAN</span></strong> undirbýr dreifingu frá
                 loftsteinaslóðum: MSK144 á 6 m með 15 s á kallbylgjulengd svæðisins þíns (50,280 MHz í Evrópu, 50,260 MHz í Ameríku),
                 sendir í fyrsta eða öðru tímabili samkvæmt venjulegri reglu fyrir þína stefnu; hinir hnapparnir velja 2 m, 10 m eða
-                einn af METEOR-hömunum. TX helst slökkt: ýttu á <strong><span translate="no">TX ON</span></strong> þegar þú ert
-                tilbúin(n) og <span translate="no">AUTO</span> sér um QSO-ið.
+                einn af METEOR-hömunum. Hnappurinn kveikir aldrei á TX og slekkur á því þegar hann breytir einhverju (ham, bandi, tímabili eða í hvoru tímabilinu þú sendir): ýttu á <strong><span translate="no">TX ON</span></strong> þegar þú ert tilbúin(n) og <span translate="no">AUTO</span> sér um QSO-ið.
             </p>
             <p>
                 Himinskoðarinn sýnir geislunarmiðju hverrar virkrar drífu með kóða hennar (veldu eina til að sjá stefnu hennar, hæð og
@@ -7849,6 +7948,7 @@
                 <li>Fyrir gervihnött sem stöðin þín getur ekki stillt beint á (QO-100) skaltu stilla sveifluvaka
                     breytanna í <strong>Stillingar &gt; Heimskort</strong>: móttökubreytinn (LNB, 9750 MHz nema þú
                     breytir því) og sendibreytinn.</li>
+                <li>Sending sem Doppler-leiðréttingin myndi færa út fyrir bandið er ekki send. Fyrir <span translate="no">QO-100</span> með talstöð sem qFT8 getur ekki borið kennsl á og án skráðs sendibreytis spyr það einu sinni fyrir hverja talstöð hvort talstöðin stilli sjálf á 2400 MHz.</li>
                 <li>Þegar hakað er við <strong>Tilraun</strong> í stillingavalinu stillir qFT8 líka CTCSS-tón
                     FM-gervihnattar á IC-9700, IC-705, FT-991, TS-2000 og FT-817 / FT-857 / FT-897 (tilraun, ekki enn
                     prófað á raunverulegri stöð) og slekkur á honum aftur þegar þú lýkur.</li>
@@ -8046,13 +8146,13 @@
             <p>
                 Matið er eigið líkan qFT8, byggt á útgefinni HF-aðferð ITU með mánaðarlegum jónhvolfskortum og sólflæði og
                 Kp dagsins; í segulstormi eru leiðir nálægt pólunum sýndar einu stigi lægri, og 6 m og ofar
-                fá ekkert mat. <strong>LOFTSTEINADRÍFUR</strong>, undir töflunni, listar drífur næstu 60 daga (hámarkið
+                fá ekkert mat. Gert er ráð fyrir venjulegri stöð á báðum endum: garðloftneti í um 10 m hæð og truflunum frá heimili; með betri loftnetum er meira mögulegt. Núna og næstu tvær klukkustundir fylgja WSPR-skýrslum síðustu klukkustundar. <strong>LOFTSTEINADRÍFUR</strong>, undir töflunni, listar drífur næstu 60 daga (hámarkið
                 í UTC, ZHR og virku dagana) og hvenær hver geislapunktur er á lofti á þínum stað; þegar kallmerki eða
                 staðsetningarreitur er sleginn inn fyrir ofan gefur það tímana þegar geislapunktur sterkustu komandi drífunnar er á lofti á báðum endum,
                 fyrir loftsteinadreifingar-sked, og í hvaða 15 sekúndna tímabili þú sendir með <span translate="no">MSK144</span>
                 (<span translate="no">FST4</span> eða <span translate="no">Q65</span> fyrir langar, veikar slóðir). Jónhvolfskortin
                 og drífulistinn (um 190 KB) eru sótt einu sinni af qFT8-þjóninum og geymd, svo spáin
-                virkar án nettengingar eftir það, meðan hakað er við <strong>Sækja gögn tólsins Spá (jónhvolfskort, loftsteinadrífur)</strong> í Stillingar &gt; <strong>Gagnalindir</strong> (það er í upphafi); þar til þau eru komin
+                virkar án nettengingar eftir það, meðan hakað er við <strong>Sækja gögn tólsins Spá (jónhvolfskort, loftsteinadrífur, WSPR-skýrslur síðustu klukkustundar)</strong> í Stillingar &gt; <strong>Gagnalindir</strong> (það er í upphafi); þar til þau eru komin
                 í tækið er einfaldara mat sýnt.
             </p>
 
@@ -8532,6 +8632,8 @@
                 Veldu móttakarann í <strong>Stillingar &gt; Uppsetning talstöðvar &gt; Tæki</strong>. <span translate="no">SDR</span>-línurnar hafa sinn
                 eigin hóp í þeim lista; undir línunni sem þú velur sýnir qFT8 þær fáu stillingar sem sá móttakari þarf og stöðulínu
                 („Tengist ...“, „Tengt við ... (2,4 MS/s)“, eða hvers vegna hann er ekki tengdur).
+                Þegar tíðnin er utan þess tíðnisviðs sem móttakarinn nær yfir helst qFT8 tengt og stöðulínan segir
+                hvaða svið hann nær yfir; móttakan heldur áfram þegar þú stillir aftur inn á það.
             </p>
             <dl class="rows">
                 <div>
@@ -8972,7 +9074,11 @@
                     <span translate="no">RDS</span>-kóða sínum og nafni. Þær telja fyrir
                     <span translate="no">SWL</span>-viðurkenningar; þær eru aldrei sendar til eQSL og eru ekki í
                     <span translate="no">ADIF</span>-útflutningnum (<span translate="no">CSV</span> hefur þær, með
-                    nafninu sem heyrðist í síðasta dálki).</li>
+                    nafninu sem heyrðist í síðasta dálki).
+                    Listi merkjamóttakara er enn til staðar þegar þú skoðar annað merki og kemur aftur, í 24
+                    klukkustundir; <span translate="no">NAVTEX</span>-skilaboð og veðurfréttir líka eftir
+                    endurræsingu. Listum yfir skipaköll (<span translate="no">DSC</span>), símboða og flugvélagögn
+                    lýkur þegar þú ferð úr þeim.</li>
                 <li>Upphleðslur fylgja einni reglu: eQSL-<span translate="no">SWL</span>-aðgangurinn skráir hverja stöð sem heyrðist undir þeim aðgangi (áhugamanna-eQSL-aðgangi er hafnað); <span translate="no">PSK Reporter</span> og <span translate="no">WSPRnet</span> tilkynna hvert spot undir kallmerki þínu og undir <span translate="no">SWL</span>-auðkenni þínu, hvoru sem er stillt; Stillingar sýna nöfnin undir hverjum reit.</li>
                 <li><strong><span translate="no">SDR</span> einhvers annars:</strong> þegar þú velur netmóttakara á
                     vistfangi á internetinu (opinn <span translate="no">KiwiSDR</span> eða vefmóttakara) spyr qFT8
@@ -9858,6 +9964,9 @@
                     Skipanaglugginn segir að qFT8 keyri án glugga, að <span translate="no">TX</span> sé slökkt og hvort síðan biðji um lykilorð, og sýnir einkatengil vefstýringarinnar: opnaðu hann í vafra á sama neti. Hlutinn á eftir <code>#k=</code> er lykill tengilsins: haltu honum leyndum. Hann birtist aðeins í skipanaglugganum og er aldrei skrifaður í annálsskrá qFT8. <code>Ctrl+C</code> stöðvar qFT8 og setur talstöðina aftur í móttöku.
                 </p>
                 <p>
+                    Hið sama gerist þegar glugganum er lokað, þú skráir þig út eða slökkt er á tölvunni. Ef forritið er stöðvað með valdi (til dæmis í Task Manager) eða rafmagnið fer, getur það þetta ekki lengur: þá endar aðeins sendingartímarofi talstöðvarinnar sjálfrar (TOT) sendinguna, svo kveiktu á honum í valmynd hennar ef hún hefur slíkan. Til að keyra það í Windows án glugga skaltu ræsa það með verki í Task Scheduler sem keyrir hvort sem þú ert skráð(ur) inn eða ekki.
+                </p>
+                <p>
                     <span translate="no">TX</span> er alltaf slökkt þegar qFT8 er ræst svona. Aðeins <span translate="no">TX</span>-hnappur vefstýringarinnar kveikir á því.
                 </p>
 
@@ -9891,6 +10000,40 @@ cd qFT8
                     Opnaðu svo tengilinn sem það sýnir í símanum þínum. Raspberry Pi 4 eða 5 afkóðar <span translate="no">FT8</span> í tæka tíð; hraðari tölva finnur fleiri af veikustu merkjunum.
                 </p>
                 <a href="#top" class="back-to-toc">&uarr; Aftur í efnisyfirlit</a>
+            </section>
+
+            <section id="decode-recording">
+                <h3>Afkóðun upptöku (skipanalína)</h3>
+                <p>
+                    Í skipanaglugga getur tölvuforritið afkóðað eina hljóðupptöku og sýnt allt sem í henni er:
+                </p>
+                <pre><code>qFT8 --decode ft8 --decode-file band.wav</code></pre>
+                <p>
+                    Það notar afkóðara qFT8 á fullri dýpt og án tímamarka. Í loftinu verður afkóðun að ljúka í tæka tíð fyrir næstu sendingu; hér tekur hún þann tíma sem hún þarf og getur því fundið meira. Enginn gluggi opnast, stillingar þínar og dagbækur eru hvorki notaðar né þeim breytt og engin talstöð, hljóðtæki eða net er notað. Í lokin sýnir það eina línu fyrir hver skilaboð:
+                </p>
+                <pre><code># qFT8 3.52, FT8, band.wav, 15.00 s
+# UTC   SNR   DT Freq   Message
+000000   2 -0.1  612 ~  CQ K1ABC FN42
+000000  -9  0.0 1185 ~  W9XYZ K1XYZ -11
+000000  -3  0.1 1740 ~  CQ W1ABC EM10
+000000  -8  0.2 2233 ~  K1ABC W9ABC EN37
+# 4 messages in 1 slot</code></pre>
+                <p>
+                    Þetta eru tíminn, merkisstyrkur í dB, tímafrávik í sekúndum, hljóðtíðni í Hz og skilaboðin.
+                </p>
+                <ul>
+                    <li><strong>Hamir</strong>: <code>ft8</code>, <code>ft4</code>, <code>ft2</code>, <code>lq8</code>, <code>lq4</code>, <code>lq2</code>, <code>lq16</code>, <code>cw</code>, <code>rtty</code>, <code>sstv</code></li>
+                    <li><strong>Skráin</strong>: WAV-skrá með hvaða algengu söfnunartíðni sem er. Af víðómsskrá er fyrsta rásin notuð.</li>
+                    <li><strong>FT8, FT4, FT2 og LQ-hamirnir</strong>: upptökunni er skipt í tímaraufar frá fyrsta sýni. Ef þú veist hvenær hún byrjaði skaltu bæta við til dæmis <code>--start 14:30:15</code> (UTC): þá fylgja raufarnar klukkunni. Skrá með nafni eins og <code>261224_143015.wav</code> þarf ekki <code>--start</code>. Innan einnar skráar man qFT8 stöðvarnar sem það heyrði í fyrri raufum, eins og í loftinu; eftir hana gleymist allt.</li>
+                    <li><strong>CW og RTTY</strong>: hver stöð í upptökunni er lesin. Til að stilla á eina þeirra skaltu bæta við hljóðtíðni hennar: <code>--freq 700</code>. <code>?</code> á undan texta merkir að hann er líklega suð.</li>
+                    <li><strong>SSTV</strong>: myndin er vistuð við hlið upptökunnar sem PNG-skrá; <code>--picture picture.png</code> velur annan stað.</li>
+                </ul>
+                <p>
+                    Sama skráin gefur sömu niðurstöðu í hvert sinn, á hægri tölvu jafnt sem hraðri. Aðeins milli tölva með ólíkar gerðir örgjörva geta mjög veik skilaboð stöku sinnum verið ólík. <code>qFT8 --decode --help</code> sýnir alla valkosti.
+                </p>
+                <p>
+                    Í Linux er forritið kallað sem <code>./qFT8</code> í möppu sinni. Í Windows er það <code>qFT8.exe</code>; í skriftu skaltu skrifa <code>start /wait /b qFT8.exe</code>, svo að Windows bíði eftir niðurstöðunni. Í macOS er það <code>/Applications/qFT8.app/Contents/MacOS/qFT8</code>.
+                </p>
             </section>
 
             <section id="bridge">
@@ -9986,6 +10129,9 @@ cd qFT8
                     Skipanaglugginn sýnir lykilorðið við fyrstu ræsingu og geymir það fyrir þær næstu. Hafðu
                     skipanagluggann opinn: brúin keyrir svo lengi sem hann gerir það. <code>Ctrl+C</code>, eða að loka
                     skipanaglugganum, stöðvar hana og setur talstöðina aftur í móttöku.
+                </p>
+                <p>
+                    Hið sama gerist þegar glugganum er lokað, þú skráir þig út eða slökkt er á tölvunni. Ef forritið er stöðvað með valdi (til dæmis í Task Manager) eða rafmagnið fer, getur það þetta ekki lengur: þá endar aðeins sendingartímarofi talstöðvarinnar sjálfrar (TOT) sendinguna, svo kveiktu á honum í valmynd hennar ef hún hefur slíkan. Til að keyra það í Windows án glugga skaltu ræsa það með verki í Task Scheduler sem keyrir hvort sem þú ert skráð(ur) inn eða ekki.
                 </p>
                 <p>Valkostir sem þú gætir viljað, bætt við á eftir <code>--bridge</code>:</p>
                 <ul>
@@ -11469,11 +11615,9 @@ cd qFT8
             Copyright &copy; 2026, <a href="https://www.luisquesada.com"><span translate="no">Luis Quesada Torres</span></a> (<a
                 href="https://www.qrz.com/db/HB9IPH">HB9IPH</a>). Öll réttindi áskilin.
         </p>
-        <p>
-            Inniheldur hluta úr usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, ókeypis fyrir radíóáhugafólk), SatNOGS DB (CC BY-SA 4.0), CelesTrak, og Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Enginn þessara þriðju aðila né verkefna mælir með qFT8 eða tengist því.
-        </p>
         <div class="footer-links">
-            <a href="../../is/">Forsíða</a> - <a href="../../privacy/">Persónuverndarstefna</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Leyfi</a>
+            <a href="../../is/">Forsíða</a> - <a href="../../privacy/">Persónuverndarstefna</a>
+            <a href="../../license/" class="lic-btn">Leyfi</a>
         </div>
     </div>
 

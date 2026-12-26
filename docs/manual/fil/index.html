@@ -177,6 +177,7 @@
                 <li><a href="#mode-beacons">Mga beacon ng <span translate="no">NCDXF</span> (<span translate="no">BCN</span>)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (mga larawan)</a></li>
                 <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (mga digital na larawan)</a></li>
+                <li><a href="#nds500-mode"><span translate="no">NDS-500</span> (mga digital na larawan sa 500 Hz)</a></li>
                 <li><a href="#mfsk-pictures-mode">Mga larawan sa <span translate="no">MFSK</span>, <span translate="no">THOR</span>, <span translate="no">IFKP</span> at <span translate="no">FSQ</span></a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (mga larawan sa waterfall)</a></li>
                 <li><a href="#satellites">Mga satellite at ang compass ng mapa</a></li>
@@ -193,6 +194,7 @@
                         <li><a href="#tx-limit">Tuloy-tuloy na limitasyon sa transmisyon</a></li>
                         <li><a href="#remote-control">Remote Control Web Server</a></li>
                         <li><a href="#webserver-headless">Pagpapatakbo ng qFT8 nang walang screen (web server ng remote)</a></li>
+                        <li><a href="#decode-recording">Pag-decode ng recording (command line)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
                         <li><a href="#info-server">qFT8 read-only na info server</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
@@ -240,7 +242,7 @@
             </p>
 
             <p>
-                Ang qFT8 ay libreng app at walang ads. Pagpapasyahan ang lisensya ng source code nito kapag inilabas na ang source code (<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">LICENSE</a>).
+                Ang qFT8 ay libreng app at walang ads. Pagpapasyahan ang lisensya ng source code nito kapag inilabas na ang source code (<a href="../../license/">LICENSE</a>).
             </p>
 
             <p>
@@ -249,9 +251,6 @@
                 ang qFT8 noong 2026, siya ang may hawak ng copyright, at inilalaan niya ang lahat ng karapatan.
             </p>
 
-            <p>
-                Kasama sa qFT8 ang mga bahagi mula sa usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, libre para sa komunidad ng amateur radio), SatNOGS DB (CC BY-SA 4.0), CelesTrak, at Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle at/o ng mga kaakibat nito at iba pang kontribyutor, GPLv2 with the Classpath Exception). Wala sa mga third-party na may-akda o proyektong ito ang sumusuporta o kaanib ng qFT8.
-            </p>
 
 
             <h3>Mga Pangunahing Feature</h3>
@@ -637,7 +636,7 @@
                 <li>Sa unang beses na magpapadala ka o pipindot ng TUNE pagkasimula ng qFT8, ang larawan ng speaker at ang knob ng
                     slider ng device ay nagpapalit mula abo patungong puti at pabalik sa loob ng limang segundo, para ipaalala na ito ang antas
                     na nagpapasya kung gaano kalakas ang pagpapatakbo sa radyo. Humihinto ito kapag hinawakan mo.</li>
-                <li>Habang dina-drag mo ang isang slider, lumalabas sa tabi nito ang halaga nito sa porsyento.</li>
+                <li>Habang dina-drag mo ang isang slider, lumalabas sa tabi nito ang halaga nito sa porsyento. Ang maliliit na − at + sa tabi ng bawat slider ay nag-uusog dito nang 3 puntos sa bawat pindot; pindutin nang matagal para magpatuloy. Hindi ito lumalabas sa makitid na window.</li>
                 <li><strong>Walang ibang binabago ang qFT8 sa mga setting ng tunog ng iyong computer.</strong> Hindi nito kailanman binabago ang format o sample rate ng isang sound device (sa Windows, ang <em>Default Format</em> sa mga property ng device), ang mga enhancement nito o kung aling device ang default, at ang isang button na nag-aalok ng ganoong pagbabago ay gagawa lamang nito kapag pinindot mo. Nananatili ang volume na itinakda mo sa slider na ito kapag isinara ang qFT8, gaya ng sa sariling volume control ng system. Kung mali ang ipinapakitang audio ng radyo ng ibang programa pagkatapos mong gamitin ang qFT8, tingnan kung ano ang binago nang mano-mano para sa qFT8, kasama ang sariling mga menu ng radyo: may mga radyong nagpapadala sa kanilang USB sound card ng alinman sa karaniwang audio (para sa mga programang tulad ng qFT8) o I/Q (para sa mga SDR na programa).</li>
             </ul>
 
@@ -738,7 +737,7 @@
             <ul>
                 <li><strong>Mga text field</strong> ay tumatanggap ng bawat key gaya ng dati: mag-type ng callsign, mensahe o paghahanap. Kinukumpirma ng Enter
                     ang text box ng dialog. Gumagana ang copy at paste: <strong>Ctrl</strong> sa Windows at Linux, <strong>Cmd</strong>
-                    sa macOS (gumagana rin doon ang Ctrl).</li>
+                    sa macOS (gumagana rin doon ang Ctrl). Nagbubukas ng menu ang right-click: <strong>I-cut</strong>, <strong>Kopyahin</strong>, <strong>I-paste</strong>, <strong>Piliin lahat</strong>.</li>
                 <li>Isinasara ng <strong>Esc</strong> ang dialog, ang pane window, ang full-screen na mapa, at ang QSO editor o ang
                     logger.</li>
                 <li>Ang <strong>Ctrl-S</strong> (<strong>Cmd-S</strong> sa macOS) ay nagse-save sa QSO editor.</li>
@@ -808,7 +807,7 @@
             </p>
             <ul>
                 <li>Ang mga login, password at ang <span translate="no">LoTW</span> certificate ay nasa file lamang
-                    kapag nilagyan mo ng tsek ang <strong>Isama ang mga login at password</strong>. Hindi protektado
+                    kapag pinili mo ang <strong>MAY PASSWORD</strong>. Hindi protektado
                     ang file: <strong>huwag kailanman ibahagi ang file.</strong></li>
                 <li>Hindi nito taglay ang mga QSO: ilipat ang log gamit ang <a href="#adif-import-export">ADIF</a>, o hayaang kopyahin ito ng
                     <a href="#qft8-log">mga qFT8 log server</a>.</li>
@@ -844,7 +843,7 @@
                     ang nagpapakita sa mga ito): inililista ng <code>--list-devices</code> ang bawat serial port at sound device na nakikita ng qFT8 at lumalabas; inililista ng <code>--addresses</code> ang mga network address ng computer na ito (ang tinatanggap ng <code>--bind</code>: <code>all</code>, <code>localhost</code> at bawat address kasama ang network nito) at lumalabas;
                     itinatakda ng <code>--port &lt;device&gt;</code> ang default na serial port (<code>COM3</code>,
                     <code>/dev/ttyACM0</code>); pinipili ng <code>--qft8_profile &lt;folder&gt;</code> ang profile folder;
-                    sinisimulan ng <code>--bridge</code> ang isang bridge; <code>--webserver</code> ay nagpapatakbo ng qFT8 nang walang window, nakabukas ang web remote; iginuguhit ng <code>--video-mode=&lt;mode&gt;</code> ang window sa ibang paraan para sa takbong iyon, kahit hindi mabuksan nang sapat ang qFT8 para baguhin ang <strong>Video mode</strong> sa Settings (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); iginuguhit ng <code>--opengl</code> ang window sa pamamagitan ng OpenGL (tingnan ang
+                    sinisimulan ng <code>--bridge</code> ang isang bridge; <code>--webserver</code> ay nagpapatakbo ng qFT8 nang walang window, nakabukas ang web remote; nagde-decode ang <code>--decode</code> ng isang <a href="#decode-recording">recording</a>; iginuguhit ng <code>--video-mode=&lt;mode&gt;</code> ang window sa ibang paraan para sa takbong iyon, kahit hindi mabuksan nang sapat ang qFT8 para baguhin ang <strong>Video mode</strong> sa Settings (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); iginuguhit ng <code>--opengl</code> ang window sa pamamagitan ng OpenGL (tingnan ang
                     <a href="#pc-trouble">Kung may hindi gumagana</a>).</li>
             </ul>
 
@@ -938,6 +937,8 @@
                 <li><a href="#bridge">qFT8 bridge</a>: isang computer, Raspberry Pi o Android na telepono o tablet sa tabi ng radyo, na may radyong nakasaksak dito sa pamamagitan ng USB. Kinokontrol na ng qFT8 sa iPhone o iPad ang radyo sa iyong sariling network na parang nakasaksak ito, kasama ang frequency at pagpapadala. Ang computer na walang ibang trabaho, pati ang server na walang screen, ay maaaring magpatakbo ng bridge <a href="#bridge-headless">mula sa command line, nang walang window</a>.</li>
             </ul>
 
+            <p id="iphone-qmx">Kailangan ng <span translate="no">QMX</span> na nasa kable ang mga setting na ito sa sarili nitong mga menu: <span translate="no">VOX = on, CAT timeout = off, Rise threshold = 80, Fall threshold = 60, IQ Mode = DISABLED</span>. <span translate="no">qFT8</span>: <strong>Gumawa ng tono na may volume</strong> 90-100 %.</p>
+
             <a href="#top" class="back-to-toc">&uarr; Bumalik sa Talaan ng Nilalaman</a>
         </section>
 
@@ -989,7 +990,7 @@
             <div class="highlight">
                 <p><strong>Pangunahing Prinsipyo:</strong> Gumagana ang qFT8 sa device. Kusa lang itong nag-o-online para maghanap ng mas bagong bersyon, itama ang orasan, mag-download ng pampublikong datos, magtanong kung sino ang nakarinig sa iyong callsign, at hanapin ang mga pangalan ng mga istasyon sa iyong log. Maaaring patayin ang bawat isa, o lahat nang sabay gamit ang <strong>Mga feature ng internet</strong> sa mga setting. Ipinapadala lang ang mga contact, spot at ulat pagkatapos mong mag-set up ng serbisyo, magbukas ng opsyon o ikaw mismo ang magpadala.
                 </p>
-                <p>Para sa higit pang detalye, tingnan ang <a href="../../privacy/">Patakaran sa Privacy</a> ng qFT8 - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Lisensya</a>.</p>
+                <p>Para sa higit pang detalye, tingnan ang <a href="../../privacy/">Patakaran sa Privacy</a> ng qFT8 - <a href="../../license/">Lisensya</a>.</p>
             </div>
 
             <h3 id="mandatory-callsign">Ilagay ang Callsign</h3>
@@ -1188,6 +1189,15 @@
                     <li><strong>Tawagan ang mga istasyon kahit hindi sila nag-CQ</strong> (Settings &gt; Auto
                         Operation): hinahayaan ang AUTO na tawagan din ang mga istasyong narinig pero hindi tumatawag
                         ng CQ.</li>
+                    <li><strong>Ipakita ang mga sumusunod na band sa band selector sa ibabang bar</strong> (Settings
+                        &gt; Pagpili ng Band): dito mo maaaring i-on ang iba pang band, gaya ng 2 m at 70 cm. Sa simula,
+                        ang mga karaniwang band lang ang nasa listahan ng mga band; lagyan ng tsek ang iba pang gusto mo:
+                        2 m, 70 cm, 23 cm at 13 cm, 4 m (ipinapakita lang sa ITU Region 1) at 11 m (CB). Pagkatapos ay
+                        nasa listahan na sila ng band button gaya ng iba pang band, kasama ang karaniwang frequency ng
+                        kasalukuyang mode kung mayroon ito roon, halimbawa 144.174 at 432.174 MHz para sa
+                        <span translate="no">FT8</span>. Para sa frequency na wala sa listahan, lagyan ng tsek ang isa sa
+                        <strong>Mga custom na band</strong> (A hanggang E) sa parehong pahina at ilagay ito sa kHz. Dapat
+                        saklaw ng iyong radyo ang band.</li>
                 </ul>
             </section>
 
@@ -1448,6 +1458,28 @@
                     CQ o sa iyong tawag); hindi maaaring magpalitan ng mga report sa isa pang callsign na hindi
                     karaniwan o sa nagtatapos sa /P o /R.</li>
                 </ul>
+
+            <h4 id="prefix-callsign">Halimbawa: isang callsign na may prefix ng bansa</h4>
+            <p>Nasa Romania si ER1XYZ at tumatawag ng CQ bilang <code translate="no">YO/ER1XYZ</code>; sumasagot si HB9IPH. Ang callsign na nasa <code translate="no">&lt; &gt;</code> ay ipinapadala bilang maikling code.</p>
+            <ul>
+                <li><span translate="no">FT8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47</code><br>
+                    <code translate="no">HB9IPH &lt;YO/ER1XYZ&gt; -10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH R-12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; YO/ER1XYZ RR73</code><br>
+                    <code translate="no">YO/ER1XYZ &lt;HB9IPH&gt; 73</code></li>
+                <li><span translate="no">LQ8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ KN34</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47 -12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; &lt;YO/ER1XYZ&gt; R-10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH 73</code></li>
+            </ul>
+            <ul>
+                <li><span translate="no">FT8</span>: walang lugar sa CQ para sa locator o sa modifier gaya ng POTA, at hindi kailanman ipinapadala ng <code translate="no">YO/ER1XYZ</code> ang locator nito. Ang istasyong hindi pa nakatatanggap ng buong callsign ay <code translate="no">&lt;...&gt;</code> ang nakikita.</li>
+                <li><span translate="no">LQ8</span>: dala ng CQ ang locator o isang modifier, pero hindi ang dalawa nang sabay. Kapag sumasagot si <code translate="no">YO/ER1XYZ</code> sa CQ ng ibang istasyon, naipapadala ang report nito, pero hindi ang locator. Totoo ito para sa mga callsign na hanggang 9 na karakter; ang may 10 hanggang 13 ay makatatawag lang ng CQ, walang locator o modifier.</li>
+                <li>Kung parehong ganito ang callsign ng dalawang istasyon, hindi makapagpapalitan ng signal report sa FT8; sa LQ8, puwede.</li>
+            </ul>
 
             <h4 id="special-messages">Mga mensaheng makikita mo ngunit hindi ipinapadala</h4>
             <p>
@@ -1763,6 +1795,12 @@
                       <li>Kapag <span translate="no">TX OFF</span>, naka-key ang radyo para sa pag-tune lang; nananatiling <span translate="no">OFF</span> ang <span translate="no">TX</span> pagkatapos.</li>
                       <li>Kapag <span translate="no">TX ON</span>, ginagawa muna ng <span translate="no">TUNE</span> na <span translate="no">TX OFF</span>, para walang transmission na makapagsimula habang nagtu-tune. Pindutin muli ang <span translate="no">TX ON</span> kapag tapos ka na.</li>
                       <li>Habang may transmission sa ere, o kapag ang radyo ay hindi makapag-tune mula sa qFT8, malabo ang button at walang ginagawa.</li>
+                      <li>Sa firmware ng <span translate="no">QMX</span> na mas bago sa
+                          <span dir="ltr" translate="no">1_04_010</span>, hindi nagsisimula ang
+                          <span translate="no">TUNE</span> sa isang Android phone o tablet, at may card na nagsasabi nito.
+                          Sa halip, simulan ang <span translate="no">Tune SWR</span> sa sariling menu ng radyo. Maaari
+                          kang bumalik sa firmware na <span dir="ltr" translate="no">1_04_010</span> para magawa ang
+                          <span translate="no">TUNE</span> mula sa app.</li>
                       <li>Pinapahinto ng pagpindot sa <span translate="no">TX</span> ang pag-tune (<span translate="no">TX OFF</span>).</li>
                       <li>Kusang humihinto ang pag-tune sa continuous transmission limit ng iyong radyo, gaya ng dati.</li>
                     </ul>
@@ -1912,12 +1950,7 @@
                         </li>
                         <li><strong>[sarili]</strong> (ang huling row): ang mga istasyong pinili mo sa pahinang <strong>Sariling target</strong>, na bumubukas kapag pinili mo ang row na ito (at muli kapag pinili mo ito habang nakapili na; wala ito sa Settings). Sa itaas, <strong>Tumawag ng CQ kapag walang istasyong tumutugma</strong> (naka-tsek sa simula): alisin ang tsek at makikinig ang <span translate="no">AUTO</span> sa halip na tumawag ng CQ kapag wala sa mga narinig na istasyon ang target. Sa ilalim ng <strong>Mga istasyong tatawagan</strong> ay may <strong>Mga DXCC entity</strong>, <strong>Mga kontinente</strong>, <strong>Mga CQ zone</strong>, <strong>Mga ITU zone</strong>, <strong>Mga prefix o call sign (hiwalay sa kuwit)</strong> at <strong>Mga locator (hiwalay sa kuwit)</strong>; bawat listahan ay may <strong>PILIIN LAHAT</strong> at <strong>I-DESELECT LAHAT</strong>. Napili ang lahat sa simula, kaya target ang bawat istasyon; kailangang tumugma ang isang istasyon sa bawat listahan. Inaayos ng <strong>Sa mga ito, unahin</strong> ang pagkakasunod-sunod ng mga target, at ang <strong>Mga istasyong babalewalain</strong> ay hindi kailanman tinatawag o sinasagot ng <span translate="no">AUTO</span> habang napili ang row na ito, kahit tinatawag ka nila. Minamarkahan ng lila ang mga target at pinapalabo ang ibang istasyon sa ibaba ng linya. Nananatili ang iyong pinili kapag pumili ka ng ibang row.</li>
                     </ul>
-                    Sa lahat ng kaso, ang mga istasyong tumutugon sa parehong pamantayan ay inaayos ayon sa lakas ng signal. Halimbawa,
-                    uunahin ng <span translate="no">Sinuman</span> ang mga bagong callsign,
-                    ngunit sa mga iyon, ang pinakamalalakas na signal ang nasa itaas ng listahan.
-                    Ang mga istasyong tumutugon sa pamantayan ng target ay laging nakalista muna; isang maikling puwang na may linyang
-                    "Hindi natutugunan ng mga istasyon sa ibaba ang pamantayan ng target" ang naghihiwalay sa kanila sa iba. Kapag walang istasyong
-                    tumutugon sa pamantayan, ipinapakita sa itaas ng listahan ang linyang "Walang istasyon na target – tingnan ang mga ito sa ibaba".
+                    Sa lahat ng kaso, ang mga istasyong tumutugon sa parehong pamantayan ay inaayos ayon sa lakas ng signal. Halimbawa, uunahin ng <span translate="no">Sinuman</span> ang mga bagong callsign, ngunit sa mga iyon, ang pinakamalalakas na signal ang nasa itaas ng listahan. Ang mga istasyong tumutugon sa pamantayan ng target ay laging nauuna sa listahan; isang maikling puwang na may linyang "Mga istasyon sa ibaba: …" (kasama ang mga dahilan, halimbawa "abala sa isang QSO, nakausap na dati") ang naghihiwalay sa kanila sa iba. Kapag walang istasyong tumutugon sa pamantayan, nasa itaas ng listahan ang linyang ito.
                 </li>
                 <li><strong>Periodicity</strong>: Gaano kadalas kokontakin ang target na iyon:
                     <ul>
@@ -2080,7 +2113,7 @@
                 <li>Ang istasyong pinili mo gamit ang <span translate="no">CALL</span>.</li>
                 <li>Mga istasyong nasa QSO kasama ka, ang pinakamalayo na ang narating muna: ang mga naghihintay ng iyong 73, pagkatapos ang mga nagpadala sa iyo ng kanilang report, pagkatapos ang mga tumawag sa iyo.</li>
                 <li>Mga istasyon sa iyong band na tumutugon sa pamantayan ng target, ang pinakamahusay na tugma muna. Sa mga magkakapantay na tugma, ang pinakamalakas na signal ang una; kung ang target ay distansya, ang distansya ang unang magpapasya.</li>
-                <li>Ang linyang “Hindi natutugunan ng mga istasyon sa ibaba ang pamantayan ng target”, pagkatapos ang iba pang istasyon: una ang mga matatawagan pa ng <span translate="no">AUTO</span>, saka ang mga abala at nagawa na, bawat bahagi ay nakaayos sa parehong paraan.</li>
+                <li>Ang linyang “Mga istasyon sa ibaba: …”, pagkatapos ang iba pang istasyon: una ang mga matatawagan pa ng <span translate="no">AUTO</span>, saka ang mga abala at nagawa na, bawat bahagi ay nakaayos sa parehong paraan.</li>
                 <li>Mga istasyong hindi na naririnig (<span translate="no">GONE</span>), pagkatapos, sa pinakailalim, mga istasyong ang callsign at ang iyo ay hindi magkakasya nang magkasama sa isang mensahe (<span translate="no">TOO LONG</span>).</li>
             </ol>
             <p>
@@ -2269,6 +2302,10 @@
                 kapag naka-on, ibinabalik sa frequency na pinili mo ang radyong inikot nang mano-mano; kapag naka-off, sinusundan ng qFT8 ang radyo. Nagsasara ito kapag nag-tap ka sa labas nito. Sa
                 marine <span translate="no">VHF</span>, airband, broadcast radio at sa mga signals receiver, ipinapakita lamang ng button ang frequency ng receiver (halimbawa
                 156.8) at hindi nito binubuksan ang listahan; pumili ng amateur mode para magpalit ng band. Sa web remote, ipinapakita ng bawat band sa listahan ang parehong mga button ng frequency.
+                Sa mga keyboard mode (<span translate="no">RTTY</span>, <span translate="no">PSK</span>,
+                <span translate="no">Olivia</span>, <span translate="no">THOR</span> at ang iba pa), ang frequency na
+                ikaw mismo ang nag-type o nagtono ay tinatandaan para sa mode at band na iyon: bumabalik dito ang
+                qFT8, at ipinapakita ito ng listahan sa tabi ng karaniwan.
             </p>
             <p>
                 Ang pagpapalit ng band habang nagta-transmit ang qFT8 (gamit ang band selector, ang band box ng computer, ang web remote, isang frequency na na-type sa ibang band, o isang pagpapalit ng mode na nagre-retune) ay unang tumatapos sa transmission na iyon: ina-unkey ang radyo at saka lang nito natatanggap ang bagong frequency, kaya hindi kailanman nakakakita ang tuner o amplifier ng retune habang may lakas. Nananatiling <span translate="no">ON</span> ang <span translate="no">TX</span>, at sa bagong band magta-transmit ang susunod na period.
@@ -2408,7 +2445,7 @@
                 <li><strong>Interactive na Map Canvas at mga Kontrol</strong>:
                     <ul>
                         <li><strong>Nabigasyon</strong>: I-drag para maayos na mag-pan sa buong globo na may pahalang na pag-wrap sa antimeridian. Mag-pinch gamit ang dalawang daliri para mag-zoom in at out.</li>
-                        <li><strong>Mga Tema ng Mapa</strong>: Lumipat sa pagitan ng mga palette ng kulay ng mapa (kabilang ang <em>Bright Future</em>, <em>Earth</em>, <em>Midnight Navy</em> at mga iisang kulay) mula sa itaas na toolbar.</li>
+                        <li><strong>Mga Tema ng Mapa</strong>: piliin ang hitsura ng mapa mula sa maliliit na larawan sa settings nito: tingnan ang <a href="#settings-themes">Mga theme</a>.</li>
                         <li><strong>Mga Coordinate ng HUD</strong>: Nagpapakita ng real-time na heograpikong coordinate (latitude, longitude) at Maidenhead grid locator sa ilalim ng posisyon ng iyong paghawak.</li>
                     </ul>
                 </li>
@@ -2508,7 +2545,7 @@
                             radyo, hindi nito kini-key ang server na nagsasabing hindi ito makakapag-transmit, at ang
                             naputol na koneksyon ay naglalagay ng <span translate="no">TX</span> sa
                             <span translate="no">OFF</span>. Sa ngayon ay nasubukan pa lang ito sa mga simulated na
-                            server.</li>
+                            server. Sa <span translate="no">TCI</span>, ipinapakita ng <strong>HANAPIN</strong> sa tabi ng address ang mga server na nagpapakilala sa network mo: i-tap ang isa para gamitin.</li>
                         <li><strong>Mga rig server at programa ng SDR</strong> (eksperimental, ang parehong mga
                             hilera, ibang <strong>Paraan</strong>): pinapatakbo ng <strong><span translate="no">Rig
                             server (rigctl protocol)</span></strong> at <strong><span translate="no">FLrig
@@ -2725,6 +2762,8 @@
                     hindi gaanong tiyak ang plano, paunawa lang tungkol sa lisensya ang makikita mo.</li>
                 <li>Ang 11 m (ang Citizens Band, CB, sa paligid ng 27 MHz) ay hindi amateur band. Nagta-transmit lang ang qFT8 doon kung saan pinapayagan ng iyong bansa (batay sa iyong callsign o lokasyon) ang CB sa mode na ginagamit mo: boses (AM, FM, SSB) sa mga bansang alam ng qFT8 ang mga patakaran sa CB (Estados Unidos, Canada, France, Germany, United Kingdom, Spain, Austria, Czech Republic, Poland, Sweden, Estonia, Belgium, Netherlands, Ireland, Denmark, Finland, Norway, Slovakia, Croatia, Switzerland, Portugal (AM at FM), Australia, New Zealand); ang mga data mode tulad ng FT8 ay sa mga channel lang na tahasang binuksan ng bansa para sa data (Germany at Portugal channel 6, 7, 24, 25; Czech Republic channel 24, 25). Saanman ito hindi pinapayagan, at sa labas ng mga CB channel (halimbawa 27.700 MHz), ang button ay nagpapakita ng <span translate="no">NO HAM BAND</span> at may paunawang nagsasabi kung bakit.</li>
                 <li>Sa unang beses na i-on mo ang <span translate="no">TX</span> sa 11 m, o lumipat ka sa 11 m nang naka-on ang <span translate="no">TX</span>, minsan kang tatanungin ng qFT8 kung tinatanggap mong ikaw ang responsable sa mga CB channel, mode, power at kagamitan (hindi kailanman binabago ng qFT8 ang power ng iyong radyo). Hangga't hindi ka sumasagot, walang ipinapadala; ang pagtanggap ay naaalala at nananatiling naka-ON ang <span translate="no">TX</span>, ang pagkansela ay nag-o-off ng <span translate="no">TX</span>. Ipinapakita rin ng web remote ang parehong tanong.</li>
+                <li>Ipinapadala lamang ang <span translate="no">FM</span> mula 29 MHz pataas (boses na FM, FM packet, <span translate="no">VardeFM</span>), maliban sa 11 m kung saan pinapayagan ito ng iyong bansa. Sa mga FM channel ng 2 m at 70 cm, ang buong FM signal, mga 6 kHz sa bawat gilid, ay dapat nasa loob ng band. Walang band plan na may boses sa 30 m: sa USA hindi ito ipinapadala ng qFT8, sa ibang lugar sinasabi nito sa iyo nang isang beses at ipinapadala ito.</li>
+                <li id="tx-own-off">Kusang ginagawang OFF ng qFT8 ang <span translate="no">TX</span>, at sinasabi ng button kung bakit, kapag ibang radyo kaysa sa nasa settings ang nakasaksak (hanggang sagutin mo ang card nito), kapag sumagot ka ng tawag sa telepono, kapag natulog ang telepono nang mas matagal sa isang cycle, at kapag hindi nakakonekta ang isang Bluetooth o network na radyo sa simula ng dalawang magkasunod na transmission. Hindi nito kailanman ibinabalik ito sa ON: pindutin ang <span translate="no">TX ON</span>.</li>
                 <li>Ikaw pa rin ang responsable sa iyong lisensya at sa band plan sa lugar kung saan ka nagpapatakbo.</li>
             </ul>
 
@@ -2775,6 +2814,7 @@
                     internet, o kung hindi, sa GPS). Kapag walang internet o GPS,
                     ang <strong>Emergency Sync mula sa mga Mensahe</strong> ay nakikinig sa band at itinatakda ang orasan mula sa timing ng
                     mga mensaheng na-decode nito.</li>
+                <li>Gumagana lamang ang Emergency Sync sa mga mode na ang cycle ay hindi hihigit sa 2 minuto.</li>
                 <li><strong>Lokasyon (Maidenhead grid)</strong>: ang iyong locator, na may <strong>GPS SYNC</strong>,
                     at kung ia-update ito mula sa GPS sa tuwing magsisimula ang qFT8 (pagkatapos ay bawat 30 minuto).</li>
                 <li><strong>Bansa</strong>: ang bansang ginagamit ng qFT8 para sa mga tuntunin kung ano ang maaari mong tanggapin at ipadala (tingnan ang <a href="#swl-legal">Pakikinig at ang batas</a> at <a href="#tx-legal">Pagpapadala at ang batas</a>). Sa listahan nito, ang unang pagpipilian, <strong>Auto</strong>, ay gumagamit ng bansang natutukoy ng qFT8 (nasa panaklong), kasunod ang mga pinakamalapit na bansa at lahat ng bansa mula A hanggang Z. Ang pagpili ng ibang bansa ay humihingi ng kumpirmasyon, at tinatandaan ang bansang pinili mo.</li>
@@ -2821,6 +2861,19 @@
                 <li><strong>Magpatuloy sa pagtakbo kahit naka-minimize/naka-off ang screen</strong>: kailan magpapatuloy ang qFT8 sa pagtatrabaho sa background:
                     habang nakakonekta sa radyo sa pamamagitan ng CAT, habang naka-on ang bridge, habang may nakakonektang audio device (VOX),
                     habang naka-on ang <span translate="no">TX</span>, o palagi. Sa <strong>Magpatuloy sa pagtakbo sa lahat ng oras</strong> (Android), nagpapatuloy din ang qFT8 kapag inalis mo ito sa mga kamakailang app sa pamamagitan ng pag-swipe: nananatili itong nakakonekta sa radyo, nagde-decode at nagsa-spot, at gumagana ang web remote. Nagiging <span translate="no">OFF</span> ang <span translate="no">TX</span>, at ang button na <span translate="no">TX</span> lang ang makapag-o-on ulit nito.</li>
+            </ul>
+
+            <h4 id="settings-themes">Mga theme</h4>
+            <p>
+                Pindutin ang <strong>Palette ng kulay ng application</strong>, <strong>Palette ng kulay ng spectrogram</strong> o <strong>Palette ng kulay ng mapa</strong>: ipinapakita ng isang page ang bawat theme bilang maliit na larawan, nakagrupo: <strong>Pang-araw-araw</strong>, <strong>Maliwanag</strong>, <strong>Isang kulay</strong>, <strong>Nagniningning</strong>, <strong>Mga materyales at lumang screen</strong>; para sa spectrogram, pati <strong>Nagbabagong kulay</strong>. Isang pindot ang naglalapat ng theme; nananatiling bukas ang page, kaya makakasubok ka ng ilan.</p>
+            <p>
+                Magkakabagay ang mga theme na may parehong pangalan: kapag <em>Blueprint</em> o <em>LED panel</em> ang pinili sa tatlong lugar, iisa ang hitsura ng buong app. Hitsura lang ang binabago ng theme; nananatili sa lugar ang bawat button.</p>
+            <ul>
+                <li><em>Handheld, kulay-itlog</em>, <em>Handheld, malinaw</em> at lima pa: ang app na parang katawan ng lumang handheld na game console, na nasa screen nito ang mga listahan; makikita ang electronics sa loob ng mga malinaw na katawan. Para sa spectrogram at mapa, kamukha ng screen na iyon ang <em>Handheld</em> at <em>Handheld, abo</em>.</li>
+                <li><em>Text mode</em>, <em>Text mode, itim</em>: mga titik at kuwadro na gaya ng nasa screen ng lumang computer.</li>
+                <li><em>LED panel</em>: madilim, may pula, amber at berdeng ilaw ng lumang display. Sa mapa, berde ang mga kumpirmadong bansa at pula ang mga nasa log.</li>
+                <li><em>Cyan console na may kulay</em>, <em>Green console na may kulay</em>, <em>Amber console na may kulay</em>, <em>Red night na may kulay</em>: iisang kulay, pero nananatili ang pula, berde at amber ng mga estado at babala.</li>
+                <li>Spectrogram: sa <em>Asul, berde, pula, puti</em>, ang kulay mismo ang nagbabago ayon sa lakas ng signal: madilim na asul ang ingay, berde ang mahinang signal, pula ang mas malakas, puti ang pinakamalakas. Gumuguhit ang <em>ASCII</em>, <em>Text mode</em>, <em>Dingding ng ilaw</em>, <em>LED panel</em>, <em>Isang bit</em>, <em>Lumang telebisyon</em> ng maliit na pattern na nagsasama ng magkakatabing frequency: para makilala ang mga istasyong napakalapit sa isa't isa, pumili ng ibang theme.</li>
             </ul>
 
             <h4 id="settings-spectrogram">SPECTROGRAM</h4>
@@ -2955,8 +3008,7 @@
             <p>
                 <strong>I-EXPORT</strong> (pati ang <strong>I-EXPORT ANG SETTINGS</strong> sa ilalim ng Mga settings
                 file): lagyan ng tsek ang mga profile na isi-save sa isang file (may tsek ang profile na ginagamit),
-                at opsyonal ang <strong>Configuration ng device (radyo at audio)</strong> at <strong>Isama ang mga
-                login at password</strong> (parehong walang tsek sa simula). Nasa file noon ang mga login, password at ang LoTW certificate nang walang proteksyon: huwag
+                at opsyonal ang <strong>Configuration ng device (radyo at audio)</strong> (walang tsek sa simula). Nagtatanong ang qFT8: “Isama ang mga login at password?” <strong>MAY PASSWORD</strong>: Nasa file noon ang mga login, password at ang LoTW certificate nang walang proteksyon: huwag
                 kailanman ibahagi ang file. Sine-save ng <strong>I-EXPORT LAHAT</strong> ang bawat profile at ang
                 configuration ng device. Wala sa file ang mga <span translate="no">QSO</span> at
                 <span translate="no">SWL</span> log (sine-save ang mga iyon ng I-EXPORT sa Mga <span translate="no">ADIF
@@ -2968,7 +3020,7 @@
 
             <h4 id="settings-files">Settings files</h4>
             <p>
-                Binubuksan ng <strong>I-EXPORT ANG SETTINGS</strong> at <strong>I-IMPORT ANG SETTINGS</strong> ang mga pahina ng Export at Import na inilarawan sa <a href="#settings-profiles">Mga Profile</a>: ang profile na ginagamit (o ilan, o lahat), ang configuration ng device kung lalagyan mo ng tsek, ang mga login at password kung lalagyan mo lang ng tsek. Lumalabas lang ang seksyon kapag may tsek ang <strong>Ipakita ang mga advanced na setting</strong> (sa dulo ng pangunahing listahan ng Settings); kapag isa lang ang profile, sine-save at binabasa lang nila ang profile na iyon. Naii-import pa rin ang mga lumang settings file (sa profile na ginagamit). Tingnan din ang <a href="#pc-settings">Settings: kung saan nakatira ang mga ito, paglipat mula sa telepono</a>.
+                Binubuksan ng <strong>I-EXPORT ANG SETTINGS</strong> at <strong>I-IMPORT ANG SETTINGS</strong> ang mga pahina ng Export at Import na inilarawan sa <a href="#settings-profiles">Mga Profile</a>: ang profile na ginagamit (o ilan, o lahat), ang configuration ng device kung lalagyan mo ng tsek, ang mga login at password kung pipiliin mo lang ito. Lumalabas lang ang seksyon kapag may tsek ang <strong>Ipakita ang mga advanced na setting</strong> (sa dulo ng pangunahing listahan ng Settings); kapag isa lang ang profile, sine-save at binabasa lang nila ang profile na iyon. Naii-import pa rin ang mga lumang settings file (sa profile na ginagamit). Tingnan din ang <a href="#pc-settings">Settings: kung saan nakatira ang mga ito, paglipat mula sa telepono</a>.
             </p>
 
             <h3 id="raw-message-logs">Mga raw na log ng mensahe</h3>
@@ -3071,6 +3123,10 @@
                 ang nakaayos na listahang ito at sinusubukang tawagan ang unang karapat-dapat na istasyon. Kung walang karapat-dapat na target,
                 awtomatiko itong magsisimulang tumawag ng <strong>CQ</strong> para makaakit ng mga tumatawag. Laging sumasagot ang qFT8 sa mga tawag sa
                 AUTO mode.
+                Ang tanging eksepsiyon ay ang istasyong hindi pa kailanman narinig ng qFT8 at ang nag-iisa at
+                napakahinang mensahe nito ay mukhang hindi totoo, halimbawa may callsign na wala sa anumang bansa:
+                naghihintay ang qFT8 ng ikalawang mensahe mula rito bago ito sumagot. Maaari mo itong sagutin mismo
+                anumang oras.
             </p>
 
             <h3>Mga pamantayan at filter</h3>
@@ -3289,6 +3345,9 @@
             <p>
                 <strong>Ihinto muna ang CQ kapag walang sumasagot</strong> (<strong>Mga Digital Mode</strong>): Naka-off sa simula. Pagkatapos ng 1 hanggang 10 <span translate="no">CQ</span> na walang sagot (4 sa simula), nakikinig lang ang <span translate="no">AUTO</span> sa loob ng 1 hanggang 10 cycle (3 sa simula) at ipinapakita ng kahon ng mensahe ang <em>(auto: nakahinto ang CQ)</em>; pagkatapos ay tumatawag ulit ito ng <span translate="no">CQ</span>. Patuloy na nakikinig ang <span translate="no">AUTO</span> at sinasagot ang sinumang tumatawag. Kapag gansal ang bilang, pinapalitan ng app ang sequence (0 / 1) pagkatapos ng bawat paghinto.
             </p>
+            <p id="auto-change">
+                <strong>Pagkatapos ng … sariling transmisyon na walang pag-usad:</strong> <strong>Palitan ang sequence (0 / 1)</strong>, <strong>Ilipat ang TX frequency sa bakanteng lugar</strong> (<strong>Ipakita ang mga advanced na setting</strong> &gt; <strong>Auto Operation</strong> &gt; <strong>Mga Digital Mode</strong>): Sulit subukan. Kapag walang sumasagot, kayang palitan ng <span translate="no">qFT8</span> ang sequence (0 / 1) o humanap ng tahimik na frequency. Gumagana sa <span translate="no">AUTO</span> at habang ikaw mismo ang umuulit ng <span translate="no">CQ</span>, hindi kailanman habang may <span translate="no">QSO</span> o habang ikaw mismo ang tumatawag sa istasyon. Kung may sumagot na istasyon, walang magbabago. Pagkatapos ng 7 transmisyon, isang transmisyon ang nilalaktawan para makinig. (<em>Pinapalitan ang sequence</em>, <em>Pinapalitan ang frequency</em>; 1–12; <strong>Pinakamababang TX frequency</strong>, <strong>Pinakamataas na TX frequency</strong>: 0–3000 Hz)
+            </p>
 
             <h3>Mga halimbawa ng optimized na setup</h3>
             <p>Narito ang ilang inirerekomendang kombinasyon ng mga pamantayan para sa karaniwang mga layunin:</p>
@@ -3404,6 +3463,13 @@
                 Kusa ring nila-log ng qFT8 ang mga QSO na ginagawa nito sa mga digital mode. Saklaw ng seksyong ito ang tatlong bagay na ginagawa mo
                 nang mano-mano sa tab ng Log: pagtatama ng isang QSO, pag-log ng QSO na ginawa mo sa ibang paraan (boses, Morse, ibang
                 radyo), at pagtatrabaho sa ilang QSO nang sabay.
+            </p>
+            <p>
+                Nila-log din ang QSO kapag dumating sa iyo ang pangwakas na mensahe nito
+                (<span translate="no">RR73</span>, <span translate="no">RRR</span> o <span translate="no">73</span>)
+                kahit walang ipinadala rito ang qFT8 mismo: ginawa mo ito sa ibang programa, o muling sinimulan ang
+                qFT8 sa kalagitnaan. Ang ipinadalang ulat ay ang lakas ng signal na sinukat ng qFT8. Kung may makita
+                kang QSO na hindi sa iyo, burahin ito sa tab ng Log.
             </p>
 
             <h3 id="qso-editor">Ang QSO editor</h3>
@@ -3661,7 +3727,11 @@
                     <strong>I-UPLOAD NGAYON</strong>, at isang button na <strong>I-RESET SA DEFAULT</strong> (hindi nito kailanman binubura ang
                     account, key o password).</li>
                 <li>Kapag hindi naabot ang isang serbisyo mula nang huli itong gumana, nagiging pula ang hilera nito at isang pulang linya sa ilalim
-                    nito ang nagsasabing <em>Hindi nakakonekta noong</em> at ang petsa at oras.</li>
+                    nito ang nagsasabing <em>Hindi nakakonekta noong</em> at ang petsa at oras.
+                    Nawawala ang pula kapag pinindot mo ang <strong>I-VALIDATE</strong> at nagtagumpay ito, o nang
+                    kusa pagkatapos ng susunod na matagumpay na upload. Ang serbisyong tumatanggi sa iyong key o
+                    password ay nananatili sa listahan, kulay pula, hanggang magtagumpay ang
+                    <strong>I-VALIDATE</strong>.</li>
             </ul>
 
             <h3>Kailan ibinibilang na na-upload ang isang QSO?</h3>
@@ -3972,7 +4042,7 @@
             <ul>
                 <li>Sa <strong>Settings</strong>, <strong>Mga pinagmumulan ng data</strong>, ilagay ang iyong <strong>QRZ username</strong> at <strong>QRZ password</strong> at pindutin ang <strong>I-VALIDATE</strong>. Nagiging berde ang button kapag tinanggap ng <span translate="no">QRZ</span> ang login, pula kapag tinanggihan; sinasabi ng linya sa tabi nito kung may <span translate="no">QRZ XML</span> subscription ang account (hanggang anong petsa) o libreng account ito.</li>
                 <li>Pagkatapos, lagyan ng tsek ang <strong>Gamitin ang QRZ para kunin ang mga pangalan, estado at QTH</strong>. Malalagyan lang ng tsek ang kahon pagkatapos ng matagumpay na <span translate="no">I-VALIDATE</span>. Kapag pinalitan ang username o password, kailangang pindutin ulit ang <span translate="no">I-VALIDATE</span>.</li>
-                <li>Iniingatan ang password tulad ng mga password ng ibang serbisyo: hindi ito kailanman lumalabas sa screen o sa sariling mga log file ng qFT8, at isinasama lang ito ng export ng settings kapag nilagyan mo ng tsek ang opsyong isama ang mga password.</li>
+                <li>Iniingatan ang password tulad ng mga password ng ibang serbisyo: hindi ito kailanman lumalabas sa screen o sa sariling mga log file ng qFT8, at isinasama lang ito ng export ng settings kapag pinili mo ang <strong>MAY PASSWORD</strong>.</li>
             </ul>
             <h3>Ano ang ginagawa nito</h3>
             <ul>
@@ -5392,6 +5462,12 @@
                 <strong>I-NORMALIZE</strong>, at putulin ang katahimikan sa simula at dulo nito sa pamamagitan ng pag-drag sa
                 dalawang handle sa larawan ng tunog; ipe-play ng <strong>I-PLAY</strong> ang bahaging
                 itinabi mo, at walang nagbabago hangga't hindi ka nagse-save. Bahagi ng pag-export ng settings ang mga voice memory, kasama ang mga recording. Ang isang voice memory ay nagre-record ng sarili mong boses mula sa iyong mikropono, hindi ng tunog ng radyo. Nirerekord lang ng qFT8 ang isang contact kapag pinindot mo ang <strong>SIMULAN ANG PAG-RECORD</strong>.
+                Sa halip na mag-record, kumukuha ang <strong>GUMAMIT NG SOUND FILE (...)</strong> ng handa nang
+                recording: isang <span translate="no">WAV</span>, <span translate="no">MP3</span> o
+                <span translate="no">M4A</span> file sa telepono, sa iPhone at sa web remote, isang
+                <span translate="no">WAV</span> file sa computer. Ang unang 30 segundo lang nito ang kinukuha. Kung
+                mas mahaba iyon sa iyong tuloy-tuloy na limitasyon sa transmisyon, pinuputol ito hanggang sa
+                limitasyon; igalaw ang dalawang handle para pumili ng ibang bahagi.
             </p>
 
             <h3 id="ssb-settings">Settings &gt; <span translate="no">SSB</span></h3>
@@ -5553,8 +5629,10 @@
                 istasyon ng parehong submode.
             </p>
             <p>
-                Ang <span translate="no">RADE V1</span> ang unang submode sa picker at ang default: ang digital voice na may radio autoencoder na ginagamit ng karamihan ng mga istasyon ng <span translate="no">FreeDV</span> ngayon. Nagdadala ito ng wideband na pananalita (hanggang 6 kHz sa qFT8) sa humigit-kumulang 1.5 kHz ng RF at magagamit pa hanggang humigit-kumulang -2 dB SNR (3 kHz), na may 120 ms na delay. Ipinapakita ng status button ang <span translate="no">RADE V1 NO SYNC</span> habang naghahanap at <span translate="no">RADE V1 SYNC 4 dB</span> (ang signal-to-noise ratio) kapag naka-lock na. Ang receiver, transmitter, speech analysis at synthesiser ay sariling gawa ng qFT8 at gumagamit ng inilathalang <span translate="no">RADE V1</span> model data (kinikilala sa mga lisensya); ipinapadala ang iyong callsign (sa Settings) sa end-of-over frame ng bawat over, tulad ng ginagawa ng mga RADE station, at ang callsign ng kabilang istasyon, na natanggap sa dulo ng over nito, ay lumalabas sa status button sa loob ng isang minuto (halimbawa <span translate="no">RADE V1 NO SYNC HB9IPH</span>) at sa raw message log. Gumagana ang PTT, VOX at mga memory kasama ng TX ON tulad ng ibang submode, pareho ang mga limitasyon sa pagpapadala, at dapat gumamit ng parehong submode ang dalawang istasyon. Eksperimental ito, tulad ng <span translate="no">FreeDV</span>.
-                Ang <span translate="no">RADE V2</span>, sa ibaba nito, ay ang susunod na bersyon ng parehong ideya (mas makitid, mga 0,9 kHz, at mas sensitibo ng ilang dB); ang inilathalang waveform nito ay binubuo pa at maaaring magbago, kaya minarkahan itong eksperimental at kailangang nasa <span translate="no">RADE V2</span> din ang kabilang istasyon.
+                Ang <span translate="no">RADE V2</span> ang unang submode sa picker at ang default: digital voice na may radio autoencoder, makitid (mga 0.9 kHz) at mas sensitibo ng ilang dB kaysa sa <span translate="no">RADE V1</span>. <span translate="no">RADE V2</span> lang ang ginagamit ng kasalukuyang programang <span translate="no">FreeDV</span>, at hindi naririnig ng <span translate="no">RADE V1</span> at <span translate="no">RADE V2</span> ang isa't isa. Ipinapadala ang iyong callsign sa buong over; lumalabas sa status button ang callsign ng kabilang istasyon.
+            </p>
+            <p>
+                Ang <span translate="no">RADE V1</span>, sa ibaba mismo nito, ay ang naunang bersyon, para sa mga istasyong hindi pa nag-a-update ng kanilang programa. Nagdadala ito ng wideband na pananalita (hanggang 6 kHz sa qFT8) sa humigit-kumulang 1.5 kHz ng RF at magagamit pa hanggang humigit-kumulang -2 dB SNR (3 kHz), na may 120 ms na delay. Ipinapakita ng status button ang <span translate="no">RADE V1 NO SYNC</span> habang naghahanap at <span translate="no">RADE V1 SYNC 4 dB</span> (ang signal-to-noise ratio) kapag naka-lock na. Ang receiver, transmitter, speech analysis at synthesiser ay sariling gawa ng qFT8 at gumagamit ng inilathalang <span translate="no">RADE V1</span> model data (kinikilala sa mga lisensya); ipinapadala ang iyong callsign (sa Settings) sa end-of-over frame ng bawat over, tulad ng ginagawa ng mga RADE station, at ang callsign ng kabilang istasyon, na natanggap sa dulo ng over nito, ay lumalabas sa status button sa loob ng isang minuto (halimbawa <span translate="no">RADE V1 NO SYNC HB9IPH</span>) at sa raw message log. Gumagana ang PTT, VOX at mga memory kasama ng TX ON tulad ng ibang submode, pareho ang mga limitasyon sa pagpapadala, at dapat gumamit ng parehong submode ang dalawang istasyon. Eksperimental ito, tulad ng <span translate="no">FreeDV</span>.
             </p>
             <p class="mode-specs"><strong>Mga detalyeng teknikal:</strong> <span translate="no">FreeDV 700D</span>: OFDM, 17 data
                 carrier na 55.6 Hz ang pagitan (1000-2000 Hz na audio), coherent QPSK na may isang hanay ng pilot kada
@@ -5649,6 +5727,7 @@
                     praktis ang iyong pag-key.</li>
                 <li><strong>Ang decoder line</strong>: Nasa lugar ng message selector sa FT8. Ipinapakita nito ang teksto ng istasyon sa loob ng iyong filter sa puti at ang ipinapadala mo sa berde, ang pinakabago sa kanan. Ang tap sa callsign ay iniaalok ito bilang target; ang tap kahit saan pa ay inilalagay ang buong pag-uusap sa frequency na iyon sa lugar ng spectrogram, ang pinakabago sa ibaba (i-drag para basahin ang mas lumang teksto), habang ang decoder line ay nagiging maliit na waterfall: ang maikling tap dito ay ibinabalik ang spectrogram, at ang pagpindot dito at pag-drag nang pahalang ay nagre-retune.</li>
                 <li><strong>Na-decode na teksto sa waterfall</strong>: Ang bawat signal ay may teksto nito na nakasulat sa sarili nitong trace, kaya mababasa mo ang buong band nang sabay-sabay: ang istasyon sa loob ng iyong filter sa berde, ang target sa magenta, ang iba sa puti at ang ipinapadala mo sa dilaw; ang salitang binabasa pang muli ay nakasulat sa italic. Ipinapakita ng label sa ilalim ng receive bar ang callsign at bilis ng istasyong kinakausap mo.</li>
+                <li><strong>Mga kulay-abong titik</strong>: Ang titik na hindi sigurado ang qFT8 kung tama ang pagkabasa ay kulay-abo, sa linya ng decoder at sa waterfall. Walang ipinapalit dito.</li>
                 <li><strong>Ang tuning wheel</strong>: Ang frequency scale. I-swipe ito para igalaw ang napiling bar (at
                     ang radyo, kapag umabot ang bar sa gilid). Ang tap o drag sa waterfall ay direktang gumagalaw sa bar.</li>
                 <li><strong>Pumunta sa frequency</strong>: I-tap ang strip na may puting linya ng lakas ng signal para mag-type ng
@@ -6165,7 +6244,9 @@
                     listahan.</li>
                 <li><strong>Ang decoder line</strong>: Ang teksto ng istasyon sa ilalim ng receive bar, sa berde; ang ipinapadala
                     mo, sa pula. I-tap ito (kahit saan maliban sa callsign) para makita ang buong pag-uusap sa frequency na iyon
-                    sa lugar ng spectrogram; i-tap ang maliit na spectrogram na pumapalit sa linya para bumalik.</li>
+                    sa lugar ng spectrogram; i-tap ang maliit na spectrogram na pumapalit sa linya para bumalik.
+                    Ilang sandali matapos ang pagpapadala ng isang istasyon, binabasa ito ng qFT8 sa ikalawang
+                    pagkakataon nang buo at itinatama ang teksto, kaya maaaring magbago ang isa o dalawang titik.</li>
                 <li><strong>Ang receive bar at ang label nito</strong>: Ipinapakita ng label ang callsign, bilis at shift ng
                     istasyon sa ilalim ng bar. Ang tap malapit sa isang signal ay inilalagay ang bar sa gitna nito.</li>
                 <li><strong>Isang istasyong may ibang mga setting</strong>: Kapag ang istasyon sa ilalim ng bar ay gumagamit ng ibang
@@ -6487,7 +6568,7 @@
 
             <h3 id="meteor-settings">Settings &gt; <span translate="no">METEOR</span></h3>
             <p>
-                Ang <span translate="no">METEOR</span> (ang hanay na <span translate="no">METEOR</span> (eksperimental) ng mode selector) ay may mga meteor-scatter mode na inilalarawan sa <a href="#mode-meteor"><span translate="no">METEOR</span>: meteor scatter</a>. Nilo-log ang mga QSO bilang <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> na may <span translate="no">SUBMODE=ISCAT-A</span> o <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> na may <span translate="no">SUBMODE=FSK315</span>, at ang high-speed na <span translate="no">CW</span> bilang <span translate="no">MODE=CW</span>; ang mga spot ay pumupunta sa <span translate="no">PSKReporter</span> sa sariling pangalan ng mode. Mga frequency (USB dial): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> sa Region 1 at <span translate="no">144.140</span> sa Region 2 at 3 MHz; anumang ibang frequency gamit ang band na Other.
+                Ang <span translate="no">METEOR</span> (ang hanay na <span translate="no">METEOR</span> (eksperimental) ng mode selector) ay may mga meteor-scatter mode na inilalarawan sa <a href="#mode-meteor"><span translate="no">METEOR</span>: meteor scatter</a>. Nilo-log ang mga QSO bilang <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> na may <span translate="no">SUBMODE=ISCAT-A</span> o <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> na may <span translate="no">SUBMODE=FSK315</span>, at ang high-speed na <span translate="no">CW</span> bilang <span translate="no">MODE=CW</span>; nilo-log ang mga ulat ng mga ito ayon sa pagkakapalitan (<span translate="no">27</span>, <span translate="no">39</span>), hindi sa dB; ang mga spot ay pumupunta sa <span translate="no">PSKReporter</span> sa sariling pangalan ng mode. Mga frequency (USB dial): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> sa Region 1 at <span translate="no">144.140</span> sa Region 2 at 3 MHz; anumang ibang frequency gamit ang band na Other.
             </p>
             <ul>
                 <li>Sub-mode (FSK441): ang mga sub-mode ng picker ng ibabang bar.</li>
@@ -7650,18 +7731,46 @@
                 pagkapadala nito, o hindi dumarating, sa halip na dumating nang maingay gaya sa <span translate="no">SSTV</span>. Piliin ang
                 <strong><span translate="no">HamDRM</span></strong> sa seksyong MGA LARAWAN ng tab na HAM: ginagamit nito ang
                 pane ng larawan ng <a href="#sstv-mode"><span translate="no">SSTV</span></a>, na may parehong larawan, mga istilo,
-                strip at gallery. Gumagana ang qFT8 sa karaniwang signal ng <span translate="no">HamDRM</span>: robustness mode A,
-                2.5 kHz ang lapad, sa <span translate="no">USB</span> ng radyo.</p>
+                strip at gallery. Gumagana ang qFT8 sa karaniwang signal ng <span translate="no">HamDRM</span>: robustness mode A, B, E,
+                2.5 / 2.3 kHz ang lapad, sa <span translate="no">USB</span> ng radyo.</p>
             <ul>
                 <li><strong>Pagtanggap</strong>: sinasabi ng lugar ng mensahe ang "searching", saka ang signal-to-noise ratio at kung ilang
                     segment ng larawan ang dumating na (at ang callsign ng nagpadala). Ipinapakita ang larawan, at itinatago sa
                     strip, kapag kumpleto na ang buong file; sa karaniwang proteksyong Reed-Solomon, binubuo muli ang mga nawalang segment.
                     Ipinapakita ang mga larawang JPEG at JPEG 2000; ang file na ibang uri ay ini-aanunsyo pero hindi ipinapakita.</li>
                 <li><strong>Pagpapadala</strong>: mag-load ng larawan at pindutin ang IPADALA gaya sa <span translate="no">SSTV</span>. Nag-aalok ang
-                    mode selector ng ibabang bar ng <span translate="no">HamDRM QAM4</span> (ang pinakamatibay at
+                    mode selector ng ibabang bar ng <span translate="no">HamDRM B QAM4</span> (ang pinakamatibay at
                     pinakamabagal), <span translate="no">QAM16</span> at <span translate="no">QAM64</span> (pinakamabilis, nangangailangan ng magandang
                     signal), bawat isa kasama ang mga segundo nito. Lumalabas ang larawan bilang JPEG na 320 x 240 na ipinangalan sa iyong callsign,
                     na may proteksyong Reed-Solomon, sa loob ng <a href="#tx-limit">tuloy-tuloy na limitasyon sa transmisyon</a>.</li>
+            </ul>
+        </section>
+
+        <section id="nds500-mode">
+            <h2><span translate="no">NDS-500</span> (mga digital na larawan sa 500 Hz, eksperimental)</h2>
+            <p>Ipinapadala ng <span translate="no">NDS-500</span> ang isang maliit na larawan bilang file sa signal na
+                500 Hz lang ang lapad at isa o dalawang minuto ang haba, na gumagana pa rin kahit mahina o kumukupas ang
+                signal. Bagong mode ito ni <span translate="no">HG0MV</span> at draft pa lang: sinusunod ng qFT8 ang draft
+                0.2 ng paglalarawan nito, at maaaring baguhin ng susunod na draft ang signal, kaya kailangan ng dalawang
+                istasyon ng mga programang sumusunod sa iisang draft. Kapag may narinig na larawan sa ibang bersyon,
+                sinasabi ito ng lugar ng mensahe.</p>
+            <ul>
+                <li><strong>Saan</strong>: piliin ang <strong><span translate="no">NDS-500</span></strong> sa seksyong
+                    MGA LARAWAN ng tab na HAM: ginagamit nito ang pane ng larawan ng
+                    <a href="#sstv-mode"><span translate="no">SSTV</span></a>. Gumamit ng <span translate="no">USB</span>;
+                    nasa bandang 1500 Hz ang signal. Tiyaking pinapayagan ng iyong lisensya at ng band plan ang digital na
+                    signal na ganito kalapad kung saan ka nagpapadala.</li>
+                <li><strong>Pagtanggap</strong>: ipinapakita ng lugar ng mensahe ang signal-to-noise ratio, kung ilang
+                    block ng larawan ang dumating na at ang uri ng pagpapadala nito
+                    (<span translate="no">R, F, XR</span>). Lumilitaw ang larawan kapag sapat na ang mga block, alinman
+                    ang mga ito; kapag ipinadala ulit ang parehong larawan, idinadagdag ang mga bagong block sa mga
+                    natanggap na.</li>
+                <li><strong>Pagpapadala</strong>: lumalabas ang larawan bilang <span translate="no">JPEG</span> na
+                    hanggang 3 kB, at ang pangalan nito ay ang iyong callsign at ang oras. Nag-aalok ang mode selector ng
+                    ibabang bar ng <span translate="no">NDS-500 R</span> (ang karaniwan, mga dalawang minuto),
+                    <span translate="no">F</span> (doble ang bilis, para sa magandang signal) at
+                    <span translate="no">XR</span> (para sa mahihinang signal, doble ang tagal), sa loob ng
+                    <a href="#tx-limit">tuloy-tuloy na limitasyon sa transmisyon</a>.</li>
             </ul>
         </section>
 
@@ -7953,7 +8062,7 @@
                 MSK144 at ng mga meteor mode).
                 Inihahanda ng <strong>GAMITIN ITO</strong> ang meteor scatter: MSK144 sa 6 m na may 15 s sa calling frequency ng iyong rehiyon (50.280 MHz sa Europa,
                 50.260 MHz sa Amerika), na nagta-transmit sa una o ikalawang period ayon sa karaniwang tuntunin para sa iyong direksyon; pinipili ng iba pang
-                button ang 2 m, 10 m o isa sa mga METEOR mode. Nananatiling naka-off ang TX: pindutin ang <strong><span translate="no">TX ON</span></strong> kapag handa ka na, at ang <span translate="no">AUTO</span> na ang bahala sa QSO.
+                button ang 2 m, 10 m o isa sa mga METEOR mode. Hindi kailanman ino-on ng button na ito ang TX, at ino-off nito ang TX kapag may binago ito (mode, band, haba ng period, o kung saang period ka nagta-transmit): pindutin ang <strong><span translate="no">TX ON</span></strong> kapag handa ka na, at ang <span translate="no">AUTO</span> na ang bahala sa QSO.
             </p>
             <p>
                 Ipinapakita ng Tagamasid ng Langit ang radiant ng bawat aktibong shower kasama ang code nito (pumili ng isa para sa direksyon, taas at bilis nito) at
@@ -8008,6 +8117,7 @@
                 <li>Para sa satellite na hindi direktang ma-tune ng radyo mo (QO-100), itakda ang mga oscillator ng
                     converter sa <strong>Settings &gt; Mapa ng mundo</strong>: ang receive converter (LNB, 9750 MHz
                     maliban kung babaguhin mo) at ang transmit converter.</li>
+                <li>Hindi ipinapadala ang transmission na ililipat ng Doppler correction sa labas ng band. Para sa <span translate="no">QO-100</span> na may radyong hindi matukoy ng qFT8 at walang nailagay na transmit converter, nagtatanong ito nang isang beses bawat radyo kung ang radyo mismo ang nagtu-tune sa 2400 MHz.</li>
                 <li>Kapag naka-tsek ang <strong>Eksperimental</strong> sa mode selector, itinatakda rin ng qFT8 ang
                     CTCSS tone ng isang FM satellite sa IC-9700, IC-705, FT-991, TS-2000 at FT-817 / FT-857 / FT-897
                     (eksperimental, hindi pa nasusubukan sa totoong radyo) at pinapatay ito muli kapag tapos ka na.</li>
@@ -8211,14 +8321,14 @@
             </p>
             <p>
                 Sariling model ng qFT8 ang tantiya, batay sa nailathalang HF method ng ITU na may buwanang mapa ng ionosphere at sa solar flux at Kp
-                ngayon; habang may geomagnetic storm, ipinapakita nang isang antas na mas mababa ang mga path na malapit sa mga pole, at walang tantiya ang 6 m pataas.
+                ngayon; habang may geomagnetic storm, ipinapakita nang isang antas na mas mababa ang mga path na malapit sa mga pole, at walang tantiya ang 6 m pataas. Ipinapalagay nito ang karaniwang istasyon sa magkabilang dulo: isang antenna sa bakuran na mga 10 m ang taas at ang ingay ng isang bahay; mas marami ang posible kung mas mahusay ang mga antenna. Ang ngayon at ang susunod na dalawang oras ay batay sa mga ulat ng WSPR sa nakaraang oras.
                 Inililista ng <strong>MGA METEOR SHOWER</strong>, sa ilalim ng grid, ang mga shower sa susunod na 60 araw (ang
                 peak sa UTC, ang ZHR at ang mga aktibong petsa) at kung kailan nasa itaas ang bawat radiant sa iyong lugar; kapag may callsign o
                 locator na na-type sa itaas, ibinibigay nito ang mga oras kung kailan nasa itaas sa magkabilang dulo ang radiant ng pinakamalakas na paparating na shower,
                 para sa isang meteor scatter sked, at kung aling 15-segundong period ka magta-transmit sa <span translate="no">MSK144</span>
                 (<span translate="no">FST4</span> o <span translate="no">Q65</span> para sa mahahaba at mahihinang trail). Dina-download nang isang beses mula sa qFT8 server at itinatago
                 ang mga mapa ng ionosphere at ang listahan ng shower (mga 190 KB), kaya gumagana ang prediksyon nang offline pagkatapos,
-                habang may tsek ang <strong>I-download ang data ng tool na Prediksyon (mga mapa ng ionosphere, meteor shower)</strong> sa Settings &gt; <strong>Mga pinagmumulan ng data</strong> (may tsek ito sa simula); hangga't wala pa ang mga ito sa
+                habang may tsek ang <strong>I-download ang data ng tool na Prediksyon (mga mapa ng ionosphere, meteor shower, mga ulat ng WSPR sa nakaraang oras)</strong> sa Settings &gt; <strong>Mga pinagmumulan ng data</strong> (may tsek ito sa simula); hangga't wala pa ang mga ito sa
                 device, mas simpleng tantiya ang ipinapakita.
             </p>
 
@@ -8736,6 +8846,8 @@
                 Piliin ang receiver sa <strong>Settings &gt; Configuration ng Radyo &gt; Device</strong>. May sarili nilang grupo sa listahang iyon ang mga row ng <span translate="no">SDR</span>;
                 sa ilalim ng row na pinili mo, ipinapakita ng qFT8 ang ilang setting na kailangan ng receiver na iyon at isang status line
                 (&ldquo;Connecting to ...&rdquo;, &ldquo;Connected to ... (2.4 MS/s)&rdquo;, o kung bakit hindi ito nakakonekta).
+                Kapag nasa labas ng saklaw ng receiver ang frequency, nananatiling nakakonekta ang qFT8 at sinasabi ng
+                status line kung ano ang saklaw nito; nagpapatuloy ang pagtanggap kapag bumalik ka sa saklaw na iyon.
             </p>
             <dl class="rows">
                 <div>
@@ -9193,7 +9305,12 @@
                     <span translate="no">RDS</span> code at pangalan. Binibilang sila para sa mga award na
                     <span translate="no">SWL</span>; hindi sila kailanman ipinapadala sa eQSL at wala sa
                     <span translate="no">ADIF</span> export (nasa <span translate="no">CSV</span> sila, kasama ang
-                    narinig na pangalan sa huling column).</li>
+                    narinig na pangalan sa huling column).
+                    Naroon pa rin ang listahan ng isang signal receiver kapag tumingin ka sa ibang signal at bumalik,
+                    sa loob ng 24 na oras; ang mga mensaheng <span translate="no">NAVTEX</span> at mga ulat ng panahon
+                    ay naroon pa rin kahit pagkatapos ng pag-restart. Ang mga listahan ng tawag ng mga barko
+                    (<span translate="no">DSC</span>), ng mga pager at ng data ng sasakyang panghimpapawid ay nawawala
+                    kapag umalis ka sa mga ito.</li>
                 <li>Iisang patakaran ang sinusunod ng mga upload: ang <span translate="no">SWL</span> account sa eQSL ay nagfa-file ng bawat narinig na istasyon sa ilalim ng account na iyon (tinatanggihan ang ham eQSL account); nag-uulat ang <span translate="no">PSK Reporter</span> at <span translate="no">WSPRnet</span> sa bawat spot sa ilalim ng iyong callsign at ng iyong <span translate="no">SWL</span> id, bawat isa na naka-set; ipinapakita ng Settings ang mga pangalan sa ilalim ng bawat kahon.</li>
                 <li><strong><span translate="no">SDR</span> ng iba:</strong> kapag pumili ka ng network receiver sa
                     isang internet address (isang pampublikong <span translate="no">KiwiSDR</span> o web receiver),
@@ -10129,6 +10246,9 @@
                     Sasabihin ng terminal na tumatakbo ang qFT8 nang walang window, na naka-off ang <span translate="no">TX</span>, at kung humihingi ng password ang pahina, at ipapakita ang pribadong link ng web remote: buksan ito sa browser sa parehong network. Ang bahagi pagkatapos ng <code>#k=</code> ang susi ng link: panatilihin itong pribado. Sa terminal lang ito ipinapakita at hindi kailanman isinusulat sa log file ng qFT8. Pinahihinto ng <code>Ctrl+C</code> ang qFT8 at ibinabalik ang radyo sa pagtanggap.
                 </p>
                 <p>
+                    Ganoon din ang nangyayari kapag isinara ang window, nag-log off ka o pinatay ang computer. Kung sapilitang tinapos ang programa (halimbawa sa Task Manager) o nawalan ng kuryente, hindi na nito magagawa iyon: ang sariling time-out timer (TOT) ng radyo na lang ang tatapos sa transmission, kaya buksan ito sa menu ng radyo kung mayroon. Para patakbuhin ito sa Windows nang walang window, simulan ito sa isang task ng Task Scheduler na tumatakbo naka-sign in ka man o hindi.
+                </p>
+                <p>
                     Laging naka-off ang <span translate="no">TX</span> kapag ganito nagsimula ang qFT8. Ang <span translate="no">TX</span> button lang ng web remote ang nagpapaandar nito.
                 </p>
 
@@ -10162,6 +10282,40 @@ cd qFT8
                     Pagkatapos ay buksan ang link na ipinapakita nito sa iyong telepono. Nade-decode ng Raspberry Pi 4 o 5 ang <span translate="no">FT8</span> sa tamang oras; mas maraming pinakamahinang signal ang nahahanap ng mas mabilis na computer.
                 </p>
                 <a href="#top" class="back-to-toc">&uarr; Bumalik sa Talaan ng Nilalaman</a>
+            </section>
+
+            <section id="decode-recording">
+                <h3>Pag-decode ng recording (command line)</h3>
+                <p>
+                    Sa terminal, kayang i-decode ng programa sa computer ang isang recording ng tunog at ipakita ang lahat ng laman nito:
+                </p>
+                <pre><code>qFT8 --decode ft8 --decode-file band.wav</code></pre>
+                <p>
+                    Ginagamit nito ang mga decoder ng qFT8 sa buong lalim at walang limitasyon sa oras. Sa ere, kailangang matapos ang decoding bago ang susunod na transmisyon; dito, tumatagal ito hangga't kailangan, kaya mas marami itong maaaring mahanap. Walang bubukas na window, hindi ginagamit o binabago ang iyong mga setting at log, at walang ginagamit na radyo, sound device o network. Sa dulo, nagpapakita ito ng isang linya bawat mensahe:
+                </p>
+                <pre><code># qFT8 3.52, FT8, band.wav, 15.00 s
+# UTC   SNR   DT Freq   Message
+000000   2 -0.1  612 ~  CQ K1ABC FN42
+000000  -9  0.0 1185 ~  W9XYZ K1XYZ -11
+000000  -3  0.1 1740 ~  CQ W1ABC EM10
+000000  -8  0.2 2233 ~  K1ABC W9ABC EN37
+# 4 messages in 1 slot</code></pre>
+                <p>
+                    Ito ang oras, ang lakas ng signal sa dB, ang pagkakaiba sa oras sa segundo, ang audio frequency sa Hz at ang mensahe.
+                </p>
+                <ul>
+                    <li><strong>Mga mode</strong>: <code>ft8</code>, <code>ft4</code>, <code>ft2</code>, <code>lq8</code>, <code>lq4</code>, <code>lq2</code>, <code>lq16</code>, <code>cw</code>, <code>rtty</code>, <code>sstv</code></li>
+                    <li><strong>Ang file</strong>: isang WAV file na may anumang karaniwang sample rate. Sa stereo na file, ang unang channel ang ginagamit.</li>
+                    <li><strong>FT8, FT4, FT2 at ang mga LQ mode</strong>: hinahati ang recording sa mga slot mula sa unang sample nito. Kung alam mo kung kailan ito nagsimula, idagdag halimbawa ang <code>--start 14:30:15</code> (UTC): susunod na sa orasan ang mga slot. Hindi kailangan ng <code>--start</code> ang file na may pangalang tulad ng <code>261224_143015.wav</code>. Sa loob ng isang file, natatandaan ng qFT8 ang mga istasyong narinig nito sa mga naunang slot, gaya ng sa ere; pagkatapos nito, nakakalimutan ang lahat.</li>
+                    <li><strong>CW at RTTY</strong>: binabasa ang bawat istasyon sa recording. Para tumutok sa isa sa kanila, idagdag ang audio frequency nito: <code>--freq 700</code>. Ang <code>?</code> bago ang teksto ay nangangahulugang malamang na ingay ito.</li>
+                    <li><strong>SSTV</strong>: sine-save ang larawan sa tabi ng recording bilang PNG file; pumipili ng ibang lugar ang <code>--picture picture.png</code>.</li>
+                </ul>
+                <p>
+                    Pareho ang resulta ng parehong file sa bawat pagkakataon, sa mabagal na computer gaya ng sa mabilis. Sa pagitan lamang ng mga computer na may magkaibang uri ng processor maaaring paminsan-minsang mag-iba ang isang napakahinang mensahe. Inililista ng <code>qFT8 --decode --help</code> ang lahat ng opsyon.
+                </p>
+                <p>
+                    Sa Linux, tinatawag ang programa bilang <code>./qFT8</code> sa folder nito. Sa Windows ito ay <code>qFT8.exe</code>; sa script, isulat ang <code>start /wait /b qFT8.exe</code> para hintayin ng Windows ang resulta. Sa macOS ito ay <code>/Applications/qFT8.app/Contents/MacOS/qFT8</code>.
+                </p>
             </section>
 
             <section id="bridge">
@@ -10258,6 +10412,9 @@ cd qFT8
                     Ipinapakita ng terminal ang password sa unang simula at pinapanatili ito para sa mga susunod. Iwanang bukas ang
                     terminal: tumatakbo ang bridge hangga't ito ay tumatakbo. Ang <code>Ctrl+C</code>, o ang pagsasara ng terminal,
                     ay humihinto rito at ibinabalik ang radyo sa receive.
+                </p>
+                <p>
+                    Ganoon din ang nangyayari kapag isinara ang window, nag-log off ka o pinatay ang computer. Kung sapilitang tinapos ang programa (halimbawa sa Task Manager) o nawalan ng kuryente, hindi na nito magagawa iyon: ang sariling time-out timer (TOT) ng radyo na lang ang tatapos sa transmission, kaya buksan ito sa menu ng radyo kung mayroon. Para patakbuhin ito sa Windows nang walang window, simulan ito sa isang task ng Task Scheduler na tumatakbo naka-sign in ka man o hindi.
                 </p>
                 <p>Mga opsyong maaaring gusto mo, idinaragdag pagkatapos ng <code>--bridge</code>:</p>
                 <ul>
@@ -11738,11 +11895,9 @@ cd qFT8
             Copyright &copy; 2026, <a href="https://www.luisquesada.com"><span translate="no">Luis Quesada Torres</span></a> (<a
                 href="https://www.qrz.com/db/HB9IPH">HB9IPH</a>). Nakareserba ang lahat ng karapatan.
         </p>
-        <p>
-            Kasama ang mga bahagi mula sa usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, libre para sa komunidad ng amateur radio), SatNOGS DB (CC BY-SA 4.0), CelesTrak, at Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Wala sa mga third-party na may-akda o proyektong ito ang sumusuporta o kaanib ng qFT8.
-        </p>
         <div class="footer-links">
-            <a href="../../fil/">Pangunahing Pahina</a> - <a href="../../privacy/">Patakaran sa Privacy</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Lisensya</a>
+            <a href="../../fil/">Pangunahing Pahina</a> - <a href="../../privacy/">Patakaran sa Privacy</a>
+            <a href="../../license/" class="lic-btn">Lisensya</a>
         </div>
     </div>
 

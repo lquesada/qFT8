@@ -175,6 +175,7 @@
                 <li><a href="#mode-beacons">Majáky <span translate="no">NCDXF</span> (<span translate="no">BCN</span>)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (obrázky)</a></li>
                 <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (digitální obrázky)</a></li>
+                <li><a href="#nds500-mode"><span translate="no">NDS-500</span> (digitální obrázky v 500 Hz)</a></li>
                 <li><a href="#mfsk-pictures-mode">Obrázky v <span translate="no">MFSK</span>, <span translate="no">THOR</span>, <span translate="no">IFKP</span> a <span translate="no">FSQ</span></a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (obrázky na vodopádu)</a></li>
                 <li><a href="#satellites">Satelity a kompas na mapě</a></li>
@@ -191,6 +192,7 @@
                         <li><a href="#tx-limit">Limit nepřetržitého vysílání</a></li>
                         <li><a href="#remote-control">Webový server dálkového ovládání</a></li>
                         <li><a href="#webserver-headless">Provoz qFT8 bez obrazovky (webový server dálkového ovládání)</a></li>
+                        <li><a href="#decode-recording">Dekódování nahrávky (příkazový řádek)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
                         <li><a href="#info-server">Informační server qFT8 jen pro čtení</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
@@ -234,16 +236,13 @@
             </p>
 
             <p>
-                qFT8 je bezplatná aplikace a neobsahuje reklamy. O licenci jejího zdrojového kódu se rozhodne, až bude zdrojový kód zveřejněn (<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">LICENSE</a>).
+                qFT8 je bezplatná aplikace a neobsahuje reklamy. O licenci jejího zdrojového kódu se rozhodne, až bude zdrojový kód zveřejněn (<a href="../../license/">LICENSE</a>).
             </p>
 
             <p>
                 <a href="https://www.luisquesada.com" target="_blank"><span translate="no">Luis Quesada Torres</span></a> (<a href="https://www.qrz.com/db/HB9IPH" target="_blank">HB9IPH</a>) vyvinul qFT8 v roce 2026, je držitelem autorských práv a vyhrazuje si všechna práva.
             </p>
 
-            <p>
-                qFT8 obsahuje části těchto projektů: usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, zdarma pro radioamatérskou komunitu), SatNOGS DB (CC BY-SA 4.0), CelesTrak a běhové prostředí Java Eclipse Temurin / BellSoft Liberica (OpenJDK) (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Žádný z těchto autorů ani projektů třetích stran qFT8 nezaštiťuje a není s ním nijak spojen.
-            </p>
 
 
             <h3>Hlavní funkce</h3>
@@ -621,7 +620,7 @@
                 <li>Při prvním vysílání nebo stisku TUNE po spuštění qFT8 se obrázek reproduktoru a jezdec
                     posuvníku zařízení na pět sekund plynule mění z šedé na bílou a zpět, aby vám připomněly, že právě tato úroveň
                     rozhoduje, jak silně je rádio buzeno. Dotek to zastaví.</li>
-                <li>Když posuvník táhnete, jeho hodnota v procentech se zobrazuje vedle něj.</li>
+                <li>Když posuvník táhnete, jeho hodnota v procentech se zobrazuje vedle něj. Malá − a + vedle každého posuvníku ho posunou o 3 body na stisk; podržením se pokračuje. V úzkém okně se nezobrazují.</li>
                 <li><strong>qFT8 nemění nic dalšího v nastavení zvuku počítače.</strong> Nikdy nemění formát ani vzorkovací frekvenci zvukového zařízení (ve Windows <em>Výchozí formát</em> ve vlastnostech zařízení), jeho vylepšení ani to, které zařízení je výchozí, a tlačítko, které takovou změnu nabízí, ji provede jen tehdy, když ho stisknete. Hlasitost nastavená tímto posuvníkem zůstane i po zavření qFT8, stejně jako u ovládání hlasitosti samotného systému. Pokud jiný program po použití qFT8 zobrazuje zvuk z rádia špatně, zkontrolujte, co bylo kvůli qFT8 změněno ručně, i v nabídkách samotného rádia: některá rádia posílají přes svou zvukovou kartu USB buď běžný zvuk (pro programy jako qFT8), nebo I/Q (pro programy SDR).</li>
             </ul>
 
@@ -722,7 +721,7 @@
             <ul>
                 <li><strong>Textová pole</strong> přijímají všechny klávesy jako obvykle: napište volací značku, zprávu nebo hledaný výraz. Enter potvrdí
                     textové pole dialogu. Kopírování a vkládání fungují: <strong>Ctrl</strong> ve Windows a Linuxu, <strong>Cmd</strong>
-                    v macOS (Ctrl tam funguje také).</li>
+                    v macOS (Ctrl tam funguje také). Pravé tlačítko myši otevře nabídku: <strong>Vyjmout</strong>, <strong>Kopírovat</strong>, <strong>Vložit</strong>, <strong>Vybrat vše</strong>.</li>
                 <li><strong>Esc</strong> zavře dialog, okno panelu, mapu na celou obrazovku a editor QSO nebo
                     zapisovač.</li>
                 <li><strong>Ctrl-S</strong> (<strong>Cmd-S</strong> v macOS) ukládá v editoru QSO.</li>
@@ -795,8 +794,7 @@
                 a importujte ho tam; opačným směrem to funguje také.
             </p>
             <ul>
-                <li>Přihlašovací údaje, hesla a certifikát LoTW jsou v souboru jen tehdy, když zaškrtnete
-                    <strong>Zahrnout přihlašovací údaje a hesla</strong>. Soubor není chráněn: <strong>soubor nikdy
+                <li>Přihlašovací údaje, hesla a certifikát LoTW jsou v souboru jen tehdy, když zvolíte <strong>S HESLY</strong>. Soubor není chráněn: <strong>soubor nikdy
                     nesdílejte.</strong></li>
                 <li>Neobsahuje QSO: deník přeneste přes <a href="#adif-import-export">ADIF</a> nebo ho nechte zkopírovat
                     <a href="#qft8-log">servery deníku qFT8</a>.</li>
@@ -832,7 +830,7 @@
                     <code>--list-devices</code> vypíše každý sériový port a zvukové zařízení, které qFT8 vidí, a skončí; <code>--addresses</code> vypíše síťové adresy tohoto počítače (co přijímá <code>--bind</code>: <code>all</code>, <code>localhost</code> a každou adresu s její sítí) a skončí;
                     <code>--port &lt;device&gt;</code> nastaví výchozí sériový port (<code>COM3</code>,
                     <code>/dev/ttyACM0</code>); <code>--qft8_profile &lt;folder&gt;</code> zvolí složku profilu;
-                    <code>--bridge</code> spustí bridge; <code>--webserver</code> spustí qFT8 bez okna, s otevřeným webovým ovládáním; <code>--video-mode=&lt;mode&gt;</code> vykreslí okno pro tento běh jiným způsobem, i když qFT8 nejde otevřít natolik, aby se v Nastavení dal změnit <strong>Režim videa</strong> (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> vykresluje okno přes OpenGL (viz
+                    <code>--bridge</code> spustí bridge; <code>--webserver</code> spustí qFT8 bez okna, s otevřeným webovým ovládáním; <code>--decode</code> dekóduje <a href="#decode-recording">nahrávku</a>; <code>--video-mode=&lt;mode&gt;</code> vykreslí okno pro tento běh jiným způsobem, i když qFT8 nejde otevřít natolik, aby se v Nastavení dal změnit <strong>Režim videa</strong> (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> vykresluje okno přes OpenGL (viz
                     <a href="#pc-trouble">Když něco nefunguje</a>).</li>
             </ul>
 
@@ -925,6 +923,8 @@
                 <li><a href="#bridge">qFT8 bridge</a>: počítač, Raspberry Pi nebo telefon či tablet s Androidem vedle rádia, s rádiem připojeným přes USB. qFT8 na iPhonu nebo iPadu pak ovládá rádio přes vaši vlastní síť, jako by bylo připojené přímo, včetně kmitočtu a vysílání. Počítač bez jiné práce, i server bez obrazovky, může bridge spustit <a href="#bridge-headless">z příkazové řádky, bez okna</a>.</li>
             </ul>
 
+            <p id="iphone-qmx"><span translate="no">QMX</span> připojený kabelem potřebuje ve svých nabídkách toto nastavení: <span translate="no">VOX = on, CAT timeout = off, Rise threshold = 80, Fall threshold = 60, IQ Mode = DISABLED</span>. <span translate="no">qFT8</span>: <strong>Generovat tón s hlasitostí</strong> 90-100 %.</p>
+
             <a href="#top" class="back-to-toc">&uarr; Zpět na obsah</a>
         </section>
 
@@ -959,7 +959,7 @@
             <div class="highlight">
                 <p><strong>Hlavní zásada:</strong> qFT8 pracuje v zařízení. Samo se připojuje k internetu jen proto, aby hledalo novější verzi, nastavilo hodiny, stáhlo veřejná data, zeptalo se, kdo slyšel vaši volací značku, a vyhledalo jména stanic ve vašem deníku. Každou z těchto věcí lze vypnout, nebo všechny najednou pomocí <strong>Internetové funkce</strong> v nastavení. Spojení, spoty a hlášení se odesílají, až když nastavíte službu, zapnete volbu nebo je sami odešlete.
                 </p>
-                <p>Podrobnosti najdete v dokumentech qFT8: <a href="../../privacy/">Zásady ochrany osobních údajů</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Licence</a>.</p>
+                <p>Podrobnosti najdete v dokumentech qFT8: <a href="../../privacy/">Zásady ochrany osobních údajů</a> - <a href="../../license/">Licence</a>.</p>
             </div>
 
             <h3 id="mandatory-callsign">Zadání volací značky</h3>
@@ -1113,6 +1113,14 @@
                         dekódování</a>.</li>
                     <li><strong>Volat stanice, i když nevolaly CQ</strong> (Nastavení &gt; Automatický provoz): dovolí
                         režimu AUTO volat i stanice, které byly slyšet, ale nevolají CQ.</li>
+                    <li><strong>Zobrazit následující pásma ve výběru pásma na dolní liště</strong> (Nastavení &gt;
+                        Výběr pásma): tady můžete zapnout další pásma, například 2 m a 70 cm. Seznam pásem obsahuje
+                        zpočátku jen běžná pásma; zaškrtněte další, která chcete: 2 m, 70 cm, 23 cm a 13 cm, 4 m
+                        (zobrazuje se jen v 1. oblasti ITU) a 11 m (CB). Pak jsou v seznamu tlačítka pásma jako každé jiné
+                        pásmo, s obvyklým kmitočtem aktuálního režimu, pokud tam nějaký má, například 144.174 a 432.174
+                        MHz pro <span translate="no">FT8</span>. Pro kmitočet, který v seznamu není, zaškrtněte na téže
+                        stránce jedno z pásem v části <strong>Vlastní pásma</strong> (A až E) a zadejte ho v kHz. Vaše
+                        rádio musí pásmo umět.</li>
                 </ul>
             </section>
 
@@ -1272,6 +1280,28 @@
                     stanice ukážou až poté, co ji předtím přijaly celou (ve vašem CQ nebo volání); reporty nelze
                     vyměnit s jinou nestandardní značkou ani se značkou končící na /P nebo /R.</li>
                 </ul>
+
+            <h4 id="prefix-callsign">Příklad: značka s prefixem země</h4>
+            <p>ER1XYZ je v Rumunsku a volá CQ jako <code translate="no">YO/ER1XYZ</code>; odpovídá HB9IPH. Značka v <code translate="no">&lt; &gt;</code> se vysílá jako krátký kód.</p>
+            <ul>
+                <li><span translate="no">FT8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47</code><br>
+                    <code translate="no">HB9IPH &lt;YO/ER1XYZ&gt; -10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH R-12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; YO/ER1XYZ RR73</code><br>
+                    <code translate="no">YO/ER1XYZ &lt;HB9IPH&gt; 73</code></li>
+                <li><span translate="no">LQ8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ KN34</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47 -12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; &lt;YO/ER1XYZ&gt; R-10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH 73</code></li>
+            </ul>
+            <ul>
+                <li><span translate="no">FT8</span>: do CQ se nevejde lokátor ani modifikátor, jako je POTA, a <code translate="no">YO/ER1XYZ</code> svůj lokátor nevysílá nikdy. Stanice, která ještě nepřijala celou značku, vidí místo ní <code translate="no">&lt;...&gt;</code>.</li>
+                <li><span translate="no">LQ8</span>: CQ nese lokátor, nebo modifikátor, ne obojí. Když <code translate="no">YO/ER1XYZ</code> odpovídá na CQ jiné stanice, odešle svůj report, ale svůj lokátor ne. To platí pro značky do 9 znaků; značka s 10 až 13 znaky může jen volat CQ, bez lokátoru a modifikátoru.</li>
+                <li>Pokud mají takovou značku obě stanice, FT8 reporty vyměnit neumí; LQ8 ano.</li>
+            </ul>
 
             <h4 id="special-messages">Zprávy, které uvidíte, ale sami je nikdy nevyšlete</h4>
             <p>
@@ -1555,6 +1585,12 @@
                       <li>Při <span translate="no">TX OFF</span> je rádio zaklíčováno jen pro ladění; <span translate="no">TX</span> potom zůstane <span translate="no">OFF</span>.</li>
                       <li>Při <span translate="no">TX ON</span> <span translate="no">TUNE</span> nejprve přepne na <span translate="no">TX OFF</span>, takže během ladění nemůže začít žádné vysílání. Až skončíte, stiskněte znovu <span translate="no">TX ON</span>.</li>
                       <li>Když právě probíhá vysílání, nebo s rádiem, které nelze z qFT8 ladit, je tlačítko ztlumené a nic nedělá.</li>
+                      <li>S firmwarem <span translate="no">QMX</span> novějším než
+                          <span dir="ltr" translate="no">1_04_010</span> se <span translate="no">TUNE</span> na telefonu
+                          či tabletu s Androidem nespustí a karta vás na to upozorní. Místo toho spusťte
+                          <span translate="no">Tune SWR</span> v menu samotného rádia. Můžete se vrátit k firmwaru
+                          <span dir="ltr" translate="no">1_04_010</span>, abyste mohli používat
+                          <span translate="no">TUNE</span> z aplikace.</li>
                       <li>Stisk <span translate="no">TX</span> během ladění ho zastaví (<span translate="no">TX OFF</span>).</li>
                       <li>Ladění se samo zastaví na limitu nepřetržitého vysílání vašeho rádia, jako dosud.</li>
                     </ul>
@@ -1658,8 +1694,7 @@
                         </li>
                         <li><strong>[vlastní]</strong> (poslední řádek): stanice, které vyberete na stránce <strong>Vlastní cíl</strong>, jež se otevře, když vyberete tento řádek (a znovu, když jej vyberete, i když je již vybrán; v Nastavení není). Nahoře je <strong>Volat CQ, když žádná stanice neodpovídá</strong> (na začátku zaškrtnuto): zrušte zaškrtnutí a <span translate="no">AUTO</span> bude poslouchat místo volání CQ, když žádná ze slyšených stanic není cílem. Pod <strong>Stanice k volání</strong> jsou <strong>Entity DXCC</strong>, <strong>Kontinenty</strong>, <strong>Zóny CQ</strong>, <strong>Zóny ITU</strong>, <strong>Prefixy nebo značky (oddělené čárkami)</strong> a <strong>Lokátory (oddělené čárkami)</strong>; každý seznam má <strong>VYBRAT VŠE</strong> a <strong>ZRUŠIT VÝBĚR</strong>. Na začátku je vybráno vše, takže každá stanice je cílem; stanice musí odpovídat každému seznamu. <strong>Z nich upřednostnit</strong> určuje pořadí cílů a <strong>Stanice k ignorování</strong> <span translate="no">AUTO</span> nikdy nevolá ani jim neodpovídá, dokud je vybrán tento řádek, ani když vás volají. Cíle jsou označeny fialově a ostatní stanice jsou pod čarou ztlumené. Vaše volba zůstane zachována, když vyberete jiný řádek.</li>
                     </ul>
-                    Ve všech případech jsou stanice splňující stejné kritérium seřazeny podle síly signálu. Například <span translate="no">Kdokoliv</span> dá přednost novým značkám, ale mezi nimi budou nahoře v seznamu nejsilnější signály.
-                    Stanice, které splňují kritéria cíle, jsou vždy uvedeny první; krátká mezera s řádkem „Stanice níže nesplňují kritéria cíle“ je odděluje od ostatních. Pokud kritéria nesplňuje žádná stanice, zobrazí se nahoře v seznamu řádek „Žádná stanice není cílem – viz níže“.
+                    Ve všech případech jsou stanice splňující stejné kritérium seřazeny podle síly signálu. Například <span translate="no">Kdokoliv</span> dá přednost novým značkám, ale mezi nimi budou nahoře v seznamu nejsilnější signály. Stanice, které splňují kritéria cíle, jsou vždy uvedeny první; krátká mezera s řádkem „Stanice níže: …“ (s důvody, například „zaneprázdněny v QSO, již navázané spojení“) je odděluje od ostatních. Pokud kritéria nesplňuje žádná stanice, je tento řádek nahoře v seznamu.
                 </li>
                 <li><strong>Periodicita</strong>: jak často se má s daným cílem navazovat spojení:
                     <ul>
@@ -1763,7 +1798,7 @@
                 <li>Stanice, kterou jste zvolili tlačítkem <span translate="no">CALL</span>.</li>
                 <li>Stanice ve spojení s vámi, nejdále pokročilé první: ty, které čekají na vaše 73, pak ty, které vám poslaly svůj report, pak ty, které vás volaly.</li>
                 <li>Stanice na vašem pásmu, které splňují kritéria cíle, nejlepší shoda první. Při stejné shodě je první nejsilnější signál; u cíle podle vzdálenosti rozhoduje nejdřív vzdálenost.</li>
-                <li>Řádek „Stanice níže nesplňují kritéria cíle“, potom ostatní stanice: nejprve ty, které <span translate="no">AUTO</span> ještě může volat, pak obsazené a již odpracované, každá část ve stejném pořadí.</li>
+                <li>Řádek „Stanice níže: …“, potom ostatní stanice: nejprve ty, které <span translate="no">AUTO</span> ještě může volat, pak obsazené a již odpracované, každá část ve stejném pořadí.</li>
                 <li>Stanice, které už nejsou slyšet (<span translate="no">GONE</span>), a úplně dole stanice, jejichž značka se s vaší nevejde do jedné zprávy (<span translate="no">TOO LONG</span>).</li>
             </ol>
             <p>
@@ -1934,6 +1969,10 @@
                 zapnuté vrátí rádio přeladěné ručně na zvolený kmitočet; vypnuté znamená, že qFT8 sleduje rádio. Výběr se zavře klepnutím mimo něj. V
                 námořním <span translate="no">VHF</span>, leteckém pásmu, rozhlasovém rádiu a přijímačích signálů tlačítko jen ukazuje kmitočet přijímače (například
                 156.8) a seznam neotevře; pásmo změníte volbou radioamatérského režimu. Ve webovém dálkovém ovládání ukazuje každé pásmo seznamu stejná tlačítka kmitočtů.
+                V klávesnicových režimech (<span translate="no">RTTY</span>, <span translate="no">PSK</span>,
+                <span translate="no">Olivia</span>, <span translate="no">THOR</span> a dalších) si qFT8 pro daný režim
+                a pásmo pamatuje kmitočet, který sami zadáte nebo naladíte: vrací se na něj a seznam ho ukazuje vedle
+                standardního.
             </p>
             <p>
                 Změna pásma během vysílání qFT8 (voličem pásma, polem pásma na počítači, webovým dálkovým ovládáním, kmitočtem zadaným na jiném pásmu nebo změnou druhu provozu, která rádio přeladí) nejprve toto vysílání ukončí: rádio přestane vysílat a teprve pak dostane nový kmitočet, takže tuner ani zesilovač nikdy nezažijí přeladění pod výkonem. <span translate="no">TX</span> zůstane <span translate="no">ON</span> a další perioda vysílá na novém pásmu.
@@ -2033,7 +2072,7 @@
                 <li><strong>Interaktivní mapa a ovládání</strong>:
                     <ul>
                         <li><strong>Navigace</strong>: tažením mapu plynule posouváte; vodorovně se přes antimeridián přetáčí dokola. Dvěma prsty mapu přibližujete a oddalujete.</li>
-                        <li><strong>Motivy mapy</strong>: na horní liště přepínáte mezi barevnými paletami mapy (mimo jiné <em>Jasná budoucnost</em>, <em>Země</em>, <em>Půlnoční modř</em> a jednobarevné).</li>
+                        <li><strong>Motivy mapy</strong>: vzhled mapy vyberte z malých obrázků v jejím nastavení: viz <a href="#settings-themes">Motivy</a>.</li>
                         <li><strong>Souřadnice HUD</strong>: průběžně ukazují zeměpisné souřadnice (šířku, délku) a lokátor Maidenhead v místě dotyku.</li>
                     </ul>
                 </li>
@@ -2124,7 +2163,7 @@
                             <span translate="no">SSTV</span> zatím ne („Tento druh provozu zatím nemůže vysílat přes
                             síťovou stanici.“). qFT8 nikdy nemění výkon rádia, nikdy neklíčuje server, který hlásí, že
                             vysílat nemůže, a ztráta spojení nastaví <span translate="no">TX</span>
-                            <span translate="no">OFF</span>. Zatím to bylo vyzkoušeno jen se simulovanými servery.</li>
+                            <span translate="no">OFF</span>. Zatím to bylo vyzkoušeno jen se simulovanými servery. U <span translate="no">TCI</span> ukáže <strong>HLEDAT</strong> vedle adresy servery, které se ve vaší síti samy ohlašují: klepnutím jeden použijete.</li>
                         <li><strong>Servery pro rádia a programy SDR</strong> (experimentální, stejné řádky, jiný
                             <strong>Způsob</strong>): <strong><span translate="no">Rig server (rigctl
                             protocol)</span></strong> a <strong><span translate="no">FLrig (XML-RPC)</span></strong>
@@ -2308,6 +2347,8 @@
                     licenci.</li>
                 <li>Pásmo 11 m (občanské pásmo, CB, kolem 27 MHz) není radioamatérské. qFT8 tam vysílá, jen když vaše země (podle značky nebo polohy) dovoluje CB ve druhu provozu, který používáte: hlas (AM, FM, SSB) v zemích, jejichž pravidla CB qFT8 zná (Spojené státy, Kanada, Francie, Německo, Spojené království, Španělsko, Rakousko, Česko, Polsko, Švédsko, Estonsko, Belgie, Nizozemsko, Irsko, Dánsko, Finsko, Norsko, Slovensko, Chorvatsko, Švýcarsko, Portugalsko (AM a FM), Austrálie, Nový Zéland); datové druhy provozu jako FT8 jen na kanálech, které země výslovně otevřela datům (Německo a Portugalsko kanály 6, 7, 24, 25; Česko kanály 24, 25). Jinde a mimo kanály CB (například 27.700 MHz) tlačítko ukazuje <span translate="no">NO HAM BAND</span> a upozornění říká proč.</li>
                 <li>Když poprvé zapnete <span translate="no">TX</span> na 11 m nebo přejdete na 11 m se zapnutým <span translate="no">TX</span>, qFT8 se vás jednou zeptá, zda přijímáte, že kanály CB, druhy provozu, výkon i zařízení jsou vaše odpovědnost (qFT8 nikdy nemění výkon vašeho rádia). Dokud neodpovíte, nic se nevysílá; souhlas se zapamatuje a <span translate="no">TX</span> zůstane zapnuté, zrušení <span translate="no">TX</span> vypne. Webové dálkové ovládání ukáže stejnou otázku.</li>
+                <li><span translate="no">FM</span> se vysílá jen od 29 MHz výše (fonie FM, paket FM, <span translate="no">VardeFM</span>), kromě 11 m tam, kde to vaše země povoluje. Na kanálech FM v pásmech 2 m a 70 cm musí být celý signál FM, asi 6 kHz na každou stranu, uvnitř pásma. Žádný plán pásem nemá na 30 m fonii: v USA ji qFT8 nevysílá, jinde vás jednou upozorní a vyšle ji.</li>
+                <li id="tx-own-off">qFT8 sám přepne <span translate="no">TX</span> na OFF a tlačítko řekne proč, když je připojeno jiné rádio než to v nastavení (dokud neodpovíte na jeho kartu), když přijmete telefonní hovor, když telefon spal déle než jeden cyklus a když rádio přes Bluetooth nebo síť není připojeno na začátku dvou vysílání po sobě. Nikdy ho znovu nepřepne na ON: stiskněte <span translate="no">TX ON</span>.</li>
                 <li>Za svou licenci a pásmový plán v místě, kde pracujete, jste vždy odpovědní sami.</li>
             </ul>
 
@@ -2357,6 +2398,7 @@
                     internetu, jinak z GPS). Bez internetu i GPS
                     <strong>Nouzová synchronizace ze zpráv</strong> poslouchá pásmo a nastaví hodiny podle časování
                     dekódovaných zpráv.</li>
+                <li>Nouzová synchronizace funguje jen v módech, jejichž cyklus trvá nejvýše 2 minuty.</li>
                 <li><strong>Poloha (lokátor Maidenhead)</strong>: váš lokátor s tlačítkem <strong>SYNCHR. GPS</strong>
                     a volbou, zda se při každém spuštění qFT8 aktualizuje z GPS (potom každých 30 minut).</li>
                 <li><strong>Země</strong>: země, kterou qFT8 používá pro pravidla toho, co smíte přijímat a vysílat (viz <a href="#swl-legal">Poslech a zákon</a> a <a href="#tx-legal">Vysílání a zákon</a>). V seznamu první položka, <strong>Auto</strong>, použije zemi, kterou qFT8 zjistí (v závorce), pak následují nejbližší země a všechny země od A do Z. Volba jiné země si vyžádá potvrzení a zvolená země se zapamatuje.</li>
@@ -2400,6 +2442,19 @@
                 <li><strong>Běžet i při minimalizaci nebo vypnuté obrazovce</strong>: kdy qFT8 pracuje dál na pozadí:
                     dokud je s rádiem spojen přes CAT, dokud běží bridge, dokud je připojeno zvukové zařízení (VOX),
                     dokud je <span translate="no">TX</span> zapnuté, nebo pořád. S volbou <strong>Běžet nepřetržitě</strong> (Android) běží qFT8 dál, i když ho odstraníte ze seznamu posledních aplikací: zůstává připojené k rádiu, dekóduje a hlásí spoty a webové ovládání funguje. <span translate="no">TX</span> se přepne na <span translate="no">OFF</span> a znovu ho zapne jen tlačítko <span translate="no">TX</span>.</li>
+            </ul>
+
+            <h4 id="settings-themes">Motivy</h4>
+            <p>
+                Stiskněte <strong>Barevná paleta aplikace</strong>, <strong>Barevná paleta spektrogramu</strong> nebo <strong>Barevná paleta mapy</strong>: stránka ukazuje každý motiv jako malý obrázek, ve skupinách: <strong>Každodenní</strong>, <strong>Světlé</strong>, <strong>Jedna barva</strong>, <strong>Zářivé</strong>, <strong>Materiály a staré obrazovky</strong>; pro spektrogram také <strong>Měnící se barvy</strong>. Jedno klepnutí motiv použije; stránka zůstane otevřená, takže jich můžete vyzkoušet víc.</p>
+            <p>
+                Motivy se stejným názvem k sobě patří: s <em>Modrotisk</em> nebo <em>LED panel</em> na všech třech místech má celá aplikace jeden vzhled. Motiv mění jen vzhled; každé tlačítko zůstává na svém místě.</p>
+            <ul>
+                <li><em>Kapesní konzole, vaječná</em>, <em>Kapesní konzole, průhledná</em> a dalších pět: aplikace vypadá jako kryt staré kapesní herní konzole a seznamy jsou na její obrazovce; průhlednými kryty je vidět elektronika. Pro spektrogram a mapu vypadají <em>Kapesní konzole</em> a <em>Kapesní konzole, šedá</em> jako tato obrazovka.</li>
+                <li><em>Textový režim</em>, <em>Textový režim, černý</em>: písmena a rámečky jako na obrazovce starého počítače.</li>
+                <li><em>LED panel</em>: tmavý, s červenými, jantarovými a zelenými světly starého displeje. Na mapě jsou potvrzené země zelené a zapsané v deníku červené.</li>
+                <li><em>Azurová konzole s barvami</em>, <em>Zelená konzole s barvami</em>, <em>Jantarová konzole s barvami</em>, <em>Noční červená s barvami</em>: jedna barva, ale stavy a varování si nechávají červenou, zelenou a jantarovou.</li>
+                <li>Spektrogram: v <em>Modrá, zelená, červená, bílá</em> se se silou signálu mění sama barva: šum je tmavě modrý, slabý signál zelený, silnější červený, nejsilnější bílý. <em>ASCII</em>, <em>Textový režim</em>, <em>Stěna lamp</em>, <em>LED panel</em>, <em>Jeden bit</em>, <em>Stará televize</em> kreslí drobný vzor, který spojuje sousední kmitočty: chcete-li rozlišit velmi blízké stanice, zvolte jiný motiv.</li>
             </ul>
 
             <h4 id="settings-spectrogram">Spektrogram</h4>
@@ -2527,8 +2582,7 @@
             <p>
                 <strong>EXPORT</strong> (také <strong>EXPORTOVAT NASTAVENÍ</strong> v Souborech nastavení): zaškrtněte
                 profily, které se uloží do jednoho souboru (používaný profil je zaškrtnut), a volitelně
-                <strong>Konfigurace zařízení (rádio a zvuk)</strong> a <strong>Zahrnout přihlašovací údaje a
-                hesla</strong> (zpočátku obojí nezaškrtnuto). Jsou-li zaškrtnuty, jsou přihlašovací údaje, hesla a certifikát LoTW v souboru tak, jak jsou, nechráněné: soubor nikdy nesdílejte.
+                <strong>Konfigurace zařízení (rádio a zvuk)</strong> (zpočátku nezaškrtnuto). qFT8 se zeptá: „Zahrnout přihlašovací údaje a hesla?“ <strong>S HESLY</strong>: potom jsou přihlašovací údaje, hesla a certifikát LoTW v souboru tak, jak jsou, nechráněné: soubor nikdy nesdílejte.
                 <strong>EXPORTOVAT VŠE</strong> uloží každý profil i konfiguraci zařízení. Deníky
                 <span translate="no">QSO</span> a <span translate="no">SWL</span> v souboru nejsou (uloží je
                 EXPORT v části Soubory deníku <span translate="no">ADIF</span>).
@@ -2541,7 +2595,7 @@
             <p>
                 <strong>EXPORTOVAT NASTAVENÍ</strong> a <strong>IMPORTOVAT NASTAVENÍ</strong> otevřou stránky Export a Import popsané v části
                 <a href="#settings-profiles">Profily</a>: používaný profil (nebo několik, nebo všechny), konfigurace zařízení, pokud ji zaškrtnete,
-                přihlašovací údaje a hesla jen tehdy, když je zaškrtnete. Sekce se zobrazuje jen při zaškrtnutém <strong>Zobrazit pokročilá nastavení</strong> (na konci hlavního seznamu Nastavení); s jedním
+                přihlašovací údaje a hesla jen tehdy, když to zvolíte. Sekce se zobrazuje jen při zaškrtnutém <strong>Zobrazit pokročilá nastavení</strong> (na konci hlavního seznamu Nastavení); s jedním
                 profilem tento profil prostě uloží a načtou. Starší soubory nastavení lze stále importovat (do používaného profilu). Viz také
                 <a href="#pc-settings">Nastavení: kde jsou a jak je přenést z telefonu</a>.
             </p>
@@ -2632,6 +2686,9 @@
             <h3>Jak se vybírá cíl</h3>
             <p>
                 <strong>Karta Stanice</strong> zobrazuje seznam aktivních stanic seřazený tak, že nejvhodnější kandidáti (podle vašich kritérií) jsou nahoře. Na konci každého dekódovacího cyklu qFT8 tento seřazený seznam projde a pokusí se zavolat první vyhovující stanici. Nenajde-li vhodný cíl, začne sám volat <strong>CQ</strong>, aby přilákal protistanice. V režimu AUTO qFT8 na zavolání vždy odpovídá.
+                Jedinou výjimkou je stanice, kterou qFT8 ještě nikdy neslyšel a jejíž jediná, velmi slabá zpráva
+                vypadá nepravděpodobně, například má značku, jakou nemá žádná země: qFT8 pak před odpovědí počká na
+                její druhou zprávu. Sami jí můžete odpovědět kdykoli.
             </p>
 
             <h3>Kritéria a filtry</h3>
@@ -2815,6 +2872,9 @@
             <p>
                 <strong>Pozastavit CQ, když nikdo neodpovídá</strong> (<strong>Digitální módy</strong>): Zpočátku vypnuto. Po 1 až 10 <span translate="no">CQ</span> bez odpovědi (zpočátku 4) <span translate="no">AUTO</span> 1 až 10 cyklů (zpočátku 3) jen poslouchá a pole zprávy ukazuje <em>(auto: CQ pozastaveno)</em>; potom znovu volá <span translate="no">CQ</span>. <span translate="no">AUTO</span> dál poslouchá a odpoví každému, kdo volá. Při lichém čísle aplikace po každé pauze změní sekvenci (0 / 1).
             </p>
+            <p id="auto-change">
+                <strong>Po … vlastních vysíláních bez pokroku:</strong> <strong>Změnit sekvenci (0 / 1)</strong>, <strong>Přesunout kmitočet TX na volné místo</strong> (<strong>Zobrazit pokročilá nastavení</strong> &gt; <strong>Automatický provoz</strong> &gt; <strong>Digitální módy</strong>): Stojí za vyzkoušení. Když nikdo neodpovídá, může <span translate="no">qFT8</span> změnit sekvenci (0 / 1) nebo hledat klidný kmitočet. Funguje v <span translate="no">AUTO</span> a když sami opakujete <span translate="no">CQ</span>, nikdy během <span translate="no">QSO</span> nebo když sami voláte stanici. Pokud stanice odpoví, nic se nezmění. Po 7 vysíláních se jedno vysílání vynechá, aby se poslouchalo. (<em>Mění se sekvence</em>, <em>Mění se kmitočet</em>; 1–12; <strong>Nejnižší kmitočet TX</strong>, <strong>Nejvyšší kmitočet TX</strong>: 0–3000 Hz)
+            </p>
 
             <h3>Příklady osvědčených nastavení</h3>
             <p>Zde je několik doporučených kombinací kritérií pro běžné cíle:</p>
@@ -2916,6 +2976,13 @@
             <h2>Ruční úpravy a zápis QSO</h2>
             <p>
                 QSO navázaná v digitálních módech zapisuje qFT8 sám. Tato kapitola popisuje tři věci, které na kartě Deník děláte ručně: opravu QSO, zápis QSO navázaného jinak (fone, telegrafií, jiným rádiem) a práci s více QSO najednou.
+            </p>
+            <p>
+                QSO, ve kterém vám dorazí závěrečná zpráva (<span translate="no">RR73</span>,
+                <span translate="no">RRR</span> nebo <span translate="no">73</span>), se zapíše i tehdy, když v něm
+                sám qFT8 nic nevyslal: navázali jste ho v jiném programu nebo byl qFT8 uprostřed spojení znovu
+                spuštěn. Jako odeslaný report se pak zapíše síla signálu, kterou qFT8 změřil. Najdete-li QSO, které
+                není vaše, smažte ho na kartě Deník.
             </p>
 
             <h3 id="qso-editor">Editor QSO</h3>
@@ -3079,7 +3146,10 @@
                     <strong>ODESLAT NYNÍ</strong>, a tlačítko <strong>OBNOVIT VÝCHOZÍ</strong> (nikdy nesmaže účet,
                     klíč ani heslo).</li>
                 <li>Když se ke službě nešlo připojit od doby, kdy naposledy fungovala, její řádek zčervená a červený
-                    řádek pod ním hlásí <em>Nelze se připojit</em> a datum a čas.</li>
+                    řádek pod ním hlásí <em>Nelze se připojit</em> a datum a čas.
+                    Červená barva zmizí, když stisknete <strong>OVĚŘIT</strong> a ověření se podaří, nebo sama po
+                    dalším úspěšném odeslání. Služba, která odmítá váš klíč nebo heslo, zůstává v seznamu červeně,
+                    dokud <strong>OVĚŘIT</strong> neproběhne úspěšně.</li>
             </ul>
 
             <h3>Kdy se QSO považuje za nahrané?</h3>
@@ -3341,7 +3411,7 @@
             <ul>
                 <li>V <strong>Nastavení</strong>, <strong>Zdroje dat</strong> vyplňte pole <strong>Uživatelské jméno QRZ</strong> a <strong>Heslo QRZ</strong> a stiskněte <strong>OVĚŘIT</strong>. Tlačítko zezelená, když <span translate="no">QRZ</span> přihlášení přijme, a zčervená, když ho odmítne; řádek vedle uvádí, zda má účet předplatné <span translate="no">QRZ XML</span> (do kterého data), nebo jde o bezplatný účet.</li>
                 <li>Potom zaškrtněte <strong>Načítat jména, stát a QTH z QRZ</strong>. Políčko lze zaškrtnout teprve po úspěšném stisknutí <span translate="no">OVĚŘIT</span>. Po změně uživatelského jména nebo hesla je třeba znovu stisknout <span translate="no">OVĚŘIT</span>.</li>
-                <li>Heslo se uchovává stejně jako hesla ostatních služeb: nikdy se neobjeví na obrazovce ani ve vlastních souborech protokolu qFT8 a export nastavení ho obsahuje jen tehdy, když zaškrtnete volbu zahrnout hesla.</li>
+                <li>Heslo se uchovává stejně jako hesla ostatních služeb: nikdy se neobjeví na obrazovce ani ve vlastních souborech protokolu qFT8 a export nastavení ho obsahuje jen tehdy, když zvolíte <strong>S HESLY</strong>.</li>
             </ul>
             <h3>Co to dělá</h3>
             <ul>
@@ -3926,7 +3996,7 @@
                 <li>Pro pásmo a mód, na kterých právě jste, se oznámí kmitočet vašeho rádia, pro ostatní obvyklý volací kmitočet.</li>
             </ul>
             <p>
-                Poté qFT8 oznamuje aktivaci znovu každých 30 minut (oznámení ze seznamu zmizí asi za hodinu; ozubené kolo vedle <span translate="no">AKTIVACE POTA</span> nastavuje <strong>Interval opakovaného oznámení</strong> od 20 do 60 minut a <strong>Neúspěšné oznámení zkusit znovu za</strong> na 5 nebo 10 minut), dokud je aktivace otevřená a qFT8 pracuje: na obrazovce, nebo minimalizovaný s qFT8 běžícím na pozadí a připojeným rádiem. Skončí, když aktivaci ukončíte, a nikdy sám neoznamuje, když byl qFT8 zavřený: při dalším spuštění, jakmile se rozhodnete v aktivaci pokračovat, se zeptá <em>Oznámit znovu?</em>
+                Poté qFT8 oznamuje aktivaci znovu každých 30 minut (oznámení ze seznamu zmizí asi za hodinu; ozubené kolo vedle <span translate="no">AKTIVACE POTA</span> nastavuje <strong>Oznámit znovu vždy za</strong> od 20 do 60 minut a <strong>Neúspěšné oznámení zkusit znovu za</strong> na 5 nebo 10 minut), dokud je aktivace otevřená a qFT8 pracuje: na obrazovce, nebo minimalizovaný s qFT8 běžícím na pozadí a připojeným rádiem. Skončí, když aktivaci ukončíte, a nikdy sám neoznamuje, když byl qFT8 zavřený: při dalším spuštění, jakmile se rozhodnete v aktivaci pokračovat, se zeptá <em>Oznámit znovu?</em>
             </p>
             <p>
                 Pokud se oznámení nepodaří odeslat (bez internetu nebo stránka je odmítla), qFT8 řekne, co se stalo, a nabídne <em><span translate="no">ZNOVU</span></em> nebo <em><span translate="no">OZNÁMIT RUČNĚ</span></em>, což otevře stránku spotů programu ve vašem prohlížeči, abyste oznámili sami. Bez připojení to také sám zkouší znovu (každých 5 minut, pokud jste nezvolili 10).
@@ -4467,6 +4537,11 @@
             <h3 id="ssb-memories">Hlasové paměti</h3>
             <p>
                 Přejděte do <strong>Nastavení &gt; <span translate="no">SSB</span> &gt; Hlasové paměti</strong> (nebo v panelu klepněte na <strong>Nastavte hlasové paměti v Nastavení</strong>) a stiskněte <strong>NAHRÁT NOVOU HLASOVOU PAMĚŤ</strong>. Můžete mít až 6 pamětí po 30 sekundách. Každou můžete pojmenovat, nahrát znovu, nastavit jí hlasitost nebo stisknout <strong>NORMALIZOVAT</strong> a tažením dvou úchytů na obrázku zvuku oříznout ticho na začátku a na konci; <strong>PŘEHRÁT</strong> přehraje ponechanou část a nic se nezmění, dokud neuložíte. Paměti jsou součástí exportu nastavení, včetně nahrávek. Hlasová paměť nahrává váš vlastní hlas z vašeho mikrofonu, ne zvuk rádia. qFT8 nahraje spojení, jen když stisknete <strong>ZAHÁJIT NAHRÁVÁNÍ</strong>.
+                Místo nahrávání vezme <strong>POUŽÍT ZVUKOVÝ SOUBOR (...)</strong> hotovou nahrávku: soubor
+                <span translate="no">WAV</span>, <span translate="no">MP3</span> nebo <span translate="no">M4A</span>
+                v telefonu, v iPhonu a ve webovém dálkovém ovládání, soubor <span translate="no">WAV</span> na
+                počítači. Použije se jen prvních 30 sekund. Pokud je to víc než váš limit nepřetržitého vysílání,
+                nahrávka se zkrátí na tento limit; posunutím dvou úchytů vyberete jinou část.
             </p>
 
             <h3 id="ssb-settings">Nastavení &gt; <span translate="no">SSB</span></h3>
@@ -4609,8 +4684,10 @@
                 používat stejný podrežim.
             </p>
             <p>
-                <span translate="no">RADE V1</span> je první podrežim ve výběru a výchozí: digitální hlas s rádiovým autoenkodérem, který dnes používá většina stanic <span translate="no">FreeDV</span>. Přenáší širokopásmovou řeč (v qFT8 až 6 kHz) v asi 1,5 kHz RF a zůstává použitelný až do asi -2 dB SNR (3 kHz), se zpožděním 120 ms. Stavové tlačítko ukazuje <span translate="no">RADE V1 NO SYNC</span> při hledání a <span translate="no">RADE V1 SYNC 4 dB</span> (odstup signálu od šumu) po zachycení. Přijímač, vysílač, analýza řeči i syntezátor jsou vlastní qFT8 a používají zveřejněná data modelu <span translate="no">RADE V1</span> (uvedená v licencích); vaše značka (z Nastavení) se odesílá v rámci konce relace při každé relaci, jak to dělají stanice RADE, a značka druhé stanice, přijatá na konci její relace, se na minutu zobrazí na tlačítku stavu (například <span translate="no">RADE V1 NO SYNC HB9IPH</span>) i v surovém protokolu zpráv. PTT, VOX a paměti fungují s TX ON jako u ostatních podrežimů, platí stejné limity vysílání a obě stanice musí používat stejný podrežim. Je experimentální, stejně jako <span translate="no">FreeDV</span>.
-                <span translate="no">RADE V2</span>, hned pod ním, je další verze téhož nápadu (užší, asi 0,9 kHz, a o několik dB citlivější); jeho zveřejněný průběh signálu se ještě vyvíjí a může se změnit, proto je označen jako experimentální a druhá stanice musí mít také <span translate="no">RADE V2</span>.
+                <span translate="no">RADE V2</span> je první podrežim ve výběru a výchozí: digitální hlas s rádiovým autoenkodérem, úzký (asi 0,9 kHz) a o několik dB citlivější než <span translate="no">RADE V1</span>. Současný program <span translate="no">FreeDV</span> používá jen <span translate="no">RADE V2</span>; <span translate="no">RADE V1</span> a <span translate="no">RADE V2</span> se navzájem neslyší. Vaše značka se vysílá po celou dobu relace; značka druhé stanice se zobrazí na tlačítku stavu.
+            </p>
+            <p>
+                <span translate="no">RADE V1</span>, hned pod ním, je předchozí verze pro stanice, které svůj program ještě neaktualizovaly. Přenáší širokopásmovou řeč (v qFT8 až 6 kHz) v asi 1,5 kHz RF a zůstává použitelný až do asi -2 dB SNR (3 kHz), se zpožděním 120 ms. Stavové tlačítko ukazuje <span translate="no">RADE V1 NO SYNC</span> při hledání a <span translate="no">RADE V1 SYNC 4 dB</span> (odstup signálu od šumu) po zachycení. Přijímač, vysílač, analýza řeči i syntezátor jsou vlastní qFT8 a používají zveřejněná data modelu <span translate="no">RADE V1</span> (uvedená v licencích); vaše značka (z Nastavení) se odesílá v rámci konce relace při každé relaci, jak to dělají stanice RADE, a značka druhé stanice, přijatá na konci její relace, se na minutu zobrazí na tlačítku stavu (například <span translate="no">RADE V1 NO SYNC HB9IPH</span>) i v surovém protokolu zpráv. PTT, VOX a paměti fungují s TX ON jako u ostatních podrežimů, platí stejné limity vysílání a obě stanice musí používat stejný podrežim. Je experimentální, stejně jako <span translate="no">FreeDV</span>.
             </p>
             <p class="mode-specs"><strong>Specifikace:</strong> <span translate="no">FreeDV 700D</span>: OFDM, 17 datových nosných s
                 rozestupem 55,6 Hz (zvuk 1000-2000 Hz), koherentní QPSK s jednou pilotní řadou na každých 8 symbolů,
@@ -4684,6 +4761,7 @@
                 <li><strong>Červený řádek</strong>: <span translate="no">Stiskněte TX ON pro vysílání</span>. Dokud je vidět, je vaše klíčování trénink.</li>
                 <li><strong>Řádek dekodéru</strong>: Je tam, kde je ve FT8 výběr zpráv. Ukazuje text stanice ve vašem filtru bíle a to, co vysíláte, zeleně, nejnovější vpravo. Klepnutí na značku ji nabídne jako cíl; klepnutí kamkoli jinam zobrazí celý rozhovor na té frekvenci místo spektrogramu, nejnovější dole (tažením si přečtete starší text), a řádek dekodéru se změní v malý vodopád: krátké klepnutí na něj vrátí spektrogram a podržení s tažením do strany přeladí.</li>
                 <li><strong>Dekódovaný text na vodopádu</strong>: Každý signál má svůj text napsaný podél své vlastní stopy, takže přečtete celé pásmo najednou: stanice ve vašem filtru zeleně, cíl purpurově, ostatní bíle a to, co vysíláte, žlutě; slovo, které se ještě znovu čte, je kurzívou. Štítek pod přijímacím pruhem ukazuje značku a rychlost stanice, na které jste.</li>
+                <li><strong>Šedá písmena</strong>: Písmeno, u kterého si qFT8 není jistý, že ho přečetl správně, je šedé v řádku dekodéru i ve vodopádu. Nic se za něj nedoplňuje.</li>
                 <li><strong>Ladicí kolečko</strong>: frekvenční stupnice. Tažením po ní posouváte zvolenou značku (a rádio, když značka dojde na okraj). Klepnutí nebo tažení ve vodopádu posune značku přímo.</li>
                 <li><strong>Přechod na frekvenci</strong>: klepnutím na pruh s bílou čárou síly signálu zadáte frekvenci v kHz.</li>
             </ol>
@@ -5125,7 +5203,9 @@
                 <li><strong><span translate="no">REV</span></strong>: prohodí oba tóny, pro stanici, která je vysílá obráceně. Dokud je zapnuté, je jantarové.</li>
                 <li><strong><span translate="no">FILTER</span></strong> a <strong><span translate="no">NR</span></strong>: přijímací filtr a potlačení šumu.</li>
                 <li><strong>Paměti</strong>: Připravené zprávy se stejnými makry jako v <span translate="no">CW</span>. Klepnutí jednu odešle. Zpráva s prázdným polem je ztlumená: klepněte na ni a uvidíte, co chybí. <strong>Klávesnice</strong> (a <strong>Hlas</strong> na telefonu a iPhonu) jsou na konci seznamu.</li>
-                <li><strong>Řádek dekodéru</strong>: text stanice pod přijímací značkou, zeleně; co vysíláte, červeně. Klepněte na něj (kamkoli kromě značky) a místo spektrogramu uvidíte celý rozhovor na té frekvenci; klepnutím na malý spektrogram, který řádek nahradí, se vrátíte.</li>
+                <li><strong>Řádek dekodéru</strong>: text stanice pod přijímací značkou, zeleně; co vysíláte, červeně. Klepněte na něj (kamkoli kromě značky) a místo spektrogramu uvidíte celý rozhovor na té frekvenci; klepnutím na malý spektrogram, který řádek nahradí, se vrátíte.
+                    Chvíli po skončení relace ji qFT8 přečte podruhé jako celek a text opraví, takže se může změnit
+                    jedno nebo dvě písmena.</li>
                 <li><strong>Přijímací značka a její popisek</strong>: popisek ukazuje značku, rychlost a zdvih stanice pod značkou. Klepnutím poblíž signálu se značka nastaví na jeho střed.</li>
                 <li><strong>Stanice s jiným nastavením</strong>: Když stanice pod pruhem používá jinou rychlost, jiný zdvih nebo jiné pořadí tónů než vy, její popisek zjantarovatí a tlačítka <span translate="no">BAUD</span>, <span translate="no">SHIFT</span> nebo <span translate="no">REV</span>, která se liší, zjantarovatí a ukazují <code>převzít</code> s hodnotou té stanice. Klepněte na popisek nebo na jedno z těch tlačítek a qFT8 převezme všechny hodnoty té stanice, abyste jí mohli odpovědět.</li>
                 <li><strong>Jiné signály</strong>: Jejich text se píše podél jejich vlastních stop. Jen stanice pod pruhem příjmu ukazuje, čím se liší od vašeho nastavení.</li>
@@ -5357,7 +5437,7 @@
 
             <h3 id="meteor-settings">Nastavení &gt; <span translate="no">METEOR</span></h3>
             <p>
-                <span translate="no">METEOR</span> (řádek <span translate="no">METEOR</span> (experimentální) ve výběru režimu) obsahuje režimy pro meteorický rozptyl popsané v <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorický rozptyl</a>. QSO se zapisují jako <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> se <span translate="no">SUBMODE=ISCAT-A</span> nebo <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> se <span translate="no">SUBMODE=FSK315</span> a vysokorychlostní <span translate="no">CW</span> jako <span translate="no">MODE=CW</span>; spoty jdou na <span translate="no">PSKReporter</span> s vlastním názvem režimu. Kmitočty (stupnice USB): 10 m <span translate="no">28.140</span> MHz, 6 m <span translate="no">50.270</span> MHz, 2 m <span translate="no">144.370</span> MHz v Oblasti 1 a <span translate="no">144.140</span> MHz v Oblastech 2 a 3; jakýkoli jiný kmitočet s pásmem Jiné.
+                <span translate="no">METEOR</span> (řádek <span translate="no">METEOR</span> (experimentální) ve výběru režimu) obsahuje režimy pro meteorický rozptyl popsané v <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorický rozptyl</a>. QSO se zapisují jako <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> se <span translate="no">SUBMODE=ISCAT-A</span> nebo <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> se <span translate="no">SUBMODE=FSK315</span> a vysokorychlostní <span translate="no">CW</span> jako <span translate="no">MODE=CW</span>; jejich reporty se zapisují tak, jak byly vyměněny (<span translate="no">27</span>, <span translate="no">39</span>), ne v dB; spoty jdou na <span translate="no">PSKReporter</span> s vlastním názvem režimu. Kmitočty (stupnice USB): 10 m <span translate="no">28.140</span> MHz, 6 m <span translate="no">50.270</span> MHz, 2 m <span translate="no">144.370</span> MHz v Oblasti 1 a <span translate="no">144.140</span> MHz v Oblastech 2 a 3; jakýkoli jiný kmitočet s pásmem Jiné.
             </p>
             <ul>
                 <li>Podrežim (FSK441): podrežimy výběru ve spodní liště.</li>
@@ -6267,18 +6347,42 @@
                 vyslán, nebo vůbec, místo aby dorazil zašuměný jako v <span translate="no">SSTV</span>. Vyberte
                 <strong><span translate="no">HamDRM</span></strong> v sekci OBRÁZKY na kartě HAM: používá
                 panel obrázků <a href="#sstv-mode"><span translate="no">SSTV</span></a>, se stejným obrázkem, styly,
-                pásem a galerií. qFT8 pracuje s obvyklým signálem <span translate="no">HamDRM</span>: režim odolnosti A,
-                šířka 2,5 kHz, na <span translate="no">USB</span> rádia.</p>
+                pásem a galerií. qFT8 pracuje s obvyklým signálem <span translate="no">HamDRM</span>: režim odolnosti A, B, E,
+                šířka 2,5 / 2,3 kHz, na <span translate="no">USB</span> rádia.</p>
             <ul>
                 <li><strong>Příjem</strong>: oblast zpráv říká "hledání", pak odstup signálu od šumu a kolik
                     segmentů obrázku dorazilo (a značku odesílatele). Obrázek se zobrazí a uloží do
                     pásu, jakmile dorazí celý soubor; s obvyklou ochranou Reed-Solomon se ztracené segmenty obnoví.
                     Obrázky JPEG a JPEG 2000 se zobrazí; soubor jiného druhu se ohlásí, ale nezobrazí.</li>
                 <li><strong>Vysílání</strong>: načtěte obrázek a stiskněte ODESLAT jako v <span translate="no">SSTV</span>. Výběr
-                    režimu ve spodní liště nabízí <span translate="no">HamDRM QAM4</span> (nejodolnější a
+                    režimu ve spodní liště nabízí <span translate="no">HamDRM B QAM4</span> (nejodolnější a
                     nejpomalejší), <span translate="no">QAM16</span> a <span translate="no">QAM64</span> (nejrychlejší, potřebuje dobrý
                     signál), každý s počtem sekund. Obrázek odejde jako JPEG 320 x 240 pojmenovaný podle vaší značky,
                     s ochranou Reed-Solomon, v rámci <a href="#tx-limit">limitu nepřetržitého vysílání</a>.</li>
+            </ul>
+        </section>
+
+        <section id="nds500-mode">
+            <h2><span translate="no">NDS-500</span> (digitální obrázky v 500 Hz, experimentální)</h2>
+            <p><span translate="no">NDS-500</span> posílá malý obrázek jako soubor v signálu širokém pouhých 500 Hz a
+                dlouhém jednu až dvě minuty, který snese slabý signál i únik. Je to nový režim od
+                <span translate="no">HG0MV</span>, zatím jen návrh: qFT8 se řídí návrhem 0.2 jeho popisu a pozdější návrh
+                může signál změnit, takže obě stanice potřebují programy podle stejného návrhu. Když je zachycen obrázek v
+                jiné verzi, oblast zpráv to oznámí.</p>
+            <ul>
+                <li><strong>Kde</strong>: vyberte <strong><span translate="no">NDS-500</span></strong> v sekci OBRÁZKY
+                    na kartě HAM: používá panel obrázků <a href="#sstv-mode"><span translate="no">SSTV</span></a>.
+                    Použijte <span translate="no">USB</span>; signál leží kolem 1500 Hz. Ověřte si, že vaše povolení a
+                    plán pásma dovolují digitální signál této šířky tam, kde vysíláte.</li>
+                <li><strong>Příjem</strong>: oblast zpráv ukazuje odstup signálu od šumu, kolik bloků obrázku dorazilo
+                    a stupeň, ve kterém se vysílá (<span translate="no">R, F, XR</span>). Obrázek se objeví, jakmile
+                    dorazí dost bloků, ať jsou to kterékoli; když se stejný obrázek vysílá znovu, nové bloky se přidají k
+                    už přijatým.</li>
+                <li><strong>Vysílání</strong>: obrázek odejde jako <span translate="no">JPEG</span> o velikosti
+                    nejvýše 3 kB a jeho názvem je vaše značka a čas. Výběr režimu ve spodní liště nabízí
+                    <span translate="no">NDS-500 R</span> (běžný, asi dvě minuty), <span translate="no">F</span> (dvakrát
+                    rychlejší, pro dobrý signál) a <span translate="no">XR</span> (pro slabé signály, dvakrát delší), v
+                    rámci <a href="#tx-limit">limitu nepřetržitého vysílání</a>.</li>
             </ul>
         </section>
 
@@ -6487,7 +6591,7 @@
                 a meteorických režimů).
                 <strong>PRACOVAT</strong> připraví meteorický rozptyl: MSK144 na 6 m s periodou 15 s na volací frekvenci vaší oblasti (50.280 MHz v Evropě,
                 50.260 MHz v Americe), s vysíláním v první nebo druhé periodě podle obvyklého pravidla pro váš směr; ostatní tlačítka
-                vyberou 2 m, 10 m nebo jeden z režimů METEOR. TX zůstane vypnuté: stiskněte <strong><span translate="no">TX ON</span></strong>, až budete připraveni, a <span translate="no">AUTO</span> provede QSO.
+                vyberou 2 m, 10 m nebo jeden z režimů METEOR. Tlačítko nikdy nezapne TX, a když něco změní (režim, pásmo, délku periody nebo periodu, ve které vysíláte), vypne ho: stiskněte <strong><span translate="no">TX ON</span></strong>, až budete připraveni, a <span translate="no">AUTO</span> provede QSO.
             </p>
             <p>
                 Pozorovatel oblohy ukazuje radiant každého aktivního roje s jeho kódem (vyberte jeden pro směr, výšku a četnost)
@@ -6540,6 +6644,7 @@
                 <li>Pro satelit, který vaše rádio nedokáže naladit přímo (QO-100), nastavte oscilátory konvertorů v
                     <strong>Nastavení &gt; Mapa světa</strong>: přijímací konvertor (LNB, 9750 MHz, pokud to nezměníte)
                     a vysílací konvertor.</li>
+                <li>Vysílání, které by Dopplerova korekce posunula mimo pásmo, se neodešle. U <span translate="no">QO-100</span> s rádiem, které qFT8 nedokáže rozpoznat, a bez zadaného vysílacího konvertoru se jednou pro každé rádio zeptá, zda se rádio ladí na 2400 MHz samo.</li>
                 <li>Když je ve výběru režimů zaškrtnuto <strong>Experimentální</strong>, qFT8 také nastaví tón CTCSS
                     satelitu FM na IC-9700, IC-705, FT-991, TS-2000 a FT-817 / FT-857 / FT-897 (experimentální, zatím
                     nevyzkoušeno na skutečném rádiu) a po skončení ho zase vypne.</li>
@@ -6729,13 +6834,13 @@
             <p>
                 Odhad je vlastní model qFT8, postavený na zveřejněné metodě ITU pro KV s měsíčními mapami ionosféry a dnešním
                 slunečním tokem a Kp; během geomagnetické bouře se trasy blízko pólů zobrazují o jednu úroveň níže a pro 6 m a výše
-                odhad není. <strong>METEORICKÉ ROJE</strong> pod mřížkou vypisuje roje příštích 60 dní (maximum
+                odhad není. Počítá s běžnou stanicí na obou koncích: zahradní anténou ve výšce asi 10 m a rušením z domácnosti; s lepšími anténami je možné víc. Nyní a další dvě hodiny vycházejí z hlášení WSPR za poslední hodinu. <strong>METEORICKÉ ROJE</strong> pod mřížkou vypisuje roje příštích 60 dní (maximum
                 v UTC, ZHR a data aktivity) a kdy je každý radiant ve vašem místě nad obzorem; se značkou nebo
                 lokátorem zadaným výše uvede hodiny, kdy je radiant nejsilnějšího nadcházejícího roje nad obzorem na obou koncích,
                 pro domluvené spojení odrazem od meteorických stop (meteor scatter), a ve které 15sekundové periodě vysíláte s <span translate="no">MSK144</span>
                 (<span translate="no">FST4</span> nebo <span translate="no">Q65</span> pro dlouhé, slabé stopy). Mapy
                 ionosféry a seznam rojů (asi 190 KB) se jednou stáhnou ze serveru qFT8 a uchovají, takže předpověď
-                pak funguje i offline, dokud je zaškrtnuto <strong>Stahovat data nástroje Předpověď (mapy ionosféry, meteorické roje)</strong> v Nastavení &gt; <strong>Zdroje dat</strong> (na začátku je); dokud nejsou v
+                pak funguje i offline, dokud je zaškrtnuto <strong>Stahovat data nástroje Předpověď (mapy ionosféry, meteorické roje, hlášení WSPR za poslední hodinu)</strong> v Nastavení &gt; <strong>Zdroje dat</strong> (na začátku je); dokud nejsou v
                 zařízení, zobrazuje se jednodušší odhad.
             </p>
 
@@ -7202,6 +7307,8 @@
             <h3 id="swl-devices">Zařízení pro poslech</h3>
             <p>
                 Přijímač zvolte v <strong>Nastavení &gt; Konfigurace rádia &gt; Zařízení</strong>. Řádky <span translate="no">SDR</span> mají v tomto seznamu vlastní skupinu; pod zvoleným řádkem qFT8 ukáže několik nastavení, která přijímač potřebuje, a stavový řádek (&ldquo;Připojování k ...&rdquo;, &ldquo;Připojeno k ... (2.4 MS/s)&rdquo;, nebo proč není připojen).
+                Když je kmitočet mimo rozsah, který přijímač pokrývá, qFT8 zůstane připojen a stavový řádek uvádí,
+                jaký rozsah přijímač pokrývá; příjem pokračuje, jakmile se do něj naladíte zpět.
             </p>
             <dl class="rows">
                 <div>
@@ -7592,7 +7699,10 @@
                     počasí a snímky meteorologických družic a stanice <span translate="no">FM</span> podle jejich kódu
                     <span translate="no">RDS</span> a názvu. Počítají se do diplomů <span translate="no">SWL</span>;
                     nikdy se neposílají na eQSL a nejsou v exportu <span translate="no">ADIF</span>
-                    (<span translate="no">CSV</span> je má, se slyšeným názvem v posledním sloupci).</li>
+                    (<span translate="no">CSV</span> je má, se slyšeným názvem v posledním sloupci).
+                    Seznam přijímače signálů zůstane 24 hodin zachován, když přejdete na jiný signál a vrátíte se;
+                    zprávy <span translate="no">NAVTEX</span> a meteorologické zprávy i po novém spuštění. Seznamy
+                    volání lodí (<span translate="no">DSC</span>), pagerů a dat z letadel zmizí, když je opustíte.</li>
                 <li>Nahrávání se řídí jedním pravidlem: účet eQSL <span translate="no">SWL</span> zapíše každou slyšenou stanici pod tento účet (amatérský účet eQSL je odmítnut); <span translate="no">PSK Reporter</span> a <span translate="no">WSPRnet</span> hlásí každý spot pod vaší volací značkou i pod vaším identifikátorem <span translate="no">SWL</span>, každým, který je nastaven; Nastavení ukazuje jména pod každým polem.</li>
                 <li><strong>Cizí <span translate="no">SDR</span>:</strong> když vyberete síťový přijímač na
                     internetové adrese (veřejný <span translate="no">KiwiSDR</span> nebo webový přijímač), qFT8 se
@@ -8362,6 +8472,9 @@
                     Terminál oznámí, že qFT8 běží bez okna, že <span translate="no">TX</span> je vypnuto a zda stránka vyžaduje heslo, a ukáže soukromý odkaz webového ovládání: otevřete ho v prohlížeči ve stejné síti. Část za <code>#k=</code> je klíč odkazu: nechte si ho pro sebe. Zobrazuje se jen v terminálu a nikdy se nezapisuje do souboru záznamu qFT8. <code>Ctrl+C</code> zastaví qFT8 a vrátí rádio na příjem.
                 </p>
                 <p>
+                    Totéž se stane, když se okno zavře, odhlásíte se nebo se počítač vypne. Když je program ukončen násilím (například ve Správci úloh) nebo vypadne proud, už to udělat nemůže: vysílání pak ukončí jen vlastní časovač vysílání rádia (TOT), proto ho v nabídce rádia zapněte, pokud ho má. Aby ve Windows běžel bez okna, spusťte ho úlohou Plánovače úloh, která běží bez ohledu na to, zda jste přihlášeni.
+                </p>
+                <p>
                     <span translate="no">TX</span> je při takovém spuštění vždy vypnuto. Zapne ho jen tlačítko <span translate="no">TX</span> webového ovládání.
                 </p>
 
@@ -8395,6 +8508,40 @@ cd qFT8
                     Pak otevřete zobrazený odkaz na telefonu. Raspberry Pi 4 nebo 5 dekóduje <span translate="no">FT8</span> včas; rychlejší počítač najde více nejslabších signálů.
                 </p>
                 <a href="#top" class="back-to-toc">&uarr; Zpět na obsah</a>
+            </section>
+
+            <section id="decode-recording">
+                <h3>Dekódování nahrávky (příkazový řádek)</h3>
+                <p>
+                    V terminálu může počítačový program dekódovat jednu zvukovou nahrávku a vypsat vše, co v ní je:
+                </p>
+                <pre><code>qFT8 --decode ft8 --decode-file band.wav</code></pre>
+                <p>
+                    Používá dekodéry qFT8 v plné hloubce a bez časového limitu. Na pásmu musí dekódování skončit včas před dalším vysíláním; zde trvá tak dlouho, jak potřebuje, takže může najít víc. Neotevře se žádné okno, vaše nastavení ani deníky se nepoužijí ani nezmění a nepoužije se žádné rádio, zvukové zařízení ani síť. Na konci vypíše jeden řádek na zprávu:
+                </p>
+                <pre><code># qFT8 3.52, FT8, band.wav, 15.00 s
+# UTC   SNR   DT Freq   Message
+000000   2 -0.1  612 ~  CQ K1ABC FN42
+000000  -9  0.0 1185 ~  W9XYZ K1XYZ -11
+000000  -3  0.1 1740 ~  CQ W1ABC EM10
+000000  -8  0.2 2233 ~  K1ABC W9ABC EN37
+# 4 messages in 1 slot</code></pre>
+                <p>
+                    Je to čas, síla signálu v dB, časový posun v sekundách, zvuková frekvence v Hz a zpráva.
+                </p>
+                <ul>
+                    <li><strong>Módy</strong>: <code>ft8</code>, <code>ft4</code>, <code>ft2</code>, <code>lq8</code>, <code>lq4</code>, <code>lq2</code>, <code>lq16</code>, <code>cw</code>, <code>rtty</code>, <code>sstv</code></li>
+                    <li><strong>Soubor</strong>: soubor WAV s libovolnou běžnou vzorkovací frekvencí. Ze stereofonního souboru se použije první kanál.</li>
+                    <li><strong>FT8, FT4, FT2 a módy LQ</strong>: nahrávka se od prvního vzorku rozdělí na sloty. Pokud víte, kdy začala, přidejte například <code>--start 14:30:15</code> (UTC): sloty se pak řídí hodinami. Soubor s názvem jako <code>261224_143015.wav</code> <code>--start</code> nepotřebuje. V rámci jednoho souboru si qFT8 pamatuje stanice slyšené v předchozích slotech, stejně jako na pásmu; po něm se vše zapomene.</li>
+                    <li><strong>CW a RTTY</strong>: přečte se každá stanice v nahrávce. Chcete-li se naladit na jednu z nich, přidejte její zvukovou frekvenci: <code>--freq 700</code>. Znak <code>?</code> před textem znamená, že jde pravděpodobně o šum.</li>
+                    <li><strong>SSTV</strong>: obrázek se uloží vedle nahrávky jako soubor PNG; <code>--picture picture.png</code> zvolí jiné místo.</li>
+                </ul>
+                <p>
+                    Stejný soubor dá pokaždé stejný výsledek, na pomalém počítači stejně jako na rychlém. Jen mezi počítači s různými druhy procesorů se může velmi slabá zpráva občas lišit. <code>qFT8 --decode --help</code> vypíše všechny volby.
+                </p>
+                <p>
+                    V Linuxu se program volá ve své složce jako <code>./qFT8</code>. Ve Windows je to <code>qFT8.exe</code>; ve skriptu napište <code>start /wait /b qFT8.exe</code>, aby Windows počkal na výsledek. V macOS je to <code>/Applications/qFT8.app/Contents/MacOS/qFT8</code>.
+                </p>
             </section>
 
             <section id="bridge">
@@ -8490,6 +8637,9 @@ cd qFT8
                     Terminál při prvním spuštění vypíše heslo a ponechá si ho pro další spuštění. Nechte terminál
                     otevřený: bridge běží, dokud je otevřený. <code>Ctrl+C</code> nebo zavření terminálu ho zastaví a
                     přepne rádio zpět na příjem.
+                </p>
+                <p>
+                    Totéž se stane, když se okno zavře, odhlásíte se nebo se počítač vypne. Když je program ukončen násilím (například ve Správci úloh) nebo vypadne proud, už to udělat nemůže: vysílání pak ukončí jen vlastní časovač vysílání rádia (TOT), proto ho v nabídce rádia zapněte, pokud ho má. Aby ve Windows běžel bez okna, spusťte ho úlohou Plánovače úloh, která běží bez ohledu na to, zda jste přihlášeni.
                 </p>
                 <p>Volby, které se mohou hodit, zadané za <code>--bridge</code>:</p>
                 <ul>
@@ -9871,11 +10021,9 @@ cd qFT8
         <p>
             Copyright &copy; 2026, <a href="https://www.luisquesada.com"><span translate="no">Luis Quesada Torres</span></a> (<a href="https://www.qrz.com/db/HB9IPH">HB9IPH</a>). Všechna práva vyhrazena.
         </p>
-        <p>
-            Obsahuje části těchto projektů: usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, zdarma pro radioamatérskou komunitu), SatNOGS DB (CC BY-SA 4.0), CelesTrak a běhové prostředí Java Eclipse Temurin / BellSoft Liberica (OpenJDK) (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Žádný z těchto autorů ani projektů třetích stran qFT8 nezaštiťuje a není s ním nijak spojen.
-        </p>
         <div class="footer-links">
-            <a href="../../cs/">Hlavní stránka</a> - <a href="../../privacy/">Zásady ochrany osobních údajů</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Licence</a>
+            <a href="../../cs/">Hlavní stránka</a> - <a href="../../privacy/">Zásady ochrany osobních údajů</a>
+            <a href="../../license/" class="lic-btn">Licence</a>
         </div>
     </div>
 

@@ -175,6 +175,7 @@
                 <li><a href="#mode-beacons"><span translate="no">NCDXF</span>-majakat (<span translate="no">BCN</span>)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (kuvat)</a></li>
                 <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (digitaaliset kuvat)</a></li>
+                <li><a href="#nds500-mode"><span translate="no">NDS-500</span> (digitaaliset kuvat 500 Hz:n kaistalla)</a></li>
                 <li><a href="#mfsk-pictures-mode">Kuvat lajeissa <span translate="no">MFSK</span>, <span translate="no">THOR</span>, <span translate="no">IFKP</span> ja <span translate="no">FSQ</span></a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (kuvat vesiputouksella)</a></li>
                 <li><a href="#satellites">Satelliitit ja kartan kompassi</a></li>
@@ -191,6 +192,7 @@
                         <li><a href="#tx-limit">Jatkuvan lähetyksen raja</a></li>
                         <li><a href="#remote-control">Kaukokäyttö-verkkopalvelin</a></li>
                         <li><a href="#webserver-headless">qFT8:n käyttö ilman näyttöä (kaukokäytön verkkopalvelin)</a></li>
+                        <li><a href="#decode-recording">Tallenteen dekoodaus (komentorivi)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
                         <li><a href="#info-server">qFT8:n infopalvelin (vain luku)</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
@@ -235,16 +237,13 @@
             </p>
 
             <p>
-                qFT8 on ilmainen sovellus, jossa ei ole mainoksia. Sen lähdekoodin lisenssi päätetään, kun lähdekoodi julkaistaan (<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">LICENSE</a>).
+                qFT8 on ilmainen sovellus, jossa ei ole mainoksia. Sen lähdekoodin lisenssi päätetään, kun lähdekoodi julkaistaan (<a href="../../license/">LICENSE</a>).
             </p>
 
             <p>
                 <a href="https://www.luisquesada.com" target="_blank"><span translate="no">Luis Quesada Torres</span></a> (<a href="https://www.qrz.com/db/HB9IPH" target="_blank">HB9IPH</a>) kehitti qFT8:n vuonna 2026, omistaa tekijänoikeuden ja pidättää kaikki oikeudet.
             </p>
 
-            <p>
-                qFT8 sisältää osia seuraavista: usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, ilmainen radioamatööriyhteisölle), SatNOGS DB (CC BY-SA 4.0), CelesTrak ja Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Yksikään näistä kolmannen osapuolen tekijöistä tai projekteista ei tue qFT8:aa eikä ole sidoksissa siihen.
-            </p>
 
 
             <h3>Tärkeimmät ominaisuudet</h3>
@@ -622,7 +621,7 @@
                 <li>Ensimmäisellä kerralla, kun lähetät tai painat TUNE-painiketta qFT8:n käynnistyksen jälkeen, kaiutinkuva ja laitteen liukusäätimen
                     nuppi häipyvät harmaasta valkoiseen ja takaisin viiden sekunnin ajan muistuttaakseen, että tämä taso
                     ratkaisee, kuinka kovaa radiota ohjataan. Koskettaminen lopettaa sen.</li>
-                <li>Kun vedät liukusäädintä, sen arvo prosentteina näkyy vieressä.</li>
+                <li>Kun vedät liukusäädintä, sen arvo prosentteina näkyy vieressä. Pienet − ja + kunkin liukusäätimen vieressä siirtävät sitä 3 pistettä painallusta kohti; jatka pitämällä painettuna. Kapea ikkuna ei näytä niitä.</li>
                 <li><strong>qFT8 ei muuta mitään muuta tietokoneen ääniasetuksissa.</strong> Se ei koskaan muuta äänilaitteen muotoa tai näytteenottotaajuutta (Windowsissa laitteen ominaisuuksien <em>Oletusmuoto</em>), sen parannuksia eikä sitä, mikä laite on oletus, ja painike, joka tarjoaa tällaista muutosta, tekee sen vain, kun painat sitä. Tällä liukusäätimellä asettamasi äänenvoimakkuus pysyy, kun qFT8 suljetaan, kuten järjestelmän omalla äänenvoimakkuuden säätimellä. Jos toinen ohjelma näyttää radion äänen väärin qFT8:n käytön jälkeen, tarkista, mitä qFT8:aa varten muutettiin käsin, myös radion omista valikoista: jotkin radiot lähettävät USB-äänikorttinsa kautta joko tavallista ääntä (qFT8:n kaltaisille ohjelmille) tai I/Q:ta (SDR-ohjelmille).</li>
             </ul>
 
@@ -723,7 +722,7 @@
             <ul>
                 <li><strong>Tekstikentät</strong> ottavat vastaan kaikki näppäimet tavalliseen tapaan: kirjoita kutsumerkki, viesti tai haku. Enter vahvistaa
                     valintaikkunan tekstikentän. Kopiointi ja liittäminen toimivat: <strong>Ctrl</strong> Windowsilla ja Linuxilla, <strong>Cmd</strong>
-                    macOS:llä (Ctrl toimii siellä myös).</li>
+                    macOS:llä (Ctrl toimii siellä myös). Hiiren oikea painike avaa valikon: <strong>Leikkaa</strong>, <strong>Kopioi</strong>, <strong>Liitä</strong>, <strong>Valitse kaikki</strong>.</li>
                 <li><strong>Esc</strong> sulkee valintaikkunan, ruutuikkunan, koko näytön kartan sekä QSO-editorin tai
                     kirjauksen.</li>
                 <li><strong>Ctrl-S</strong> (<strong>Cmd-S</strong> macOS:llä) tallentaa QSO-editorissa.</li>
@@ -794,7 +793,7 @@
             </p>
             <ul>
                 <li>Kirjautumistiedot, salasanat ja <span translate="no">LoTW</span>-varmenne ovat tiedostossa vain,
-                    jos valitset <strong>Sisällytä kirjautumistiedot ja salasanat</strong>. Tiedosto ei ole suojattu:
+                    jos valitset <strong>SALASANOINEEN</strong>. Tiedosto ei ole suojattu:
                     <strong>älä koskaan jaa tiedostoa.</strong></li>
                 <li>Siinä ei ole QSO:ita: siirrä loki <a href="#adif-import-export">ADIFilla</a> tai anna
                     <a href="#qft8-log">qFT8-lokipalvelinten</a> kopioida se.</li>
@@ -830,7 +829,7 @@
                     ne): <code>--list-devices</code> luettelee jokaisen sarjaportin ja äänilaitteen, jonka qFT8 näkee, ja lopettaa; <code>--addresses</code> luettelee tämän tietokoneen verkko-osoitteet (mitä <code>--bind</code> hyväksyy: <code>all</code>, <code>localhost</code> ja jokainen osoite verkkoineen) ja lopettaa;
                     <code>--port &lt;device&gt;</code> asettaa oletussarjaportin (<code>COM3</code>,
                     <code>/dev/ttyACM0</code>); <code>--qft8_profile &lt;folder&gt;</code> valitsee profiilikansion;
-                    <code>--bridge</code> käynnistää bridgen; <code>--webserver</code> ajaa qFT8:n ilman ikkunaa, verkkokaukosäädin avoinna; <code>--video-mode=&lt;mode&gt;</code> piirtää ikkunan toisella tavalla kyseisen käynnistyksen ajan, vaikka qFT8:aa ei saataisi auki niin pitkälle, että asetusta <strong>Videotila</strong> voisi vaihtaa Asetuksissa (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> piirtää ikkunan OpenGL:llä (katso
+                    <code>--bridge</code> käynnistää bridgen; <code>--webserver</code> ajaa qFT8:n ilman ikkunaa, verkkokaukosäädin avoinna; <code>--decode</code> dekoodaa <a href="#decode-recording">tallenteen</a>; <code>--video-mode=&lt;mode&gt;</code> piirtää ikkunan toisella tavalla kyseisen käynnistyksen ajan, vaikka qFT8:aa ei saataisi auki niin pitkälle, että asetusta <strong>Videotila</strong> voisi vaihtaa Asetuksissa (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> piirtää ikkunan OpenGL:llä (katso
                     <a href="#pc-trouble">Jos jokin ei toimi</a>).</li>
             </ul>
 
@@ -922,6 +921,8 @@
                 <li><a href="#bridge">qFT8 bridge</a>: radion vieressä oleva tietokone, Raspberry Pi tai Android-puhelin tai -tabletti, johon radio on kytketty USB:llä. iPhonen tai iPadin qFT8 ohjaa silloin radiota oman verkkosi kautta kuin se olisi kytketty suoraan, taajuus ja lähetys mukaan lukien. Tietokone, jolla ei ole muuta tehtävää, myös näytötön palvelin, voi ajaa bridgeä <a href="#bridge-headless">komentoriviltä, ilman ikkunaa</a>.</li>
             </ul>
 
+            <p id="iphone-qmx">Kaapelilla kytketty <span translate="no">QMX</span> tarvitsee nämä asetukset omissa valikoissaan: <span translate="no">VOX = on, CAT timeout = off, Rise threshold = 80, Fall threshold = 60, IQ Mode = DISABLED</span>. <span translate="no">qFT8</span>: <strong>Tuota ääni äänenvoimakkuudella</strong> 90-100 %.</p>
+
             <a href="#top" class="back-to-toc">&uarr; Takaisin sisällykseen</a>
         </section>
 
@@ -956,7 +957,7 @@
             <div class="highlight">
                 <p><strong>Perusperiaate:</strong> qFT8 toimii laitteessa. Itsestään se menee verkkoon vain etsiäkseen uudemman version, asettaakseen kellon, ladatakseen julkisia tietoja, kysyäkseen, kuka on kuullut kutsusi, ja hakeakseen lokisi asemien nimet. Jokaisen näistä voi kytkeä pois, tai kaikki kerralla asetusten kohdasta <strong>Internet-toiminnot</strong>. Yhteydet, spotit ja raportit lähetetään vasta, kun määrität palvelun, kytket valinnan päälle tai lähetät ne itse.
                 </p>
-                <p>Lisätietoja: qFT8:n <a href="../../privacy/">tietosuojakäytäntö</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">lisenssi</a>.</p>
+                <p>Lisätietoja: qFT8:n <a href="../../privacy/">tietosuojakäytäntö</a> - <a href="../../license/">lisenssi</a>.</p>
             </div>
 
             <h3 id="mandatory-callsign">Anna kutsumerkki</h3>
@@ -1110,6 +1111,14 @@
                         <a href="#late-decode">myöhäinen dekoodaus</a>.</li>
                     <li><strong>Kutsu asemia, vaikka ne eivät kutsuneet CQ:ta</strong> (Asetukset &gt; Automaattinen
                         toiminta): AUTO saa kutsua myös asemia, jotka on kuultu mutta jotka eivät kutsu CQ:ta.</li>
+                    <li><strong>Näytä seuraavat bandit alapalkin bandinvalitsimessa</strong> (Asetukset &gt; Bandien
+                        valinta): tässä voit ottaa käyttöön muita kaistoja, kuten 2 m ja 70 cm. Kaistaluettelossa on
+                        aluksi vain tavalliset kaistat; rastita muut haluamasi: 2 m, 70 cm, 23 cm ja 13 cm, 4 m (näkyy
+                        vain ITU:n alueella 1) ja 11 m (CB). Ne ovat sitten kaistapainikkeen luettelossa kuten mikä
+                        tahansa muu kaista, ja niillä on käyttämäsi lajin tavallinen taajuus, jos lajilla on siellä
+                        sellainen, esimerkiksi <span translate="no">FT8</span>:lla 144.174 ja 432.174 MHz. Jos taajuus ei
+                        ole luettelossa, rastita samalla sivulla yksi kohdan <strong>Omat bandit</strong> riveistä (A–E)
+                        ja anna taajuus kilohertseinä. Radiosi täytyy kattaa kaista.</li>
                 </ul>
             </section>
 
@@ -1271,6 +1280,28 @@
                     vasta vastaanotettuaan kutsumerkin kokonaan (CQ-kutsussasi tai kutsussasi); raportteja ei voi vaihtaa
                     sellaisen aseman kanssa, jonka kutsumerkki on myös epästandardi tai päättyy /P tai /R.</li>
                 </ul>
+
+            <h4 id="prefix-callsign">Esimerkki: kutsumerkki, jossa on maan etuliite</h4>
+            <p>ER1XYZ on Romaniassa ja kutsuu CQ:ta tunnuksella <code translate="no">YO/ER1XYZ</code>; HB9IPH vastaa. Merkeissä <code translate="no">&lt; &gt;</code> oleva kutsumerkki lähetetään lyhyenä koodina.</p>
+            <ul>
+                <li><span translate="no">FT8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47</code><br>
+                    <code translate="no">HB9IPH &lt;YO/ER1XYZ&gt; -10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH R-12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; YO/ER1XYZ RR73</code><br>
+                    <code translate="no">YO/ER1XYZ &lt;HB9IPH&gt; 73</code></li>
+                <li><span translate="no">LQ8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ KN34</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47 -12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; &lt;YO/ER1XYZ&gt; R-10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH 73</code></li>
+            </ul>
+            <ul>
+                <li><span translate="no">FT8</span>: CQ:ssa ei ole tilaa lokaattorille eikä tarkentimelle, kuten POTA, eikä <code translate="no">YO/ER1XYZ</code> lähetä lokaattoriaan koskaan. Asema, joka ei ole vielä vastaanottanut koko kutsumerkkiä, näkee sen tilalla <code translate="no">&lt;...&gt;</code>.</li>
+                <li><span translate="no">LQ8</span>: CQ:ssa kulkee lokaattori tai tarkennin, ei molempia. Kun <code translate="no">YO/ER1XYZ</code> vastaa toisen aseman CQ:hun, se lähettää raportin, mutta ei lokaattoriaan. Tämä koskee enintään 9 merkin kutsumerkkejä; 10–13 merkin kutsumerkillä voi vain kutsua CQ:ta, ilman lokaattoria ja tarkenninta.</li>
+                <li>Jos molemmilla asemilla on tällainen kutsumerkki, FT8:lla ei voi vaihtaa signaaliraportteja; LQ8:lla voi.</li>
+            </ul>
 
             <h4 id="special-messages">Viestit, joita näet mutta et koskaan lähetä</h4>
             <p>
@@ -1555,6 +1586,12 @@
                       <li>Tilassa <span translate="no">TX OFF</span> radio lähettää vain viritystä varten; <span translate="no">TX</span> pysyy sen jälkeen tilassa <span translate="no">OFF</span>.</li>
                       <li>Tilassa <span translate="no">TX ON</span> painike <span translate="no">TUNE</span> vaihtaa ensin tilaan <span translate="no">TX OFF</span>, jotta mikään lähetys ei voi alkaa virityksen aikana. Paina <span translate="no">TX ON</span> uudelleen, kun olet valmis.</li>
                       <li>Lähetyksen ollessa käynnissä, tai radiolla, jota ei voi virittää qFT8:sta, painike on himmennetty eikä tee mitään.</li>
+                      <li>Kun <span translate="no">QMX</span>:n laiteohjelmisto on uudempi kuin
+                          <span dir="ltr" translate="no">1_04_010</span>, <span translate="no">TUNE</span> ei käynnisty
+                          Android-puhelimessa tai -tabletissa, ja kortti kertoo siitä. Käynnistä sen sijaan
+                          <span translate="no">Tune SWR</span> radion omasta valikosta. Voit palata laiteohjelmistoon
+                          <span dir="ltr" translate="no">1_04_010</span>, jotta voit käyttää
+                          <span translate="no">TUNE</span>-toimintoa sovelluksesta.</li>
                       <li><span translate="no">TX</span>:n painaminen virityksen aikana lopettaa sen (<span translate="no">TX OFF</span>).</li>
                       <li>Viritys pysähtyy itsestään radiosi jatkuvan lähetyksen rajaan, kuten ennenkin.</li>
                     </ul>
@@ -1661,8 +1698,7 @@
                         </li>
                         <li><strong>[oma]</strong> (viimeinen rivi): asemat, jotka valitset sivulla <strong>Oma kohde</strong>; se avautuu, kun valitset tämän rivin (ja uudelleen, kun valitset sen sen ollessa jo valittuna; se ei ole Asetuksissa). Ylhäällä on <strong>Kutsu CQ, kun mikään asema ei täsmää</strong> (aluksi valittu): poista valinta, niin <span translate="no">AUTO</span> kuuntelee CQ:n kutsumisen sijaan, kun mikään kuulluista asemista ei ole kohde. Kohdan <strong>Kutsuttavat asemat</strong> alla ovat <strong>DXCC-alueet</strong>, <strong>Maanosat</strong>, <strong>CQ-vyöhykkeet</strong>, <strong>ITU-vyöhykkeet</strong>, <strong>Etuliitteet tai kutsut (pilkuilla erotettuina)</strong> ja <strong>Lokaattorit (pilkuilla erotettuina)</strong>; kussakin luettelossa on <strong>VALITSE KAIKKI</strong> ja <strong>POISTA VALINNAT</strong>. Aluksi kaikki on valittuna, joten jokainen asema on kohde; aseman on sovittava jokaiseen luetteloon. <strong>Niistä suosi</strong> järjestää kohteet, ja <strong>Ohitettavat asemat</strong> -asemia <span translate="no">AUTO</span> ei koskaan kutsu eikä niihin vastaa, kun tämä rivi on valittuna, vaikka ne kutsuisivat sinua. Kohteet merkitään violetilla ja muut asemat himmennetään viivan alapuolelle. Valintasi säilyy, kun valitset toisen rivin.</li>
                     </ul>
-                    Kaikissa tapauksissa samat kriteerit täyttävät asemat järjestetään signaalin voimakkuuden mukaan. Esimerkiksi <span translate="no">Kuka tahansa</span> suosii ensin uusia kutsumerkkejä, mutta niistä voimakkaimmat signaalit ovat luettelon kärjessä.
-                    Kohdekriteerit täyttävät asemat luetellaan aina ensin; lyhyt väli ja rivi ”Alla olevat asemat eivät täytä kohteen ehtoja” erottaa ne muista. Kun mikään asema ei täytä kriteerejä, luettelon yläreunassa näytetään rivi ”Mikään asema ei ole kohde – katso ne alta”.
+                    Kaikissa tapauksissa samat kriteerit täyttävät asemat järjestetään signaalin voimakkuuden mukaan. Esimerkiksi <span translate="no">Kuka tahansa</span> suosii ensin uusia kutsumerkkejä, mutta niistä voimakkaimmat signaalit ovat luettelon kärjessä. Kohdekriteerit täyttävät asemat luetellaan aina ensin; lyhyt väli, jossa on rivi ”Alla olevat asemat: …” (ja syyt, esimerkiksi ”varattuja QSO:ssa, jo työskennelty”), erottaa ne muista. Kun mikään asema ei täytä kriteerejä, tämä rivi on luettelon yläreunassa.
                 </li>
                 <li><strong>Toistuvuus</strong>: Kuinka usein kohteeseen otetaan yhteys:
                     <ul>
@@ -1766,7 +1802,7 @@
                 <li>Asema, jonka valitsit <span translate="no">CALL</span>-painikkeella.</li>
                 <li>Asemat, jotka ovat QSO:ssa kanssasi, pisimmälle edenneet ensin: ne, jotka odottavat 73:asi, sitten ne, jotka lähettivät sinulle raporttinsa, sitten ne, jotka kutsuivat sinua.</li>
                 <li>Bandisi asemat, jotka täyttävät kohde-ehdot, paras osuma ensin. Tasaisessa tilanteessa vahvin signaali ensin; etäisyyteen perustuvalla kohteella etäisyys ratkaisee ensin.</li>
-                <li>Rivi ”Alla olevat asemat eivät täytä kohteen ehtoja”, sitten muut asemat: ensin ne, joita <span translate="no">AUTO</span> voi vielä kutsua, sitten varatut ja jo työskennellyt, kukin osa samassa järjestyksessä.</li>
+                <li>Rivi ”Alla olevat asemat: …”, sitten muut asemat: ensin ne, joita <span translate="no">AUTO</span> voi vielä kutsua, sitten varatut ja jo työskennellyt, kukin osa samassa järjestyksessä.</li>
                 <li>Asemat, joita ei enää kuulla (<span translate="no">GONE</span>), ja aivan alimpana asemat, joiden tunnus ja omasi eivät mahdu yhdessä yhteen viestiin (<span translate="no">TOO LONG</span>).</li>
             </ol>
             <p>
@@ -1950,6 +1986,10 @@
                 kun se on päällä, käsin viritetty radio palautetaan valitsemallesi taajuudelle; kun se on pois, qFT8 seuraa radiota. Valinta sulkeutuu, kun napautat sen ulkopuolelle. Meri-<span translate="no">VHF</span>:ssä,
                 lentoradiossa, yleisradiovastaanottimessa ja signaalivastaanottimissa painike näyttää vain vastaanottimen taajuuden (esimerkiksi
                 156.8) eikä avaa luetteloa; vaihda kaistaa valitsemalla radioamatöörilaji. Verkkokaukosäätimessä jokainen luettelon kaista näyttää samat taajuuspainikkeet.
+                Näppäimistölajeissa (<span translate="no">RTTY</span>, <span translate="no">PSK</span>,
+                <span translate="no">Olivia</span>, <span translate="no">THOR</span> ja muut) itse kirjoittamasi tai
+                virittämäsi taajuus muistetaan kyseiselle lajille ja kaistalle: qFT8 palaa sille, ja luettelo näyttää
+                sen vakiotaajuuden vieressä.
             </p>
             <p>
                 Bandin vaihto qFT8:n lähettäessä (bandivalitsimella, tietokoneen bandiruudusta, verkkokaukosäätimellä, toiselle bandille kirjoitetulla taajuudella tai lähetelajin vaihdolla, joka muuttaa taajuutta) päättää ensin kyseisen lähetyksen: radio palaa vastaanotolle ja vasta sitten se saa uuden taajuuden, joten viritin tai vahvistin ei koskaan näe taajuuden vaihtoa lähetystehon ollessa päällä. <span translate="no">TX</span> pysyy tilassa <span translate="no">ON</span>, ja seuraavalla jaksolla lähetetään uudella bandilla.
@@ -2049,7 +2089,7 @@
                 <li><strong>Vuorovaikutteinen kartta ja sen hallinta</strong>:
                     <ul>
                         <li><strong>Liikkuminen</strong>: Vedä siirtääksesi karttaa sulavasti maapallon ympäri; kartta jatkuu vaakasuunnassa päivämäärärajan yli. Nipistä kahdella sormella lähentääksesi ja loitontaaksesi.</li>
-                        <li><strong>Karttateemat</strong>: Vaihda kartan väripalettien välillä (muun muassa <em>Valoisa tulevaisuus</em>, <em>Maa</em>, <em>Keskiyönsininen</em> ja yksiväriset) ylätyökalupalkista.</li>
+                        <li><strong>Karttateemat</strong>: valitse kartan ulkoasu pienistä kuvista sen asetuksissa: katso <a href="#settings-themes">Teemat</a>.</li>
                         <li><strong>Koordinaatit näytöllä</strong>: Näyttää kosketuskohdan maantieteelliset koordinaatit (leveys- ja pituusaste) ja Maidenhead-lokaattorin reaaliajassa.</li>
                     </ul>
                 </li>
@@ -2144,7 +2184,7 @@
                             radion tehoa eikä koskaan kytke lähetykselle palvelinta, joka ilmoittaa, ettei se voi
                             lähettää, ja katkennut yhteys kytkee <span translate="no">TX</span>:n tilaan
                             <span translate="no">OFF</span>. Sitä on toistaiseksi kokeiltu vain simuloiduilla
-                            palvelimilla.</li>
+                            palvelimilla. <span translate="no">TCI</span>:tä käytettäessä <strong>ETSI</strong> osoitteen vieressä näyttää palvelimet, jotka ilmoittavat itsestään verkossasi: valitse yksi napauttamalla.</li>
                         <li><strong>Rig-palvelimet ja SDR-ohjelmat</strong> (kokeellinen, samat rivit, toinen
                             <strong>Tapa</strong>): <strong><span translate="no">Rig server (rigctl
                             protocol)</span></strong> ja <strong><span translate="no">FLrig (XML-RPC)</span></strong>
@@ -2336,6 +2376,8 @@
                     lupailmoituksen.</li>
                 <li>11 m (kansalaisradiokaista, CB, noin 27 MHz) ei ole radioamatöörikaista. qFT8 lähettää siellä vain, jos maasi (kutsumerkkisi tai sijaintisi perusteella) sallii CB:n käyttämässäsi lähetelajissa: puhe (AM, FM, SSB) maissa, joiden CB-säännöt qFT8 tuntee (Yhdysvallat, Kanada, Ranska, Saksa, Iso-Britannia, Espanja, Itävalta, Tšekki, Puola, Ruotsi, Viro, Belgia, Alankomaat, Irlanti, Tanska, Suomi, Norja, Slovakia, Kroatia, Sveitsi, Portugali (AM ja FM), Australia, Uusi-Seelanti); datalajit kuten FT8 vain kanavilla, jotka maa on nimenomaisesti avannut datalle (Saksa ja Portugali kanavat 6, 7, 24, 25; Tšekki kanavat 24, 25). Muualla ja CB-kanavien ulkopuolella (esimerkiksi 27.700 MHz) painikkeessa lukee <span translate="no">NO HAM BAND</span> ja ilmoitus kertoo syyn.</li>
                 <li>Kun kytket <span translate="no">TX</span>:n päälle 11 m:llä ensimmäisen kerran tai siirryt 11 m:lle <span translate="no">TX</span> päällä, qFT8 pyytää sinua kerran hyväksymään, että CB-kanavat, lähetelajit, teho ja laitteet ovat sinun vastuullasi (qFT8 ei koskaan muuta radiosi tehoa). Kunnes vastaat, mitään ei lähetetä; hyväksyminen muistetaan ja <span translate="no">TX</span> pysyy päällä, peruutus kytkee <span translate="no">TX</span>:n pois. Verkkokaukosäädin näyttää saman kysymyksen.</li>
+                <li><span translate="no">FM</span> lähetetään vain 29 MHz:stä ylöspäin (FM-puhe, FM-paketti, <span translate="no">VardeFM</span>), paitsi 11 m:llä siellä, missä maasi sallii sen. 2 m:n ja 70 cm:n FM-kanavilla koko FM-signaalin, noin 6 kHz kummallekin puolelle, on oltava kaistan sisällä. Missään taajuussuunnitelmassa ei ole puhetta 30 m:llä: Yhdysvalloissa qFT8 ei lähetä sitä, muualla se kertoo siitä kerran ja lähettää sen.</li>
+                <li id="tx-own-off">qFT8 kääntää <span translate="no">TX</span>:n itse OFF-tilaan, ja painike kertoo syyn, kun laitteeseen on kytketty muu radio kuin asetuksissa oleva (kunnes vastaat sen korttiin), kun vastaat puheluun, kun puhelin on ollut lepotilassa yhtä jaksoa pidempään ja kun Bluetooth- tai verkkoradio ei ole yhdistettynä kahden peräkkäisen lähetyksen alussa. Se ei koskaan käännä sitä takaisin ON-tilaan: paina <span translate="no">TX ON</span>.</li>
                 <li>Vastaat aina itse luvastasi ja kaistasuunnitelmasta siellä, missä toimit.</li>
             </ul>
 
@@ -2385,6 +2427,7 @@
                     internetistä tai muuten GPS:stä). Ilman internetiä ja GPS:ää
                     <strong>Hätäsynkronointi viesteistä</strong> kuuntelee taajuusaluetta ja asettaa kellon dekoodaamiensa
                     viestien ajoituksen mukaan.</li>
+                <li>Hätäsynkronointi toimii vain lähetelajeissa, joiden jakso on enintään 2 minuuttia.</li>
                 <li><strong>Sijainti (Maidenhead-ruutu)</strong>: lokaattorisi, painikkeella <strong>GPS-SYNK</strong>,
                     ja päivitetäänkö se GPS:stä aina, kun qFT8 käynnistyy (sen jälkeen 30 minuutin välein).</li>
                 <li><strong>Maa</strong>: maa, jota qFT8 käyttää säännöissä siitä, mitä saat vastaanottaa ja lähettää (katso <a href="#swl-legal">Kuuntelu ja laki</a> ja <a href="#tx-legal">Lähettäminen ja laki</a>). Luettelossa ensimmäinen vaihtoehto, <strong>Auto</strong>, käyttää maata, jonka qFT8 tunnistaa (suluissa), sitten tulevat lähimmät maat ja kaikki maat A:sta Z:aan. Toisen maan valinta pyytää vahvistuksen, ja valitsemasi maa muistetaan.</li>
@@ -2429,6 +2472,19 @@
                 <li><strong>Jatka suoritusta taustalla / näytön ollessa sammutettuna</strong>: milloin qFT8 jatkaa työtään taustalla:
                     kun se on yhdistetty radioon CAT:lla, kun bridge on päällä, kun äänilaite on yhdistetty (VOX),
                     kun <span translate="no">TX</span> on päällä, tai aina. Kun <strong>Jatka suoritusta aina</strong> (Android) on päällä, qFT8 jatkaa myös silloin, kun pyyhkäiset sen pois viimeisimmistä sovelluksista: se pysyy yhteydessä radioon, dekoodaa ja lähettää spotteja, ja verkkokaukosäädin toimii. <span translate="no">TX</span> kytketään tilaan <span translate="no">OFF</span>, ja vain <span translate="no">TX</span>-painike kytkee sen takaisin päälle.</li>
+            </ul>
+
+            <h4 id="settings-themes">Teemat</h4>
+            <p>
+                Paina <strong>Sovelluksen väripaletti</strong>, <strong>Spektrogrammin väripaletti</strong> tai <strong>Kartan väripaletti</strong>: sivu näyttää jokaisen teeman pienenä kuvana, ryhmittäin: <strong>Arkiset</strong>, <strong>Vaaleat</strong>, <strong>Yksi väri</strong>, <strong>Hohtavat</strong>, <strong>Materiaalit ja vanhat näytöt</strong>; spektrogrammille myös <strong>Vaihtuvat värit</strong>. Yksi napautus ottaa teeman käyttöön; sivu pysyy auki, joten voit kokeilla useita.</p>
+            <p>
+                Samannimiset teemat kuuluvat yhteen: kun <em>Sinikopio</em> tai <em>LED-taulu</em> on kaikissa kolmessa paikassa, koko sovelluksella on yksi ilme. Teema muuttaa vain ulkoasua; jokainen painike pysyy paikallaan.</p>
+            <ul>
+                <li><em>Käsikonsoli, munankuori</em>, <em>Käsikonsoli, läpinäkyvä</em> ja viisi muuta: sovellus on kuin vanhan käsikonsolin kotelo, ja luettelot ovat sen näytöllä; läpinäkyvien koteloiden läpi näkyy elektroniikka. Spektrogrammissa ja kartalla <em>Käsikonsoli</em> ja <em>Käsikonsoli, harmaa</em> näyttävät tuolta näytöltä.</li>
+                <li><em>Tekstitila</em>, <em>Tekstitila, musta</em>: kirjaimet ja kehykset kuin vanhan tietokoneen näytöllä.</li>
+                <li><em>LED-taulu</em>: tumma, vanhan näyttötaulun punaiset, meripihkanväriset ja vihreät valot. Kartalla vahvistetut maat ovat vihreitä ja lokiin kirjatut punaisia.</li>
+                <li><em>Syaani konsoli väreillä</em>, <em>Vihreä konsoli väreillä</em>, <em>Meripihka väreillä</em>, <em>Yöpunainen väreillä</em>: yksi väri, mutta tilat ja varoitukset säilyttävät punaisen, vihreän ja meripihkan.</li>
+                <li>Spektrogrammi: teemassa <em>Sininen, vihreä, punainen, valkoinen</em> itse väri vaihtuu signaalin voimakkuuden mukaan: kohina on tummansininen, heikko signaali vihreä, vahvempi punainen, vahvin valkoinen. <em>ASCII</em>, <em>Tekstitila</em>, <em>Lamppuseinä</em>, <em>LED-taulu</em>, <em>Yksi bitti</em>, <em>Vanha televisio</em> piirtävät pienen kuvion, joka yhdistää vierekkäisiä taajuuksia: valitse toinen teema, kun haluat erottaa hyvin lähekkäiset asemat.</li>
             </ul>
 
             <h4 id="settings-spectrogram">SPEKTROGRAMMI</h4>
@@ -2571,8 +2627,7 @@
             <p>
                 <strong>VIE</strong> (myös <strong>VIE ASETUKSET</strong> kohdassa Asetustiedostot): valitse
                 tallennettavat profiilit yhteen tiedostoon (käytössä oleva profiili on valittuna) ja halutessasi
-                <strong>Laitteiden asetukset (radio ja ääni)</strong> ja <strong>Sisällytä kirjautumistiedot ja
-                salasanat</strong> (kumpikin aluksi valitsematta). Kirjautumistiedot, salasanat ja LoTW-varmenne ovat silloin tiedostossa sellaisinaan, suojaamattomina: älä koskaan jaa
+                <strong>Laitteiden asetukset (radio ja ääni)</strong> (aluksi valitsematta). qFT8 kysyy: ”Sisällytetäänkö kirjautumistiedot ja salasanat?” <strong>SALASANOINEEN</strong>: Kirjautumistiedot, salasanat ja LoTW-varmenne ovat silloin tiedostossa sellaisinaan, suojaamattomina: älä koskaan jaa
                 sitä. <strong>VIE KAIKKI</strong> tallentaa kaikki profiilit ja laitteiden asetukset.
                 <span translate="no">QSO</span>- ja <span translate="no">SWL</span>-lokit eivät ole tiedostossa
                 (<span translate="no">ADIF-lokitiedostot &gt; VIE</span> tallentaa ne).
@@ -2583,7 +2638,7 @@
 
             <h4 id="settings-files">Asetustiedostot</h4>
             <p>
-                <strong>VIE ASETUKSET</strong> ja <strong>TUO ASETUKSET</strong> avaavat kohdassa <a href="#settings-profiles">Profiilit</a> kuvatut vienti- ja tuontisivut: käytössä oleva profiili (tai useampi, tai kaikki), laitteiden asetukset jos valitset ne, kirjautumistiedot ja salasanat vain jos valitset ne. Osio näkyy vain, kun <strong>Näytä lisäasetukset</strong> on valittuna (Asetusten pääluettelon lopussa); yhden profiilin kanssa ne tallentavat ja lukevat yksinkertaisesti sen profiilin. Vanhat asetustiedostot voi yhä tuoda (käytössä olevaan profiiliin). Katso myös <a href="#pc-settings">Asetukset: missä ne ovat, siirto puhelimesta</a>.
+                <strong>VIE ASETUKSET</strong> ja <strong>TUO ASETUKSET</strong> avaavat kohdassa <a href="#settings-profiles">Profiilit</a> kuvatut vienti- ja tuontisivut: käytössä oleva profiili (tai useampi, tai kaikki), laitteiden asetukset jos valitset ne, kirjautumistiedot ja salasanat vain jos valitset niin. Osio näkyy vain, kun <strong>Näytä lisäasetukset</strong> on valittuna (Asetusten pääluettelon lopussa); yhden profiilin kanssa ne tallentavat ja lukevat yksinkertaisesti sen profiilin. Vanhat asetustiedostot voi yhä tuoda (käytössä olevaan profiiliin). Katso myös <a href="#pc-settings">Asetukset: missä ne ovat, siirto puhelimesta</a>.
             </p>
 
             <h3 id="raw-message-logs">Raakaviestilokit</h3>
@@ -2679,6 +2734,9 @@
             <h3>Näin kohde valitaan</h3>
             <p>
                 <strong>Asemat-välilehti</strong> näyttää luettelon aktiivisista asemista niin järjestettynä, että (kriteeriesi mukaan) osuvimmat ehdokkaat ovat ylimpänä. Jokaisen dekoodausjakson lopussa qFT8 katsoo tätä järjestettyä luetteloa ja yrittää kutsua ensimmäistä kelvollista asemaa. Jos kelvollista kohdetta ei löydy, se alkaa automaattisesti kutsua <strong>CQ</strong>:ta saadakseen vasta-asemia. AUTO-tilassa qFT8 vastaa aina kutsuihin.
+                Ainoa poikkeus on asema, jota se ei ole koskaan ennen kuullut ja jonka ainoa, hyvin heikko sanoma
+                näyttää epätodennäköiseltä, esimerkiksi koska kutsu ei kuulu millekään maalle: qFT8 odottaa siltä
+                toista sanomaa ennen kuin se vastaa. Voit itse vastata asemalle milloin tahansa.
             </p>
 
             <h3>Kriteerit ja suodattimet</h3>
@@ -2864,6 +2922,9 @@
             <p>
                 <strong>Tauota CQ, kun kukaan ei vastaa</strong> (<strong>Digitaaliset lähetelajit</strong>): Aluksi pois päältä. 1–10 vastaamattoman <span translate="no">CQ</span>:n jälkeen (aluksi 4) <span translate="no">AUTO</span> vain kuuntelee 1–10 jaksoa (aluksi 3) ja viestikentässä näkyy <em>(auto: CQ tauolla)</em>; sitten se kutsuu taas <span translate="no">CQ</span>:ta. <span translate="no">AUTO</span> kuuntelee edelleen ja vastaa jokaiselle kutsujalle. Parittomalla luvulla sovellus vaihtaa sekvenssin (0 / 1) jokaisen tauon jälkeen.
             </p>
+            <p id="auto-change">
+                <strong>… oman lähetyksen jälkeen ilman edistystä:</strong> <strong>Vaihda sekvenssi (0 / 1)</strong>, <strong>Siirrä TX-taajuus vapaaseen kohtaan</strong> (<strong>Näytä lisäasetukset</strong> &gt; <strong>Automaattinen toiminta</strong> &gt; <strong>Digitaaliset lähetelajit</strong>): Kokeilemisen arvoinen. Kun kukaan ei vastaa, <span translate="no">qFT8</span> voi vaihtaa sekvenssin (0 / 1) tai etsiä hiljaisen taajuuden. Toimii <span translate="no">AUTO</span>-tilassa ja kun toistat <span translate="no">CQ</span>:ta itse, ei koskaan <span translate="no">QSO</span>:n aikana tai kun kutsut asemaa itse. Jos asema vastaa, mikään ei muutu. 7 lähetyksen jälkeen yksi lähetys jätetään väliin kuuntelua varten. (<em>Sekvenssi vaihtuu</em>, <em>Taajuus vaihtuu</em>; 1–12; <strong>Alin TX-taajuus</strong>, <strong>Ylin TX-taajuus</strong>: 0–3000 Hz)
+            </p>
 
             <h3>Esimerkkejä hyvistä asetuksista</h3>
             <p>Tässä muutamia suositeltuja kriteeriyhdistelmiä tavallisiin tavoitteisiin:</p>
@@ -2965,6 +3026,13 @@
             <h2>QSO:iden muokkaaminen ja kirjaaminen käsin</h2>
             <p>
                 qFT8 kirjaa digitaalisilla lähetelajeilla pitämänsä QSO:t itse. Tämä osio käsittelee kolmea asiaa, jotka teet käsin Loki-välilehdellä: QSO:n korjaamista, muulla tavoin (puheella, sähkötyksellä, toisella radiolla) pitämäsi QSO:n kirjaamista ja usean QSO:n käsittelyä kerralla.
+            </p>
+            <p>
+                QSO, jonka lopetussanoma sinulle (<span translate="no">RR73</span>, <span translate="no">RRR</span>
+                tai <span translate="no">73</span>) saapuu, kirjataan myös silloin, kun qFT8 ei itse ole lähettänyt
+                siinä mitään: pidit sen toisella ohjelmalla, tai qFT8 käynnistettiin uudelleen kesken kaiken.
+                Lähetetty raportti on silloin qFT8:n mittaama signaalin voimakkuus. Jos löydät QSO:n, joka ei ole
+                sinun, poista se Loki-välilehdellä.
             </p>
 
             <h3 id="qso-editor">QSO-editori</h3>
@@ -3129,7 +3197,10 @@
                     <strong>LÄHETÄ NYT</strong> -painikkeen, sekä <strong>PALAUTA OLETUKSET</strong> -painikkeen (se ei
                     koskaan tyhjennä tiliä, avainta tai salasanaa).</li>
                 <li>Kun palveluun ei ole saatu yhteyttä siitä lähtien, kun se viimeksi toimi, sen rivi muuttuu
-                    punaiseksi ja sen alla oleva punainen rivi kertoo <em>Yhteys ei onnistunut sekä päivämäärän</em> ja kellonajan.</li>
+                    punaiseksi ja sen alla oleva punainen rivi kertoo <em>Yhteys ei onnistunut</em> sekä päivämäärän ja kellonajan.
+                    Punainen väri poistuu, kun painat <strong>TARKISTA</strong> ja tarkistus onnistuu, tai itsestään,
+                    kun seuraava lähetys palveluun onnistuu. Palvelu, joka hylkää avaimesi tai salasanasi, pysyy
+                    luettelossa punaisena, kunnes <strong>TARKISTA</strong> onnistuu.</li>
             </ul>
 
             <h3>Milloin QSO lasketaan lähetetyksi?</h3>
@@ -3399,7 +3470,7 @@
             <ul>
                 <li>Kirjoita kohdassa <strong>Asetukset</strong>, <strong>Tietolähteet</strong> kenttiin <strong>QRZ-käyttäjätunnus</strong> ja <strong>QRZ-salasana</strong> ja paina <strong>TARKISTA</strong>. Painike muuttuu vihreäksi, kun <span translate="no">QRZ</span> hyväksyy kirjautumisen, ja punaiseksi, kun se hylkää sen; viereinen rivi kertoo, onko tilillä <span translate="no">QRZ XML</span>-tilaus (mihin päivään asti) vai onko se ilmainen tili.</li>
                 <li>Valitse sitten <strong>Hae nimet, osavaltio ja QTH QRZ:stä</strong>. Ruudun voi valita vasta onnistuneen <span translate="no">TARKISTA</span>-tarkistuksen jälkeen. Käyttäjätunnuksen tai salasanan muuttaminen vaatii uuden <span translate="no">TARKISTA</span>-tarkistuksen.</li>
-                <li>Salasana säilytetään kuten muiden palvelujen salasanat: se ei koskaan näy näytöllä eikä qFT8:n omissa lokitiedostoissa, ja asetusten vienti sisältää sen vain, jos valitset salasanojen mukaan ottamisen.</li>
+                <li>Salasana säilytetään kuten muiden palvelujen salasanat: se ei koskaan näy näytöllä eikä qFT8:n omissa lokitiedostoissa, ja asetusten vienti sisältää sen vain, jos valitset <strong>SALASANOINEEN</strong>.</li>
             </ul>
             <h3>Mitä se tekee</h3>
             <ul>
@@ -4603,6 +4674,12 @@
             <h3 id="ssb-memories">Puhemuistit</h3>
             <p>
                 Siirry kohtaan <strong>Asetukset &gt; <span translate="no">SSB</span> &gt; Puhemuistit</strong> (tai napauta paneelissa <strong>Määritä puhemuistit Asetuksissa</strong>) ja paina <strong><span translate="no">ÄÄNITÄ UUSI PUHEMUISTI</span></strong>. Muisteja voi olla enintään 6, ja kukin on enintään 30 sekunnin mittainen. Jokaiselle voit antaa nimen, äänittää sen uudelleen, säätää sen äänenvoimakkuutta tai painaa <strong><span translate="no">NORMALISOI</span></strong>, ja voit leikata hiljaisuuden pois alusta ja lopusta vetämällä äänen kuvassa olevia kahta kahvaa; <strong><span translate="no">TOISTA</span></strong> toistaa säilyttämäsi osan, eikä mikään muutu ennen kuin tallennat. Muistit sisältyvät asetusten vientiin äänitteineen. Puhemuisti tallentaa oman äänesi mikrofonistasi, ei radion ääntä. qFT8 tallentaa yhteyden vain, kun painat <strong>ALOITA TALLENNUS</strong>.
+                Äänittämisen sijaan <strong>KÄYTÄ ÄÄNITIEDOSTOA (...)</strong> ottaa käyttöön valmiin äänitteen:
+                <span translate="no">WAV</span>-, <span translate="no">MP3</span>- tai
+                <span translate="no">M4A</span>-tiedoston puhelimessa, iPhonessa ja verkkokaukosäätimessä,
+                <span translate="no">WAV</span>-tiedoston tietokoneella. Siitä otetaan vain ensimmäiset 30 sekuntia.
+                Jos se on pidempi kuin jatkuvan lähetyksen rajasi, se leikataan rajan mittaiseksi; valitse toinen osa
+                siirtämällä kahta kahvaa.
             </p>
 
             <h3 id="ssb-settings">Asetukset &gt; <span translate="no">SSB</span></h3>
@@ -4750,8 +4827,10 @@
                 alatilaa.
             </p>
             <p>
-                <span translate="no">RADE V1</span> on valitsimen ensimmäinen alatila ja oletus: radio-autoenkooderiin perustuva digitaalinen puhe, jota useimmat <span translate="no">FreeDV</span>-asemat käyttävät nykyään. Se välittää laajakaistaista puhetta (qFT8:ssa enintään 6 kHz) noin 1,5 kHz:n RF-kaistalla ja on käyttökelpoinen noin -2 dB:n SNR:ään (3 kHz) asti, viiveellä 120 ms. Tilapainike näyttää <span translate="no">RADE V1 NO SYNC</span> haun aikana ja <span translate="no">RADE V1 SYNC 4 dB</span> (signaali-kohinasuhde) lukittumisen jälkeen. Vastaanotin, lähetin, puheanalyysi ja syntetisaattori ovat qFT8:n omia ja käyttävät julkaistua <span translate="no">RADE V1</span> -mallidataa (mainittu lisensseissä); kutsusi (Asetuksista) lähetetään jokaisen vuoron lopetuskehyksessä, kuten RADE-asemat tekevät, ja toisen aseman kutsu, vastaanotettuna sen vuoron lopussa, näkyy tilapainikkeessa minuutin (esimerkiksi <span translate="no">RADE V1 NO SYNC HB9IPH</span>) ja raakaviestilokissa. PTT, VOX ja muistit toimivat TX ON -tilassa kuten muissa alatiloissa, samat lähetysrajat pätevät ja molempien asemien on käytettävä samaa alatilaa. Se on kokeellinen, kuten <span translate="no">FreeDV</span>.
-                <span translate="no">RADE V2</span>, heti sen alla, on saman ajatuksen seuraava versio (kapeampi, noin 0,9 kHz, ja muutaman dB herkempi); sen julkaistu aaltomuoto on vielä kehitteillä ja voi muuttua, joten se on merkitty kokeelliseksi ja vaatii, että myös toinen asema käyttää tilaa <span translate="no">RADE V2</span>.
+                <span translate="no">RADE V2</span> on valitsimen ensimmäinen alatila ja oletus: radio-autoenkooderiin perustuva digitaalinen puhe, kapea (noin 0,9 kHz) ja muutaman dB herkempi kuin <span translate="no">RADE V1</span>. Nykyinen <span translate="no">FreeDV</span>-ohjelma käyttää vain tilaa <span translate="no">RADE V2</span>, eivätkä <span translate="no">RADE V1</span> ja <span translate="no">RADE V2</span> kuule toisiaan. Kutsusi lähetetään koko vuoron ajan; toisen aseman kutsu näkyy tilapainikkeessa.
+            </p>
+            <p>
+                <span translate="no">RADE V1</span>, heti sen alla, on aiempi versio asemille, jotka eivät ole vielä päivittäneet ohjelmaansa. Se välittää laajakaistaista puhetta (qFT8:ssa enintään 6 kHz) noin 1,5 kHz:n RF-kaistalla ja on käyttökelpoinen noin -2 dB:n SNR:ään (3 kHz) asti, viiveellä 120 ms. Tilapainike näyttää <span translate="no">RADE V1 NO SYNC</span> haun aikana ja <span translate="no">RADE V1 SYNC 4 dB</span> (signaali-kohinasuhde) lukittumisen jälkeen. Vastaanotin, lähetin, puheanalyysi ja syntetisaattori ovat qFT8:n omia ja käyttävät julkaistua <span translate="no">RADE V1</span> -mallidataa (mainittu lisensseissä); kutsusi (Asetuksista) lähetetään jokaisen vuoron lopetuskehyksessä, kuten RADE-asemat tekevät, ja toisen aseman kutsu, vastaanotettuna sen vuoron lopussa, näkyy tilapainikkeessa minuutin (esimerkiksi <span translate="no">RADE V1 NO SYNC HB9IPH</span>) ja raakaviestilokissa. PTT, VOX ja muistit toimivat TX ON -tilassa kuten muissa alatiloissa, samat lähetysrajat pätevät ja molempien asemien on käytettävä samaa alatilaa. Se on kokeellinen, kuten <span translate="no">FreeDV</span>.
             </p>
             <p class="mode-specs"><strong>Tekniset tiedot:</strong> <span translate="no">FreeDV 700D</span>: OFDM, 17 datakantoaaltoa
                 55,6 Hz:n välein (ääni 1000-2000 Hz), koherentti QPSK, yksi pilottirivi 8 symbolin välein, 20 ms:n
@@ -4828,6 +4907,7 @@
                 <li><strong>Punainen rivi</strong>: <span translate="no">Paina TX ON lähettääksesi</span>. Niin kauan kuin se näkyy, avainnuksesi on harjoitusta.</li>
                 <li><strong>Dekooderirivi</strong>: Se on siinä, missä FT8:ssa on viestinvalitsin. Se näyttää suodattimesi sisällä olevan aseman tekstin valkoisella ja sen, mitä lähetät, vihreällä, uusin oikealla. Napautus kutsumerkkiin tarjoaa sitä kohteeksi; napautus muualle tuo koko kyseisen taajuuden keskustelun spektrogrammin paikalle, uusin alimpana (vedä lukeaksesi vanhempaa tekstiä), ja dekooderirivi muuttuu pieneksi vesiputoukseksi: lyhyt napautus siihen palauttaa spektrogrammin, ja painettuna pitäminen ja sivulle vetäminen virittää.</li>
                 <li><strong>Dekoodattu teksti vesiputouksessa</strong>: Jokaisen signaalin teksti on kirjoitettu sen oman jäljen viereen, joten luet koko kaistan kerralla: suodattimesi sisällä oleva asema vihreällä, kohde magentalla, muut valkoisella ja se, mitä lähetät, keltaisella; vielä uudelleen luettavana oleva sana on kursiivilla. Vastaanottopalkin alla oleva nimiö näyttää sen aseman kutsumerkin ja nopeuden, jolla olet.</li>
+                <li><strong>Harmaat kirjaimet</strong>: Kirjain, jonka oikeasta lukemisesta qFT8 ei ole varma, on harmaa dekooderirivillä ja vesiputouksessa. Sen tilalle ei laiteta mitään.</li>
                 <li><strong>Virityskiekko</strong>: Taajuusasteikko. Pyyhkäise sitä pitkin siirtääksesi valittua palkkia (ja radiota, kun palkki saavuttaa reunan). Napautus tai veto vesiputouksessa siirtää palkkia suoraan.</li>
                 <li><strong>Siirry taajuudelle</strong>: Napauta kaistaletta, jossa on valkoinen signaalinvoimakkuusviiva, kirjoittaaksesi taajuuden kHz:inä.</li>
             </ol>
@@ -5278,7 +5358,9 @@
                 <li><strong><span translate="no">REV</span></strong>: Vaihtaa kaksi ääntä keskenään asemaa varten, joka lähettää ne toisin päin. Se on meripihkan värinen niin kauan kuin se on päällä.</li>
                 <li><strong><span translate="no">FILTER</span></strong> ja <strong><span translate="no">NR</span></strong>: Vastaanottosuodatin ja kohinanvaimennus.</li>
                 <li><strong>Muistit</strong>: Valmiita viestejä samoilla makroilla kuin <span translate="no">CW</span>:ssä. Napautus lähettää yhden. Viesti, jossa on tyhjä kenttä, on himmennetty: napauta sitä nähdäksesi, mitä puuttuu. <strong><span translate="no">Näppäimistö</span></strong> (ja <strong><span translate="no">Puhe</span></strong> puhelimessa ja iPhonessa) ovat listan lopussa.</li>
-                <li><strong>Dekooderirivi</strong>: Vastaanottopalkin alla olevan aseman teksti vihreällä; oma lähetteesi punaisella. Napauta sitä (missä tahansa paitsi kutsun kohdalla) nähdäksesi koko keskustelun sillä taajuudella spektrogrammin paikalla; napauta riviä korvaavaa pientä spektrogrammia palataksesi.</li>
+                <li><strong>Dekooderirivi</strong>: Vastaanottopalkin alla olevan aseman teksti vihreällä; oma lähetteesi punaisella. Napauta sitä (missä tahansa paitsi kutsun kohdalla) nähdäksesi koko keskustelun sillä taajuudella spektrogrammin paikalla; napauta riviä korvaavaa pientä spektrogrammia palataksesi.
+                    Hetki lähetysvuoron päättymisen jälkeen qFT8 lukee sen toisen kerran kokonaisuutena ja korjaa
+                    tekstin, joten yksi tai kaksi kirjainta voi muuttua.</li>
                 <li><strong>Vastaanottopalkki ja sen merkintä</strong>: Merkintä näyttää palkin alla olevan aseman kutsumerkin, nopeuden ja siirron. Napautus signaalin lähellä asettaa palkin sen keskelle.</li>
                 <li><strong>Asema, jolla on muut asetukset</strong>: Kun palkin alla oleva asema käyttää eri nopeutta, siirtoa tai sävyjärjestystä kuin sinä, sen nimiö muuttuu meripihkan väriseksi, ja eroavat <span translate="no">BAUD</span>-, <span translate="no">SHIFT</span>- tai <span translate="no">REV</span>-painikkeet muuttuvat meripihkan värisiksi ja näyttävät <code>sovita</code> ja aseman arvon. Napauta nimiötä tai jotakin niistä painikkeista, niin qFT8 ottaa kaikki aseman arvot, jotta voit vastata sille.</li>
                 <li><strong>Muut signaalit</strong>: Niiden teksti kirjoitetaan niiden omia jälkiä pitkin. Vain vastaanottopalkin alla oleva asema kertoo, miten se eroaa asetuksistasi.</li>
@@ -5512,7 +5594,7 @@
 
             <h3 id="meteor-settings">Asetukset &gt; <span translate="no">METEOR</span></h3>
             <p>
-                <span translate="no">METEOR</span> (lähetelajin valitsimen rivi <span translate="no">METEOR</span> (kokeellinen)) sisältää meteorisirontalajit, jotka kuvataan kohdassa <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorisironta</a>. QSO:t kirjataan muodossa <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> ja <span translate="no">SUBMODE=ISCAT-A</span> tai <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> ja <span translate="no">SUBMODE=FSK315</span>, ja suurnopeus-<span translate="no">CW</span> muodossa <span translate="no">MODE=CW</span>; spotit menevät <span translate="no">PSKReporter</span>iin lajin omalla nimellä. Taajuudet (USB): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> alueella 1 ja <span translate="no">144.140</span> alueilla 2 ja 3 MHz; mikä tahansa muu taajuus kaistalla Muu.
+                <span translate="no">METEOR</span> (lähetelajin valitsimen rivi <span translate="no">METEOR</span> (kokeellinen)) sisältää meteorisirontalajit, jotka kuvataan kohdassa <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorisironta</a>. QSO:t kirjataan muodossa <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> ja <span translate="no">SUBMODE=ISCAT-A</span> tai <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> ja <span translate="no">SUBMODE=FSK315</span>, ja suurnopeus-<span translate="no">CW</span> muodossa <span translate="no">MODE=CW</span>; niiden raportit kirjataan lokiin sellaisina kuin ne vaihdettiin (<span translate="no">27</span>, <span translate="no">39</span>), ei desibeleinä; spotit menevät <span translate="no">PSKReporter</span>iin lajin omalla nimellä. Taajuudet (USB): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> alueella 1 ja <span translate="no">144.140</span> alueilla 2 ja 3 MHz; mikä tahansa muu taajuus kaistalla Muu.
             </p>
             <ul>
                 <li>Alalaji (FSK441): alapalkin valitsimen alalajit.</li>
@@ -6449,18 +6531,44 @@
                 lähetettiin tai ei lainkaan, sen sijaan että se saapuisi kohinaisena kuten <span translate="no">SSTV</span>:ssä. Valitse
                 <strong><span translate="no">HamDRM</span></strong> HAM-välilehden KUVAT-osiosta: se käyttää
                 <a href="#sstv-mode"><span translate="no">SSTV</span></a>:n kuvapaneelia samalla kuvalla, tyyleillä,
-                nauhalla ja gallerialla. qFT8 toimii tavallisen <span translate="no">HamDRM</span>-signaalin kanssa: vankkuustila A,
-                2,5 kHz leveä, radion <span translate="no">USB</span>:llä.</p>
+                nauhalla ja gallerialla. qFT8 toimii tavallisen <span translate="no">HamDRM</span>-signaalin kanssa: vankkuustila A, B, E,
+                2,5 / 2,3 kHz leveä, radion <span translate="no">USB</span>:llä.</p>
             <ul>
                 <li><strong>Vastaanotto</strong>: viestialue näyttää "haetaan", sitten signaali-kohinasuhteen ja kuinka
                     monta kuvan segmenttiä on saapunut (ja lähettäjän kutsun). Kuva näytetään ja tallennetaan
                     nauhaan, kun koko tiedosto on saapunut; tavallisen Reed-Solomon-suojauksen ansiosta kadonneet segmentit rakennetaan uudelleen.
                     JPEG- ja JPEG 2000 -kuvat näytetään; muunlaisesta tiedostosta ilmoitetaan, mutta sitä ei näytetä.</li>
                 <li><strong>Lähetys</strong>: lataa kuva ja paina LÄHETÄ kuten <span translate="no">SSTV</span>:ssä.
-                    Alapalkin lähetelajin valitsin tarjoaa <span translate="no">HamDRM QAM4</span>:n (vankin ja
+                    Alapalkin lähetelajin valitsin tarjoaa <span translate="no">HamDRM B QAM4</span>:n (vankin ja
                     hitain), <span translate="no">QAM16</span>:n ja <span translate="no">QAM64</span>:n (nopein, vaatii hyvän
                     signaalin), kunkin sekunteineen. Kuva lähtee 320 x 240 -kokoisena JPEG-kuvana, joka on nimetty kutsusi mukaan,
                     Reed-Solomon-suojauksella, <a href="#tx-limit">jatkuvan lähetyksen rajan</a> puitteissa.</li>
+            </ul>
+        </section>
+
+        <section id="nds500-mode">
+            <h2><span translate="no">NDS-500</span> (digitaaliset kuvat 500 Hz:n kaistalla, kokeellinen)</h2>
+            <p><span translate="no">NDS-500</span> lähettää pienen kuvan tiedostona signaalissa, joka on vain 500 Hz
+                leveä ja kestää minuutin tai kaksi ja joka toimii myös heikkona ja häipyvänä. Se on
+                <span translate="no">HG0MV</span>:n uusi laji, vielä luonnos: qFT8 noudattaa kuvauksen luonnosta 0.2, ja
+                myöhempi luonnos voi muuttaa signaalia, joten molemmat asemat tarvitsevat ohjelmat, jotka noudattavat
+                samaa luonnosta. Kun kuullaan toisen version kuva, viestialue kertoo siitä.</p>
+            <ul>
+                <li><strong>Missä</strong>: valitse <strong><span translate="no">NDS-500</span></strong>
+                    HAM-välilehden KUVAT-osiosta: se käyttää <a href="#sstv-mode"><span translate="no">SSTV</span></a>:n
+                    kuvapaneelia. Käytä <span translate="no">USB</span>:tä; signaali on noin 1500 Hz:n kohdalla. Tarkista,
+                    että lupasi ja taajuusjakosuunnitelma sallivat näin leveän digitaalisen signaalin siellä, missä
+                    lähetät.</li>
+                <li><strong>Vastaanotto</strong>: viestialue näyttää signaali-kohinasuhteen, kuinka monta kuvan lohkoa
+                    on saapunut ja missä muodossa se lähetetään (<span translate="no">R, F, XR</span>). Kuva ilmestyy, kun
+                    lohkoja on tarpeeksi, olivatpa ne mitkä tahansa; kun sama kuva lähetetään uudelleen, uudet lohkot
+                    lisätään jo vastaanotettuihin.</li>
+                <li><strong>Lähetys</strong>: kuva lähtee enintään 3 kB:n <span translate="no">JPEG</span>-kuvana,
+                    jonka nimenä ovat kutsusi ja kellonaika. Alapalkin lähetelajin valitsin tarjoaa vaihtoehdot
+                    <span translate="no">NDS-500 R</span> (tavallinen, noin kaksi minuuttia),
+                    <span translate="no">F</span> (kaksi kertaa nopeampi, hyvälle signaalille) ja
+                    <span translate="no">XR</span> (heikoille signaaleille, kaksi kertaa pidempi),
+                    <a href="#tx-limit">jatkuvan lähetyksen rajan</a> puitteissa.</li>
             </ul>
         </section>
 
@@ -6677,7 +6785,7 @@
                 meteoritilojen dekoodauksistaan).
                 <strong>KÄYTÄ SITÄ</strong> valmistelee meteorisironnan: MSK144 6 m:llä 15 s jaksolla alueesi kutsutaajuudella (50.280 MHz Euroopassa,
                 50.260 MHz Amerikoissa), lähettäen ensimmäisellä tai toisella jaksolla suuntasi tavanomaisen säännön mukaan; muut painikkeet
-                valitsevat 2 m:n, 10 m:n tai jonkin METEOR-tilan. TX pysyy pois päältä: paina <strong><span translate="no">TX ON</span></strong>, kun olet valmis, ja <span translate="no">AUTO</span> hoitaa QSO:n.
+                valitsevat 2 m:n, 10 m:n tai jonkin METEOR-tilan. Painike ei koskaan kytke TX:ää päälle, ja se kytkee sen pois, kun se muuttaa jotakin (lajia, kaistaa, jakson pituutta tai jaksoa, jolla lähetät): paina <strong><span translate="no">TX ON</span></strong>, kun olet valmis, ja <span translate="no">AUTO</span> hoitaa QSO:n.
             </p>
             <p>
                 Taivaantarkkailija näyttää jokaisen aktiivisen parven radiantin koodeineen (valitse yksi nähdäksesi sen suunnan, korkeuden ja
@@ -6732,6 +6840,7 @@
                 <li>Satelliitille, jolle radiosi ei pysty virittymään suoraan (QO-100), aseta muuntimien oskillaattorit
                     kohdassa <strong>Asetukset &gt; Maailmankartta</strong>: vastaanottomuunnin (LNB, 9750 MHz, ellet
                     muuta sitä) ja lähetysmuunnin.</li>
+                <li>Lähetystä, jonka Doppler-korjaus siirtäisi kaistan ulkopuolelle, ei lähetetä. Kun käytössä on <span translate="no">QO-100</span> ja radio, jota qFT8 ei pysty tunnistamaan, eikä lähetysmuunninta ole annettu, se kysyy kerran radiota kohden, virittyykö radio itse 2400 MHz:lle.</li>
                 <li>Kun <strong>Kokeellinen</strong> on valittuna lähetelajin valinnassa, qFT8 asettaa myös
                     FM-satelliitin CTCSS-äänen radioihin IC-9700, IC-705, FT-991, TS-2000 ja FT-817 / FT-857 / FT-897
                     (kokeellinen, ei vielä kokeiltu oikealla radiolla) ja kytkee sen taas pois, kun lopetat.</li>
@@ -6930,13 +7039,13 @@
             <p>
                 Arvio on qFT8:n oma malli, joka perustuu ITU:n julkaisemaan HF-menetelmään kuukausittaisine ionosfäärikarttoineen sekä päivän
                 auringon vuohon ja Kp:hen; geomagneettisen myrskyn aikana napojen lähellä kulkevat reitit näytetään tasoa alempana, ja 6 m:lle ja ylemmäs
-                ei anneta arviota. <strong>METEORIPARVET</strong> ruudukon alla luettelee seuraavan 60 päivän meteoriparvet (maksimi
+                ei anneta arviota. Se olettaa tavallisen aseman molempiin päihin: noin 10 m korkean piha-antennin ja kodin häiriöt; paremmilla antenneilla onnistuu enemmän. Kuluva tunti ja kaksi seuraavaa perustuvat viime tunnin WSPR-raportteihin. <strong>METEORIPARVET</strong> ruudukon alla luettelee seuraavan 60 päivän meteoriparvet (maksimi
                 UTC-ajassa, ZHR ja aktiiviset päivät) ja milloin kunkin radiantti on taivaalla sijainnissasi; kun yllä on kirjoitettu kutsu tai
                 lokaattori, se antaa tunnit, jolloin voimakkaimman tulevan parven radiantti on taivaalla molemmissa päissä,
                 meteorisirontaskediä varten, ja kumpi 15 sekunnin jakso on lähetysjaksosi <span translate="no">MSK144</span>:llä
                 (<span translate="no">FST4</span> tai <span translate="no">Q65</span> pitkille, heikoille vanoille). Ionosfäärikartat
                 ja parviluettelo (noin 190 KB) ladataan kerran qFT8-palvelimelta ja säilytetään, joten ennuste
-                toimii sen jälkeen ilman verkkoyhteyttä, kun <strong>Lataa Ennuste-työkalun tiedot (ionosfäärikartat, meteoriparvet)</strong> on valittuna kohdassa Asetukset &gt; <strong>Tietolähteet</strong> (aluksi on); kunnes ne ovat
+                toimii sen jälkeen ilman verkkoyhteyttä, kun <strong>Lataa Ennuste-työkalun tiedot (ionosfäärikartat, meteoriparvet, viime tunnin WSPR-raportit)</strong> on valittuna kohdassa Asetukset &gt; <strong>Tietolähteet</strong> (aluksi on); kunnes ne ovat
                 laitteella, näytetään yksinkertaisempi arvio.
             </p>
 
@@ -7436,6 +7545,8 @@
             <h3 id="swl-devices">Laitteet kuunteluun</h3>
             <p>
                 Valitse vastaanotin kohdasta <strong>Asetukset &gt; Radion asetukset &gt; Laite</strong>. Luettelossa <span translate="no">SDR</span>-riveillä on oma ryhmänsä; valitsemasi rivin alla qFT8 näyttää ne harvat asetukset, joita kyseinen vastaanotin tarvitsee, ja tilarivin (&ldquo;Yhdistetään kohteeseen ...&rdquo;, &ldquo;Yhdistetty: ... (2,4 MS/s)&rdquo;, tai syyn siihen, miksi yhteyttä ei ole).
+                Kun taajuus on vastaanottimen kattaman alueen ulkopuolella, qFT8 pysyy yhdistettynä ja tilarivi
+                kertoo, minkä alueen vastaanotin kattaa; vastaanotto jatkuu, kun virität takaisin alueelle.
             </p>
             <dl class="rows">
                 <div>
@@ -7846,7 +7957,11 @@
                     <span translate="no">FM</span>-asemat niiden <span translate="no">RDS</span>-koodin ja nimen
                     mukaan. Ne lasketaan <span translate="no">SWL</span>-diplomeihin; niitä ei koskaan lähetetä
                     eQSL:ään eikä niitä ole <span translate="no">ADIF</span>-viennissä
-                    (<span translate="no">CSV</span> sisältää ne, kuultu nimi viimeisessä sarakkeessa).</li>
+                    (<span translate="no">CSV</span> sisältää ne, kuultu nimi viimeisessä sarakkeessa).
+                    Signaalivastaanottimen luettelo on yhä tallella, kun katsot toista signaalia ja palaat, 24 tunnin
+                    ajan; <span translate="no">NAVTEX</span>-sanomat ja säätiedotukset myös uudelleenkäynnistyksen
+                    jälkeen. Laivojen kutsujen (<span translate="no">DSC</span>), hakulaitteiden ja lentokonetietojen
+                    luettelot päättyvät, kun poistut niistä.</li>
                 <li>Lähetykset palveluihin noudattavat yhtä sääntöä: eQSL <span translate="no">SWL</span> -tili kirjaa jokaisen kuullun aseman sen tilin alle (radioamatöörin eQSL-tili hylätään); <span translate="no">PSK Reporter</span> ja <span translate="no">WSPRnet</span> raportoivat jokaisen spotin kutsumerkkisi ja <span translate="no">SWL</span>-tunnuksesi alla, kumpikin, jos se on asetettu; Asetukset näyttävät nimet kunkin ruudun alla.</li>
                 <li><strong>Jonkun muun <span translate="no">SDR</span>:</strong> kun valitset verkkovastaanottimen
                     internet-osoitteessa (julkinen <span translate="no">KiwiSDR</span> tai verkkovastaanotin), qFT8
@@ -8653,6 +8768,9 @@
                     Pääte kertoo, että qFT8 toimii ilman ikkunaa, että <span translate="no">TX</span> on pois päältä ja pyytääkö sivu salasanaa, ja näyttää verkkokaukosäätimen yksityisen linkin: avaa se samassa verkossa olevalla selaimella. Osa merkin <code>#k=</code> jälkeen on linkin avain: pidä se salassa. Se näkyy vain päätteessä eikä sitä koskaan kirjoiteta qFT8:n lokitiedostoon. <code>Ctrl+C</code> pysäyttää qFT8:n ja palauttaa radion vastaanotolle.
                 </p>
                 <p>
+                    Sama tapahtuu, kun ikkuna suljetaan, kirjaudut ulos tai tietokone sammutetaan. Jos ohjelma lopetetaan väkisin (esimerkiksi Tehtävienhallinnassa) tai sähköt katkeavat, se ei enää pysty siihen: silloin lähetyksen katkaisee vain radion oma lähetysajan rajoitin (TOT), joten kytke se päälle radion valikosta, jos radiossa on sellainen. Jos haluat sen toimivan Windowsissa ilman ikkunaa, käynnistä se Tehtävien ajoituksen tehtävällä, joka suoritetaan riippumatta siitä, oletko kirjautunut sisään.
+                </p>
+                <p>
                     <span translate="no">TX</span> on aina pois päältä, kun qFT8 käynnistyy näin. Vain verkkokaukosäätimen <span translate="no">TX</span>-painike kytkee sen päälle.
                 </p>
 
@@ -8686,6 +8804,40 @@ cd qFT8
                     Avaa sitten näytetty linkki puhelimellasi. Raspberry Pi 4 tai 5 dekoodaa <span translate="no">FT8</span>:n ajoissa; nopeampi tietokone löytää enemmän heikoimpia signaaleja.
                 </p>
                 <a href="#top" class="back-to-toc">&uarr; Takaisin sisällykseen</a>
+            </section>
+
+            <section id="decode-recording">
+                <h3>Tallenteen dekoodaus (komentorivi)</h3>
+                <p>
+                    Päätteessä tietokoneohjelma voi dekoodata yhden äänitallenteen ja näyttää kaiken, mitä siinä on:
+                </p>
+                <pre><code>qFT8 --decode ft8 --decode-file band.wav</code></pre>
+                <p>
+                    Se käyttää qFT8:n dekoodereita täydellä syvyydellä ja ilman aikarajaa. Bandilla dekoodauksen on päätyttävä ajoissa ennen seuraavaa lähetystä; tässä se kestää niin kauan kuin tarvitsee, joten se voi löytää enemmän. Ikkunaa ei avata, asetuksiasi ja lokejasi ei käytetä eikä muuteta, eikä radiota, äänilaitetta tai verkkoa käytetä. Lopuksi se näyttää yhden rivin viestiä kohti:
+                </p>
+                <pre><code># qFT8 3.52, FT8, band.wav, 15.00 s
+# UTC   SNR   DT Freq   Message
+000000   2 -0.1  612 ~  CQ K1ABC FN42
+000000  -9  0.0 1185 ~  W9XYZ K1XYZ -11
+000000  -3  0.1 1740 ~  CQ W1ABC EM10
+000000  -8  0.2 2233 ~  K1ABC W9ABC EN37
+# 4 messages in 1 slot</code></pre>
+                <p>
+                    Nämä ovat aika, signaalin voimakkuus desibeleinä, aikapoikkeama sekunteina, äänitaajuus hertseinä ja viesti.
+                </p>
+                <ul>
+                    <li><strong>Lähetelajit</strong>: <code>ft8</code>, <code>ft4</code>, <code>ft2</code>, <code>lq8</code>, <code>lq4</code>, <code>lq2</code>, <code>lq16</code>, <code>cw</code>, <code>rtty</code>, <code>sstv</code></li>
+                    <li><strong>Tiedosto</strong>: WAV-tiedosto millä tahansa tavallisella näytetaajuudella. Stereotiedostosta käytetään ensimmäistä kanavaa.</li>
+                    <li><strong>FT8, FT4, FT2 ja LQ-lähetelajit</strong>: tallenne jaetaan jaksoihin ensimmäisestä näytteestä alkaen. Jos tiedät, milloin se alkoi, lisää esimerkiksi <code>--start 14:30:15</code> (UTC): silloin jaksot seuraavat kelloa. Tiedosto, jonka nimi on esimerkiksi <code>261224_143015.wav</code>, ei tarvitse valintaa <code>--start</code>. Yhden tiedoston sisällä qFT8 muistaa aiemmissa jaksoissa kuulemansa asemat kuten bandilla; sen jälkeen kaikki unohdetaan.</li>
+                    <li><strong>CW ja RTTY</strong>: jokainen tallenteen asema luetaan. Jos haluat virittää yhdelle niistä, lisää sen äänitaajuus: <code>--freq 700</code>. Merkki <code>?</code> tekstin edessä tarkoittaa, että se on todennäköisesti kohinaa.</li>
+                    <li><strong>SSTV</strong>: kuva tallennetaan tallenteen viereen PNG-tiedostona; <code>--picture picture.png</code> valitsee toisen paikan.</li>
+                </ul>
+                <p>
+                    Sama tiedosto antaa joka kerta saman tuloksen, hitaalla tietokoneella kuten nopeallakin. Vain erilaisia suorittimia käyttävien tietokoneiden välillä hyvin heikko viesti voi joskus poiketa. <code>qFT8 --decode --help</code> näyttää kaikki valinnat.
+                </p>
+                <p>
+                    Linuxissa ohjelma käynnistetään kansiossaan komennolla <code>./qFT8</code>. Windowsissa se on <code>qFT8.exe</code>; kirjoita skriptiin <code>start /wait /b qFT8.exe</code>, jotta Windows odottaa tulosta. macOS:ssä se on <code>/Applications/qFT8.app/Contents/MacOS/qFT8</code>.
+                </p>
             </section>
 
             <section id="bridge">
@@ -8785,6 +8937,9 @@ cd qFT8
                     Pääte näyttää salasanan ensimmäisellä käynnistyskerralla ja säilyttää sen seuraavia varten.
                     Jätä pääte auki: bridge toimii niin kauan kuin se on auki. <code>Ctrl+C</code> tai päätteen
                     sulkeminen pysäyttää sen ja palauttaa radion vastaanottoon.
+                </p>
+                <p>
+                    Sama tapahtuu, kun ikkuna suljetaan, kirjaudut ulos tai tietokone sammutetaan. Jos ohjelma lopetetaan väkisin (esimerkiksi Tehtävienhallinnassa) tai sähköt katkeavat, se ei enää pysty siihen: silloin lähetyksen katkaisee vain radion oma lähetysajan rajoitin (TOT), joten kytke se päälle radion valikosta, jos radiossa on sellainen. Jos haluat sen toimivan Windowsissa ilman ikkunaa, käynnistä se Tehtävien ajoituksen tehtävällä, joka suoritetaan riippumatta siitä, oletko kirjautunut sisään.
                 </p>
                 <p>Hyödyllisiä valitsimia, valitsimen <code>--bridge</code> perään lisättynä:</p>
                 <ul>
@@ -10179,11 +10334,9 @@ cd qFT8
         <p>
             Copyright &copy; 2026, <a href="https://www.luisquesada.com"><span translate="no">Luis Quesada Torres</span></a> (<a href="https://www.qrz.com/db/HB9IPH">HB9IPH</a>). Kaikki oikeudet pidätetään.
         </p>
-        <p>
-            Sisältää osia seuraavista: usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, ilmainen radioamatööriyhteisölle), SatNOGS DB (CC BY-SA 4.0), CelesTrak ja Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Yksikään näistä kolmannen osapuolen tekijöistä tai projekteista ei tue qFT8:aa eikä ole sidoksissa siihen.
-        </p>
         <div class="footer-links">
-            <a href="../../fi/">Pääsivu</a> - <a href="../../privacy/">Tietosuojakäytäntö</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Lisenssi</a>
+            <a href="../../fi/">Pääsivu</a> - <a href="../../privacy/">Tietosuojakäytäntö</a>
+            <a href="../../license/" class="lic-btn">Lisenssi</a>
         </div>
     </div>
 

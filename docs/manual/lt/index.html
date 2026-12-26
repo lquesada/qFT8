@@ -179,6 +179,7 @@
                 <li><a href="#mode-beacons"><span translate="no">NCDXF</span> švyturiai (<span translate="no">BCN</span>)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (paveikslėliai)</a></li>
                 <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (skaitmeniniai paveikslėliai)</a></li>
+                <li><a href="#nds500-mode"><span translate="no">NDS-500</span> (skaitmeniniai paveikslėliai 500 Hz juostoje)</a></li>
                 <li><a href="#mfsk-pictures-mode">Paveikslėliai <span translate="no">MFSK</span>, <span translate="no">THOR</span>, <span translate="no">IFKP</span> ir <span translate="no">FSQ</span> režimais</a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (paveikslėliai krioklyje)</a></li>
                 <li><a href="#satellites">Palydovai ir žemėlapio kompasas</a></li>
@@ -195,6 +196,7 @@
                         <li><a href="#tx-limit">Ištisinės perdavimo trukmės riba</a></li>
                         <li><a href="#remote-control">Nuotolinio valdymo žiniatinklio serveris</a></li>
                         <li><a href="#webserver-headless">qFT8 paleidimas be ekrano (nuotolinio valdymo žiniatinklio serveris)</a></li>
+                        <li><a href="#decode-recording">Įrašo dekodavimas (komandinė eilutė)</a></li>
                         <li><a href="#bridge">qFT8 tiltas</a></li>
                         <li><a href="#info-server">qFT8 tik skaitymo informacijos serveris</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
@@ -242,7 +244,7 @@
             </p>
 
             <p>
-                qFT8 yra nemokama programa ir joje nėra reklamų. Jos pirminio kodo licencija bus nuspręsta, kai pirminis kodas bus paskelbtas (<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">LICENSE</a>).
+                qFT8 yra nemokama programa ir joje nėra reklamų. Jos pirminio kodo licencija bus nuspręsta, kai pirminis kodas bus paskelbtas (<a href="../../license/">LICENSE</a>).
             </p>
 
             <p>
@@ -251,9 +253,6 @@
                 sukūrė qFT8 2026 m., yra autorių teisių savininkas ir pasilieka visas teises.
             </p>
 
-            <p>
-                qFT8 apima dalis iš usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, nemokamai radijo mėgėjų bendruomenei), SatNOGS DB (CC BY-SA 4.0), CelesTrak ir Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Nė vienas iš šių trečiųjų šalių autorių ar projektų nepritaria qFT8 ir nėra su juo susijęs.
-            </p>
 
 
             <h3>Pagrindinės funkcijos</h3>
@@ -635,7 +634,7 @@
                 <li>Pirmą kartą siunčiant arba paspaudus TUNE paleidus qFT8, įrenginio slankiklio garsiakalbio paveikslėlis ir rankenėlė
                     penkias sekundes keičia spalvą iš pilkos į baltą ir atgal, primindami, kad šis lygis
                     lemia, kaip stipriai valdoma radijo stotis. Paliesus jį, tai sustoja.</li>
-                <li>Tempiant slankiklį, šalia rodoma jo reikšmė procentais.</li>
+                <li>Tempiant slankiklį, šalia rodoma jo reikšmė procentais. Maži − ir + šalia kiekvieno slankiklio paslenka jį 3 punktais per paspaudimą; laikykite, kad tęstumėte. Siaurame lange jie nerodomi.</li>
                 <li><strong>qFT8 nekeičia nieko kito kompiuterio garso nustatymuose.</strong> Ji niekada nekeičia garso įrenginio formato ar diskretizavimo dažnio („Windows“ – įrenginio ypatybių <em>Numatytojo formato</em>), jo patobulinimų ar to, kuris įrenginys yra numatytasis, o mygtukas, siūlantis tokį pakeitimą, jį atlieka tik jums jį paspaudus. Šiuo slankikliu nustatytas garsumas lieka toks pat uždarius qFT8, kaip ir naudojant pačios sistemos garsumo valdiklį. Jei panaudojus qFT8 kita programa netinkamai rodo radijo stoties garsą, patikrinkite, kas buvo pakeista ranka dėl qFT8, taip pat pačios stoties meniu: kai kurios stotys per savo USB garso plokštę siunčia arba įprastą garsą (tokioms programoms kaip qFT8), arba I/Q (SDR programoms).</li>
             </ul>
 
@@ -736,7 +735,7 @@
             <ul>
                 <li><strong>Teksto laukai</strong> priima visus klavišus kaip įprasta: įveskite šaukinį, pranešimą ar paiešką. Enter patvirtina
                     dialogo teksto laukelį. Kopijavimas ir įklijavimas veikia: <strong>Ctrl</strong> „Windows“ ir „Linux“, <strong>Cmd</strong>
-                    macOS (Ctrl ten taip pat veikia).</li>
+                    macOS (Ctrl ten taip pat veikia). Dešinysis spustelėjimas atveria meniu: <strong>Iškirpti</strong>, <strong>Kopijuoti</strong>, <strong>Įklijuoti</strong>, <strong>Pažymėti viską</strong>.</li>
                 <li><strong>Esc</strong> uždaro dialogą, srities langą, viso ekrano žemėlapį, QSO redaktorių ar
                     žurnalo įrašymo langą.</li>
                 <li><strong>Ctrl-S</strong> (<strong>Cmd-S</strong> macOS) išsaugo QSO redaktoriuje.</li>
@@ -807,8 +806,7 @@
                 ten; veikia ir atvirkščiai.
             </p>
             <ul>
-                <li>Prisijungimo duomenys, slaptažodžiai ir LoTW sertifikatas faile yra tik tada, kai pažymite
-                    <strong>Įtraukti prisijungimo duomenis ir slaptažodžius</strong>. Failas neapsaugotas:
+                <li>Prisijungimo duomenys, slaptažodžiai ir LoTW sertifikatas faile yra tik tada, kai pasirenkate <strong>SU SLAPTAŽODŽIAIS</strong>. Failas neapsaugotas:
                     <strong>niekada nesidalykite failu.</strong></li>
                 <li>Jame nėra QSO: žurnalą perkelkite per <a href="#adif-import-export">ADIF</a> arba leiskite
                     <a href="#qft8-log">qFT8 žurnalo serveriams</a> jį nukopijuoti.</li>
@@ -844,7 +842,7 @@
                     mažas langas): <code>--list-devices</code> išvardija visus qFT8 matomus nuosekliuosius prievadus ir garso įrenginius ir išeina; <code>--addresses</code> išvardija šio kompiuterio tinklo adresus (ką priima <code>--bind</code>: <code>all</code>, <code>localhost</code> ir kiekvieną adresą su jo tinklu) ir išeina;
                     <code>--port &lt;device&gt;</code> nustato numatytąjį nuosekliąjį prievadą (<code>COM3</code>,
                     <code>/dev/ttyACM0</code>); <code>--qft8_profile &lt;folder&gt;</code> parenka profilio aplanką;
-                    <code>--bridge</code> paleidžia tiltą; <code>--webserver</code> paleidžia qFT8 be lango, su atidarytu nuotolinio valdymo puslapiu; <code>--video-mode=&lt;mode&gt;</code> tame paleidime langą piešia kitaip, net kai qFT8 neįmanoma atidaryti tiek, kad nustatymuose pakeistumėte <strong>Vaizdo režimas</strong> (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> piešia langą per OpenGL (žr.
+                    <code>--bridge</code> paleidžia tiltą; <code>--webserver</code> paleidžia qFT8 be lango, su atidarytu nuotolinio valdymo puslapiu; <code>--decode</code> dekoduoja <a href="#decode-recording">įrašą</a>; <code>--video-mode=&lt;mode&gt;</code> tame paleidime langą piešia kitaip, net kai qFT8 neįmanoma atidaryti tiek, kad nustatymuose pakeistumėte <strong>Vaizdo režimas</strong> (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> piešia langą per OpenGL (žr.
                     <a href="#pc-trouble">Jei kas nors neveikia</a>).</li>
             </ul>
 
@@ -938,6 +936,8 @@
                 <li><a href="#bridge">qFT8 tiltas</a>: kompiuteris, „Raspberry Pi“ ar „Android“ telefonas ar planšetė šalia radijo stoties, su USB prijungta radijo stotimi. Tada qFT8 „iPhone“ ar „iPad“ valdo radijo stotį per jūsų tinklą taip, tarsi ji būtų prijungta, įskaitant dažnį ir siuntimą. Kompiuteris be kito darbo, taip pat serveris be ekrano, gali paleisti tiltą <a href="#bridge-headless">iš komandų eilutės, be lango</a>.</li>
             </ul>
 
+            <p id="iphone-qmx">Kabeliu prijungtam <span translate="no">QMX</span> reikia šių nustatymų jo paties meniu: <span translate="no">VOX = on, CAT timeout = off, Rise threshold = 80, Fall threshold = 60, IQ Mode = DISABLED</span>. <span translate="no">qFT8</span>: <strong>Skleisti toną garsumu</strong> 90-100 %.</p>
+
             <a href="#top" class="back-to-toc">&uarr; Atgal į turinį</a>
         </section>
 
@@ -989,7 +989,7 @@
             <div class="highlight">
                 <p><strong>Pagrindinis principas:</strong> qFT8 veikia įrenginyje. Pati ji jungiasi prie interneto tik tam, kad ieškotų naujesnės versijos, nustatytų laikrodį, atsisiųstų viešus duomenis, paklaustų, kas girdėjo jūsų šaukinį, ir surastų jūsų žurnalo stočių vardus. Kiekvieną iš šių dalykų galima išjungti arba visus iš karto su <strong>Interneto funkcijos</strong> nustatymuose. Ryšiai, spotai ir ataskaitos siunčiami tik tada, kai nustatote paslaugą, įjungiate parinktį arba patys juos išsiunčiate.
                 </p>
-                <p>Daugiau informacijos rasite qFT8 <a href="../../privacy/">Privatumo politikoje</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Licencijoje</a>.</p>
+                <p>Daugiau informacijos rasite qFT8 <a href="../../privacy/">Privatumo politikoje</a> - <a href="../../license/">Licencijoje</a>.</p>
             </div>
 
             <h3 id="mandatory-callsign">Įveskite šaukinį</h3>
@@ -1184,6 +1184,14 @@
                         <a href="#late-decode">vėlyvas dekodavimas</a>.</li>
                     <li><strong>Šaukti stotis, net jei jos nešaukė CQ</strong> (Nustatymai &gt; Automatinis darbas):
                         leidžia AUTO šaukti ir tas stotis, kurios buvo girdėtos, bet nešaukia CQ.</li>
+                    <li><strong>Rodyti šiuos ruožus apatinėje ruožo pasirinkimo juostoje</strong> (Nustatymai &gt;
+                        Ruožų pasirinkimas): čia galite įjungti kitus ruožus, pavyzdžiui, 2 m ir 70 cm. Ruožų sąraše iš
+                        pradžių yra tik įprasti ruožai; pažymėkite kitus, kurių norite: 2 m, 70 cm, 23 cm ir 13 cm, 4 m
+                        (rodomas tik ITU 1-ajame regione) ir 11 m (CB). Tada jie yra ruožo mygtuko sąraše kaip bet kuris
+                        kitas ruožas, su įprastu dabartinio režimo dažniu, jei jis ten tokį turi, pavyzdžiui, 144.174 ir
+                        432.174 MHz <span translate="no">FT8</span> režimui. Jei dažnio sąraše nėra, tame pačiame
+                        puslapyje pažymėkite vieną iš punkto <strong>Pasirinktiniai ruožai</strong> eilučių (nuo A iki E)
+                        ir įveskite dažnį kHz. Jūsų radijas turi veikti tame ruože.</li>
                 </ul>
             </section>
 
@@ -1443,6 +1451,28 @@
                     (jūsų CQ arba šaukime); įvertinimais negalima apsikeisti su kitu nestandartiniu šaukiniu arba
                     šaukiniu, kuris baigiasi /P ar /R.</li>
                 </ul>
+
+            <h4 id="prefix-callsign">Pavyzdys: šaukinys su šalies prefiksu</h4>
+            <p>ER1XYZ yra Rumunijoje ir kviečia CQ kaip <code translate="no">YO/ER1XYZ</code>; HB9IPH atsako. Šaukinys tarp <code translate="no">&lt; &gt;</code> siunčiamas kaip trumpas kodas.</p>
+            <ul>
+                <li><span translate="no">FT8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47</code><br>
+                    <code translate="no">HB9IPH &lt;YO/ER1XYZ&gt; -10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH R-12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; YO/ER1XYZ RR73</code><br>
+                    <code translate="no">YO/ER1XYZ &lt;HB9IPH&gt; 73</code></li>
+                <li><span translate="no">LQ8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ KN34</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47 -12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; &lt;YO/ER1XYZ&gt; R-10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH 73</code></li>
+            </ul>
+            <ul>
+                <li><span translate="no">FT8</span>: CQ nėra vietos lokatoriui ar tokiam priedui kaip POTA, ir <code translate="no">YO/ER1XYZ</code> niekada nesiunčia savo lokatoriaus. Stotis, dar negavusi viso šaukinio, vietoj jo mato <code translate="no">&lt;...&gt;</code>.</li>
+                <li><span translate="no">LQ8</span>: CQ perduoda lokatorių arba priedą, bet ne abu. Kai <code translate="no">YO/ER1XYZ</code> atsako į kitos stoties CQ, ji išsiunčia savo įvertinimą, bet ne savo lokatorių. Tai galioja iki 9 ženklų šaukiniams; 10–13 ženklų šaukinys gali tik kviesti CQ, be lokatoriaus ir priedo.</li>
+                <li>Jei abi stotys turi tokį šaukinį, FT8 signalo įvertinimais apsikeisti negali, o LQ8 gali.</li>
+            </ul>
 
             <h4 id="special-messages">Pranešimai, kuriuos matysite, bet niekada nesiųsite</h4>
             <p>
@@ -1758,6 +1788,12 @@
                       <li>Esant <span translate="no">TX OFF</span>, radijas įjungiamas tik derinimui; po to <span translate="no">TX</span> lieka <span translate="no">OFF</span>.</li>
                       <li>Esant <span translate="no">TX ON</span>, <span translate="no">TUNE</span> pirmiausia perjungia <span translate="no">TX į OFF</span>, todėl derinimo metu jokia siuntimo sesija negali prasidėti. Baigę vėl paspauskite <span translate="no">TX ON</span>.</li>
                       <li>Kol eteryje vyksta siuntimas arba su radiju, kurio negalima derinti iš qFT8, mygtukas yra pritemdytas ir nieko nedaro.</li>
+                      <li>Kai <span translate="no">QMX</span> programinė įranga naujesnė nei
+                          <span dir="ltr" translate="no">1_04_010</span>, <span translate="no">TUNE</span> „Android“
+                          telefone ar planšetėje nepasileidžia, ir apie tai praneša kortelė. Vietoj to paleiskite
+                          <span translate="no">Tune SWR</span> paties radijo meniu. Galite grįžti prie programinės įrangos
+                          <span dir="ltr" translate="no">1_04_010</span>, kad galėtumėte naudoti
+                          <span translate="no">TUNE</span> iš programos.</li>
                       <li>Paspaudus <span translate="no">TX</span> derinimo metu, jis sustabdomas (<span translate="no">TX OFF</span>).</li>
                       <li>Derinimas, kaip ir anksčiau, pats sustoja pasiekus jūsų radijo nepertraukiamo siuntimo ribą.</li>
                     </ul>
@@ -1907,12 +1943,7 @@
                         </li>
                         <li><strong>[savas]</strong> (paskutinė eilutė): stotys, kurias pasirenkate puslapyje <strong>Savas tikslas</strong>, kuris atsidaro pasirinkus šią eilutę (ir vėl, kai ją pasirenkate, kai ji jau pasirinkta; jos nėra Nustatymuose). Viršuje – <strong>Šaukti CQ, kai neatitinka nė viena stotis</strong> (iš pradžių pažymėta): nuimkite žymę ir <span translate="no">AUTO</span> klausosi, užuot kvietęs CQ, kai nė viena girdima stotis nėra tikslas. Po antrašte <strong>Šaukiamos stotys</strong> yra <strong>DXCC teritorijos</strong>, <strong>Žemynai</strong>, <strong>CQ zonos</strong>, <strong>ITU zonos</strong>, <strong>Prefiksai arba šaukiniai (atskirti kableliais)</strong> ir <strong>Lokatoriai (atskirti kableliais)</strong>; kiekvienas sąrašas turi <strong>PAŽYMĖTI VISUS</strong> ir <strong>NUIMTI VISUS</strong>. Iš pradžių viskas pažymėta, todėl kiekviena stotis yra tikslas; stotis turi atitikti kiekvieną sąrašą. <strong>Iš jų teikti pirmenybę</strong> surikiuoja tikslus, o sąrašo <strong>Ignoruojamos stotys</strong> stočių <span translate="no">AUTO</span> niekada nešaukia ir joms neatsako, kol pasirinkta ši eilutė, net kai jos šaukia jus. Tikslai pažymimi violetine spalva, o kitos stotys po linija pritemdomos. Jūsų pasirinkimas išsaugomas, kai pasirenkate kitą eilutę.</li>
                     </ul>
-                    Visais atvejais stotys, atitinkančios tuos pačius kriterijus, rikiuojamos pagal signalo stiprumą. Pavyzdžiui,
-                    <span translate="no">Bet kas</span> pirmiausia teiks pirmenybę naujiems šaukiniams,
-                    bet tarp jų stipriausi signalai bus sąrašo viršuje.
-                    Stotys, atitinkančios tikslo kriterijus, visada išvardijamos pirmos; nedidelis tarpas su eilute
-                    „Žemiau esančios stotys neatitinka tikslo kriterijų“ atskiria jas nuo likusių. Kai nė viena stotis
-                    neatitinka kriterijų, sąrašo viršuje rodoma eilutė „Nė viena stotis nėra tikslas – žr. žemiau“.
+                    Visais atvejais stotys, atitinkančios tuos pačius kriterijus, rikiuojamos pagal signalo stiprumą. Pavyzdžiui, <span translate="no">Bet kas</span> pirmiausia teiks pirmenybę naujiems šaukiniams, bet tarp jų stipriausi signalai bus sąrašo viršuje. Stotys, atitinkančios tikslo kriterijus, visada išvardijamos pirmos; nedidelis tarpas su eilute „Žemiau esančios stotys: …“ (su priežastimis, pavyzdžiui „užimtos QSO, jau dirbta“) atskiria jas nuo likusių. Kai nė viena stotis neatitinka kriterijų, ši eilutė yra sąrašo viršuje.
                 </li>
                 <li><strong>Periodiškumas</strong>: kaip dažnai susisiekti su tuo adresatu:
                     <ul>
@@ -2071,7 +2102,7 @@
                 <li>Stotis, kurią pasirinkote su <span translate="no">CALL</span>.</li>
                 <li>Stotys QSO su jumis, labiausiai pažengusios pirmos: tos, kurios laukia jūsų 73, tada tos, kurios atsiuntė jums savo raportą, tada tos, kurios jus pašaukė.</li>
                 <li>Jūsų ruože esančios stotys, atitinkančios tikslo kriterijus, geriausias atitikmuo pirmas. Tarp vienodų atitikmenų pirmas stipriausias signalas; kai tikslas yra atstumas, pirmiausia lemia atstumas.</li>
-                <li>Eilutė „Žemiau esančios stotys neatitinka tikslo kriterijų“, tada kitos stotys: pirmiausia tos, kurias <span translate="no">AUTO</span> dar gali šaukti, paskui užimtos ir jau dirbtos, kiekviena dalis surikiuota taip pat.</li>
+                <li>Eilutė „Žemiau esančios stotys: …“, tada kitos stotys: pirmiausia tos, kurias <span translate="no">AUTO</span> dar gali šaukti, paskui užimtos ir jau dirbtos, kiekviena dalis surikiuota taip pat.</li>
                 <li>Stotys, kurios nebegirdimos (<span translate="no">GONE</span>), tada pačiame apačioje stotys, kurių šaukinys ir jūsų šaukinys netelpa kartu viename pranešime (<span translate="no">TOO LONG</span>).</li>
             </ol>
             <p>
@@ -2253,6 +2284,10 @@
                 įjungus ranka pasuktas radijas grąžinamas į jūsų pasirinktą dažnį; išjungus qFT8 seka radiją. Parinkiklis užsidaro, kai bakstelite už jo ribų. Jūrinio
                 <span translate="no">VHF</span>, aviacijos ruožo, transliacijų radijo ir signalų imtuvuose mygtukas rodo tik imtuvo dažnį (pavyzdžiui,
                 156.8) ir neatidaro sąrašo; norėdami pakeisti ruožą, pasirinkite radijo mėgėjų režimą. Žiniatinklio pulte kiekvienas sąrašo ruožas rodo tuos pačius dažnių mygtukus.
+                Klaviatūros režimuose (<span translate="no">RTTY</span>, <span translate="no">PSK</span>,
+                <span translate="no">Olivia</span>, <span translate="no">THOR</span> ir kituose) dažnis, kurį patys
+                įvedate ar nustatote, įsimenamas tam režimui ir ruožui: qFT8 prie jo grįžta, o sąrašas rodo jį šalia
+                standartinio.
             </p>
             <p>
                 Diapazono keitimas, kol qFT8 siunčia (diapazono parinkikliu, kompiuterio diapazono langeliu, žiniatinklio nuotoliniu valdymu, kitame diapazone įvestu dažniu ar režimo keitimu, kuris perderina stotį), pirmiausia užbaigia tą siuntimą: stoties manipuliacija atleidžiama ir tik tada ji gauna naują dažnį, todėl tiuneris ar stiprintuvas niekada nepatiria perderinimo esant galiai. <span translate="no">TX</span> lieka <span translate="no">ON</span>, o kitas laiko tarpas siunčia naujame diapazone.
@@ -2394,7 +2429,7 @@
                 <li><strong>Interaktyvus žemėlapio drobė ir valdikliai</strong>:
                     <ul>
                         <li><strong>Naršymas</strong>: tempkite, kad sklandžiai slinktumėte po gaublį, su horizontaliu apvyniojimu per antimeridianą. Dviem pirštais suspauskite, kad priartintumėte ir nutolintumėte.</li>
-                        <li><strong>Žemėlapio temos</strong>: perjunkite žemėlapio spalvų paletes (tarp jų <em>Šviesi ateitis</em>, <em>Žemė</em>, <em>Vidurnakčio mėlyna</em> ir vienspalvės) viršutinėje įrankių juostoje.</li>
+                        <li><strong>Žemėlapio temos</strong>: žemėlapio išvaizdą pasirinkite iš mažų paveikslėlių jo nustatymuose: žr. <a href="#settings-themes">Temos</a>.</li>
                         <li><strong>HUD koordinatės</strong>: rodo realiuoju laiku geografines koordinates (platumą, ilgumą) ir Maidenhead lokatorių po jūsų prisilietimo vieta.</li>
                     </ul>
                 </li>
@@ -2487,7 +2522,7 @@
                             režimas kol kas negali siųsti per tinklo radijo stotį.“). qFT8 niekada nekeičia radijo
                             galios, niekada neįjungia serverio, kuris sako, kad siųsti negali, perdavimo, o nutrūkus
                             ryšiui nustatoma <span translate="no">TX</span> <span translate="no">OFF</span>. Kol kas
-                            tai išbandyta tik su imituojamais serveriais.</li>
+                            tai išbandyta tik su imituojamais serveriais. Naudojant <span translate="no">TCI</span>, <strong>RASTI</strong> šalia adreso rodo serverius, kurie praneša apie save jūsų tinkle: palieskite vieną, kad jį naudotumėte.</li>
                         <li><strong>Radijo serveriai ir SDR programos</strong> (eksperimentiniai, tos pačios eilutės,
                             kitas <strong>Būdas</strong>): <strong><span translate="no">Rig server (rigctl
                             protocol)</span></strong> ir <strong><span translate="no">FLrig (XML-RPC)</span></strong>
@@ -2690,6 +2725,8 @@
                     planas mažiau tikras, matote tik licencijos pranešimą.</li>
                 <li>11 m (piliečių juosta, CB, apie 27 MHz) nėra mėgėjų juosta. qFT8 ten perduoda tik ten, kur jūsų šalis (pagal šaukinį ar buvimo vietą) leidžia CB naudojamu režimu: balsas (AM, FM, SSB) šalyse, kurių CB taisykles qFT8 žino (Jungtinės Valstijos, Kanada, Prancūzija, Vokietija, Jungtinė Karalystė, Ispanija, Austrija, Čekija, Lenkija, Švedija, Estija, Belgija, Nyderlandai, Airija, Danija, Suomija, Norvegija, Slovakija, Kroatija, Šveicarija, Portugalija (AM ir FM), Australija, Naujoji Zelandija); duomenų režimai, pavyzdžiui, FT8, tik tuose kanaluose, kuriuos šalis aiškiai atveria duomenims (Vokietija ir Portugalija – kanalai 6, 7, 24, 25; Čekija – kanalai 24, 25). Kitur ir už CB kanalų ribų (pavyzdžiui, 27.700 MHz) mygtukas rodo <span translate="no">NO HAM BAND</span>, o pranešimas paaiškina kodėl.</li>
                 <li>Pirmą kartą įjungus <span translate="no">TX</span> 11 m juostoje arba pereinant į 11 m su įjungtu <span translate="no">TX</span>, qFT8 vieną kartą paprašo sutikti, kad CB kanalai, režimai, galia ir įranga yra jūsų atsakomybė (qFT8 niekada nekeičia jūsų radijo galios). Kol neatsakote, nieko nesiunčiama; sutikimas įsimenamas ir <span translate="no">TX</span> lieka įjungtas, atšaukus <span translate="no">TX</span> išsijungia. Interneto pultas rodo tą patį klausimą.</li>
+                <li><span translate="no">FM</span> siunčiama tik nuo 29 MHz ir aukščiau (FM balsas, FM paketinis ryšys, <span translate="no">VardeFM</span>), išskyrus 11 m ten, kur tai leidžia jūsų šalis. 2 m ir 70 cm juostų FM kanaluose visas FM signalas, maždaug po 6 kHz į kiekvieną pusę, turi būti juostos viduje. Nė viename dažnių ruožų plane 30 m juostoje nėra balso: JAV qFT8 jo nesiunčia, kitur vieną kartą jums praneša ir siunčia.</li>
+                <li id="tx-own-off">qFT8 pats nustato <span translate="no">TX</span> į OFF, o mygtukas pasako kodėl, kai prijungtas kitas radijas nei nurodytas nustatymuose (kol atsakysite į jo kortelę), kai atsiliepiate į telefono skambutį, kai telefonas miegojo ilgiau nei vieną ciklą ir kai Bluetooth ar tinklo radijas neprisijungęs dviejų siuntimų iš eilės pradžioje. Jis niekada neįjungia jo atgal į ON: paspauskite <span translate="no">TX ON</span>.</li>
                 <li>Visada patys atsakote už savo licenciją ir juostų planą ten, kur dirbate.</li>
             </ul>
 
@@ -2740,6 +2777,7 @@
                     30 minučių, iš interneto, o jei nėra, iš GPS). Neturint nei interneto, nei GPS,
                     <strong>Avarinė sinchronizacija iš pranešimų</strong> klauso ruožo ir nustato laikrodį pagal
                     dekoduojamų pranešimų laiką.</li>
+                <li>Avarinė sinchronizacija veikia tik režimuose, kurių ciklas yra ne ilgesnis kaip 2 minutės.</li>
                 <li><strong>Vieta (Maidenhead kvadratas)</strong>: jūsų lokatorius su <strong>GPS SINCH.</strong>
                     ir ar jis atnaujinamas iš GPS kiekvieną kartą paleidus qFT8 (paskui kas 30 minučių).</li>
                 <li><strong>Šalis</strong>: šalis, kurią qFT8 naudoja taisyklėms apie tai, ką galite priimti ir perduoti (žr. <a href="#swl-legal">Klausymasis ir įstatymai</a> ir <a href="#tx-legal">Perdavimas ir įstatymai</a>). Sąraše pirmasis punktas, <strong>Auto</strong>, naudoja šalį, kurią aptinka qFT8 (skliaustuose), toliau eina artimiausios šalys ir visos šalys nuo A iki Z. Pasirinkus kitą šalį prašoma patvirtinti, o pasirinkta šalis įsimenama.</li>
@@ -2787,6 +2825,19 @@
                 <li><strong>Veikti fone / išjungus ekraną</strong>: kada qFT8 toliau dirba fone:
                     kol prijungta prie radijo per CAT, kol įjungtas bridge, kol prijungtas garso įrenginys (VOX),
                     kol įjungtas <span translate="no">TX</span>, arba visą laiką. Įjungus <strong>Veikti visą laiką</strong> („Android“), qFT8 veikia toliau ir tada, kai ją pašalinate iš paskutinių programų sąrašo: ji lieka prisijungusi prie radijo, dekoduoja ir siunčia pranešimus apie girdėtas stotis, o valdymas per naršyklę veikia. <span translate="no">TX</span> perjungiamas į <span translate="no">OFF</span>, ir vėl jį įjungia tik mygtukas <span translate="no">TX</span>.</li>
+            </ul>
+
+            <h4 id="settings-themes">Temos</h4>
+            <p>
+                Paspauskite <strong>Programos spalvų paletė</strong>, <strong>Spektrogramos spalvų paletė</strong> arba <strong>Žemėlapio spalvų paletė</strong>: puslapis rodo kiekvieną temą kaip mažą paveikslėlį, grupėmis: <strong>Kasdienės</strong>, <strong>Šviesios</strong>, <strong>Viena spalva</strong>, <strong>Švytinčios</strong>, <strong>Medžiagos ir seni ekranai</strong>; spektrogramai dar ir <strong>Kintančios spalvos</strong>. Vienas palietimas pritaiko temą; puslapis lieka atviras, todėl galite išbandyti kelias.</p>
+            <p>
+                Temos tuo pačiu pavadinimu dera tarpusavyje: visose trijose vietose pasirinkus <em>Mėlynasis brėžinys</em> arba <em>LED skydelis</em>, visa programa atrodo vienodai. Tema keičia tik išvaizdą; kiekvienas mygtukas lieka savo vietoje.</p>
+            <ul>
+                <li><em>Delninė konsolė, kiaušinio lukšto</em>, <em>Delninė konsolė, skaidri</em> ir dar penkios: programa atrodo kaip senos delninės žaidimų konsolės korpusas, o sąrašai yra jos ekrane; pro skaidrius korpusus matyti elektronika. Spektrogramos ir žemėlapio temos <em>Delninė konsolė</em> ir <em>Delninė konsolė, pilka</em> panašios į tą ekraną.</li>
+                <li><em>Teksto režimas</em>, <em>Teksto režimas, juodas</em>: raidės ir rėmeliai kaip seno kompiuterio ekrane.</li>
+                <li><em>LED skydelis</em>: tamsi, su raudonomis, gintarinėmis ir žaliomis senos švieslentės šviesomis. Žemėlapyje patvirtintos šalys žalios, įrašytos į žurnalą – raudonos.</li>
+                <li><em>Žydra konsolė su spalvomis</em>, <em>Žalia konsolė su spalvomis</em>, <em>Gintaro konsolė su spalvomis</em>, <em>Raudona naktis su spalvomis</em>: viena spalva, bet būsenos ir įspėjimai išlaiko raudoną, žalią ir gintarinę.</li>
+                <li>Spektrograma: temoje <em>Mėlyna, žalia, raudona, balta</em> keičiantis signalo stiprumui keičiasi pati spalva: triukšmas tamsiai mėlynas, silpnas signalas žalias, stipresnis raudonas, stipriausias baltas. <em>ASCII</em>, <em>Teksto režimas</em>, <em>Lempų siena</em>, <em>LED skydelis</em>, <em>Vienas bitas</em>, <em>Senas televizorius</em> piešia smulkų raštą, kuris sujungia gretimus dažnius: norėdami atskirti labai arti esančias stotis, pasirinkite kitą temą.</li>
             </ul>
 
             <h4 id="settings-spectrogram">SPEKTROGRAMA</h4>
@@ -2929,8 +2980,7 @@
             <p>
                 <strong>EKSPORTUOTI</strong> (taip pat <strong>EKSPORTUOTI NUSTATYMUS</strong> skiltyje Nustatymų
                 failai): pažymėkite profilius, kuriuos norite išsaugoti viename faile (naudojamas profilis pažymėtas),
-                ir, jei norite, <strong>Įrenginių konfigūracija (radijas ir garsas)</strong> bei <strong>Įtraukti
-                prisijungimo duomenis ir slaptažodžius</strong> (iš pradžių abu nepažymėti). Prisijungimo duomenys, slaptažodžiai ir LoTW sertifikatas tada yra faile tokie, kokie yra, neapsaugoti:
+                ir, jei norite, <strong>Įrenginių konfigūracija (radijas ir garsas)</strong> (iš pradžių nepažymėta). qFT8 klausia: „Įtraukti prisijungimo duomenis ir slaptažodžius?“ <strong>SU SLAPTAŽODŽIAIS</strong>: Prisijungimo duomenys, slaptažodžiai ir LoTW sertifikatas tada yra faile tokie, kokie yra, neapsaugoti:
                 niekada juo nesidalykite. <strong>EKSPORTUOTI VISKĄ</strong> išsaugo visus profilius ir įrenginių
                 konfigūraciją. <span translate="no">QSO</span> ir <span translate="no">SWL</span> žurnalų faile nėra
                 (juos išsaugo EKSPORTAS skiltyje <span translate="no">ADIF žurnalo failai</span>).
@@ -2941,7 +2991,7 @@
 
             <h4 id="settings-files">Nustatymų failai</h4>
             <p>
-                <strong>EKSPORTUOTI NUSTATYMUS</strong> ir <strong>IMPORTUOTI NUSTATYMUS</strong> atidaro Eksporto ir Importo puslapius, aprašytus skyriuje <a href="#settings-profiles">Profiliai</a>: naudojamą profilį (arba kelis, arba visus), įrenginių konfigūraciją, jei ją pažymite, prisijungimo duomenis ir slaptažodžius tik jei juos pažymite. Ši skiltis rodoma tik kai pažymėta <strong>Rodyti išplėstinius nustatymus</strong> (pagrindinio Nustatymų sąrašo pabaigoje); esant vienam profiliui jie tiesiog išsaugo ir nuskaito tą profilį. Senesni nustatymų failai vis dar importuojami (į naudojamą profilį). Žr. taip pat <a href="#pc-settings">Nustatymai: kur jie laikomi, perkėlimas iš telefono</a>.
+                <strong>EKSPORTUOTI NUSTATYMUS</strong> ir <strong>IMPORTUOTI NUSTATYMUS</strong> atidaro Eksporto ir Importo puslapius, aprašytus skyriuje <a href="#settings-profiles">Profiliai</a>: naudojamą profilį (arba kelis, arba visus), įrenginių konfigūraciją, jei ją pažymite, prisijungimo duomenis ir slaptažodžius tik jei tai pasirenkate. Ši skiltis rodoma tik kai pažymėta <strong>Rodyti išplėstinius nustatymus</strong> (pagrindinio Nustatymų sąrašo pabaigoje); esant vienam profiliui jie tiesiog išsaugo ir nuskaito tą profilį. Senesni nustatymų failai vis dar importuojami (į naudojamą profilį). Žr. taip pat <a href="#pc-settings">Nustatymai: kur jie laikomi, perkėlimas iš telefono</a>.
             </p>
 
             <h3 id="raw-message-logs">Neapdoroti pranešimų žurnalai</h3>
@@ -3038,6 +3088,9 @@
                 šį surikiuotą sąrašą ir bando šaukti pirmą tinkamą stotį. Jei tinkamo tikslo nėra, ji
                 automatiškai pradeda šaukti <strong>CQ</strong>, kad pritrauktų šaukiančiuosius. qFT8 AUTO režimu visada atsako
                 į šaukimus.
+                Vienintelė išimtis – dar niekada negirdėta stotis, kurios vienintelis, labai silpnas pranešimas atrodo
+                mažai tikėtinas, pavyzdžiui, su šaukiniu, kokio neturi jokia šalis: prieš atsakydama qFT8 laukia antro
+                jos pranešimo. Jūs patys galite jai atsakyti bet kada.
             </p>
 
             <h3>Kriterijai ir filtrai</h3>
@@ -3251,6 +3304,9 @@
             <p>
                 <strong>Pristabdyti CQ, kai niekas neatsako</strong> (<strong>Skaitmeniniai režimai</strong>): Iš pradžių išjungta. Po 1–10 <span translate="no">CQ</span> be atsakymo (iš pradžių 4) <span translate="no">AUTO</span> 1–10 ciklų (iš pradžių 3) tik klausosi, o pranešimo laukelis rodo <em>(auto: CQ pristabdytas)</em>; tada vėl šaukia <span translate="no">CQ</span>. <span translate="no">AUTO</span> toliau klausosi ir atsako kiekvienam, kuris šaukia. Kai skaičius nelyginis, programa po kiekvienos pauzės pakeičia seką (0 / 1).
             </p>
+            <p id="auto-change">
+                <strong>Po … savo perdavimų be pažangos:</strong> <strong>Pakeisti seką (0 / 1)</strong>, <strong>Perkelti TX dažnį į laisvą vietą</strong> (<strong>Rodyti išplėstinius nustatymus</strong> &gt; <strong>Automatinis darbas</strong> &gt; <strong>Skaitmeniniai režimai</strong>): Verta išbandyti. Jei niekas neatsako, <span translate="no">qFT8</span> gali pakeisti seką (0 / 1) arba ieškoti ramaus dažnio. Veikia <span translate="no">AUTO</span> režimu ir kai patys kartojate <span translate="no">CQ</span>, niekada <span translate="no">QSO</span> metu ar kai patys šaukiate stotį. Jei stotis atsako, niekas nesikeičia. Po 7 perdavimų vienas perdavimas praleidžiamas, kad būtų klausomasi. (<em>Keičiama seka</em>, <em>Keičiamas dažnis</em>; 1–12; <strong>Žemiausias TX dažnis</strong>, <strong>Aukščiausias TX dažnis</strong>: 0–3000 Hz)
+            </p>
 
             <h3>Optimizuotų nustatymų pavyzdžiai</h3>
             <p>Štai keletas rekomenduojamų kriterijų derinių dažniems tikslams:</p>
@@ -3369,6 +3425,13 @@
                 qFT8 pati registruoja skaitmeniniais režimais užmegztus QSO. Šis skyrius apie tris dalykus, kuriuos darote
                 ranka žurnalo skirtuke: QSO taisymas, kitu būdu (balsu, Morzės abėcėle, kitu radiju) užmegzto QSO
                 registravimas ir darbas su keliais QSO vienu metu.
+            </p>
+            <p>
+                QSO, kurio baigiamasis pranešimas jums (<span translate="no">RR73</span>,
+                <span translate="no">RRR</span> arba <span translate="no">73</span>) gaunamas, taip pat
+                užregistruojamas, kai pati qFT8 jame nieko nesiuntė: jį užmezgėte kita programa arba qFT8 buvo iš
+                naujo paleista jo viduryje. Išsiųstas raportas tada yra qFT8 išmatuotas signalo stiprumas. Jei rasite
+                ne savo QSO, ištrinkite jį žurnalo skirtuke.
             </p>
 
             <h3 id="qso-editor">QSO redaktorius</h3>
@@ -3627,7 +3690,10 @@
                     <strong>ĮKELTI DABAR</strong>, ir mygtukas <strong>ATSTATYTI NUMATYTUOSIUS</strong> (jis niekada neišvalo
                     paskyros, rakto ar slaptažodžio).</li>
                 <li>Kai paslaugos nepavyko pasiekti nuo tada, kai ji paskutinį kartą veikė, jos eilutė paraudonuoja, o raudona eilutė po
-                    ja sako <em>Nepavyko prisijungti</em> ir nurodo datą bei laiką.</li>
+                    ja sako <em>Nepavyko prisijungti</em> ir nurodo datą bei laiką.
+                    Raudona spalva dingsta, kai paspaudžiate <strong>PATIKRINTI</strong> ir patikra pavyksta, arba
+                    savaime po kito sėkmingo įkėlimo. Paslauga, kuri atmeta jūsų raktą ar slaptažodį, lieka sąraše
+                    raudona, kol <strong>PATIKRINTI</strong> nepavyksta.</li>
             </ul>
 
             <h3>Kada QSO laikomas įkeltu?</h3>
@@ -3926,7 +3992,7 @@
             <ul>
                 <li>Skiltyje <strong>Nustatymai</strong>, <strong>Duomenų šaltiniai</strong> užpildykite laukus <strong>QRZ naudotojo vardas</strong> ir <strong>QRZ slaptažodis</strong> ir paspauskite <strong>PATIKRINTI</strong>. Mygtukas pasidaro žalias, kai <span translate="no">QRZ</span> priima prisijungimą, ir raudonas, kai jį atmeta; eilutė šalia nurodo, ar paskyra turi <span translate="no">QRZ XML</span> prenumeratą (iki kurios datos), ar tai nemokama paskyra.</li>
                 <li>Tada pažymėkite <strong>Gauti vardus, valstiją ir QTH iš QRZ</strong>. Langelį galima pažymėti tik sėkmingai paspaudus <span translate="no">PATIKRINTI</span>. Pakeitus naudotojo vardą ar slaptažodį, reikia vėl paspausti <span translate="no">PATIKRINTI</span>.</li>
-                <li>Slaptažodis saugomas taip pat kaip kitų paslaugų slaptažodžiai: jis niekada nerodomas ekrane ir nepatenka į pačios qFT8 žurnalo failus, o nustatymų eksportas jį įtraukia tik tada, kai pažymite slaptažodžių įtraukimo parinktį.</li>
+                <li>Slaptažodis saugomas taip pat kaip kitų paslaugų slaptažodžiai: jis niekada nerodomas ekrane ir nepatenka į pačios qFT8 žurnalo failus, o nustatymų eksportas jį įtraukia tik tada, kai pasirenkate <strong>SU SLAPTAŽODŽIAIS</strong>.</li>
             </ul>
             <h3>Ką tai daro</h3>
             <ul>
@@ -5330,6 +5396,11 @@
                 du rankenėles garso paveikslėlyje; <strong>GROTI</strong> groja jūsų paliktą dalį,
                 ir niekas nesikeičia, kol neišsaugote. Balso atmintinės yra nustatymų eksporto dalis, įskaitant
                 įrašus. Balso atmintinė įrašo jūsų paties balsą iš jūsų mikrofono, o ne radijo garsą. qFT8 įrašo ryšį tik tada, kai paspaudžiate <strong>PRADĖTI ĮRAŠYMĄ</strong>.
+                Užuot įrašius, <strong>NAUDOTI GARSO FAILĄ (...)</strong> paima jau paruoštą įrašą:
+                <span translate="no">WAV</span>, <span translate="no">MP3</span> arba <span translate="no">M4A</span>
+                failą telefone, „iPhone“ ir nuotoliniame valdyme per naršyklę, <span translate="no">WAV</span> failą
+                kompiuteryje. Paimamos tik pirmosios 30 sekundžių. Jei tai ilgiau nei jūsų ištisinio perdavimo riba,
+                įrašas nukerpamas iki ribos; perkelkite dvi rankenėles, kad pasirinktumėte kitą dalį.
             </p>
 
             <h3 id="ssb-settings">Nustatymai &gt; <span translate="no">SSB</span></h3>
@@ -5488,8 +5559,10 @@
                 Abi stotys turi naudoti tą patį antrinį režimą.
             </p>
             <p>
-                <span translate="no">RADE V1</span> yra pirmasis pasirinkimo antrinis režimas ir numatytasis: radijo autokoderio skaitmeninė kalba, kurią šiandien naudoja dauguma <span translate="no">FreeDV</span> stočių. Ji perduoda plačiajuostę kalbą (qFT8 iki 6 kHz) maždaug 1,5 kHz RF juostoje ir išlieka naudojama iki maždaug -2 dB SNR (3 kHz), su 120 ms vėlinimu. Būsenos mygtukas ieškant rodo <span translate="no">RADE V1 NO SYNC</span>, o užsifiksavus <span translate="no">RADE V1 SYNC 4 dB</span> (signalo ir triukšmo santykį). Imtuvas, siųstuvas, kalbos analizė ir sintezatorius yra paties qFT8 ir naudoja paskelbtus <span translate="no">RADE V1</span> modelio duomenis (nurodytus licencijose); jūsų šaukinys (iš Nustatymų) siunčiamas kiekvieno perdavimo pabaigos kadre, kaip daro RADE stotys, o kitos stoties šaukinys, gautas jos perdavimo pabaigoje, minutę rodomas būsenos mygtuke (pavyzdžiui, <span translate="no">RADE V1 NO SYNC HB9IPH</span>) ir neapdorotų pranešimų žurnale. PTT, VOX ir atmintys veikia su TX ON kaip kituose antriniuose režimuose, galioja tie patys perdavimo apribojimai, o abi stotys turi naudoti tą patį antrinį režimą. Jis eksperimentinis, kaip ir <span translate="no">FreeDV</span>.
-                <span translate="no">RADE V2</span>, iškart žemiau, yra kita tos pačios idėjos versija (siauresnė, maždaug 0,9 kHz, ir keliais dB jautresnė); jos paskelbta bangos forma dar kuriama ir gali pasikeisti, todėl ji pažymėta kaip eksperimentinė ir reikalauja, kad kita stotis taip pat naudotų <span translate="no">RADE V2</span>.
+                <span translate="no">RADE V2</span> yra pirmasis pasirinkimo antrinis režimas ir numatytasis: skaitmeninė kalba su radijo autokoderiu, siaura (maždaug 0,9 kHz) ir keliais dB jautresnė už <span translate="no">RADE V1</span>. Dabartinė <span translate="no">FreeDV</span> programa naudoja tik <span translate="no">RADE V2</span>, o <span translate="no">RADE V1</span> ir <span translate="no">RADE V2</span> negali girdėti vienas kito. Jūsų šaukinys siunčiamas per visą perdavimą; kitos stoties šaukinys rodomas būsenos mygtuke.
+            </p>
+            <p>
+                <span translate="no">RADE V1</span>, iškart žemiau, yra ankstesnė versija, skirta stotims, kurios dar neatnaujino savo programos. Ji perduoda plačiajuostę kalbą (qFT8 iki 6 kHz) maždaug 1,5 kHz RF juostoje ir išlieka naudojama iki maždaug -2 dB SNR (3 kHz), su 120 ms vėlinimu. Būsenos mygtukas ieškant rodo <span translate="no">RADE V1 NO SYNC</span>, o užsifiksavus <span translate="no">RADE V1 SYNC 4 dB</span> (signalo ir triukšmo santykį). Imtuvas, siųstuvas, kalbos analizė ir sintezatorius yra paties qFT8 ir naudoja paskelbtus <span translate="no">RADE V1</span> modelio duomenis (nurodytus licencijose); jūsų šaukinys (iš Nustatymų) siunčiamas kiekvieno perdavimo pabaigos kadre, kaip daro RADE stotys, o kitos stoties šaukinys, gautas jos perdavimo pabaigoje, minutę rodomas būsenos mygtuke (pavyzdžiui, <span translate="no">RADE V1 NO SYNC HB9IPH</span>) ir neapdorotų pranešimų žurnale. PTT, VOX ir atmintys veikia su TX ON kaip kituose antriniuose režimuose, galioja tie patys perdavimo apribojimai, o abi stotys turi naudoti tą patį antrinį režimą. Jis eksperimentinis, kaip ir <span translate="no">FreeDV</span>.
             </p>
             <p class="mode-specs"><strong>Specifikacijos:</strong> <span translate="no">FreeDV 700D</span>: OFDM, 17 duomenų nešlių 55,6
                 Hz tarpais (garsas 1000-2000 Hz), koherentinis QPSK su viena pilotine eilute kas 8 simbolius, 20 ms
@@ -5581,6 +5654,7 @@
                     jūsų raktavimas yra treniruotė.</li>
                 <li><strong>Dekoderio eilutė</strong>: vieta, kur FT8 yra pranešimų parinkiklis. Ji rodo jūsų filtre esančios stoties tekstą baltai, o tai, ką siunčiate, žaliai, naujausią dešinėje. Palietus šaukinį jis pasiūlomas kaip adresatas; palietus bet kur kitur, visas pokalbis tuo dažniu rodomas vietoje spektrogramos, naujausias apačioje (vilkite, kad skaitytumėte senesnį tekstą), o dekoderio eilutė tampa mažu kriokliuku: trumpas palietimas ant jo grąžina spektrogramą, o laikant ir vilkdami į šoną perderinate.</li>
                 <li><strong>Dekoduotas tekstas ant kriokliuko</strong>: kiekvieno signalo tekstas užrašytas palei jo paties pėdsaką, todėl galite perskaityti visą diapazoną iš karto: jūsų filtre esanti stotis žaliai, adresatas purpurine, kitos baltai, o tai, ką siunčiate, geltonai; žodis, kuris vis dar perskaitomas iš naujo, rašomas kursyvu. Žyma po priėmimo juosta rodo stoties, kurioje esate, šaukinį ir greitį.</li>
+                <li><strong>Pilkos raidės</strong>: Raidė, dėl kurios qFT8 nėra tikras, ar teisingai ją perskaitė, yra pilka dekoderio eilutėje ir krioklyje. Vietoj jos nieko neįrašoma.</li>
                 <li><strong>Derinimo ratukas</strong>: dažnių skalė. Perbraukite per ją, kad pajudintumėte pasirinktą juostą (ir
                     radiją, kai juosta pasiekia kraštą). Palietimas ar vilkimas ant kriokliuko perkelia juostą
                     tiesiogiai.</li>
@@ -6089,7 +6163,9 @@
                     pabaigoje.</li>
                 <li><strong>Dekoderio eilutė</strong>: stoties po priėmimo juosta tekstas žaliai; tai, ką
                     siunčiate, raudonai. Palieskite ją (bet kur, išskyrus šaukinį), kad pamatytumėte visą pokalbį tuo dažniu
-                    vietoje spektrogramos; palieskite mažą spektrogramą, pakeičiančią eilutę, kad grįžtumėte.</li>
+                    vietoje spektrogramos; palieskite mažą spektrogramą, pakeičiančią eilutę, kad grįžtumėte.
+                    Netrukus po perdavimo pabaigos qFT8 perskaito jį antrą kartą kaip visumą ir pataiso tekstą, todėl
+                    viena ar dvi raidės gali pasikeisti.</li>
                 <li><strong>Priėmimo juosta ir jos žyma</strong>: žyma rodo stoties po juosta šaukinį, greitį ir poslinkį.
                     Palietimas šalia signalo uždeda juostą ant jo centro.</li>
                 <li><strong>Stotis su kitais nustatymais</strong>: kai stotis po juosta naudoja kitokį
@@ -6409,7 +6485,7 @@
 
             <h3 id="meteor-settings">Nustatymai &gt; <span translate="no">METEOR</span></h3>
             <p>
-                <span translate="no">METEOR</span> (režimų parinkiklio eilutė <span translate="no">METEOR</span> (eksperimentinis)) apima meteorų sklaidos modas, aprašytas skyriuje <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorų sklaida</a>. QSO registruojami kaip <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> su <span translate="no">SUBMODE=ISCAT-A</span> arba <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> su <span translate="no">SUBMODE=FSK315</span>, o greitasis <span translate="no">CW</span> kaip <span translate="no">MODE=CW</span>; pranešimai apie girdimumą siunčiami į <span translate="no">PSKReporter</span> su pačios modos pavadinimu. Dažniai (USB skalė): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> 1 regione ir <span translate="no">144.140</span> 2 ir 3 regionuose MHz; bet koks kitas dažnis su ruožu Kitas.
+                <span translate="no">METEOR</span> (režimų parinkiklio eilutė <span translate="no">METEOR</span> (eksperimentinis)) apima meteorų sklaidos modas, aprašytas skyriuje <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorų sklaida</a>. QSO registruojami kaip <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> su <span translate="no">SUBMODE=ISCAT-A</span> arba <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> su <span translate="no">SUBMODE=FSK315</span>, o greitasis <span translate="no">CW</span> kaip <span translate="no">MODE=CW</span>; jų raportai registruojami taip, kaip jais apsikeista (<span translate="no">27</span>, <span translate="no">39</span>), ne dB; pranešimai apie girdimumą siunčiami į <span translate="no">PSKReporter</span> su pačios modos pavadinimu. Dažniai (USB skalė): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> 1 regione ir <span translate="no">144.140</span> 2 ir 3 regionuose MHz; bet koks kitas dažnis su ruožu Kitas.
             </p>
             <ul>
                 <li>Submoda (FSK441): apatinės juostos parinkiklio submodos.</li>
@@ -7521,18 +7597,43 @@
                 išsiųstas, arba visai neateina, užuot atėjęs triukšmingas kaip <span translate="no">SSTV</span>. Skirtuko HAM skyriuje VAIZDAI pasirinkite
                 <strong><span translate="no">HamDRM</span></strong>: jis naudoja
                 <a href="#sstv-mode"><span translate="no">SSTV</span></a> paveikslėlių skydelį su tuo pačiu paveikslėliu, stiliais,
-                juosta ir galerija. qFT8 veikia su įprastu <span translate="no">HamDRM</span> signalu: atsparumo režimas A,
-                2,5 kHz pločio, radijo stoties <span translate="no">USB</span>.</p>
+                juosta ir galerija. qFT8 veikia su įprastu <span translate="no">HamDRM</span> signalu: atsparumo režimas A, B, E,
+                2,5 / 2,3 kHz pločio, radijo stoties <span translate="no">USB</span>.</p>
             <ul>
                 <li><strong>Priėmimas</strong>: pranešimų srityje rodoma „searching“, tada signalo ir triukšmo santykis ir kiek
                     paveikslėlio segmentų jau atėjo (bei siuntėjo šaukinys). Paveikslėlis parodomas ir išsaugomas
                     juostoje, kai atėjęs visas failas; su įprasta Reed-Solomon apsauga prarasti segmentai atkuriami.
                     Rodomi JPEG ir JPEG 2000 paveikslėliai; kitokio tipo failas paskelbiamas, bet nerodomas.</li>
                 <li><strong>Siuntimas</strong>: įkelkite paveikslėlį ir paspauskite SIŲSTI kaip <span translate="no">SSTV</span>.
-                    Apatinės juostos režimų parinkiklis siūlo <span translate="no">HamDRM QAM4</span> (atspariausias ir
+                    Apatinės juostos režimų parinkiklis siūlo <span translate="no">HamDRM B QAM4</span> (atspariausias ir
                     lėčiausias), <span translate="no">QAM16</span> ir <span translate="no">QAM64</span> (greičiausias, reikia gero
                     signalo), kiekvieną su jo sekundėmis. Paveikslėlis siunčiamas kaip 320 x 240 JPEG, pavadintas jūsų šaukiniu,
                     su Reed-Solomon apsauga, laikantis <a href="#tx-limit">nepertraukiamo perdavimo ribos</a>.</li>
+            </ul>
+        </section>
+
+        <section id="nds500-mode">
+            <h2><span translate="no">NDS-500</span> (skaitmeniniai paveikslėliai 500 Hz juostoje, eksperimentinis)</h2>
+            <p><span translate="no">NDS-500</span> siunčia mažą paveikslėlį kaip failą vos 500 Hz pločio, vienos ar
+                dviejų minučių trukmės signalu, kuris veikia ir tada, kai signalas silpnas ar slopsta. Tai naujas
+                <span translate="no">HG0MV</span> režimas, dar tik juodraštis: qFT8 laikosi jo aprašo 0.2 juodraščio, o
+                vėlesnis juodraštis gali pakeisti signalą, todėl abiem stotims reikia programų, kurios laikosi to paties
+                juodraščio. Kai išgirstamas kitos versijos paveikslėlis, pranešimų sritis apie tai praneša.</p>
+            <ul>
+                <li><strong>Kur</strong>: skirtuko HAM skyriuje VAIZDAI pasirinkite
+                    <strong><span translate="no">NDS-500</span></strong>: jis naudoja
+                    <a href="#sstv-mode"><span translate="no">SSTV</span></a> paveikslėlių skydelį. Naudokite
+                    <span translate="no">USB</span>; signalas yra ties maždaug 1500 Hz. Patikrinkite, ar jūsų licencija ir
+                    ruožų planas leidžia tokio pločio skaitmeninį signalą ten, kur siunčiate.</li>
+                <li><strong>Priėmimas</strong>: pranešimų srityje rodomas signalo ir triukšmo santykis, kiek
+                    paveikslėlio blokų jau atėjo ir kokiu variantu jis siunčiamas (<span translate="no">R, F, XR</span>).
+                    Paveikslėlis pasirodo, kai atėjo pakankamai blokų, nesvarbu kurių; kai tas pats paveikslėlis
+                    siunčiamas dar kartą, nauji blokai pridedami prie jau gautų.</li>
+                <li><strong>Siuntimas</strong>: paveikslėlis siunčiamas kaip <span translate="no">JPEG</span>, ne
+                    didesnis nei 3 kB, pavadintas jūsų šaukiniu ir laiku. Apatinės juostos režimų parinkiklis siūlo
+                    <span translate="no">NDS-500 R</span> (įprastas, apie dvi minutes), <span translate="no">F</span>
+                    (dvigubai greitesnis, geram signalui) ir <span translate="no">XR</span> (silpniems signalams, dvigubai
+                    ilgesnis), laikantis <a href="#tx-limit">nepertraukiamo perdavimo ribos</a>.</li>
             </ul>
         </section>
 
@@ -7821,9 +7922,7 @@
                 išgirdo per pastarąsias dvi valandas (per 10 minučių, iš savo MSK144 ir meteorų režimų dekodavimų).
                 <strong><span translate="no">DIRBTI</span></strong> paruošia meteorų sklaidą: MSK144 6 m juostoje su 15 s jūsų regiono
                 šaukimo dažniu (50,280 MHz Europoje, 50,260 MHz Amerikoje), perduodant pirmuoju arba antruoju laikotarpiu pagal
-                įprastą jūsų krypties taisyklę; kiti mygtukai parenka 2 m, 10 m arba vieną iš METEOR režimų. TX lieka išjungtas: kai
-                būsite pasiruošę, paspauskite <strong><span translate="no">TX ON</span></strong>, o <span translate="no">AUTO</span>
-                ves QSO.
+                įprastą jūsų krypties taisyklę; kiti mygtukai parenka 2 m, 10 m arba vieną iš METEOR režimų. Mygtukas niekada neįjungia TX ir jį išjungia, kai ką nors pakeičia (režimą, ruožą, laikotarpį arba tai, kuriuo laikotarpiu perduodate): kai būsite pasiruošę, paspauskite <strong><span translate="no">TX ON</span></strong>, o <span translate="no">AUTO</span> ves QSO.
             </p>
             <p>
                 Dangaus stebėtojas rodo kiekvieno aktyvaus srauto radiantą su jo kodu (pasirinkite vieną, kad pamatytumėte jo kryptį,
@@ -7876,6 +7975,7 @@
                 <li>Palydovui, į kurį jūsų radijas negali susiderinti tiesiogiai (QO-100), nustatykite keitiklių
                     generatorius skiltyje <strong>Nustatymai &gt; Pasaulio žemėlapis</strong>: priėmimo keitiklį (LNB,
                     9750 MHz, jei to nepakeisite) ir siuntimo keitiklį.</li>
+                <li>Siuntimas, kurį Doplerio korekcija perkeltų už juostos ribų, neišsiunčiamas. Naudojant <span translate="no">QO-100</span> su radiju, kurio qFT8 negali atpažinti, ir neįvedus siuntimo keitiklio, jis vieną kartą kiekvienam radijui paklausia, ar radijas pats susiderina į 2400 MHz.</li>
                 <li>Kai režimų pasirinkime pažymėta <strong>Eksperimentinis</strong>, qFT8 taip pat nustato FM palydovo
                     CTCSS toną radijuose IC-9700, IC-705, FT-991, TS-2000 ir FT-817 / FT-857 / FT-897 (eksperimentinis,
                     dar neišbandytas su tikru radiju) ir vėl jį išjungia, kai baigiate.</li>
@@ -8074,13 +8174,13 @@
             <p>
                 Įvertis yra paties qFT8 modelis, paremtas ITU paskelbtu HF metodu su mėnesiniais jonosferos žemėlapiais bei šiandienos
                 Saulės srautu ir Kp; geomagnetinės audros metu keliai prie ašigalių rodomi vienu lygiu žemiau, o 6 m ir aukštesniems diapazonams
-                įvertis nepateikiamas. <strong>METEORŲ SRAUTAI</strong> po tinkleliu išvardija artimiausių 60 dienų srautus (maksimumą
+                įvertis nepateikiamas. Laikoma, kad abiejuose galuose yra įprasta stotis: maždaug 10 m aukščio kiemo antena ir namų triukšmas; su geresnėmis antenomis galima daugiau. Dabar ir kitos dvi valandos remiasi paskutinės valandos WSPR ataskaitomis. <strong>METEORŲ SRAUTAI</strong> po tinkleliu išvardija artimiausių 60 dienų srautus (maksimumą
                 UTC laiku, ZHR ir aktyvumo datas) ir kada kiekvieno radiantas jūsų vietoje virš horizonto; kai viršuje įvestas šaukinys ar
                 lokatorius, nurodomos valandos, kai stipriausio artėjančio srauto radiantas yra virš horizonto abiejuose galuose,
                 meteorų atspindžio sked'ui, ir kuriame 15 sekundžių laiko tarpe siunčiate su <span translate="no">MSK144</span>
                 (<span translate="no">FST4</span> arba <span translate="no">Q65</span> ilgiems, silpniems pėdsakams). Jonosferos žemėlapiai
                 ir srautų sąrašas (apie 190 KB) vieną kartą atsisiunčiami iš qFT8 serverio ir išsaugomi, todėl vėliau prognozė
-                veikia ir be ryšio, kol pažymėta <strong>Atsisiųsti įrankio Prognozė duomenis (jonosferos žemėlapius, meteorų srautus)</strong> skiltyje Nustatymai &gt; <strong>Duomenų šaltiniai</strong> (iš pradžių pažymėta); kol jų
+                veikia ir be ryšio, kol pažymėta <strong>Atsisiųsti įrankio Prognozė duomenis (jonosferos žemėlapius, meteorų srautus, paskutinės valandos WSPR ataskaitas)</strong> skiltyje Nustatymai &gt; <strong>Duomenų šaltiniai</strong> (iš pradžių pažymėta); kol jų
                 įrenginyje nėra, rodomas paprastesnis įvertis.
             </p>
 
@@ -8567,6 +8667,8 @@
                 Imtuvą pasirinkite skiltyje <strong>Nustatymai &gt; Radijo konfigūracija &gt; Įrenginys</strong>. <span translate="no">SDR</span> eilutės sąraše turi
                 savo grupę; po pasirinkta eilute qFT8 parodo kelis tam imtuvui reikalingus nustatymus ir būsenos eilutę
                 (&ldquo;Connecting to ...&rdquo;, &ldquo;Connected to ... (2.4 MS/s)&rdquo; arba kodėl neprisijungta).
+                Kai dažnis yra už imtuvo aprėpiamo diapazono ribų, qFT8 lieka prisijungusi, o būsenos eilutė parodo,
+                kokį diapazoną imtuvas aprėpia; priėmimas tęsiasi, kai vėl nustatote dažnį šiame diapazone.
             </p>
             <dl class="rows">
                 <div>
@@ -9007,7 +9109,11 @@
                     <span translate="no">FM</span> stotys pagal jų <span translate="no">RDS</span> kodą ir pavadinimą.
                     Jie skaičiuojami <span translate="no">SWL</span> apdovanojimams; jie niekada nesiunčiami į eQSL ir
                     nėra <span translate="no">ADIF</span> eksporte (<span translate="no">CSV</span> juos turi, su
-                    girdėtu pavadinimu paskutiniame stulpelyje).</li>
+                    girdėtu pavadinimu paskutiniame stulpelyje).
+                    Signalų imtuvo sąrašas išlieka 24 valandas, kai žiūrite kitą signalą ir grįžtate;
+                    <span translate="no">NAVTEX</span> pranešimai ir orų biuleteniai išlieka ir po paleidimo iš naujo.
+                    Laivų iškvietų (<span translate="no">DSC</span>), pranešimų gaviklių ir orlaivių duomenų sąrašai
+                    baigiasi, kai iš jų išeinate.</li>
                 <li>Įkėlimai paklūsta vienai taisyklei: eQSL <span translate="no">SWL</span> paskyra įrašo kiekvieną girdėtą stotį po ta paskyra (radijo mėgėjo eQSL paskyra atmetama); <span translate="no">PSK Reporter</span> ir <span translate="no">WSPRnet</span> praneša kiekvieną spotą su jūsų šaukiniu ir su jūsų <span translate="no">SWL</span> ID, kiekvienu, kuris nustatytas; Nustatymai rodo vardus po kiekvienu langeliu.</li>
                 <li><strong>Svetimas <span translate="no">SDR</span>:</strong> kai pasirenkate tinklo imtuvą interneto
                     adresu (viešą <span translate="no">KiwiSDR</span> arba žiniatinklio imtuvą), qFT8 vieną kartą
@@ -9879,6 +9985,9 @@
                     Terminale parašoma, kad qFT8 veikia be lango, kad <span translate="no">TX</span> išjungtas ir ar puslapis prašo slaptažodžio, ir parodoma privati nuotolinio valdymo nuoroda: atidarykite ją naršykle tame pačiame tinkle. Dalis po <code>#k=</code> yra nuorodos raktas: laikykite jį privatų. Jis rodomas tik terminale ir niekada neįrašomas į qFT8 žurnalo failą. <code>Ctrl+C</code> sustabdo qFT8 ir grąžina radiją į priėmimą.
                 </p>
                 <p>
+                    Tas pats vyksta, kai uždaromas langas, jūs atsijungiate arba kompiuteris išjungiamas. Jei programa nutraukiama prievarta (pavyzdžiui, užduočių tvarkytuvėje) arba dingsta elektra, ji to padaryti nebegali: tada perdavimą nutraukia tik paties radijo perdavimo laiko ribotuvas (TOT), todėl įjunkite jį radijo meniu, jei jis yra. Kad programa sistemoje Windows veiktų be lango, paleiskite ją užduočių planuoklės užduotimi, kuri vykdoma nepriklausomai nuo to, ar esate prisijungę.
+                </p>
+                <p>
                     Taip paleidus qFT8, <span translate="no">TX</span> visada išjungtas. Jį įjungia tik nuotolinio valdymo puslapio <span translate="no">TX</span> mygtukas.
                 </p>
 
@@ -9912,6 +10021,40 @@ cd qFT8
                     Tada telefone atidarykite jo parodytą nuorodą. „Raspberry Pi“ 4 ar 5 <span translate="no">FT8</span> dekoduoja laiku; greitesnis kompiuteris randa daugiau silpniausių signalų.
                 </p>
                 <a href="#top" class="back-to-toc">&uarr; Atgal į turinį</a>
+            </section>
+
+            <section id="decode-recording">
+                <h3>Įrašo dekodavimas (komandinė eilutė)</h3>
+                <p>
+                    Terminale kompiuterio programa gali dekoduoti vieną garso įrašą ir parodyti viską, kas jame yra:
+                </p>
+                <pre><code>qFT8 --decode ft8 --decode-file band.wav</code></pre>
+                <p>
+                    Ji naudoja qFT8 dekoderius visu gyliu ir be laiko ribos. Eteryje dekodavimas turi baigtis laiku iki kito perdavimo; čia jis trunka tiek, kiek reikia, todėl gali rasti daugiau. Langas neatidaromas, jūsų nustatymai ir žurnalai nenaudojami ir nekeičiami, nenaudojama radijo stotis, garso įrenginys ar tinklas. Pabaigoje ji parodo po vieną eilutę kiekvienam pranešimui:
+                </p>
+                <pre><code># qFT8 3.52, FT8, band.wav, 15.00 s
+# UTC   SNR   DT Freq   Message
+000000   2 -0.1  612 ~  CQ K1ABC FN42
+000000  -9  0.0 1185 ~  W9XYZ K1XYZ -11
+000000  -3  0.1 1740 ~  CQ W1ABC EM10
+000000  -8  0.2 2233 ~  K1ABC W9ABC EN37
+# 4 messages in 1 slot</code></pre>
+                <p>
+                    Tai laikas, signalo stiprumas dB, laiko poslinkis sekundėmis, garso dažnis Hz ir pranešimas.
+                </p>
+                <ul>
+                    <li><strong>Režimai</strong>: <code>ft8</code>, <code>ft4</code>, <code>ft2</code>, <code>lq8</code>, <code>lq4</code>, <code>lq2</code>, <code>lq16</code>, <code>cw</code>, <code>rtty</code>, <code>sstv</code></li>
+                    <li><strong>Failas</strong>: WAV failas su bet kokiu įprastu diskretizavimo dažniu. Iš stereofoninio failo naudojamas pirmasis kanalas.</li>
+                    <li><strong>FT8, FT4, FT2 ir LQ režimai</strong>: įrašas dalijamas į laiko tarpus nuo pirmojo mėginio. Jei žinote, kada jis prasidėjo, pridėkite, pavyzdžiui, <code>--start 14:30:15</code> (UTC): tada laiko tarpai atitinka laikrodį. Failui, kurio pavadinimas panašus į <code>261224_143015.wav</code>, <code>--start</code> nereikia. Viename faile qFT8 prisimena stotis, girdėtas ankstesniuose laiko tarpuose, kaip eteryje; po jo viskas pamirštama.</li>
+                    <li><strong>CW ir RTTY</strong>: perskaitoma kiekviena įrašo stotis. Norėdami nusistatyti į vieną iš jų, pridėkite jos garso dažnį: <code>--freq 700</code>. <code>?</code> prieš tekstą reiškia, kad tai tikriausiai triukšmas.</li>
+                    <li><strong>SSTV</strong>: paveikslėlis įrašomas šalia įrašo kaip PNG failas; <code>--picture picture.png</code> parenka kitą vietą.</li>
+                </ul>
+                <p>
+                    Tas pats failas kaskart duoda tą patį rezultatą, tiek lėtame, tiek greitame kompiuteryje. Tik tarp kompiuterių su skirtingų rūšių procesoriais labai silpnas pranešimas kartais gali skirtis. <code>qFT8 --decode --help</code> parodo visas parinktis.
+                </p>
+                <p>
+                    „Linux“ sistemoje programa savo aplanke kviečiama kaip <code>./qFT8</code>. „Windows“ sistemoje tai <code>qFT8.exe</code>; scenarijuje rašykite <code>start /wait /b qFT8.exe</code>, kad „Windows“ palauktų rezultato. „macOS“ sistemoje tai <code>/Applications/qFT8.app/Contents/MacOS/qFT8</code>.
+                </p>
             </section>
 
             <section id="bridge">
@@ -10012,6 +10155,9 @@ cd qFT8
                     Terminalas parodo slaptažodį per pirmąjį paleidimą ir išsaugo jį kitiems. Terminalo palikite
                     atidaryto: bridge veikia tol, kol jis veikia. <code>Ctrl+C</code> arba terminalo uždarymas
                     jį sustabdo ir grąžina radiją į priėmimą.
+                </p>
+                <p>
+                    Tas pats vyksta, kai uždaromas langas, jūs atsijungiate arba kompiuteris išjungiamas. Jei programa nutraukiama prievarta (pavyzdžiui, užduočių tvarkytuvėje) arba dingsta elektra, ji to padaryti nebegali: tada perdavimą nutraukia tik paties radijo perdavimo laiko ribotuvas (TOT), todėl įjunkite jį radijo meniu, jei jis yra. Kad programa sistemoje Windows veiktų be lango, paleiskite ją užduočių planuoklės užduotimi, kuri vykdoma nepriklausomai nuo to, ar esate prisijungę.
                 </p>
                 <p>Parinktys, kurių gali prireikti, pridedamos po <code>--bridge</code>:</p>
                 <ul>
@@ -11486,11 +11632,9 @@ cd qFT8
             Copyright &copy; 2026, <a href="https://www.luisquesada.com"><span translate="no">Luis Quesada Torres</span></a> (<a
                 href="https://www.qrz.com/db/HB9IPH">HB9IPH</a>). Visos teisės saugomos.
         </p>
-        <p>
-            Apima dalis iš usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, nemokamai radijo mėgėjų bendruomenei), SatNOGS DB (CC BY-SA 4.0), CelesTrak, ir Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Nė vienas iš šių trečiųjų šalių autorių ar projektų nepritaria qFT8 ir nėra su juo susijęs.
-        </p>
         <div class="footer-links">
-            <a href="../../lt/">Pagrindinis puslapis</a> - <a href="../../privacy/">Privatumo politika</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Licencija</a>
+            <a href="../../lt/">Pagrindinis puslapis</a> - <a href="../../privacy/">Privatumo politika</a>
+            <a href="../../license/" class="lic-btn">Licencija</a>
         </div>
     </div>
 

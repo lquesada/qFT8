@@ -175,6 +175,7 @@
                 <li><a href="#mode-beacons"><span translate="no">NCDXF</span> jeladók (<span translate="no">BCN</span>)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (képek)</a></li>
                 <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (digitális képek)</a></li>
+                <li><a href="#nds500-mode"><span translate="no">NDS-500</span> (digitális képek 500 Hz-en)</a></li>
                 <li><a href="#mfsk-pictures-mode">Képek <span translate="no">MFSK</span>, <span translate="no">THOR</span>, <span translate="no">IFKP</span> és <span translate="no">FSQ</span> módban</a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (képek a vízesésen)</a></li>
                 <li><a href="#satellites">Műholdak és a térkép iránytűje</a></li>
@@ -191,6 +192,7 @@
                         <li><a href="#tx-limit">Folyamatos adás korlátja</a></li>
                         <li><a href="#remote-control">Távirányító webszerver</a></li>
                         <li><a href="#webserver-headless">A qFT8 futtatása képernyő nélkül (webes távvezérlő szerver)</a></li>
+                        <li><a href="#decode-recording">Felvétel dekódolása (parancssor)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
                         <li><a href="#info-server">qFT8 csak olvasható infószerver</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
@@ -235,16 +237,13 @@
             </p>
 
             <p>
-                A qFT8 ingyenes alkalmazás, és nem tartalmaz hirdetéseket. A forráskód licencéről a forráskód közzétételekor születik döntés (<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">LICENSE</a>).
+                A qFT8 ingyenes alkalmazás, és nem tartalmaz hirdetéseket. A forráskód licencéről a forráskód közzétételekor születik döntés (<a href="../../license/">LICENSE</a>).
             </p>
 
             <p>
                 A qFT8-at <a href="https://www.luisquesada.com" target="_blank"><span translate="no">Luis Quesada Torres</span></a> (<a href="https://www.qrz.com/db/HB9IPH" target="_blank">HB9IPH</a>) fejlesztette 2026-ban; övé a szerzői jog, és minden jogot fenntart.
             </p>
 
-            <p>
-                A qFT8 a következő projektek részeit tartalmazza: usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, ingyenes a rádióamatőr közösség számára), SatNOGS DB (CC BY-SA 4.0), CelesTrak, valamint az Eclipse Temurin / BellSoft Liberica (OpenJDK) Java futtatókörnyezet (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). E külső szerzők és projektek egyike sem támogatja a qFT8-at, és nem áll vele kapcsolatban.
-            </p>
 
 
             <h3>Főbb funkciók</h3>
@@ -621,7 +620,7 @@
                 <li>A qFT8 elindítása után az első adáskor vagy TUNE megnyomásakor a hangszóró képe és az eszközcsúszka
                     gombja öt másodpercig szürkéből fehérbe és vissza halványul, hogy emlékeztesse: ez a szint dönti el,
                     mennyire hajtja meg a rádiót. Az érintése leállítja.</li>
-                <li>Amíg húz egy csúszkát, az értéke százalékban mellette látszik.</li>
+                <li>Amíg húz egy csúszkát, az értéke százalékban mellette látszik. A csúszkák melletti kis − és + gomb nyomásonként 3 ponttal mozdítja a csúszkát; a folytatáshoz tartsa nyomva. Keskeny ablakban nem látszanak.</li>
                 <li><strong>A qFT8 semmi mást nem módosít a számítógép hangbeállításaiban.</strong> Soha nem változtatja meg egy hangeszköz formátumát vagy mintavételi frekvenciáját (Windowson az eszköz tulajdonságaiban az <em>Alapértelmezett formátum</em>), a hangjavításait, sem azt, hogy melyik eszköz az alapértelmezett, és egy ilyen módosítást felkínáló gomb csak akkor hajtja végre, ha megnyomja. Az ezzel a csúszkával beállított hangerő a qFT8 bezárása után is így marad, ahogy a rendszer saját hangerő-szabályzójánál. Ha a qFT8 használata után egy másik program rosszul mutatja a rádió hangját, nézze meg, mit módosítottak kézzel a qFT8 kedvéért, a rádió saját menüiben is: egyes rádiók az USB-s hangkártyájukon vagy sima hangot (a qFT8-hoz hasonló programoknak), vagy I/Q-t (SDR-programoknak) küldenek.</li>
             </ul>
 
@@ -722,7 +721,7 @@
             <ul>
                 <li>A <strong>szövegmezők</strong> minden billentyűt a szokásos módon fogadnak: gépeljen hívójelet, üzenetet vagy keresést. Az Enter jóváhagyja
                     a párbeszédablak szövegmezőjét. A másolás és beillesztés működik: <strong>Ctrl</strong> Windowson és Linuxon, <strong>Cmd</strong>
-                    macOS-en (a Ctrl ott is működik).</li>
+                    macOS-en (a Ctrl ott is működik). A jobb kattintás menüt nyit: <strong>Kivágás</strong>, <strong>Másolás</strong>, <strong>Beillesztés</strong>, <strong>Összes kijelölése</strong>.</li>
                 <li>Az <strong>Esc</strong> bezár egy párbeszédablakot, egy panelablakot, a teljes képernyős térképet, valamint a QSO-szerkesztőt vagy
                     a naplózót.</li>
                 <li>A <strong>Ctrl-S</strong> (macOS-en <strong>Cmd-S</strong>) ment a QSO-szerkesztőben.</li>
@@ -795,7 +794,7 @@
             </p>
             <ul>
                 <li>A bejelentkezési adatok, a jelszavak és a LoTW-tanúsítvány csak akkor kerülnek a fájlba, ha
-                    bejelöli a(z) <strong>Bejelentkezési adatok és jelszavak belefoglalása</strong> lehetőséget. A
+                    ezt választja: <strong>JELSZAVAKKAL</strong>. A
                     fájl nincs védve: <strong>soha ne ossza meg a fájlt.</strong></li>
                 <li>QSO-kat nem tartalmaz: a naplót vigye át <a href="#adif-import-export">ADIF</a>-fal, vagy hagyja, hogy a
                     <a href="#qft8-log">qFT8 naplószerverek</a> átmásolják.</li>
@@ -831,7 +830,7 @@
                     mutatja őket): a <code>--list-devices</code> kilistáz minden soros portot és hangeszközt, amelyet a qFT8 lát, majd kilép; a <code>--addresses</code> kilistázza a számítógép hálózati címeit (amit a <code>--bind</code> elfogad: <code>all</code>, <code>localhost</code> és minden cím a hálózatával), majd kilép;
                     a <code>--port &lt;device&gt;</code> beállítja az alapértelmezett soros portot (<code>COM3</code>,
                     <code>/dev/ttyACM0</code>); a <code>--qft8_profile &lt;folder&gt;</code> kiválasztja a profilmappát;
-                    a <code>--bridge</code> bridge-et indít; a <code>--webserver</code> ablak nélkül futtatja a qFT8-at, megnyitott webes távvezérlőval; a <code>--video-mode=&lt;mód&gt;</code> másképp rajzolja az ablakot arra a futásra, még akkor is, ha a qFT8-at nem lehet addig megnyitni, hogy a Beállításokban módosítható legyen a <strong>Videómód</strong> (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); az <code>--opengl</code> az ablakot OpenGL-en keresztül rajzolja (lásd
+                    a <code>--bridge</code> bridge-et indít; a <code>--webserver</code> ablak nélkül futtatja a qFT8-at, megnyitott webes távvezérlőval; <code>--decode</code> egy <a href="#decode-recording">felvételt</a> dekódol; a <code>--video-mode=&lt;mód&gt;</code> másképp rajzolja az ablakot arra a futásra, még akkor is, ha a qFT8-at nem lehet addig megnyitni, hogy a Beállításokban módosítható legyen a <strong>Videómód</strong> (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); az <code>--opengl</code> az ablakot OpenGL-en keresztül rajzolja (lásd
                     <a href="#pc-trouble">Ha valami nem működik</a>).</li>
             </ul>
 
@@ -924,6 +923,8 @@
                 <li><a href="#bridge">qFT8 bridge</a>: a rádió mellett egy számítógép, Raspberry Pi vagy androidos telefon vagy táblagép, amelyhez a rádió USB-n csatlakozik. Ekkor az iPhone-on vagy iPaden futó qFT8 a saját hálózatán át úgy vezérli a rádiót, mintha közvetlenül csatlakozna, a frekvenciát és az adást is. Egy más feladat nélküli számítógép, akár egy képernyő nélküli szerver is, futtathatja a bridge-et <a href="#bridge-headless">parancssorból, ablak nélkül</a>.</li>
             </ul>
 
+            <p id="iphone-qmx">A kábelen lévő <span translate="no">QMX</span>-nek ezekre a beállításokra van szüksége a saját menüiben: <span translate="no">VOX = on, CAT timeout = off, Rise threshold = 80, Fall threshold = 60, IQ Mode = DISABLED</span>. <span translate="no">qFT8</span>: <strong>Hang előállítása hangerővel</strong> 90-100 %.</p>
+
             <a href="#top" class="back-to-toc">&uarr; Vissza a tartalomjegyzékhez</a>
         </section>
 
@@ -958,7 +959,7 @@
             <div class="highlight">
                 <p><strong>Alapelv:</strong> A qFT8 az eszközön működik. Magától csak azért megy az internetre, hogy újabb verziót keressen, beállítsa az órát, nyilvános adatokat töltsön le, megkérdezze, ki hallotta a hívójelét, és megkeresse a naplójában lévő állomások nevét. Ezek mindegyike kikapcsolható, vagy egyszerre mind a beállítások <strong>Internetes funkciók</strong> pontjával. Az összeköttetések, spotok és jelentések csak akkor kerülnek elküldésre, ha beállít egy szolgáltatást, bekapcsol egy lehetőséget, vagy maga küldi el őket.
                 </p>
-                <p>További részletek a qFT8 dokumentumaiban: <a href="../../privacy/">Adatvédelmi irányelvek</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Licenc</a>.</p>
+                <p>További részletek a qFT8 dokumentumaiban: <a href="../../privacy/">Adatvédelmi irányelvek</a> - <a href="../../license/">Licenc</a>.</p>
             </div>
 
             <h3 id="mandatory-callsign">A hívójel megadása</h3>
@@ -1116,6 +1117,14 @@
                         <a href="#late-decode">késői dekódolás</a>.</li>
                     <li><strong>Állomások hívása akkor is, ha nem hívtak CQ-t</strong> (Beállítások &gt; Automatikus
                         működés): az AUTO olyan állomásokat is hívhat, amelyeket hallott, de nem hívnak CQ-t.</li>
+                    <li><strong>A következő sávok megjelenítése a sávválasztóban</strong> (Beállítások &gt;
+                        Sávválasztás): itt további sávokat kapcsolhat be, például a 2 m-t és a 70 cm-t. A sávlistában
+                        kezdetben csak a gyakori sávok vannak; jelölje be a többit, amelyet szeretne: 2 m, 70 cm, 23 cm és
+                        13 cm, 4 m (csak az ITU 1. körzetében látható) és 11 m (CB). Ezek ezután a többi sávhoz hasonlóan
+                        ott vannak a sávgomb listájában, az aktuális mód szokásos frekvenciájával, ha van ott ilyen,
+                        például <span translate="no">FT8</span> esetén 144.174 és 432.174 MHz. Ha egy frekvencia nincs a
+                        listában, jelölje be ugyanezen az oldalon az <strong>Egyedi sávok</strong> egyikét (A-tól E-ig),
+                        és írja be a frekvenciát kHz-ben. A rádiójának le kell fednie a sávot.</li>
                 </ul>
             </section>
 
@@ -1277,6 +1286,28 @@
                     vette (a CQ-jában vagy a hívásában); nem lehet riportot váltani egy másik nem szabványos
                     hívójellel, sem /P-re vagy /R-re végződővel.</li>
                 </ul>
+
+            <h4 id="prefix-callsign">Példa: hívójel országelőtaggal</h4>
+            <p>ER1XYZ Romániában van, és <code translate="no">YO/ER1XYZ</code> hívójellel hív CQ-t; HB9IPH válaszol. A <code translate="no">&lt; &gt;</code> közé írt hívójel rövid kódként megy ki.</p>
+            <ul>
+                <li><span translate="no">FT8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47</code><br>
+                    <code translate="no">HB9IPH &lt;YO/ER1XYZ&gt; -10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH R-12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; YO/ER1XYZ RR73</code><br>
+                    <code translate="no">YO/ER1XYZ &lt;HB9IPH&gt; 73</code></li>
+                <li><span translate="no">LQ8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ KN34</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47 -12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; &lt;YO/ER1XYZ&gt; R-10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH 73</code></li>
+            </ul>
+            <ul>
+                <li><span translate="no">FT8</span>: a CQ-ban nincs hely a lokátornak vagy egy olyan módosítónak, mint a POTA, és <code translate="no">YO/ER1XYZ</code> soha nem küldi el a lokátorát. Az az állomás, amely még nem vette a teljes hívójelet, <code translate="no">&lt;...&gt;</code> jelet lát helyette.</li>
+                <li><span translate="no">LQ8</span>: a CQ a lokátort vagy egy módosítót visz, de nem mindkettőt. Amikor <code translate="no">YO/ER1XYZ</code> egy másik állomás CQ-jára válaszol, a riportja kimegy, a lokátora viszont nem. Ez a legfeljebb 9 karakteres hívójelekre igaz; a 10–13 karakteres csak CQ-t hívhat, lokátor és módosító nélkül.</li>
+                <li>Ha mindkét állomásnak ilyen hívójele van, FT8-ban nem lehet jelriportot váltani, LQ8-ban igen.</li>
+            </ul>
 
             <h4 id="special-messages">Üzenetek, amelyeket látni fog, de soha nem küld</h4>
             <p>
@@ -1560,6 +1591,12 @@
                       <li><span translate="no">TX OFF</span> állásban a rádió csak a hangolás idejére ad; utána a <span translate="no">TX</span> <span translate="no">OFF</span> marad.</li>
                       <li><span translate="no">TX ON</span> állásban a <span translate="no">TUNE</span> először <span translate="no">TX OFF</span> állásba kapcsol, így hangolás közben semmilyen adás nem indulhat el. Ha végzett, nyomja meg újra a <span translate="no">TX ON</span> gombot.</li>
                       <li>Amíg adás megy, vagy ha a rádió nem hangolható a qFT8-ból, a gomb halványított, és nem csinál semmit.</li>
+                      <li>Az <span dir="ltr" translate="no">1_04_010</span> verziónál újabb
+                          <span translate="no">QMX</span> firmware-rel a <span translate="no">TUNE</span> Android
+                          telefonon vagy táblagépen nem indul el, és ezt egy kártya jelzi. Helyette indítsa el a
+                          <span translate="no">Tune SWR</span>-t a rádió saját menüjében. Visszatérhet az
+                          <span dir="ltr" translate="no">1_04_010</span> firmware-re, hogy az alkalmazásból is
+                          használhassa a <span translate="no">TUNE</span> funkciót.</li>
                       <li>Ha hangolás közben megnyomja a <span translate="no">TX</span> gombot, a hangolás leáll (<span translate="no">TX OFF</span>).</li>
                       <li>A hangolás a rádió folyamatos adási korlátjánál magától leáll, ahogy eddig is.</li>
                     </ul>
@@ -1664,8 +1701,7 @@
                         </li>
                         <li><strong>[saját]</strong> (az utolsó sor): a <strong>Saját cél</strong> oldalon kiválasztott állomások; az oldal e sor kiválasztásakor nyílik meg (és újra, ha akkor választja, amikor már ki van választva; nincs a Beállításokban). Felül: <strong>CQ hívása, ha egy állomás sem felel meg</strong> (kezdetben bejelölve): vegye ki a jelölést, és az <span translate="no">AUTO</span> hallgat ahelyett, hogy CQ-t hívna, ha a hallott állomások egyike sem cél. A <strong>Hívandó állomások</strong> alatt található: <strong>DXCC-entitások</strong>, <strong>Kontinensek</strong>, <strong>CQ-zónák</strong>, <strong>ITU-zónák</strong>, <strong>Prefixek vagy hívójelek (vesszővel elválasztva)</strong> és <strong>Lokátorok (vesszővel elválasztva)</strong>; minden listában van <strong>ÖSSZES KIJELÖLÉSE</strong> és <strong>KIJELÖLÉS TÖRLÉSE</strong>. Kezdetben minden ki van jelölve, így minden állomás cél; egy állomásnak minden listának meg kell felelnie. A <strong>Közülük előnyben</strong> sorrendbe állítja a célokat, a <strong>Figyelmen kívül hagyandó állomások</strong> pedig sosem kapnak hívást vagy választ az <span translate="no">AUTO</span> részéről, amíg ez a sor van kiválasztva, akkor sem, ha Önt hívják. A célok lila jelölést kapnak, a többi állomás a vonal alatt halványítva jelenik meg. A választása megmarad, ha másik sort választ.</li>
                     </ul>
-                    Az azonos feltételnek megfelelő állomásokat az alkalmazás minden esetben jelerősség szerint rendezi. A <span translate="no">Bárki</span> például az új hívójeleket veszi előre, de közülük a legerősebb jelűek kerülnek a lista elejére.
-                    A célkritériumoknak megfelelő állomások mindig elöl szerepelnek; egy rövid térköz a „Az alábbi állomások nem felelnek meg a célfeltételeknek” sorral választja el őket a többitől. Ha egyetlen állomás sem felel meg a kritériumoknak, a lista tetején a „Egyik állomás sem cél – lásd lent” sor jelenik meg.
+                    Az azonos feltételnek megfelelő állomásokat az alkalmazás minden esetben jelerősség szerint rendezi. A <span translate="no">Bárki</span> például az új hívójeleket veszi előre, de közülük a legerősebb jelűek kerülnek a lista elejére. A célkritériumoknak megfelelő állomások mindig elöl szerepelnek; egy rövid térköz a „Lenti állomások: …” (az okokkal, például „QSO-ban foglaltak, már forgalmazott”) sorral választja el őket a többitől. Ha egyetlen állomás sem felel meg a kritériumoknak, ez a sor a lista tetején van.
                 </li>
                 <li><strong>Gyakoriság</strong>: milyen gyakran létesítsen összeköttetést az adott céllal:
                     <ul>
@@ -1769,7 +1805,7 @@
                 <li>Az állomás, amelyet a <span translate="no">CALL</span> gombbal választott.</li>
                 <li>Az Önnel QSO-ban lévő állomások, a legelőrébb tartók elöl: amelyek az Ön 73-ára várnak, aztán amelyek elküldték Önnek a riportjukat, aztán amelyek hívták Önt.</li>
                 <li>Az Ön sávján lévő, a célfeltételeknek megfelelő állomások, a legjobb egyezés elöl. Egyenlő egyezésnél a legerősebb jel van elöl; távolság alapú célnál először a távolság dönt.</li>
-                <li>A „Az alábbi állomások nem felelnek meg a célfeltételeknek” sor, utána a többi állomás: először azok, amelyeket az <span translate="no">AUTO</span> még hívhat, azután a foglaltak és a már dolgozottak, mindegyik rész ugyanilyen sorrendben.</li>
+                <li>A „Lenti állomások: …” sor, utána a többi állomás: először azok, amelyeket az <span translate="no">AUTO</span> még hívhat, azután a foglaltak és a már dolgozottak, mindegyik rész ugyanilyen sorrendben.</li>
                 <li>A már nem hallott állomások (<span translate="no">GONE</span>), és legalul azok, amelyek hívójele az Önével együtt nem fér el egy üzenetben (<span translate="no">TOO LONG</span>).</li>
             </ol>
             <p>
@@ -1950,6 +1986,10 @@
                 bekapcsolva a kézzel elhangolt rádiót visszaállítja a választott frekvenciára; kikapcsolva a qFT8 követi a rádiót. A választó bezárul, ha mellé koppint. A tengeri
                 <span translate="no">VHF</span>, a légisáv, a műsorszóró rádió és a jelvevők esetén a gomb csak a vevő frekvenciáját mutatja (például
                 156.8), és nem nyitja meg a listát; sávváltáshoz válasszon amatőr módot. A webes távvezérlőban a lista minden sávja ugyanazokat a frekvenciagombokat mutatja.
+                A billentyűzetes módokban (<span translate="no">RTTY</span>, <span translate="no">PSK</span>,
+                <span translate="no">Olivia</span>, <span translate="no">THOR</span> és a többi) az Ön által beírt
+                vagy behangolt frekvenciát az adott módhoz és sávhoz megjegyzi: a qFT8 visszatér rá, és a lista a
+                szabványos mellett mutatja.
             </p>
             <p>
                 Ha adás közben sávot vált (a sávválasztóval, a számítógép sávmezőjével, a webes távvezérlőből, egy másik sávra eső frekvencia beírásával vagy átállító üzemmódváltással), a qFT8 előbb befejezi az adást: a rádió visszakapcsol vételre, és csak ezután kapja meg az új frekvenciát, így a tuner vagy az erősítő soha nem lát átállítást teljesítmény alatt. A <span translate="no">TX</span> <span translate="no">ON</span> marad, és a következő periódus már az új sávon ad.
@@ -2051,7 +2091,7 @@
                 <li><strong>Interaktív térkép és kezelőszervek</strong>:
                     <ul>
                         <li><strong>Navigáció</strong>: húzással a térkép gördülékenyen mozgatható; vízszintesen a dátumválasztó vonalon át körbefordul. Két ujjal nagyítható és kicsinyíthető.</li>
-                        <li><strong>Térképtémák</strong>: a felső eszköztáron válthat a térkép színpalettái között (köztük <em>Fényes jövő</em>, <em>Föld</em>, <em>Éjkék</em> és egyszínűek).</li>
+                        <li><strong>Térképtémák</strong>: a térkép kinézetét a beállításaiban kis képek közül választhatja ki: lásd <a href="#settings-themes">Témák</a>.</li>
                         <li><strong>HUD-koordináták</strong>: valós időben mutatják az érintés helyének földrajzi koordinátáit (szélesség, hosszúság) és Maidenhead-lokátorát.</li>
                     </ul>
                 </li>
@@ -2146,7 +2186,7 @@
                             a rádió teljesítményét, soha nem kapcsol adásra olyan szervert, amely azt jelzi, hogy nem
                             tud adni, a megszakadt kapcsolat pedig a <span translate="no">TX</span>-et
                             <span translate="no">OFF</span> állásba teszi. Eddig csak szimulált szerverekkel próbáltuk
-                            ki.</li>
+                            ki. <span translate="no">TCI</span> esetén a cím melletti <strong>KERESÉS</strong> megmutatja a hálózatodon magukat bejelentő szervereket: koppints az egyikre a használatához.</li>
                         <li><strong>Rig-szerverek és SDR-programok</strong> (kísérleti, ugyanazok a sorok, másik
                             <strong>Módszer</strong>): a <strong><span translate="no">Rig server (rigctl
                             protocol)</span></strong> és az <strong><span translate="no">FLrig
@@ -2334,6 +2374,8 @@
                     engedélyre vonatkozó figyelmeztetést látja.</li>
                 <li>A 11 m (a polgári sáv, CB, 27 MHz körül) nem amatőrsáv. A qFT8 ott csak akkor ad, ha az Ön országa (a hívójele vagy a helye alapján) engedélyezi a CB-t az Ön által használt módban: beszéd (AM, FM, SSB) azokban az országokban, amelyek CB-szabályait a qFT8 ismeri (Egyesült Államok, Kanada, Franciaország, Németország, Egyesült Királyság, Spanyolország, Ausztria, Csehország, Lengyelország, Svédország, Észtország, Belgium, Hollandia, Írország, Dánia, Finnország, Norvégia, Szlovákia, Horvátország, Svájc, Portugália (AM és FM), Ausztrália, Új-Zéland); az olyan adatmódok, mint az FT8, csak azokon a csatornákon, amelyeket egy ország kifejezetten megnyit az adatok előtt (Németország és Portugália 6, 7, 24, 25. csatorna; Csehország 24, 25. csatorna). Máshol, valamint a CB-csatornákon kívül (például 27.700 MHz) a gombon a <span translate="no">NO HAM BAND</span> látszik, és egy értesítés megmondja az okot.</li>
                 <li>Amikor először kapcsolja be a <span translate="no">TX</span>-et 11 m-en, vagy bekapcsolt <span translate="no">TX</span> mellett átvált 11 m-re, a qFT8 egyszer megkérdezi, elfogadja-e, hogy a CB-csatornák, módok, teljesítmény és berendezések az Ön felelősségi körébe tartoznak (a qFT8 soha nem változtatja a rádió teljesítményét). Amíg nem válaszol, semmi sem megy ki; az elfogadást megjegyzi, és a <span translate="no">TX</span> bekapcsolva marad, a Mégse kikapcsolja a <span translate="no">TX</span>-et. A webes távvezérlő ugyanezt a kérdést mutatja.</li>
+                <li><span translate="no">FM</span> adás csak 29 MHz-től felfelé megy ki (FM beszédüzem, FM packet, <span translate="no">VardeFM</span>), kivéve 11 m-en, ahol az Ön országa engedi. A 2 m és a 70 cm FM csatornáin a teljes FM jelnek, mindkét oldalra körülbelül 6 kHz-cel, a sávon belül kell lennie. Egyetlen sávtervben sincs beszédüzem 30 m-en: az USA-ban a qFT8 nem adja le, máshol egyszer szól, és leadja.</li>
+                <li id="tx-own-off">A qFT8 magától OFF állásba kapcsolja a <span translate="no">TX</span> gombot, és a gomb megmondja, miért: ha a beállításokban szereplő rádió helyett másik van csatlakoztatva (amíg nem válaszol a kártyájára), ha fogad egy telefonhívást, ha a telefon egy ciklusnál tovább aludt, és ha egy Bluetooth- vagy hálózati rádió két egymást követő adás kezdetén nincs csatlakozva. Soha nem kapcsolja vissza ON állásba: nyomja meg a <span translate="no">TX ON</span> gombot.</li>
                 <li>Az engedélyéért és a működési helyén érvényes sávtervért mindig Ön felel.</li>
             </ul>
 
@@ -2366,6 +2408,7 @@
             <h4 id="settings-time-location">IDŐ ÉS HELYMEGHATÁROZÁS</h4>
             <ul>
             <li><strong>Időeltolódás (ms)</strong>: mennyivel van korrigálva az órája. Az <strong>NTP SZINKRON</strong> az internetről, a <strong>GPS SZINKRON</strong> a GPS-ről állítja be, az <strong>Automatikus időszinkronizálás (NTP)</strong> pedig magától helyesen tartja (a qFT8 indulásakor és félóránként, az internetről, ennek híján a GPS-ről). Internet és GPS nélkül a <strong>Vészhelyzeti szinkronizálás üzenetekből</strong> figyeli a sávot, és a dekódolt üzenetek időzítéséből állítja be az órát.</li>
+                <li>A vészhelyzeti szinkronizálás csak olyan üzemmódokban működik, amelyek ciklusa legfeljebb 2 perc.</li>
             <li><strong>Helymeghatározás (Maidenhead lokátor)</strong>: a lokátora, a <strong>GPS SZINKRON</strong> gombbal, és hogy a qFT8 minden indulásakor frissüljön-e a GPS-ről (utána 30 percenként).</li>
                 <li><strong>Ország</strong>: az az ország, amelyet a qFT8 a vételre és adásra vonatkozó szabályokhoz használ (lásd: <a href="#swl-legal">Hallgatás és a törvény</a> és <a href="#tx-legal">Adás és a törvény</a>). A listában az első elem, az <strong>Auto</strong>, a qFT8 által felismert országot használja (zárójelben), utána a legközelebbi országok és az összes ország A-tól Z-ig következik. Másik ország választásakor megerősítést kér, és a választott országot megjegyzi.</li>
             </ul>
@@ -2400,6 +2443,19 @@
                 megjelenik, a Meghallgatás pedig szürke). <strong>A napló követi az alkalmazás sávját és üzemmódját,
                 amíg egyeznek</strong> (lásd: <a href="#qso-logger">A naplózó</a>). <strong>Meghallgatás</strong> (Android): “Az előhallgatás nem szólalt meg: a hang most eljuthatna a rádióba (annak hangja ennek a telefonnak a hangszóróját vagy fejhallgató-csatlakozóját használja).”</li>
             <li><strong>Futás folytatása háttérben/kikapcsolt képernyőnél</strong>: mikor dolgozik tovább a qFT8 a háttérben: amíg CAT-tal rádióhoz csatlakozik, amíg a bridge be van kapcsolva, amíg hangeszköz csatlakozik (VOX), amíg a <span translate="no">TX</span> be van kapcsolva, vagy mindig. A <strong>Folyamatos futás</strong> beállítással (Android) a qFT8 akkor is tovább fut, ha kisöpri a legutóbbi alkalmazások közül: kapcsolatban marad a rádióval, dekódol és spotokat küld, a webes távvezérlés pedig működik. A <span translate="no">TX</span> <span translate="no">OFF</span> állásba kerül, és csak a <span translate="no">TX</span> gomb kapcsolja be újra.</li>
+            </ul>
+
+            <h4 id="settings-themes">Témák</h4>
+            <p>
+                Nyomja meg ezt: <strong>Alkalmazás színpalettája</strong>, <strong>Spektrogram színpalettája</strong> vagy <strong>Térkép színpalettája</strong>: egy oldal minden témát kis képként mutat, csoportokban: <strong>Mindennapi</strong>, <strong>Világos</strong>, <strong>Egy szín</strong>, <strong>Ragyogó</strong>, <strong>Anyagok és régi képernyők</strong>; a spektrogramhoz ez is van: <strong>Változó színek</strong>. Egy koppintás alkalmazza a témát; az oldal nyitva marad, így többet is kipróbálhat.</p>
+            <p>
+                Az azonos nevű témák összetartoznak: ha mindhárom helyen <em>Tervrajz</em> vagy <em>LED-kijelző</em> van, az egész alkalmazás egységes. A téma csak a kinézetet változtatja meg; minden gomb a helyén marad.</p>
+            <ul>
+                <li><em>Kézikonzol, tojáshéj</em>, <em>Kézikonzol, átlátszó</em> és még öt: az alkalmazás olyan, mint egy régi kézi játékkonzol háza, a listák pedig a kijelzőjén vannak; az átlátszó házakon át látszik az elektronika. A spektrogramhoz és a térképhez <em>Kézikonzol</em> és <em>Kézikonzol, szürke</em> olyan, mint ez a kijelző.</li>
+                <li><em>Szöveges mód</em>, <em>Szöveges mód, fekete</em>: betűk és keretek, mint egy régi számítógép képernyőjén.</li>
+                <li><em>LED-kijelző</em>: sötét, egy régi kijelző piros, borostyánsárga és zöld fényeivel. A térképen a visszaigazolt országok zöldek, a naplózottak pirosak.</li>
+                <li><em>Cián konzol színekkel</em>, <em>Zöld konzol színekkel</em>, <em>Borostyán konzol színekkel</em>, <em>Éjszakai vörös színekkel</em>: egy szín, de az állapotok és a figyelmeztetések megtartják a pirosat, a zöldet és a borostyánsárgát.</li>
+                <li>Spektrogram: a <em>Kék, zöld, piros, fehér</em> témában a jel erősségével maga a szín változik: a zaj sötétkék, a gyenge jel zöld, az erősebb piros, a legerősebb fehér. Ezek kis mintát rajzolnak, amely összevonja a szomszédos frekvenciákat: <em>ASCII</em>, <em>Szöveges mód</em>, <em>Lámpafal</em>, <em>LED-kijelző</em>, <em>Egy bit</em>, <em>Régi televízió</em>. A nagyon közeli állomások megkülönböztetéséhez válasszon másik témát.</li>
             </ul>
 
             <h4 id="settings-spectrogram">SPEKTROGRAM</h4>
@@ -2506,8 +2562,7 @@
             <p>
                 <strong>EXPORTÁLÁS</strong> (a Beállításfájlok alatti <strong>BEÁLLÍTÁSOK EXPORTÁLÁSA</strong> is):
                 jelölje be az egy fájlba mentendő profilokat (a használatban lévő be van jelölve), és igény szerint az
-                <strong>Eszközkonfiguráció (rádió és audio)</strong> és a <strong>Bejelentkezési adatok és jelszavak
-                belefoglalása</strong> lehetőséget (kezdetben mindkettő jelöletlen). A bejelentkezési adatok, a jelszavak és az LoTW-tanúsítvány ekkor úgy kerülnek a fájlba, ahogy vannak, védelem nélkül: soha ne ossza
+                <strong>Eszközkonfiguráció (rádió és audio)</strong> lehetőséget (kezdetben jelöletlen). A qFT8 megkérdezi: „Bekerüljenek a bejelentkezési adatok és jelszavak?” <strong>JELSZAVAKKAL</strong>: A bejelentkezési adatok, a jelszavak és a LoTW-tanúsítvány ekkor úgy kerülnek a fájlba, ahogy vannak, védelem nélkül: soha ne ossza
                 meg. A <strong>MINDEN EXPORTÁLÁSA</strong> minden profilt és az eszközkonfigurációt menti. A
                 <span translate="no">QSO</span>- és <span translate="no">SWL</span>-naplók nincsenek a fájlban (az
                 <span translate="no">ADIF naplófájlok alatti EXPORT</span> menti őket).
@@ -2518,7 +2573,7 @@
 
             <h4 id="settings-files">Beállításfájlok</h4>
             <p>
-                A <strong>BEÁLLÍTÁSOK EXPORTÁLÁSA</strong> és a <strong>BEÁLLÍTÁSOK IMPORTÁLÁSA</strong> megnyitja a <a href="#settings-profiles">Profilok</a> alatt leírt Exportálás és Importálás oldalt: a használatban lévő profilt (vagy többet, vagy az összeset), az eszközkonfigurációt, ha bejelöli, a bejelentkezési adatokat és jelszavakat csak akkor, ha bejelöli őket. A rész csak akkor látszik, ha a <strong>Speciális beállítások megjelenítése</strong> be van jelölve (a fő beállításlista végén); egy profil esetén egyszerűen azt a profilt mentik és olvassák. A régebbi beállításfájlok továbbra is importálhatók (a használatban lévő profilba). Lásd még: <a href="#pc-settings">Beállítások: hol vannak, és hogyan viheti át őket telefonról</a>.
+                A <strong>BEÁLLÍTÁSOK EXPORTÁLÁSA</strong> és a <strong>BEÁLLÍTÁSOK IMPORTÁLÁSA</strong> megnyitja a <a href="#settings-profiles">Profilok</a> alatt leírt Exportálás és Importálás oldalt: a használatban lévő profilt (vagy többet, vagy az összeset), az eszközkonfigurációt, ha bejelöli, a bejelentkezési adatokat és jelszavakat csak akkor, ha ezt választja. A rész csak akkor látszik, ha a <strong>Speciális beállítások megjelenítése</strong> be van jelölve (a fő beállításlista végén); egy profil esetén egyszerűen azt a profilt mentik és olvassák. A régebbi beállításfájlok továbbra is importálhatók (a használatban lévő profilba). Lásd még: <a href="#pc-settings">Beállítások: hol vannak, és hogyan viheti át őket telefonról</a>.
             </p>
 
             <h3 id="raw-message-logs">Nyers üzenetnaplók</h3>
@@ -2608,6 +2663,9 @@
             <h3>Hogyan működik a célválasztás</h3>
             <p>
                 Az <strong>Állomások lap</strong> az aktív állomások listáját mutatja úgy rendezve, hogy a (feltételek szerint) legalkalmasabb jelöltek legyenek felül. Minden dekódolási ciklus végén a qFT8 megnézi ezt a rendezett listát, és megpróbálja hívni az első megfelelő állomást. Ha nincs megfelelő cél, automatikusan <strong>CQ</strong>-t kezd hívni, hogy hívókat vonzzon. AUTO módban a qFT8 mindig válaszol a hívásokra.
+                Az egyetlen kivétel egy olyan állomás, amelyet a qFT8 még soha nem hallott, és amelynek egyetlen,
+                nagyon gyenge üzenete valószínűtlennek látszik, például olyan hívójellel, amilyen egyetlen országnak
+                sincs: ilyenkor megvárja a második üzenetét, mielőtt válaszol. Ön maga bármikor válaszolhat neki.
             </p>
 
             <h3>Feltételek és szűrők</h3>
@@ -2793,6 +2851,9 @@
             <p>
                 <strong>CQ szüneteltetése, ha senki sem válaszol</strong> (<strong>Digitális üzemmódok</strong>): Kezdetben ki van kapcsolva. 1–10 megválaszolatlan <span translate="no">CQ</span> után (kezdetben 4) az <span translate="no">AUTO</span> 1–10 ciklusig (kezdetben 3) csak figyel, és az üzenetmező ezt mutatja: <em>(auto: CQ szünetel)</em>; utána újra <span translate="no">CQ</span>-t hív. Az <span translate="no">AUTO</span> tovább figyel, és válaszol bárkinek, aki hív. Páratlan szám esetén az alkalmazás minden szünet után szekvenciát (0 / 1) vált.
             </p>
+            <p id="auto-change">
+                <strong>… saját adás után, ha nincs előrelépés:</strong> <strong>Szekvencia váltása (0 / 1)</strong>, <strong>A TX-frekvencia áthelyezése szabad helyre</strong> (<strong>Speciális beállítások megjelenítése</strong> &gt; <strong>Automatikus működés</strong> &gt; <strong>Digitális üzemmódok</strong>): Érdemes kipróbálni. Ha senki sem válaszol, a <span translate="no">qFT8</span> szekvenciát (0 / 1) válthat, vagy csendes frekvenciát kereshet. <span translate="no">AUTO</span> módban és akkor működik, amikor Ön maga ismétli a <span translate="no">CQ</span>-t, soha <span translate="no">QSO</span> közben vagy amikor Ön maga hív egy állomást. Ha egy állomás válaszol, semmi sem változik. 7 adás után egy adás kimarad, hogy figyelhessen. (<em>Szekvenciaváltás</em>, <em>Frekvenciaváltás</em>; 1–12; <strong>Legalacsonyabb TX-frekvencia</strong>, <strong>Legmagasabb TX-frekvencia</strong>: 0–3000 Hz)
+            </p>
 
             <h3>Példák bevált beállításokra</h3>
             <p>Íme néhány ajánlott feltételkombináció gyakori célokhoz:</p>
@@ -2894,6 +2955,13 @@
             <h2>QSO-k kézi szerkesztése és naplózása</h2>
             <p>
                 A digitális üzemmódokban létesített QSO-kat a qFT8 magától naplózza. Ez a fejezet azt a három dolgot ismerteti, amelyet a Napló lapon kézzel végez: egy QSO javítását, egy másképp (beszéddel, távíróval, másik rádióval) létesített QSO naplózását és a több QSO-val egyszerre végzett műveleteket.
+            </p>
+            <p>
+                Az a QSO, amelynek az Önnek szóló záró üzenete (<span translate="no">RR73</span>,
+                <span translate="no">RRR</span> vagy <span translate="no">73</span>) megérkezik, akkor is naplózódik,
+                ha maga a qFT8 semmit sem adott benne: Ön egy másik programban létesítette, vagy a qFT8 közben
+                újraindult. A küldött riport ilyenkor a qFT8 által mért jelerősség. Ha olyat talál, amely nem az Öné,
+                törölje a Napló lapon.
             </p>
 
             <h3 id="qso-editor">A QSO-szerkesztő</h3>
@@ -3058,7 +3126,11 @@
                     <strong>FELTÖLTÉS MOST</strong> gombbal, valamint egy <strong>ALAPÉRTELMEZÉSEK VISSZAÁLLÍTÁSA</strong> gombot (ez soha
                     nem töröl fiókot, kulcsot vagy jelszót).</li>
                 <li>Ha egy szolgáltatás az utolsó sikeres kapcsolat óta nem volt elérhető, a sora pirosra vált, alatta egy piros
-                    sor azt írja: <em>Nem sikerült csatlakozni, a dátummal</em> és az időponttal.</li>
+                    sor azt írja: <em>Nem sikerült csatlakozni</em>, a dátummal és az időponttal.
+                    A piros szín eltűnik, ha megnyomja az <strong><span translate="no">ELLENŐRZÉS</span></strong>
+                    gombot, és az ellenőrzés sikerül, vagy magától a következő sikeres feltöltés után. Az a
+                    szolgáltatás, amely elutasítja a kulcsát vagy a jelszavát, pirossal a listában marad, amíg az
+                    <strong><span translate="no">ELLENŐRZÉS</span></strong> nem sikerül.</li>
             </ul>
 
             <h3>Mikor számít egy QSO feltöltöttnek?</h3>
@@ -3325,7 +3397,7 @@
             <ul>
                 <li>A <strong>Beállítások</strong>, <strong>Adatforrások</strong> részben töltse ki a <strong>QRZ felhasználónév</strong> és a <strong>QRZ jelszó</strong> mezőt, majd nyomja meg az <strong>ELLENŐRZÉS</strong> gombot. A gomb zöld lesz, ha a <span translate="no">QRZ</span> elfogadja a bejelentkezést, és piros, ha elutasítja; a mellette lévő sor megmondja, hogy a fiók <span translate="no">QRZ XML</span>-előfizető-e (és meddig), vagy ingyenes fiók.</li>
                 <li>Ezután jelölje be a <strong>Nevek, állam és QTH lekérése a QRZ-ről</strong> lehetőséget. A jelölőnégyzet csak sikeres <span translate="no">ELLENŐRZÉS</span> után jelölhető be. A felhasználónév vagy a jelszó módosítása után újra <span translate="no">ELLENŐRZÉS</span> szükséges.</li>
-                <li>A jelszót ugyanúgy őrzi, mint a többi szolgáltatás jelszavát: soha nem jelenik meg a képernyőn vagy a qFT8 saját naplófájljaiban, és a beállítások exportja csak akkor tartalmazza, ha bejelöli a jelszavak felvételének lehetőségét.</li>
+                <li>A jelszót ugyanúgy őrzi, mint a többi szolgáltatás jelszavát: soha nem jelenik meg a képernyőn vagy a qFT8 saját naplófájljaiban, és a beállítások exportja csak akkor tartalmazza, ha ezt választja: <strong>JELSZAVAKKAL</strong>.</li>
             </ul>
             <h3>Mit csinál</h3>
             <ul>
@@ -4536,6 +4608,11 @@
             <h3 id="ssb-memories">Beszédmemóriák</h3>
             <p>
                 Lépjen a <strong>Beállítások &gt; <span translate="no">SSB</span> &gt; Beszédmemóriák</strong> oldalra (vagy a panelen koppintson az <strong>Állítsa be a beszédmemóriákat a Beállításokban</strong> hivatkozásra), és nyomja meg az <strong>ÚJ BESZÉDMEMÓRIA FELVÉTELE</strong> gombot. Legfeljebb 6 memóriát tarthat, egyenként 30 másodperceset. Mindegyiknek nevet adhat, újra felveheti, beállíthatja a hangerejét vagy megnyomhatja a <strong>NORMALIZÁLÁS</strong> gombot, a hang képén lévő két fogantyú húzásával pedig levághatja a csendet az elejéről és a végéről; a <strong>LEJÁTSZÁS</strong> gomb a megtartott részt játssza le, és mentésig semmi sem változik. A memóriák a felvételekkel együtt részei a beállítások exportjának. A beszédmemória az Ön saját hangját veszi fel a mikrofonjáról, nem a rádió hangját. A qFT8 csak akkor vesz fel összeköttetést, ha megnyomja a <strong>FELVÉTEL INDÍTÁSA</strong> gombot.
+                Felvétel helyett a <strong>HANGFÁJL HASZNÁLATA (...)</strong> gomb egy kész felvételt vesz át: a
+                telefonon, az iPhone-on és a webes távvezérlőn <span translate="no">WAV</span>,
+                <span translate="no">MP3</span> vagy <span translate="no">M4A</span> fájlt, a számítógépen
+                <span translate="no">WAV</span> fájlt. Csak az első 30 másodpercét veszi át. Ha ez hosszabb, mint a
+                folyamatos adás korlátja, a korlátig vágja le; másik rész kiválasztásához húzza el a két fogantyút.
             </p>
 
             <h3 id="ssb-settings">Beállítások &gt; <span translate="no">SSB</span></h3>
@@ -4681,8 +4758,10 @@
                 almódot kell használnia.
             </p>
             <p>
-                A <span translate="no">RADE V1</span> a választó első almódja és az alapértelmezett: a rádiós autoenkóderes digitális beszéd, amelyet ma a legtöbb <span translate="no">FreeDV</span>-állomás használ. Szélessávú beszédet visz át (a qFT8-ban legfeljebb 6 kHz) nagyjából 1,5 kHz RF sávban, és körülbelül -2 dB SNR-ig (3 kHz) használható, 120 ms késleltetéssel. Az állapotgomb keresés közben <span translate="no">RADE V1 NO SYNC</span>, szinkron után <span translate="no">RADE V1 SYNC 4 dB</span> (a jel-zaj viszony) feliratot mutat. A vevő, az adó, a beszédelemzés és a szintetizátor a qFT8 saját megoldása, a közzétett <span translate="no">RADE V1</span> modelladatokkal (a licencekben feltüntetve); a hívójele (a Beállításokból) minden adás végén az adásvégi keretben kerül elküldésre, ahogy a RADE állomások teszik, a másik állomás hívójele pedig, amelyet az adása végén vett, egy percig látszik az állapotgombon (például <span translate="no">RADE V1 NO SYNC HB9IPH</span>) és a nyers üzenetnaplóban. A PTT, a VOX és a memóriák TX ON mellett úgy működnek, mint a többi almódnál, ugyanazok az adási korlátok érvényesek, és mindkét állomásnak ugyanazt az almódot kell használnia. Kísérleti, mint a <span translate="no">FreeDV</span>.
-                A <span translate="no">RADE V2</span>, közvetlenül alatta, ugyanennek az ötletnek a következő verziója (keskenyebb, kb. 0,9 kHz, és néhány dB-lel érzékenyebb); a közzétett hullámformája még fejlesztés alatt áll és változhat, ezért kísérletinek van jelölve, és a másik állomásnak is a <span translate="no">RADE V2</span> almódot kell használnia.
+                A <span translate="no">RADE V2</span> a választó első almódja és az alapértelmezett: rádiós autoenkóderes digitális beszéd, keskeny (kb. 0,9 kHz) és néhány dB-lel érzékenyebb, mint a <span translate="no">RADE V1</span>. A jelenlegi <span translate="no">FreeDV</span> program csak a <span translate="no">RADE V2</span> almódot használja, a <span translate="no">RADE V1</span> és a <span translate="no">RADE V2</span> pedig nem hallja egymást. Az Ön hívójele az egész adás alatt megy; a másik állomás hívójele az állapotgombon látszik.
+            </p>
+            <p>
+                A <span translate="no">RADE V1</span>, közvetlenül alatta, a korábbi verzió, azoknak az állomásoknak, amelyek még nem frissítették a programjukat. Szélessávú beszédet visz át (a qFT8-ban legfeljebb 6 kHz) nagyjából 1,5 kHz RF sávban, és körülbelül -2 dB SNR-ig (3 kHz) használható, 120 ms késleltetéssel. Az állapotgomb keresés közben <span translate="no">RADE V1 NO SYNC</span>, szinkron után <span translate="no">RADE V1 SYNC 4 dB</span> (a jel-zaj viszony) feliratot mutat. A vevő, az adó, a beszédelemzés és a szintetizátor a qFT8 saját megoldása, a közzétett <span translate="no">RADE V1</span> modelladatokkal (a licencekben feltüntetve); a hívójele (a Beállításokból) minden adás végén az adásvégi keretben kerül elküldésre, ahogy a RADE állomások teszik, a másik állomás hívójele pedig, amelyet az adása végén vett, egy percig látszik az állapotgombon (például <span translate="no">RADE V1 NO SYNC HB9IPH</span>) és a nyers üzenetnaplóban. A PTT, a VOX és a memóriák TX ON mellett úgy működnek, mint a többi almódnál, ugyanazok az adási korlátok érvényesek, és mindkét állomásnak ugyanazt az almódot kell használnia. Kísérleti, mint a <span translate="no">FreeDV</span>.
             </p>
             <p class="mode-specs"><strong>Műszaki adatok:</strong> <span translate="no">FreeDV 700D</span>: OFDM, 17 adatvivő 55,6 Hz
                 távolságra (hang 1000-2000 Hz), koherens QPSK 8 szimbólumonként egy pilotsorral, 20 ms-os szimbólumok
@@ -4759,6 +4838,7 @@
                 <li><strong>A piros sor</strong>: <span translate="no">Nyomja meg a TX ON gombot az adáshoz</span>. Amíg ez látszik, a billentyűzése gyakorlás.</li>
                 <li><strong>A dekódersor</strong>: Ott van, ahol FT8-ban az üzenetválasztó. A szűrőjében lévő állomás szövegét fehérrel, az Ön által adottat zölddel mutatja, a legújabbat jobbra. Egy hívójelre koppintva az célként felajánlódik; bárhol máshol koppintva a frekvencia teljes beszélgetése a spektrogram helyére kerül, a legújabb alul (húzza a régebbi szöveg olvasásához), a dekóder sora pedig kis vízeséssé válik: egy rövid koppintás visszahozza a spektrogramot, nyomva tartva és oldalra húzva hangol.</li>
                 <li><strong>Dekódolt szöveg a vízesésen</strong>: Minden jel szövege a saját nyoma mentén van kiírva, így az egész sávot egyszerre olvashatja: a szűrőjében lévő állomás zölddel, a cél bíborral, a többi fehérrel és az Ön által adott sárgával; a még újraolvasás alatt álló szó dőlt betűs. A vételi jelölő alatti címke mutatja annak az állomásnak a hívójelét és sebességét, amelyen van.</li>
+                <li><strong>Szürke betűk</strong>: Az a betű, amelynél a qFT8 nem biztos abban, hogy jól olvasta, szürke a dekódersorban és a vízesésen. A helyére semmi sem kerül.</li>
                 <li><strong>A hangolókerék</strong>: a frekvenciaskála. Húzza végig rajta az ujját a kiválasztott jelölő (és – ha a jelölő a szélére ér – a rádió) mozgatásához. A vízesésre koppintva vagy rajta húzva a jelölő közvetlenül mozgatható.</li>
                 <li><strong>Ugrás frekvenciára</strong>: koppintson a fehér jelerősségvonalat tartalmazó csíkra, és írja be a frekvenciát kHz-ben.</li>
             </ol>
@@ -5210,7 +5290,9 @@
                 <li><strong><span translate="no">REV</span></strong>: felcseréli a két hangot, az olyan állomáshoz, amely fordítva adja őket. Amíg be van kapcsolva, borostyánszínű.</li>
                 <li><strong><span translate="no">FILTER</span></strong> és <strong><span translate="no">NR</span></strong>: a vételi szűrő és a zajcsökkentés.</li>
                 <li><strong>Memóriák</strong>: Kész üzenetek ugyanazokkal a makrókkal, mint a <span translate="no">CW</span>-ben. Egy koppintás elküld egyet. Az üres mezőt tartalmazó üzenet halványított: koppintson rá, hogy lássa, mi hiányzik. A <strong>Billentyűzet</strong> (és a <strong>Beszéd</strong> a telefonon és az iPhone-on) a lista végén van.</li>
-                <li><strong>A dekódersor</strong>: a vételi jelölő alatti állomás szövege zölddel; amit Ön ad, pirossal. Koppintson rá (bárhol, csak ne hívójelre), hogy a spektrogram helyén lássa az egész beszélgetést azon a frekvencián; a visszatéréshez koppintson a sort helyettesítő kis spektrogramra.</li>
+                <li><strong>A dekódersor</strong>: a vételi jelölő alatti állomás szövege zölddel; amit Ön ad, pirossal. Koppintson rá (bárhol, csak ne hívójelre), hogy a spektrogram helyén lássa az egész beszélgetést azon a frekvencián; a visszatéréshez koppintson a sort helyettesítő kis spektrogramra.
+                    Egy pillanattal az adás vége után a qFT8 másodszor is elolvassa az egészet, és kijavítja a
+                    szöveget, ezért egy-két betű megváltozhat.</li>
                 <li><strong>A vételi jelölő és a felirata</strong>: a felirat a jelölő alatti állomás hívójelét, sebességét és löketét mutatja. Egy jel közelébe koppintva a jelölő a jel közepére áll.</li>
                 <li><strong>Más beállítású állomás</strong>: Ha a jelölő alatti állomás más sebességet, löketet vagy hangsorrendet használ, mint Ön, a címkéje borostyánszínű lesz, és az eltérő <span translate="no">BAUD</span>, <span translate="no">SHIFT</span> vagy <span translate="no">REV</span> gombok borostyánszínűek lesznek, és <code>átvesz</code> feliratot mutatnak az állomás értékével. Koppintson a címkére vagy az egyik ilyen gombra, és a qFT8 átveszi az állomás összes értékét, hogy válaszolhasson neki.</li>
                 <li><strong>Egyéb jelek</strong>: A szövegük a saját nyomvonaluk mentén íródik. Csak a vételi jelölő alatti állomás mutatja, miben tér el az Ön beállításaitól.</li>
@@ -5444,7 +5526,7 @@
 
             <h3 id="meteor-settings">Beállítások &gt; <span translate="no">METEOR</span></h3>
             <p>
-                A <span translate="no">METEOR</span> (a módválasztó <span translate="no">METEOR</span> (kísérleti) sora) a <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorszórás</a> részben leírt meteorszórásos módokat tartalmazza. A QSO-k <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> (<span translate="no">SUBMODE=ISCAT-A</span> vagy <span translate="no">ISCAT-B</span>), <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> (<span translate="no">SUBMODE=FSK315</span>) módként naplózódnak, a nagysebességű <span translate="no">CW</span> pedig <span translate="no">MODE=CW</span>-ként; a spotok a mód saját nevével mennek a <span translate="no">PSKReporter</span>-re. Frekvenciák (USB skála): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> az 1. régióban és <span translate="no">144.140</span> a 2. és 3. régióban (MHz); bármely más frekvencia az Egyéb sávval.
+                A <span translate="no">METEOR</span> (a módválasztó <span translate="no">METEOR</span> (kísérleti) sora) a <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorszórás</a> részben leírt meteorszórásos módokat tartalmazza. A QSO-k <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> (<span translate="no">SUBMODE=ISCAT-A</span> vagy <span translate="no">ISCAT-B</span>), <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> (<span translate="no">SUBMODE=FSK315</span>) módként naplózódnak, a nagysebességű <span translate="no">CW</span> pedig <span translate="no">MODE=CW</span>-ként; a riportjaik úgy kerülnek a naplóba, ahogy kicserélték őket (<span translate="no">27</span>, <span translate="no">39</span>), nem dB-ben; a spotok a mód saját nevével mennek a <span translate="no">PSKReporter</span>-re. Frekvenciák (USB skála): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> az 1. régióban és <span translate="no">144.140</span> a 2. és 3. régióban (MHz); bármely más frekvencia az Egyéb sávval.
             </p>
             <ul>
                 <li>Almód (FSK441): az alsó sáv választójának almódjai.</li>
@@ -6391,18 +6473,42 @@
                 elküldték, vagy egyáltalán nem, ahelyett hogy zajosan érkezne, mint az <span translate="no">SSTV</span>-nél. Válassza a
                 <strong><span translate="no">HamDRM</span></strong> módot a HAM lap KÉPEK szakaszában: az
                 <a href="#sstv-mode"><span translate="no">SSTV</span></a> képpanelt használja, ugyanazzal a képpel, stílusokkal,
-                szalaggal és galériával. A qFT8 a szokásos <span translate="no">HamDRM</span> jellel működik: „A” jelű robusztussági mód,
-                2,5 kHz széles, a rádió <span translate="no">USB</span>-jén.</p>
+                szalaggal és galériával. A qFT8 a szokásos <span translate="no">HamDRM</span> jellel működik: „A, B, E” jelű robusztussági mód,
+                2,5 / 2,3 kHz széles, a rádió <span translate="no">USB</span>-jén.</p>
             <ul>
                 <li><strong>Vétel</strong>: az üzenetterületen „keresés” áll, majd a jel-zaj viszony, és hogy
                     a kép hány szegmense érkezett meg (és a küldő hívójele). A kép akkor jelenik meg és kerül a
                     szalagra, amikor a teljes fájl megérkezett; a szokásos Reed-Solomon védelemmel az elveszett szegmensek újraépülnek.
                     JPEG és JPEG 2000 képek jelennek meg; más típusú fájlt bejelent, de nem mutat.</li>
                 <li><strong>Küldés</strong>: töltsön be egy képet, és nyomja meg a KÜLDÉS gombot, mint az <span translate="no">SSTV</span>-nél. Az
-                    alsó sáv módválasztója a <span translate="no">HamDRM QAM4</span> (a legrobusztusabb és
+                    alsó sáv módválasztója a <span translate="no">HamDRM B QAM4</span> (a legrobusztusabb és
                     leglassabb), a <span translate="no">QAM16</span> és a <span translate="no">QAM64</span> (a leggyorsabb, jó
                     jel kell hozzá) lehetőséget kínálja, mindegyiket a másodperceivel. A kép 320 x 240-es JPEG-ként megy ki, az Ön hívójeléről elnevezve,
                     Reed-Solomon védelemmel, a <a href="#tx-limit">folyamatos adás korlátján</a> belül.</li>
+            </ul>
+        </section>
+
+        <section id="nds500-mode">
+            <h2><span translate="no">NDS-500</span> (digitális képek 500 Hz-en, kísérleti)</h2>
+            <p>Az <span translate="no">NDS-500</span> egy kis képet küld fájlként egy mindössze 500 Hz széles, egy-két
+                perces jelben, amely gyenge és ingadozó (fadinges) jel mellett is működik. Új mód
+                <span translate="no">HG0MV</span>-től, még tervezet: a qFT8 a leírás 0.2-es tervezetét követi, és egy
+                későbbi tervezet megváltoztathatja a jelet, ezért mindkét állomásnak ugyanazt a tervezetet követő
+                programra van szüksége. Ha egy másik változatú kép hallható, az üzenetterület jelzi.</p>
+            <ul>
+                <li><strong>Hol</strong>: válassza az <strong><span translate="no">NDS-500</span></strong> módot a HAM
+                    lap KÉPEK szakaszában: az <a href="#sstv-mode"><span translate="no">SSTV</span></a> képpanelt
+                    használja. Használjon <span translate="no">USB</span>-t; a jel 1500 Hz körül van. Ellenőrizze, hogy az
+                    engedélye és a sávterv megenged-e ilyen széles digitális jelet ott, ahol ad.</li>
+                <li><strong>Vétel</strong>: az üzenetterület mutatja a jel-zaj viszonyt, hogy a kép hány blokkja
+                    érkezett meg, és hogy melyik változatban küldik (<span translate="no">R, F, XR</span>). A kép akkor
+                    jelenik meg, amikor elég blokk megérkezett, bármelyek is azok; ha ugyanazt a képet újra elküldik, az
+                    új blokkok hozzáadódnak a már megérkezettekhez.</li>
+                <li><strong>Küldés</strong>: a kép legfeljebb 3 kB-os <span translate="no">JPEG</span>-ként megy ki, a
+                    neve az Ön hívójele és az idő. Az alsó sáv módválasztója az <span translate="no">NDS-500 R</span> (a
+                    szokásos, körülbelül két perc), az <span translate="no">F</span> (kétszer olyan gyors, jó jelhez) és
+                    az <span translate="no">XR</span> (gyenge jelekhez, kétszer olyan hosszú) lehetőséget kínálja, a
+                    <a href="#tx-limit">folyamatos adás korlátján</a> belül.</li>
             </ul>
         </section>
 
@@ -6617,9 +6723,7 @@
                 saját MSK144 és meteor módú dekódolásaiból). A <strong><span translate="no">FORGALMAZÁS</span></strong> beállítja a
                 meteorszórást: MSK144 6 m-en, 15 s-mal a régiója hívófrekvenciáján (Európában 50,280 MHz, Amerikában 50,260 MHz), az
                 Ön irányára vonatkozó szokásos szabály szerint az első vagy a második periódusban adva; a többi gomb a 2 m-t, a 10 m-t
-                vagy az egyik METEOR módot választja. A TX kikapcsolva marad: nyomja meg a
-                <strong><span translate="no">TX ON</span></strong> gombot, ha készen áll, és az <span translate="no">AUTO</span>
-                lebonyolítja a QSO-t.
+                vagy az egyik METEOR módot választja. A TX-et soha nem kapcsolja be, és kikapcsolja, ha bármit megváltoztat (módot, sávot, periódust, vagy azt, hogy melyik periódusban ad): nyomja meg a <strong><span translate="no">TX ON</span></strong> gombot, ha készen áll, és az <span translate="no">AUTO</span> lebonyolítja a QSO-t.
             </p>
             <p>
                 Az égboltfigyelő megmutatja minden aktív raj radiánsát a kódjával (válasszon ki egyet, hogy lássa az irányát, a magasságát
@@ -6675,6 +6779,7 @@
                 <li>Olyan műholdhoz, amelyre a rádiója nem tud közvetlenül hangolni (QO-100), állítsa be a konverterek
                     oszcillátorait a <strong>Beállítások &gt; Világtérkép</strong> menüben: a vételi konverter (LNB,
                     9750 MHz, hacsak nem módosítja) és az adási konverter.</li>
+                <li>Az az adás, amelyet a Doppler-korrekció a sávon kívülre vinne, nem megy ki. <span translate="no">QO-100</span> esetén, ha a qFT8 nem tudja azonosítani a rádiót, és nincs megadva adási konverter, rádiónként egyszer megkérdezi, hogy a rádió maga hangol-e a 2400 MHz-re.</li>
                 <li>Ha az üzemmódválasztóban be van jelölve a <strong>Kísérleti</strong>, a qFT8 egy FM műhold
                     CTCSS-hangját is beállítja az IC-9700, IC-705, FT-991, TS-2000 és FT-817 / FT-857 / FT-897 rádiókon
                     (kísérleti, valódi rádión még nem próbálták), és befejezéskor újra kikapcsolja.</li>
@@ -6874,13 +6979,13 @@
             <p>
                 A becslés a qFT8 saját modellje, az ITU közzétett HF-módszerén alapul, havi ionoszféra-térképekkel és a mai
                 napfluxussal és Kp-vel; geomágneses vihar idején a sarkok közelében futó utak egy szinttel lejjebb jelennek meg, a 6 m és afölötti sávok
-                pedig nem kapnak becslést. A rács alatti <strong>METEORRAJOK</strong> felsorolja a következő 60 nap rajait (a
+                pedig nem kapnak becslést. Mindkét végen hétköznapi állomást feltételez: körülbelül 10 m magas kerti antennát és egy otthon zaját; jobb antennákkal több is lehetséges. A mostani és a következő két óra az elmúlt óra WSPR-jelentéseit követi. A rács alatti <strong>METEORRAJOK</strong> felsorolja a következő 60 nap rajait (a
                 maximumot UTC-ben, a ZHR-t és az aktív napokat), és hogy az egyes radiánsok mikor vannak a horizont felett az Ön helyén; ha fent
                 hívójelet vagy lokátort írt be, megadja azokat az órákat, amikor a legerősebb közelgő raj radiánsa mindkét végen a horizont felett van,
                 meteorszórásos skedhez, és hogy melyik 15 másodperces periódusban ad <span translate="no">MSK144</span>-gyel
                 (<span translate="no">FST4</span> vagy <span translate="no">Q65</span> hosszú, gyenge nyomokhoz). Az ionoszféra-térképeket
                 és a rajok listáját (kb. 190 KB) egyszer tölti le a qFT8 szerveréről és megőrzi, így az előrejelzés
-                utána internet nélkül is működik, amíg <strong>Az Előrejelzés eszköz adatainak letöltése (ionoszféra-térképek, meteorrajok)</strong> be van jelölve a Beállítások &gt; <strong>Adatforrások</strong> alatt (kezdetben be van); amíg nincsenek az
+                utána internet nélkül is működik, amíg <strong>Az Előrejelzés eszköz adatainak letöltése (ionoszféra-térképek, meteorrajok, az elmúlt óra WSPR-jelentései)</strong> be van jelölve a Beállítások &gt; <strong>Adatforrások</strong> alatt (kezdetben be van); amíg nincsenek az
                 eszközön, egyszerűbb becslés látható.
             </p>
 
@@ -7382,6 +7487,9 @@
                 A vevőt a <strong>Beállítások &gt; Rádiókonfiguráció &gt; Eszköz</strong> alatt válassza ki. Az <span translate="no">SDR</span> sorok saját
                 csoportot alkotnak a listában; a kiválasztott sor alatt a qFT8 megmutatja a vevő néhány szükséges beállítását és egy állapotsort
                 (&bdquo;Csatlakozás ...&rdquo;, &bdquo;Csatlakozva ... (2,4 MS/s)&rdquo;, vagy hogy miért nincs csatlakozva).
+                Ha a frekvencia kívül esik a vevő által lefedett tartományon, a qFT8 csatlakozva marad, és az
+                állapotsor kiírja, milyen tartományt fed le a vevő; a vétel folytatódik, amikor visszahangol ebbe a
+                tartományba.
             </p>
             <dl class="rows">
                 <div>
@@ -7825,7 +7933,11 @@
                     az <span translate="no">RDS</span>-kódjuk és nevük szerint. Beszámítanak az
                     <span translate="no">SWL</span> diplomákba; soha nem kerülnek az eQSL-re, és nincsenek az
                     <span translate="no">ADIF</span> exportban (a <span translate="no">CSV</span> tartalmazza őket,
-                    a hallott névvel az utolsó oszlopban).</li>
+                    a hallott névvel az utolsó oszlopban).
+                    Egy jelvevő listája 24 órán át megmarad, ha közben egy másik jelet néz meg, majd visszatér; a
+                    <span translate="no">NAVTEX</span> üzenetek és az időjárás-jelentések újraindítás után is. A
+                    hajóhívások (<span translate="no">DSC</span>), a személyhívók és a repülőgépadatok listája
+                    eltűnik, amikor kilép belőlük.</li>
                 <li>A feltöltések egy szabályt követnek: az eQSL <span translate="no">SWL</span> fiók minden hallott állomást e fiók alatt naplóz (rádióamatőr eQSL-fiókot visszautasít); a <span translate="no">PSK Reporter</span> és a <span translate="no">WSPRnet</span> minden spotot a hívójele és az <span translate="no">SWL</span> azonosítója alatt is jelent, mindegyik alatt, amelyik be van állítva; a Beállítások minden négyzet alatt mutatja a neveket.</li>
                 <li><strong>Másvalaki <span translate="no">SDR</span>-je:</strong> ha internetes címen lévő hálózati
                     vevőt választ (egy nyilvános <span translate="no">KiwiSDR</span>-t vagy webes vevőt), a qFT8
@@ -8648,6 +8760,9 @@
                     A terminál kiírja, hogy a qFT8 ablak nélkül fut, hogy a <span translate="no">TX</span> ki van kapcsolva, és hogy az oldal kér-e jelszót, majd megmutatja a webes távvezérlő privát hivatkozását: nyissa meg egy böngészőben ugyanazon a hálózaton. A <code>#k=</code> utáni rész a hivatkozás kulcsa: tartsa titokban. Csak a terminálon jelenik meg, a qFT8 naplófájljába soha nem íródik be. A <code>Ctrl+C</code> leállítja a qFT8-at, és a rádiót visszaállítja vételre.
                 </p>
                 <p>
+                    Ugyanez történik, amikor az ablakot bezárják, Ön kijelentkezik vagy a számítógépet leállítják. Ha a programot erőszakkal állítják le (például a Feladatkezelőben) vagy elmegy az áram, ezt már nem tudja megtenni: ilyenkor csak a rádió saját adásidő-korlátozója (TOT) fejezi be az adást, ezért kapcsolja be a rádió menüjében, ha van ilyen. Ha Windowsban ablak nélkül szeretné futtatni, indítsa a Feladatütemező olyan feladatával, amely akkor is fut, ha Ön nincs bejelentkezve.
+                </p>
+                <p>
                     A <span translate="no">TX</span> mindig ki van kapcsolva, amikor a qFT8 így indul. Csak a webes távvezérlő <span translate="no">TX</span> gombja kapcsolja be.
                 </p>
 
@@ -8681,6 +8796,40 @@ cd qFT8
                     Ezután nyissa meg a kiírt hivatkozást a telefonján. Egy Raspberry Pi 4 vagy 5 időben dekódolja az <span translate="no">FT8</span>-at; egy gyorsabb számítógép többet talál meg a leggyengébb jelekből.
                 </p>
                 <a href="#top" class="back-to-toc">&uarr; Vissza a tartalomjegyzékhez</a>
+            </section>
+
+            <section id="decode-recording">
+                <h3>Felvétel dekódolása (parancssor)</h3>
+                <p>
+                    Terminálban a számítógépes program egy hangfelvételt tud dekódolni, és kiírja mindazt, ami benne van:
+                </p>
+                <pre><code>qFT8 --decode ft8 --decode-file band.wav</code></pre>
+                <p>
+                    A qFT8 dekódereit teljes mélységben és időkorlát nélkül használja. Adásban a dekódolásnak a következő adásig be kell fejeződnie; itt annyi ideig tart, ameddig kell, ezért többet találhat. Nem nyílik ablak, a beállításaid és a naplóid nem kerülnek felhasználásra és nem változnak, és nem használ rádiót, hangeszközt vagy hálózatot. A végén üzenetenként egy sort ír ki:
+                </p>
+                <pre><code># qFT8 3.52, FT8, band.wav, 15.00 s
+# UTC   SNR   DT Freq   Message
+000000   2 -0.1  612 ~  CQ K1ABC FN42
+000000  -9  0.0 1185 ~  W9XYZ K1XYZ -11
+000000  -3  0.1 1740 ~  CQ W1ABC EM10
+000000  -8  0.2 2233 ~  K1ABC W9ABC EN37
+# 4 messages in 1 slot</code></pre>
+                <p>
+                    Ezek az idő, a jelerősség dB-ben, az időeltolódás másodpercben, a hangfrekvencia Hz-ben és az üzenet.
+                </p>
+                <ul>
+                    <li><strong>Üzemmódok</strong>: <code>ft8</code>, <code>ft4</code>, <code>ft2</code>, <code>lq8</code>, <code>lq4</code>, <code>lq2</code>, <code>lq16</code>, <code>cw</code>, <code>rtty</code>, <code>sstv</code></li>
+                    <li><strong>A fájl</strong>: WAV fájl bármilyen szokásos mintavételi frekvenciával. Sztereó fájlból az első csatornát használja.</li>
+                    <li><strong>FT8, FT4, FT2 és az LQ üzemmódok</strong>: a felvétel az első mintájától kezdve időrésekre oszlik. Ha tudod, mikor kezdődött, add hozzá például ezt: <code>--start 14:30:15</code> (UTC); az időrések ekkor az órát követik. Egy <code>261224_143015.wav</code> jellegű nevű fájlhoz nem kell <code>--start</code>. Egy fájlon belül a qFT8 emlékszik a korábbi időrésekben hallott állomásokra, mint adásban; utána mindent elfelejt.</li>
+                    <li><strong>CW és RTTY</strong>: a felvétel minden állomását olvassa. Ha az egyikre rá akarsz hangolni, add meg a hangfrekvenciáját: <code>--freq 700</code>. A szöveg előtti <code>?</code> azt jelenti, hogy valószínűleg zaj.</li>
+                    <li><strong>SSTV</strong>: a kép PNG fájlként a felvétel mellé kerül; <code>--picture picture.png</code> más helyet választ.</li>
+                </ul>
+                <p>
+                    Ugyanaz a fájl minden alkalommal ugyanazt az eredményt adja, lassú számítógépen éppúgy, mint gyorson. Csak eltérő fajtájú processzorral működő számítógépek között térhet el olykor egy nagyon gyenge üzenet. <code>qFT8 --decode --help</code> minden lehetőséget felsorol.
+                </p>
+                <p>
+                    Linuxon a program a mappájában így hívható: <code>./qFT8</code>. Windowson ez <code>qFT8.exe</code>; szkriptben írd ezt: <code>start /wait /b qFT8.exe</code>, hogy a Windows megvárja az eredményt. macOS-en ez <code>/Applications/qFT8.app/Contents/MacOS/qFT8</code>.
+                </p>
             </section>
 
             <section id="bridge">
@@ -8783,6 +8932,9 @@ cd qFT8
                     A terminál az első indításkor kiírja a jelszót, és megőrzi a következő indításokra. Hagyja nyitva a
                     terminált: a bridge addig fut, amíg a terminál nyitva van. A <code>Ctrl+C</code> vagy a terminál
                     bezárása leállítja, és a rádiót visszakapcsolja vételre.
+                </p>
+                <p>
+                    Ugyanez történik, amikor az ablakot bezárják, Ön kijelentkezik vagy a számítógépet leállítják. Ha a programot erőszakkal állítják le (például a Feladatkezelőben) vagy elmegy az áram, ezt már nem tudja megtenni: ilyenkor csak a rádió saját adásidő-korlátozója (TOT) fejezi be az adást, ezért kapcsolja be a rádió menüjében, ha van ilyen. Ha Windowsban ablak nélkül szeretné futtatni, indítsa a Feladatütemező olyan feladatával, amely akkor is fut, ha Ön nincs bejelentkezve.
                 </p>
                 <p>Hasznos kapcsolók, a <code>--bridge</code> után megadva:</p>
                 <ul>
@@ -10179,11 +10331,9 @@ cd qFT8
         <p>
             Copyright &copy; 2026, <a href="https://www.luisquesada.com"><span translate="no">Luis Quesada Torres</span></a> (<a href="https://www.qrz.com/db/HB9IPH">HB9IPH</a>). Minden jog fenntartva.
         </p>
-        <p>
-            A következő projektek részeit tartalmazza: usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, ingyenes a rádióamatőr közösség számára), SatNOGS DB (CC BY-SA 4.0), CelesTrak, valamint az Eclipse Temurin / BellSoft Liberica (OpenJDK) Java futtatókörnyezet (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). E külső szerzők és projektek egyike sem támogatja a qFT8-at, és nem áll vele kapcsolatban.
-        </p>
         <div class="footer-links">
-            <a href="../../hu/">Főoldal</a> - <a href="../../privacy/">Adatvédelmi irányelvek</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Licenc</a>
+            <a href="../../hu/">Főoldal</a> - <a href="../../privacy/">Adatvédelmi irányelvek</a>
+            <a href="../../license/" class="lic-btn">Licenc</a>
         </div>
     </div>
 

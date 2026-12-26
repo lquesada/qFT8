@@ -175,6 +175,7 @@
                 <li><a href="#mode-beacons">Radiolatarnie <span translate="no">NCDXF</span> (<span translate="no">BCN</span>)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (obrazy)</a></li>
                 <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (obrazy cyfrowe)</a></li>
+                <li><a href="#nds500-mode"><span translate="no">NDS-500</span> (obrazy cyfrowe w 500 Hz)</a></li>
                 <li><a href="#mfsk-pictures-mode">Obrazy w <span translate="no">MFSK</span>, <span translate="no">THOR</span>, <span translate="no">IFKP</span> i <span translate="no">FSQ</span> (eksperymentalne)</a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (obrazy na wodospadzie)</a></li>
                 <li><a href="#satellites">Satelity i kompas na mapie</a></li>
@@ -191,6 +192,7 @@
                         <li><a href="#tx-limit">Limit ciągłego nadawania</a></li>
                         <li><a href="#remote-control">Serwer WWW do zdalnego sterowania</a></li>
                         <li><a href="#webserver-headless">Uruchamianie qFT8 bez ekranu (serwer WWW do zdalnego sterowania)</a></li>
+                        <li><a href="#decode-recording">Dekodowanie nagrania (wiersz poleceń)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
                         <li><a href="#info-server">Serwer informacyjny qFT8 tylko do odczytu</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
@@ -236,16 +238,13 @@
             </p>
 
             <p>
-                qFT8 jest aplikacją bezpłatną i nie zawiera reklam. Licencja na jej kod źródłowy zostanie określona w chwili publikacji kodu źródłowego (<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">LICENSE</a>).
+                qFT8 jest aplikacją bezpłatną i nie zawiera reklam. Licencja na jej kod źródłowy zostanie określona w chwili publikacji kodu źródłowego (<a href="../../license/">LICENSE</a>).
             </p>
 
             <p>
                 <a href="https://www.luisquesada.com" target="_blank"><span translate="no">Luis Quesada Torres</span></a> (<a href="https://www.qrz.com/db/HB9IPH" target="_blank">HB9IPH</a>) stworzył qFT8 w 2026 roku, jest właścicielem praw autorskich i zastrzega sobie wszelkie prawa.
             </p>
 
-            <p>
-                qFT8 zawiera części następujących projektów: usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, bezpłatnie dla społeczności krótkofalowców), SatNOGS DB (CC BY-SA 4.0), CelesTrak oraz środowisko uruchomieniowe Java Eclipse Temurin / BellSoft Liberica (OpenJDK) (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Żaden z tych zewnętrznych autorów ani projektów nie firmuje qFT8 i nie jest z nim powiązany.
-            </p>
 
 
             <h3>Najważniejsze funkcje</h3>
@@ -624,7 +623,7 @@
                 <li>Przy pierwszym nadawaniu lub naciśnięciu TUNE po uruchomieniu qFT8 obrazek głośnika i gałka
                     suwaka urządzenia przez pięć sekund płynnie zmieniają kolor z szarego na biały i z powrotem, aby przypomnieć, że to ten poziom
                     decyduje, jak mocno wysterowane jest radio. Dotknięcie suwaka to kończy.</li>
-                <li>Gdy przeciągasz suwak, obok widać jego wartość w procentach.</li>
+                <li>Gdy przeciągasz suwak, obok widać jego wartość w procentach. Małe − i + obok każdego suwaka przesuwają go o 3 punkty na naciśnięcie; przytrzymaj, aby kontynuować. W wąskim oknie nie są widoczne.</li>
                 <li><strong>qFT8 nie zmienia niczego innego w ustawieniach dźwięku komputera.</strong> Nigdy nie zmienia formatu ani częstotliwości próbkowania urządzenia dźwiękowego (w systemie Windows <em>Formatu domyślnego</em> we właściwościach urządzenia), jego ulepszeń ani tego, które urządzenie jest domyślne, a przycisk proponujący taką zmianę wprowadza ją tylko wtedy, gdy go naciśniesz. Głośność ustawiona tym suwakiem zostaje po zamknięciu qFT8, tak jak przy regulacji głośności samego systemu. Jeśli po użyciu qFT8 inny program źle pokazuje dźwięk z radia, sprawdź, co zostało zmienione ręcznie na potrzeby qFT8, także w menu samego radia: niektóre radia wysyłają przez swoją kartę dźwiękową USB albo zwykły dźwięk (dla programów takich jak qFT8), albo I/Q (dla programów SDR).</li>
             </ul>
 
@@ -725,7 +724,7 @@
             <ul>
                 <li><strong>Pola tekstowe</strong> przyjmują wszystkie klawisze jak zwykle: wpisz znak wywoławczy, wiadomość lub wyszukiwane hasło. Enter potwierdza
                     pole tekstowe okna dialogowego. Kopiowanie i wklejanie działają: <strong>Ctrl</strong> w Windows i Linuksie, <strong>Cmd</strong>
-                    w macOS (Ctrl też tam działa).</li>
+                    w macOS (Ctrl też tam działa). Kliknięcie prawym przyciskiem otwiera menu: <strong>Wytnij</strong>, <strong>Kopiuj</strong>, <strong>Wklej</strong>, <strong>Zaznacz wszystko</strong>.</li>
                 <li><strong>Esc</strong> zamyka okno dialogowe, okno panelu, mapę na pełnym ekranie oraz edytor QSO lub
                     loger.</li>
                 <li><strong>Ctrl-S</strong> (<strong>Cmd-S</strong> w macOS) zapisuje w edytorze QSO.</li>
@@ -795,8 +794,7 @@
                 <strong>EKSPORTUJ USTAWIENIA</strong> i <strong>IMPORTUJ USTAWIENIA</strong> na głównej stronie Ustawień (pod <strong>Pliki ustawień</strong>, widocznymi po zaznaczeniu <strong>Pokaż ustawienia zaawansowane</strong>) otwierają strony eksportu i importu (zobacz <a href="#settings-profiles">Profile</a>). Plik jest <strong>taki sam na Androidzie, iPhonie i komputerze</strong>. Wyeksportuj w telefonie, skopiuj plik na komputer (poczta, chmura, kabel) i zaimportuj go tam; w drugą stronę też to działa.
             </p>
             <ul>
-                <li>Loginy, hasła i certyfikat LoTW są w pliku tylko wtedy, gdy zaznaczysz <strong>Dołącz loginy i
-                    hasła</strong>. Plik nie jest chroniony: <strong>nigdy nie udostępniaj pliku.</strong></li>
+                <li>Dane logowania, hasła i certyfikat LoTW są w pliku tylko wtedy, gdy wybierzesz <strong>Z HASŁAMI</strong>. Plik nie jest chroniony: <strong>nigdy nie udostępniaj pliku.</strong></li>
                 <li>Nie zawiera QSO: przenieś dziennik przez <a href="#adif-import-export">ADIF</a> albo pozwól, by
                     <a href="#qft8-log">serwery dziennika qFT8</a> go skopiowały.</li>
                 <li>Nie zawiera tego, co dotyczy tylko tego komputera: wyboru urządzeń dźwiękowych (to inne urządzenia),
@@ -831,7 +829,7 @@
                     <code>--list-devices</code> wypisuje każdy port szeregowy i urządzenie dźwiękowe, które widzi qFT8, i kończy działanie; <code>--addresses</code> wypisuje adresy sieciowe tego komputera (to, co przyjmuje <code>--bind</code>: <code>all</code>, <code>localhost</code> i każdy adres z jego siecią) i kończy działanie;
                     <code>--port &lt;device&gt;</code> ustawia domyślny port szeregowy (<code>COM3</code>,
                     <code>/dev/ttyACM0</code>); <code>--qft8_profile &lt;folder&gt;</code> wybiera folder profilu;
-                    <code>--bridge</code> uruchamia bridge; <code>--webserver</code> uruchamia qFT8 bez okna, z otwartym zdalnym sterowaniem przez WWW; <code>--video-mode=&lt;mode&gt;</code> rysuje okno w inny sposób podczas tego uruchomienia, nawet gdy qFT8 nie da się otworzyć na tyle, by zmienić <strong>Tryb wideo</strong> w Ustawieniach (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> rysuje okno przez OpenGL (zobacz
+                    <code>--bridge</code> uruchamia bridge; <code>--webserver</code> uruchamia qFT8 bez okna, z otwartym zdalnym sterowaniem przez WWW; <code>--decode</code> dekoduje <a href="#decode-recording">nagranie</a>; <code>--video-mode=&lt;mode&gt;</code> rysuje okno w inny sposób podczas tego uruchomienia, nawet gdy qFT8 nie da się otworzyć na tyle, by zmienić <strong>Tryb wideo</strong> w Ustawieniach (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> rysuje okno przez OpenGL (zobacz
                     <a href="#pc-trouble">Gdy coś nie działa</a>).</li>
             </ul>
 
@@ -924,6 +922,8 @@
                 <li><a href="#bridge">qFT8 bridge</a>: komputer, Raspberry Pi albo telefon lub tablet z Androidem obok radiostacji, z radiostacją podłączoną do niego przez USB. qFT8 na iPhonie lub iPadzie steruje wtedy radiostacją przez Twoją własną sieć, jakby była podłączona bezpośrednio, łącznie z częstotliwością i nadawaniem. Komputer bez innych zadań, także serwer bez ekranu, może uruchomić bridge <a href="#bridge-headless">z wiersza poleceń, bez okna</a>.</li>
             </ul>
 
+            <p id="iphone-qmx"><span translate="no">QMX</span> na kablu wymaga tych ustawień we własnych menu: <span translate="no">VOX = on, CAT timeout = off, Rise threshold = 80, Fall threshold = 60, IQ Mode = DISABLED</span>. <span translate="no">qFT8</span>: <strong>Generuj ton z głośnością</strong> 90-100 %.</p>
+
             <a href="#top" class="back-to-toc">&uarr; Powrót do spisu treści</a>
         </section>
 
@@ -958,7 +958,7 @@
             <div class="highlight">
                 <p><strong>Główna zasada:</strong> qFT8 działa na urządzeniu. Samo łączy się z internetem tylko po to, by poszukać nowszej wersji, ustawić zegar, pobrać dane publiczne, zapytać, kto słyszał Twój znak, i wyszukać imiona stacji z Twojego logu. Każdą z tych rzeczy można wyłączyć, albo wszystkie naraz opcją <strong>Funkcje internetowe</strong> w ustawieniach. Łączności, spoty i raporty są wysyłane dopiero po skonfigurowaniu usługi, włączeniu opcji lub samodzielnym wysłaniu.
                 </p>
-                <p>Więcej szczegółów znajdziesz w dokumentach qFT8: <a href="../../privacy/">Polityka prywatności</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Licencja</a>.</p>
+                <p>Więcej szczegółów znajdziesz w dokumentach qFT8: <a href="../../privacy/">Polityka prywatności</a> - <a href="../../license/">Licencja</a>.</p>
             </div>
 
             <h3 id="mandatory-callsign">Wpisanie znaku wywoławczego</h3>
@@ -1112,6 +1112,14 @@
                         dekodowanie</a>.</li>
                     <li><strong>Wołaj stacje, nawet jeśli nie wołały CQ</strong> (Ustawienia &gt; Praca automatyczna):
                         pozwala AUTO wołać także stacje, które były słyszane, ale nie wołają CQ.</li>
+                    <li><strong>Pokaż następujące pasma w dolnym pasku wyboru pasma</strong> (Ustawienia &gt; Wybór
+                        pasma): tutaj możesz włączyć inne pasma, na przykład 2 m i 70 cm. Lista pasm zawiera na początku
+                        tylko popularne pasma; zaznacz inne, których potrzebujesz: 2 m, 70 cm, 23 cm i 13 cm, 4 m
+                        (pokazywane tylko w 1. Regionie ITU) oraz 11 m (CB). Są wtedy na liście przycisku pasma jak każde
+                        inne pasmo, ze zwykłą częstotliwością bieżącej emisji, jeśli ma ona tam swoją, na przykład 144.174
+                        i 432.174 MHz dla <span translate="no">FT8</span>. Jeśli częstotliwości nie ma na liście, zaznacz
+                        na tej samej stronie jedno z pasm w części <strong>Niestandardowe pasma</strong> (od A do E) i
+                        wpisz ją w kHz. Twoje radio musi obsługiwać to pasmo.</li>
                 </ul>
             </section>
 
@@ -1272,6 +1280,28 @@
                     wywołaniu); nie da się wymienić raportów z innym znakiem niestandardowym ani ze znakiem
                     zakończonym na /P lub /R.</li>
                 </ul>
+
+            <h4 id="prefix-callsign">Przykład: znak z prefiksem kraju</h4>
+            <p>ER1XYZ jest w Rumunii i woła CQ jako <code translate="no">YO/ER1XYZ</code>; HB9IPH odpowiada. Znak w <code translate="no">&lt; &gt;</code> jest wysyłany jako krótki kod.</p>
+            <ul>
+                <li><span translate="no">FT8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47</code><br>
+                    <code translate="no">HB9IPH &lt;YO/ER1XYZ&gt; -10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH R-12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; YO/ER1XYZ RR73</code><br>
+                    <code translate="no">YO/ER1XYZ &lt;HB9IPH&gt; 73</code></li>
+                <li><span translate="no">LQ8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ KN34</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47 -12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; &lt;YO/ER1XYZ&gt; R-10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH 73</code></li>
+            </ul>
+            <ul>
+                <li><span translate="no">FT8</span>: w CQ nie ma miejsca na lokator ani na modyfikator taki jak POTA, a <code translate="no">YO/ER1XYZ</code> nigdy nie wysyła swojego lokatora. Stacja, która nie odebrała jeszcze całego znaku, widzi zamiast niego <code translate="no">&lt;...&gt;</code>.</li>
+                <li><span translate="no">LQ8</span>: CQ zawiera lokator albo modyfikator, ale nie oba naraz. Odpowiadając na CQ innej stacji, <code translate="no">YO/ER1XYZ</code> wysyła raport, ale nie lokator. Dotyczy to znaków o długości do 9 symboli; znak o długości od 10 do 13 może tylko wołać CQ, bez lokatora i modyfikatora.</li>
+                <li>Jeśli obie stacje mają taki znak, w FT8 nie da się wymienić raportów sygnału, a w LQ8 można.</li>
+            </ul>
 
             <h4 id="special-messages">Komunikaty, które zobaczysz, ale których nigdy nie nadasz</h4>
             <p>
@@ -1556,6 +1586,12 @@
                       <li>Przy <span translate="no">TX OFF</span> radio jest kluczowane tylko na czas strojenia; <span translate="no">TX</span> pozostaje potem <span translate="no">OFF</span>.</li>
                       <li>Przy <span translate="no">TX ON</span> <span translate="no">TUNE</span> najpierw wyłącza <span translate="no">TX (TX OFF</span>), więc podczas strojenia nie może rozpocząć się żadne nadawanie. Gdy skończysz, naciśnij ponownie <span translate="no">TX ON</span>.</li>
                       <li>Gdy trwa nadawanie albo z radiem, którego nie da się stroić z qFT8, przycisk jest przygaszony i nic nie robi.</li>
+                      <li>Z firmware <span translate="no">QMX</span> nowszym niż
+                          <span dir="ltr" translate="no">1_04_010</span> <span translate="no">TUNE</span> na telefonie lub
+                          tablecie z Androidem nie uruchamia się i informuje o tym karta. Zamiast tego uruchom
+                          <span translate="no">Tune SWR</span> w menu samego radia. Możesz wrócić do firmware
+                          <span dir="ltr" translate="no">1_04_010</span>, aby móc używać <span translate="no">TUNE</span>
+                          z aplikacji.</li>
                       <li>Naciśnięcie <span translate="no">TX</span> podczas strojenia zatrzymuje je (<span translate="no">TX OFF</span>).</li>
                       <li>Strojenie zatrzymuje się samo po osiągnięciu limitu ciągłego nadawania Twojego radia, jak dotąd.</li>
                     </ul>
@@ -1660,8 +1696,7 @@
                         </li>
                         <li><strong>[własny]</strong> (ostatni wiersz): stacje wybrane na stronie <strong>Własny cel</strong>, która otwiera się po wybraniu tego wiersza (i ponownie, gdy wybierzesz go, gdy jest już wybrany; nie ma jej w Ustawieniach). Na górze: <strong>Wołaj CQ, gdy żadna stacja nie pasuje</strong> (zaznaczone na początku): odznacz je, a <span translate="no">AUTO</span> będzie słuchać zamiast wołać CQ, gdy żadna z usłyszanych stacji nie jest celem. W sekcji <strong>Stacje do wołania</strong> są <strong>Podmioty DXCC</strong>, <strong>Kontynenty</strong>, <strong>Strefy CQ</strong>, <strong>Strefy ITU</strong>, <strong>Prefiksy lub znaki (oddzielone przecinkami)</strong> i <strong>Lokatory (oddzielone przecinkami)</strong>; każda lista ma <strong>ZAZNACZ WSZYSTKIE</strong> i <strong>ODZNACZ WSZYSTKIE</strong>. Na początku wszystko jest zaznaczone, więc celem jest każda stacja; stacja musi pasować do każdej listy. <strong>Spośród nich preferuj</strong> ustala kolejność celów, a <strong>Stacje do ignorowania</strong> nigdy nie są wołane ani nie dostają odpowiedzi od <span translate="no">AUTO</span>, dopóki ten wiersz jest wybrany, nawet gdy wołają ciebie. Cele są oznaczone na fioletowo, a pozostałe stacje są przyciemnione pod linią. Twój wybór zostaje zachowany po wybraniu innego wiersza.</li>
                     </ul>
-                    We wszystkich przypadkach stacje spełniające to samo kryterium są uporządkowane według siły sygnału. Na przykład <span translate="no">Ktokolwiek</span> daje pierwszeństwo nowym znakom, ale wśród nich najsilniejsze sygnały będą na górze listy.
-                    Stacje spełniające kryteria celu są zawsze wymienione na początku; krótka przerwa z wierszem „Stacje poniżej nie spełniają kryteriów celu” oddziela je od reszty. Gdy żadna stacja nie spełnia kryteriów, na górze listy pojawia się wiersz „Żadna stacja nie jest celem – zobacz poniżej”.
+                    We wszystkich przypadkach stacje spełniające to samo kryterium są uporządkowane według siły sygnału. Na przykład <span translate="no">Ktokolwiek</span> daje pierwszeństwo nowym znakom, ale wśród nich najsilniejsze sygnały będą na górze listy. Stacje spełniające kryteria celu są zawsze wymienione na początku; niewielki odstęp z wierszem „Stacje poniżej: …” (z powodami, na przykład „zajęte w QSO, już zaliczone”) oddziela je od reszty. Gdy żadna stacja nie spełnia kryteriów, ten wiersz jest na górze listy.
                 </li>
                 <li><strong>Okresowość</strong>: jak często robić łączność z danym celem:
                     <ul>
@@ -1765,7 +1800,7 @@
                 <li>Stacja wybrana przez Ciebie przyciskiem <span translate="no">CALL</span>.</li>
                 <li>Stacje w QSO z Tobą, najbardziej zaawansowane najpierw: te, które czekają na Twoje 73, potem te, które przysłały Ci swój raport, potem te, które Cię wywołały.</li>
                 <li>Stacje na Twoim paśmie spełniające kryteria celu, najlepsze dopasowanie najpierw. Przy równym dopasowaniu najpierw najsilniejszy sygnał; przy celu opartym na odległości najpierw decyduje odległość.</li>
-                <li>Wiersz „Stacje poniżej nie spełniają kryteriów celu”, a po nim pozostałe stacje: najpierw te, które <span translate="no">AUTO</span> może jeszcze wywołać, potem zajęte i już zrobione, każda część uporządkowana tak samo.</li>
+                <li>Wiersz „Stacje poniżej: …”, a po nim pozostałe stacje: najpierw te, które <span translate="no">AUTO</span> może jeszcze wywołać, potem zajęte i już zrobione, każda część uporządkowana tak samo.</li>
                 <li>Stacje, których już nie słychać (<span translate="no">GONE</span>), a na samym dole stacje, których znak i Twój nie mieszczą się razem w jednej wiadomości (<span translate="no">TOO LONG</span>).</li>
             </ol>
             <p>
@@ -1946,6 +1981,10 @@
                 włączone przywraca przestrojone ręcznie radio na wybraną częstotliwość; wyłączone oznacza, że qFT8 podąża za radiem. Wybór zamyka się po dotknięciu poza nim. W
                 morskim <span translate="no">VHF</span>, paśmie lotniczym, radiu rozgłoszeniowym i odbiornikach sygnałów przycisk pokazuje tylko częstotliwość odbiornika (na
                 przykład 156.8) i nie otwiera listy; aby zmienić pasmo, wybierz emisję amatorską. W zdalnym sterowaniu przez WWW każde pasmo na liście pokazuje te same przyciski częstotliwości.
+                W emisjach klawiaturowych (<span translate="no">RTTY</span>, <span translate="no">PSK</span>,
+                <span translate="no">Olivia</span>, <span translate="no">THOR</span> i pozostałych) częstotliwość,
+                którą sam wpiszesz lub ustawisz, jest zapamiętywana dla tej emisji i tego pasma: qFT8 do niej wraca, a
+                lista pokazuje ją obok standardowej.
             </p>
             <p>
                 Zmiana pasma w trakcie nadawania qFT8 (przyciskiem wyboru pasma, polem pasma na komputerze, w zdalnym sterowaniu, wpisaniem częstotliwości z innego pasma lub zmianą emisji, która przestraja radio) najpierw kończy to nadawanie: radio przechodzi na odbiór i dopiero potem dostaje nową częstotliwość, więc tuner ani wzmacniacz nigdy nie doświadczą przestrojenia pod mocą. <span translate="no">TX</span> pozostaje <span translate="no">ON</span>, a w następnym okresie nadawanie idzie już na nowym paśmie.
@@ -2046,7 +2085,7 @@
                 <li><strong>Interaktywna mapa i sterowanie</strong>:
                     <ul>
                         <li><strong>Nawigacja</strong>: przeciągaj, żeby płynnie przesuwać mapę; w poziomie zawija się ona przez antypołudnik. Rozsuwaj lub zsuwaj dwa palce, żeby przybliżać i oddalać.</li>
-                        <li><strong>Motywy mapy</strong>: na górnym pasku narzędzi przełączasz między paletami kolorów mapy (między innymi <em>Jasna przyszłość</em>, <em>Ziemia</em>, <em>Granat nocy</em> i jednokolorowe).</li>
+                        <li><strong>Motywy mapy</strong>: wybierz wygląd mapy z małych obrazków w jej ustawieniach: zobacz <a href="#settings-themes">Motywy</a>.</li>
                         <li><strong>Współrzędne HUD</strong>: na bieżąco pokazują współrzędne geograficzne (szerokość, długość) i lokator Maidenhead w miejscu dotknięcia.</li>
                     </ul>
                 </li>
@@ -2140,7 +2179,7 @@
                             radio sieciowe.”). qFT8 nigdy nie zmienia mocy radia, nigdy nie włącza nadawania na
                             serwerze, który zgłasza, że nie może nadawać, a utrata połączenia ustawia
                             <span translate="no">TX</span> <span translate="no">OFF</span>. Dotychczas wypróbowano to
-                            tylko z serwerami symulowanymi.</li>
+                            tylko z serwerami symulowanymi. Przy <span translate="no">TCI</span> przycisk <strong>SZUKAJ</strong> obok adresu pokazuje serwery, które ogłaszają się w twojej sieci: dotknij jednego, aby go użyć.</li>
                         <li><strong>Serwery radia i programy SDR</strong> (eksperymentalne, te same wiersze, inna
                             <strong>Metoda</strong>): <strong><span translate="no">Rig server (rigctl
                             protocol)</span></strong> i <strong><span translate="no">FLrig (XML-RPC)</span></strong>
@@ -2328,6 +2367,8 @@
                     widzisz tylko uwagę o licencji.</li>
                 <li>11 m (pasmo obywatelskie, CB, około 27 MHz) nie jest pasmem amatorskim. qFT8 nadaje tam tylko wtedy, gdy twój kraj (według znaku wywoławczego lub lokalizacji) zezwala na CB w używanej przez ciebie emisji: głos (AM, FM, SSB) w krajach, których przepisy CB qFT8 zna (Stany Zjednoczone, Kanada, Francja, Niemcy, Wielka Brytania, Hiszpania, Austria, Czechy, Polska, Szwecja, Estonia, Belgia, Holandia, Irlandia, Dania, Finlandia, Norwegia, Słowacja, Chorwacja, Szwajcaria, Portugalia (AM i FM), Australia, Nowa Zelandia); emisje cyfrowe, takie jak FT8, tylko na kanałach, które dany kraj wyraźnie otwiera dla transmisji danych (Niemcy i Portugalia kanały 6, 7, 24, 25; Czechy kanały 24, 25). Gdziekolwiek indziej oraz poza kanałami CB (na przykład 27.700 MHz) przycisk pokazuje <span translate="no">NO HAM BAND</span>, a komunikat wyjaśnia dlaczego.</li>
                 <li>Gdy po raz pierwszy włączysz <span translate="no">TX</span> na 11 m albo przejdziesz na 11 m przy włączonym <span translate="no">TX</span>, qFT8 jednorazowo poprosi o potwierdzenie, że kanały CB, emisje, moc i sprzęt są twoją odpowiedzialnością (qFT8 nigdy nie zmienia mocy twojego radia). Dopóki nie odpowiesz, nic nie jest nadawane; zgoda jest zapamiętywana i <span translate="no">TX</span> pozostaje ON, anulowanie wyłącza <span translate="no">TX</span>. Zdalne sterowanie przez WWW pokazuje to samo pytanie.</li>
+                <li><span translate="no">FM</span> jest nadawane tylko od 29 MHz w górę (fonia FM, packet FM, <span translate="no">VardeFM</span>), z wyjątkiem 11 m tam, gdzie zezwala na to Twój kraj. Na kanałach FM w pasmach 2 m i 70 cm cały sygnał FM, około 6 kHz w każdą stronę, musi mieścić się w paśmie. Żaden plan pasm nie przewiduje fonii na 30 m: w USA qFT8 jej nie nadaje, gdzie indziej informuje Cię o tym raz i ją nadaje.</li>
+                <li id="tx-own-off">qFT8 sam przełącza <span translate="no">TX</span> na OFF, a przycisk podaje powód, gdy podłączone jest inne radio niż to w ustawieniach (dopóki nie odpowiesz na jego kartę), gdy odbierzesz połączenie telefoniczne, gdy telefon był uśpiony dłużej niż jeden cykl oraz gdy radio Bluetooth lub sieciowe nie jest połączone na początku dwóch kolejnych transmisji. Nigdy nie przełącza go z powrotem na ON: naciśnij <span translate="no">TX ON</span>.</li>
                 <li>Zawsze sam odpowiadasz za swoją licencję i plan pasm w miejscu, w którym pracujesz.</li>
             </ul>
 
@@ -2378,6 +2419,7 @@
                     albo, jeśli się nie da, z GPS). Bez internetu i bez GPS
                     <strong>Awaryjna synchronizacja z wiadomości</strong> nasłuchuje pasma i ustawia zegar według czasu
                     odebranych komunikatów.</li>
+                <li>Awaryjna synchronizacja działa tylko przy emisjach, których cykl trwa najwyżej 2 minuty.</li>
                 <li><strong>Lokalizacja (lokator Maidenhead)</strong>: twój lokator, z <strong>SYNCHR. GPS</strong>,
                     oraz czy jest aktualizowany z GPS przy każdym uruchomieniu qFT8 (potem co 30 minut).</li>
                 <li><strong>Kraj</strong>: kraj, którego qFT8 używa do zasad dotyczących tego, co wolno Ci odbierać i nadawać (zobacz <a href="#swl-legal">Nasłuch a prawo</a> i <a href="#tx-legal">Nadawanie a prawo</a>). Na liście pierwsza pozycja, <strong>Auto</strong>, używa kraju wykrytego przez qFT8 (w nawiasie), dalej są najbliższe kraje i wszystkie kraje od A do Z. Wybór innego kraju wymaga potwierdzenia, a wybrany kraj jest zapamiętywany.</li>
@@ -2421,6 +2463,19 @@
                 <li><strong>Działaj po zminimalizowaniu / wyłączeniu ekranu</strong>: kiedy qFT8 dalej pracuje w tle:
                     gdy jest połączony z radiem przez CAT, gdy bridge jest włączony, gdy podłączone jest urządzenie audio (VOX),
                     gdy <span translate="no">TX</span> jest włączony albo cały czas. Gdy opcja <strong>Działaj nieprzerwanie cały czas</strong> (Android) jest włączona, qFT8 działa dalej także po usunięciu go z listy ostatnich aplikacji: pozostaje połączony z radiem, dekoduje i wysyła spoty, a zdalny dostęp przez przeglądarkę działa. <span translate="no">TX</span> przechodzi na <span translate="no">OFF</span> i tylko przycisk <span translate="no">TX</span> włącza je z powrotem.</li>
+            </ul>
+
+            <h4 id="settings-themes">Motywy</h4>
+            <p>
+                Naciśnij <strong>Paleta kolorów aplikacji</strong>, <strong>Paleta kolorów spektrogramu</strong> lub <strong>Paleta kolorów mapy</strong>: strona pokazuje każdy motyw jako mały obrazek, w grupach: <strong>Na co dzień</strong>, <strong>Jasne</strong>, <strong>Jeden kolor</strong>, <strong>Świecące</strong>, <strong>Materiały i stare ekrany</strong>; dla spektrogramu także <strong>Zmienne kolory</strong>. Jedno dotknięcie włącza motyw; strona pozostaje otwarta, więc możesz wypróbować kilka.</p>
+            <p>
+                Motywy o tej samej nazwie pasują do siebie: z <em>Światłokopia</em> lub <em>Panel LED</em> we wszystkich trzech miejscach cała aplikacja ma jeden wygląd. Motyw zmienia tylko wygląd; każdy przycisk zostaje na swoim miejscu.</p>
+            <ul>
+                <li><em>Konsola kieszonkowa, jajko</em>, <em>Konsola kieszonkowa, przezroczysta</em> i pięć innych: aplikacja jak obudowa starej przenośnej konsoli do gier, z listami na jej ekranie; przez przezroczyste obudowy widać elektronikę. Dla spektrogramu i mapy <em>Konsola kieszonkowa</em> i <em>Konsola kieszonkowa, szara</em> wyglądają jak ten ekran.</li>
+                <li><em>Tryb tekstowy</em>, <em>Tryb tekstowy, czarny</em>: litery i ramki jak na ekranie starego komputera.</li>
+                <li><em>Panel LED</em>: ciemny, z czerwonymi, bursztynowymi i zielonymi światłami starego wyświetlacza. Na mapie potwierdzone kraje są zielone, a zapisane w logu czerwone.</li>
+                <li><em>Konsola cyjan z kolorami</em>, <em>Zielona konsola z kolorami</em>, <em>Bursztynowa konsola z kolorami</em>, <em>Nocna czerwień z kolorami</em>: jeden kolor, ale stany i ostrzeżenia zachowują czerwień, zieleń i bursztyn.</li>
+                <li>Spektrogram: w <em>Niebieski, zielony, czerwony, biały</em> wraz z siłą sygnału zmienia się sam kolor: szum jest granatowy, słaby sygnał zielony, silniejszy czerwony, najsilniejszy biały. <em>ASCII</em>, <em>Tryb tekstowy</em>, <em>Ściana lamp</em>, <em>Panel LED</em>, <em>Jeden bit</em>, <em>Stary telewizor</em> rysują drobny wzór, który łączy sąsiednie częstotliwości: aby rozróżnić bardzo bliskie stacje, wybierz inny motyw.</li>
             </ul>
 
             <h4 id="settings-spectrogram">SPEKTROGRAM</h4>
@@ -2562,8 +2617,7 @@
             <p>
                 <strong>EKSPORTUJ</strong> (także <strong>EKSPORTUJ USTAWIENIA</strong> w sekcji Pliki ustawień):
                 zaznacz profile do zapisania w jednym pliku (profil w użyciu jest zaznaczony) oraz opcjonalnie
-                <strong>Konfiguracja urządzeń (radio i audio)</strong> i <strong>Dołącz loginy i hasła</strong> (na
-                początku oba niezaznaczone). Plik nie jest chroniony: nigdy nie udostępniaj pliku. <strong>EKSPORTUJ
+                <strong>Konfiguracja urządzeń (radio i audio)</strong> (na początku niezaznaczone). qFT8 pyta: „Dołączyć dane logowania i hasła?” <strong>Z HASŁAMI</strong>: Plik nie jest chroniony: nigdy nie udostępniaj pliku. <strong>EKSPORTUJ
                 WSZYSTKO</strong> zapisuje wszystkie profile i konfigurację urządzeń. Dzienników
                 <span translate="no">QSO</span> i <span translate="no">SWL</span> nie ma w pliku (zapisuje je
                 EKSPORT w sekcji Pliki logu <span translate="no">ADIF</span>).
@@ -2574,7 +2628,7 @@
 
             <h4 id="settings-files">Pliki ustawień</h4>
             <p>
-                <strong>EKSPORTUJ USTAWIENIA</strong> i <strong>IMPORTUJ USTAWIENIA</strong> otwierają strony eksportu i importu opisane w części <a href="#settings-profiles">Profile</a>: profil w użyciu (lub kilka, lub wszystkie), konfiguracja urządzeń, jeśli ją zaznaczysz, loginy i hasła tylko jeśli je zaznaczysz. Sekcja jest widoczna tylko po zaznaczeniu <strong>Pokaż ustawienia zaawansowane</strong> (na końcu głównej listy Ustawień); przy jednym profilu po prostu zapisują i odczytują ten profil. Starsze pliki ustawień nadal się importują (do profilu w użyciu). Zobacz też <a href="#pc-settings">Ustawienia: gdzie są i przenoszenie z telefonu</a>.
+                <strong>EKSPORTUJ USTAWIENIA</strong> i <strong>IMPORTUJ USTAWIENIA</strong> otwierają strony eksportu i importu opisane w części <a href="#settings-profiles">Profile</a>: profil w użyciu (lub kilka, lub wszystkie), konfiguracja urządzeń, jeśli ją zaznaczysz, dane logowania i hasła tylko jeśli to wybierzesz. Sekcja jest widoczna tylko po zaznaczeniu <strong>Pokaż ustawienia zaawansowane</strong> (na końcu głównej listy Ustawień); przy jednym profilu po prostu zapisują i odczytują ten profil. Starsze pliki ustawień nadal się importują (do profilu w użyciu). Zobacz też <a href="#pc-settings">Ustawienia: gdzie są i przenoszenie z telefonu</a>.
             </p>
 
             <h3 id="raw-message-logs">Surowe dzienniki wiadomości</h3>
@@ -2682,6 +2736,9 @@
             <h3>Jak wybierany jest cel</h3>
             <p>
                 <strong>Karta Stacje</strong> pokazuje listę aktywnych stacji, ułożoną tak, że najlepsi kandydaci (według Twoich kryteriów) są na górze. Na końcu każdego cyklu dekodowania qFT8 przegląda tę listę i próbuje zawołać pierwszą stację, która się kwalifikuje. Jeśli nie ma odpowiedniego celu, sam zaczyna podawać <strong>CQ</strong>, żeby przyciągnąć wołających. W trybie AUTO qFT8 zawsze odpowiada na wywołania.
+                Jedyny wyjątek to stacja, której qFT8 nigdy wcześniej nie słyszał, a jej pojedynczy, bardzo słaby
+                komunikat wygląda na nieprawdziwy, na przykład ma znak, jakiego nie ma żaden kraj: wtedy qFT8 czeka na
+                drugi komunikat od niej, zanim odpowie. Ty możesz jej odpowiedzieć w każdej chwili.
             </p>
 
             <h3>Kryteria i filtry</h3>
@@ -2866,6 +2923,9 @@
             <p>
                 <strong>Wstrzymaj CQ, gdy nikt nie odpowiada</strong> (<strong>Emisje cyfrowe</strong>): Początkowo wyłączone. Po 1 do 10 <span translate="no">CQ</span> bez odpowiedzi (początkowo 4) <span translate="no">AUTO</span> przez 1 do 10 cykli (początkowo 3) tylko słucha, a pole wiadomości pokazuje <em>(auto: CQ wstrzymane)</em>; potem znów woła <span translate="no">CQ</span>. <span translate="no">AUTO</span> nadal słucha i odpowiada każdemu, kto woła. Przy liczbie nieparzystej aplikacja po każdej przerwie zmienia sekwencję (0 / 1).
             </p>
+            <p id="auto-change">
+                <strong>Po … własnych transmisjach bez postępu:</strong> <strong>Zmień sekwencję (0 / 1)</strong>, <strong>Przenieś częstotliwość TX w wolne miejsce</strong> (<strong>Pokaż ustawienia zaawansowane</strong> &gt; <strong>Praca automatyczna</strong> &gt; <strong>Emisje cyfrowe</strong>): Warto spróbować. Gdy nikt nie odpowiada, <span translate="no">qFT8</span> może zmienić sekwencję (0 / 1) albo poszukać cichej częstotliwości. Działa w <span translate="no">AUTO</span> i gdy sam powtarzasz <span translate="no">CQ</span>, nigdy podczas <span translate="no">QSO</span> ani gdy sam wołasz stację. Jeśli stacja odpowie, nic się nie zmienia. Po 7 transmisjach jedna transmisja jest pomijana, aby posłuchać. (<em>Zmiana sekwencji</em>, <em>Zmiana częstotliwości</em>; 1–12; <strong>Najniższa częstotliwość TX</strong>, <strong>Najwyższa częstotliwość TX</strong>: 0–3000 Hz)
+            </p>
 
             <h3>Przykłady zoptymalizowanych ustawień</h3>
             <p>Oto zalecane zestawy kryteriów dla typowych celów:</p>
@@ -2967,6 +3027,13 @@
             <h2>Ręczna edycja i zapisywanie QSO</h2>
             <p>
                 QSO robione emisjami cyfrowymi qFT8 zapisuje sam. Ten rozdział opisuje trzy rzeczy, które robisz ręcznie na karcie Dziennik: poprawianie QSO, zapisywanie QSO zrobionego inaczej (fonią, telegrafią, na innym radiu) i pracę na kilku QSO naraz.
+            </p>
+            <p>
+                QSO, w którym dotarł do Ciebie komunikat kończący (<span translate="no">RR73</span>,
+                <span translate="no">RRR</span> lub <span translate="no">73</span>), jest zapisywane także wtedy, gdy
+                sam qFT8 nic w nim nie nadał: łączność zrobiłeś w innym programie albo qFT8 został w jej trakcie
+                uruchomiony ponownie. Jako raport wysłany wpisywana jest wtedy siła sygnału zmierzona przez qFT8.
+                Jeśli znajdziesz QSO, które nie jest Twoje, usuń je na karcie Dziennik.
             </p>
 
             <h3 id="qso-editor">Edytor QSO</h3>
@@ -3132,7 +3199,10 @@
                     <strong>PRZEŚLIJ TERAZ</strong>, oraz przycisk <strong>PRZYWRÓĆ DOMYŚLNE</strong> (nigdy nie czyści
                     konta, klucza ani hasła).</li>
                 <li>Gdy usługa była nieosiągalna od ostatniego momentu, w którym działała, jej wiersz robi się czerwony, a czerwony wiersz pod
-                    nim mówi <em>Brak połączenia</em> i podaje datę i godzinę.</li>
+                    nim mówi <em>Brak połączenia</em> i podaje datę i godzinę.
+                    Czerwony kolor znika, gdy naciśniesz <strong>WERYFIKUJ</strong> i weryfikacja się powiedzie, albo
+                    sam po następnym udanym wysłaniu. Usługa, która odrzuca Twój klucz lub hasło, pozostaje na liście
+                    na czerwono, dopóki <strong>WERYFIKUJ</strong> się nie powiedzie.</li>
             </ul>
 
             <h3>Kiedy QSO liczy się jako wysłane?</h3>
@@ -3398,7 +3468,7 @@
             <ul>
                 <li>W <strong>Ustawienia</strong>, <strong>Źródła danych</strong> wpisz dane w polach <strong>Nazwa użytkownika QRZ</strong> i <strong>Hasło QRZ</strong>, a potem naciśnij <strong>WERYFIKUJ</strong>. Przycisk zmienia kolor na zielony, gdy <span translate="no">QRZ</span> przyjmie logowanie, i na czerwony, gdy je odrzuci; wiersz obok podaje, czy konto ma subskrypcję <span translate="no">QRZ XML</span> (do jakiej daty), czy jest kontem bezpłatnym.</li>
                 <li>Następnie zaznacz <strong>Pobieraj imiona, stan i QTH z QRZ</strong>. Pole można zaznaczyć dopiero po udanym naciśnięciu <span translate="no">WERYFIKUJ</span>. Po zmianie nazwy użytkownika lub hasła trzeba ponownie nacisnąć <span translate="no">WERYFIKUJ</span>.</li>
-                <li>Hasło jest przechowywane tak jak hasła innych usług: nigdy nie pojawia się na ekranie ani we własnych plikach dziennika qFT8, a eksport ustawień zawiera je tylko wtedy, gdy zaznaczysz opcję dołączania haseł.</li>
+                <li>Hasło jest przechowywane tak jak hasła innych usług: nigdy nie pojawia się na ekranie ani we własnych plikach dziennika qFT8, a eksport ustawień zawiera je tylko wtedy, gdy wybierzesz <strong>Z HASŁAMI</strong>.</li>
             </ul>
             <h3>Co to robi</h3>
             <ul>
@@ -3992,7 +4062,7 @@
                 <li>Częstotliwość to ta, na której jest Twoje radio dla bieżącego pasma i emisji, a dla pozostałych zwykła częstotliwość wywoławcza.</li>
                             </ul>
             <p>
-                Potem qFT8 ogłasza aktywację ponownie co 30 minut (ogłoszenia znikają z listy po około godzinie; zębatka obok <span translate="no">AKTYWACJA POTA</span> ustawia <strong>Odstęp ponownego ogłaszania</strong>, od 20 do 60 minut, i <strong>Ponów nieudane ogłoszenie za</strong>, 5 lub 10 minut), dopóki aktywacja jest otwarta, a qFT8 działa: na ekranie albo zminimalizowany, z qFT8 działającym w tle i podłączonym radiem. Przestaje, gdy zakończysz aktywację, i nigdy nie ogłasza sam, gdy qFT8 był zamknięty: przy następnym uruchomieniu, gdy zdecydujesz się kontynuować aktywację, pyta <em>Ogłosić ponownie?</em>
+                Potem qFT8 ogłasza aktywację ponownie co 30 minut (ogłoszenia znikają z listy po około godzinie; zębatka obok <span translate="no">AKTYWACJA POTA</span> ustawia <strong>Ponawiaj ogłoszenie co</strong>, od 20 do 60 minut, i <strong>Ponów nieudane ogłoszenie za</strong>, 5 lub 10 minut), dopóki aktywacja jest otwarta, a qFT8 działa: na ekranie albo zminimalizowany, z qFT8 działającym w tle i podłączonym radiem. Przestaje, gdy zakończysz aktywację, i nigdy nie ogłasza sam, gdy qFT8 był zamknięty: przy następnym uruchomieniu, gdy zdecydujesz się kontynuować aktywację, pyta <em>Ogłosić ponownie?</em>
             </p>
             <p>
                 Jeśli ogłoszenie nie dociera (brak internetu albo serwis je odrzuca), qFT8 mówi, co poszło nie tak, i proponuje <em><span translate="no">PONÓW</span></em> albo <em><span translate="no">OGŁOŚ RĘCZNIE</span></em>, co otwiera w przeglądarce stronę spotów programu, żebyś ogłosił samodzielnie. Bez połączenia próbuje też sam (co 5 minut, chyba że wybrano 10).
@@ -4536,6 +4606,11 @@
             <h3 id="ssb-memories">Pamięci głosowe</h3>
             <p>
                 Wejdź w <strong>Ustawienia &gt; <span translate="no">SSB</span> &gt; Pamięci głosowe</strong> (albo dotknij <strong>Skonfiguruj pamięci głosowe w Ustawieniach</strong> w panelu) i naciśnij <strong>NAGRAJ NOWĄ PAMIĘĆ GŁOSOWĄ</strong>. Możesz mieć do 6 pamięci po 30 sekund każda. Każdej możesz nadać nazwę, nagrać ją ponownie, ustawić jej głośność albo nacisnąć <strong>NORMALIZUJ</strong>, a także obciąć ciszę na początku i na końcu, przeciągając dwa uchwyty na obrazie dźwięku; <strong>ODTWÓRZ</strong> odtwarza zachowany fragment, a nic się nie zmienia, dopóki nie zapiszesz. Pamięci wchodzą w skład eksportu ustawień, razem z nagraniami. Pamięć głosowa nagrywa twój własny głos z twojego mikrofonu, a nie dźwięk radia. qFT8 nagrywa łączność tylko po naciśnięciu <strong>ROZPOCZNIJ NAGRYWANIE</strong>.
+                Zamiast nagrywać, <strong>UŻYJ PLIKU DŹWIĘKOWEGO (...)</strong> bierze gotowe nagranie: plik
+                <span translate="no">WAV</span>, <span translate="no">MP3</span> lub <span translate="no">M4A</span> w
+                telefonie, w iPhonie i w zdalnym sterowaniu przez WWW, plik <span translate="no">WAV</span> na
+                komputerze. Brane jest tylko pierwsze 30 sekund. Jeśli to dłużej niż twój limit ciągłego nadawania,
+                nagranie jest przycinane do limitu; przesuń dwa uchwyty, aby wybrać inny fragment.
             </p>
 
             <h3 id="ssb-settings">Ustawienia &gt; <span translate="no">SSB</span></h3>
@@ -4681,8 +4756,10 @@
                 stacje muszą używać tego samego podtrybu.
             </p>
             <p>
-                <span translate="no">RADE V1</span> to pierwszy podtryb na liście wyboru i domyślny: cyfrowa mowa z autoenkoderem radiowym, której używa dziś większość stacji <span translate="no">FreeDV</span>. Przenosi mowę szerokopasmową (w qFT8 do 6 kHz) w około 1,5 kHz pasma RF i pozostaje użyteczna do około -2 dB SNR (3 kHz), z opóźnieniem 120 ms. Przycisk stanu pokazuje <span translate="no">RADE V1 NO SYNC</span> podczas szukania i <span translate="no">RADE V1 SYNC 4 dB</span> (stosunek sygnału do szumu) po zsynchronizowaniu. Odbiornik, nadajnik, analiza mowy i syntezator są własne w qFT8 i używają opublikowanych danych modelu <span translate="no">RADE V1</span> (wymienionych w licencjach); twój znak wywoławczy (z Ustawień) jest wysyłany w ramce końca nadawania przy każdym nadawaniu, tak jak robią to stacje RADE, a znak drugiej stacji, odebrany na końcu jej nadawania, widać na przycisku stanu przez minutę (na przykład <span translate="no">RADE V1 NO SYNC HB9IPH</span>) i w surowym dzienniku wiadomości. PTT, VOX i pamięci działają z TX ON jak w innych podtrybach, obowiązują te same limity nadawania, a obie stacje muszą używać tego samego podtrybu. Jest eksperymentalny, tak jak <span translate="no">FreeDV</span>.
-                <span translate="no">RADE V2</span>, tuż pod nim, to następna wersja tego samego pomysłu (węższa, około 0.9 kHz, i o kilka dB czulsza); jego opublikowana postać fali wciąż jest rozwijana i może się zmienić, dlatego jest oznaczony jako eksperymentalny i wymaga, by druga stacja także używała <span translate="no">RADE V2</span>.
+                <span translate="no">RADE V2</span> to pierwszy podtryb na liście wyboru i domyślny: cyfrowa mowa z autoenkoderem radiowym, wąska (około 0,9 kHz) i o kilka dB czulsza niż <span translate="no">RADE V1</span>. Obecny program <span translate="no">FreeDV</span> używa tylko <span translate="no">RADE V2</span>, a <span translate="no">RADE V1</span> i <span translate="no">RADE V2</span> nie słyszą się nawzajem. Twój znak jest wysyłany przez cały czas nadawania; znak drugiej stacji widać na przycisku stanu.
+            </p>
+            <p>
+                <span translate="no">RADE V1</span>, tuż pod nim, to poprzednia wersja, dla stacji, które jeszcze nie zaktualizowały swojego programu. Przenosi mowę szerokopasmową (w qFT8 do 6 kHz) w około 1,5 kHz pasma RF i pozostaje użyteczna do około -2 dB SNR (3 kHz), z opóźnieniem 120 ms. Przycisk stanu pokazuje <span translate="no">RADE V1 NO SYNC</span> podczas szukania i <span translate="no">RADE V1 SYNC 4 dB</span> (stosunek sygnału do szumu) po zsynchronizowaniu. Odbiornik, nadajnik, analiza mowy i syntezator są własne w qFT8 i używają opublikowanych danych modelu <span translate="no">RADE V1</span> (wymienionych w licencjach); twój znak wywoławczy (z Ustawień) jest wysyłany w ramce końca nadawania przy każdym nadawaniu, tak jak robią to stacje RADE, a znak drugiej stacji, odebrany na końcu jej nadawania, widać na przycisku stanu przez minutę (na przykład <span translate="no">RADE V1 NO SYNC HB9IPH</span>) i w surowym dzienniku wiadomości. PTT, VOX i pamięci działają z TX ON jak w innych podtrybach, obowiązują te same limity nadawania, a obie stacje muszą używać tego samego podtrybu. Jest eksperymentalny, tak jak <span translate="no">FreeDV</span>.
             </p>
             <p class="mode-specs"><strong>Specyfikacje:</strong> <span translate="no">FreeDV 700D</span>: OFDM, 17 nośnych danych w
                 odstępie 55,6 Hz (audio 1000-2000 Hz), koherentne QPSK z jednym wierszem pilotów co 8 symboli, symbole
@@ -4757,6 +4834,7 @@
                 <li><strong>Czerwony wiersz</strong>: <span translate="no">Naciśnij TX ON, aby nadawać</span>. Dopóki jest widoczny, Twoje kluczowanie jest ćwiczeniem.</li>
                 <li><strong>Wiersz dekodera</strong>: Znajduje się tam, gdzie w FT8 jest wybór komunikatów. Pokazuje tekst stacji w twoim filtrze na biało, a to, co nadajesz, na zielono, najnowsze po prawej. Dotknięcie znaku wywoławczego proponuje go jako cel; dotknięcie w innym miejscu wyświetla całą rozmowę na tej częstotliwości zamiast spektrogramu, najnowsze na dole (przeciągnij, aby przeczytać starszy tekst), a wiersz dekodera staje się małym wodospadem: krótkie dotknięcie przywraca spektrogram, a przytrzymanie i przeciągnięcie w bok przestraja.</li>
                 <li><strong>Zdekodowany tekst na wodospadzie</strong>: Każdy sygnał ma swój tekst zapisany wzdłuż własnego śladu, więc czytasz całe pasmo naraz: stacja w twoim filtrze na zielono, cel na purpurowo, pozostałe na biało, a to, co nadajesz, na żółto; słowo jeszcze odczytywane ponownie jest pisane kursywą. Etykieta pod paskiem odbioru pokazuje znak i szybkość stacji, na której jesteś.</li>
+                <li><strong>Szare litery</strong>: Litera, co do której qFT8 nie ma pewności, że odczytał ją poprawnie, jest szara w wierszu dekodera i na wodospadzie. Nic nie jest wstawiane w jej miejsce.</li>
                 <li><strong>Pokrętło strojenia</strong>: skala częstotliwości. Przesuwaj po niej palcem, żeby przesuwać wybrany pasek (a także radio, gdy pasek dojdzie do krawędzi). Dotknięcie lub przeciągnięcie na wodospadzie przesuwa pasek bezpośrednio.</li>
                 <li><strong>Przejście na częstotliwość</strong>: dotknij paska z białą linią siły sygnału, żeby wpisać częstotliwość w kHz.</li>
             </ol>
@@ -5202,7 +5280,9 @@
                 <li><strong><span translate="no">REV</span></strong>: zamienia oba tony miejscami, dla stacji, która nadaje je odwrotnie. Gdy jest włączony, ma kolor bursztynowy.</li>
                 <li><strong><span translate="no">FILTER</span></strong> i <strong><span translate="no">NR</span></strong>: filtr odbiorczy i redukcja szumów.</li>
                 <li><strong>Pamięci</strong>: Gotowe wiadomości z tymi samymi makrami co w <span translate="no">CW</span>. Dotknięcie wysyła jedną. Wiadomość z pustym polem jest przygaszona: dotknij jej, aby zobaczyć, czego brakuje. <strong>Klawiatura</strong> (i <strong>Głos</strong> na telefonie i iPhonie) są na końcu listy.</li>
-                <li><strong>Wiersz dekodera</strong>: tekst stacji pod paskiem odbioru, na zielono; to, co nadajesz, na czerwono. Dotknij go (w dowolnym miejscu poza znakiem wywoławczym), aby zobaczyć całą rozmowę na tej częstotliwości w miejscu spektrogramu; dotknij małego spektrogramu, który zastępuje wiersz, aby wrócić.</li>
+                <li><strong>Wiersz dekodera</strong>: tekst stacji pod paskiem odbioru, na zielono; to, co nadajesz, na czerwono. Dotknij go (w dowolnym miejscu poza znakiem wywoławczym), aby zobaczyć całą rozmowę na tej częstotliwości w miejscu spektrogramu; dotknij małego spektrogramu, który zastępuje wiersz, aby wrócić.
+                    Chwilę po zakończeniu relacji qFT8 odczytuje ją drugi raz w całości i poprawia tekst, więc jedna
+                    lub dwie litery mogą się zmienić.</li>
                 <li><strong>Pasek odbioru i jego etykieta</strong>: etykieta pokazuje znak, szybkość i przesuw stacji pod paskiem. Dotknięcie w pobliżu sygnału ustawia pasek na jego środku.</li>
                 <li><strong>Stacja z innymi ustawieniami</strong>: Gdy stacja pod paskiem używa innej prędkości, innego przesuwu lub innej kolejności tonów niż ty, jej etykieta robi się bursztynowa, a przyciski <span translate="no">BAUD</span>, <span translate="no">SHIFT</span> lub <span translate="no">REV</span>, które się różnią, robią się bursztynowe i pokazują <code>dopasuj</code> z wartością tej stacji. Dotknij etykiety lub jednego z tych przycisków, a qFT8 przejmie wszystkie wartości tej stacji, żebyś mógł jej odpowiedzieć.</li>
                 <li><strong>Inne sygnały</strong>: Ich tekst jest pisany wzdłuż ich własnych śladów. Tylko stacja pod paskiem odbioru pokazuje, czym różni się od twoich ustawień.</li>
@@ -5436,7 +5516,7 @@
 
             <h3 id="meteor-settings">Ustawienia &gt; <span translate="no">METEOR</span></h3>
             <p>
-                <span translate="no">METEOR</span> (wiersz <span translate="no">METEOR</span> (eksperymentalna) w wyborze emisji) zawiera emisje do łączności przez rozpraszanie meteorowe opisane w <a href="#mode-meteor"><span translate="no">METEOR</span>: rozpraszanie meteorowe</a>. QSO są zapisywane jako <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> z <span translate="no">SUBMODE=ISCAT-A</span> lub <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> z <span translate="no">SUBMODE=FSK315</span>, a szybkie <span translate="no">CW</span> jako <span translate="no">MODE=CW</span>; spoty trafiają do <span translate="no">PSKReporter</span> z własną nazwą emisji. Częstotliwości (częstotliwość strojenia, USB): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> MHz w Regionie 1 i <span translate="no">144.140</span> MHz w Regionach 2 i 3; każda inna częstotliwość z pasmem Inne.
+                <span translate="no">METEOR</span> (wiersz <span translate="no">METEOR</span> (eksperymentalna) w wyborze emisji) zawiera emisje do łączności przez rozpraszanie meteorowe opisane w <a href="#mode-meteor"><span translate="no">METEOR</span>: rozpraszanie meteorowe</a>. QSO są zapisywane jako <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> z <span translate="no">SUBMODE=ISCAT-A</span> lub <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> z <span translate="no">SUBMODE=FSK315</span>, a szybkie <span translate="no">CW</span> jako <span translate="no">MODE=CW</span>; ich raporty są zapisywane tak, jak zostały wymienione (<span translate="no">27</span>, <span translate="no">39</span>), a nie w dB; spoty trafiają do <span translate="no">PSKReporter</span> z własną nazwą emisji. Częstotliwości (częstotliwość strojenia, USB): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> MHz w Regionie 1 i <span translate="no">144.140</span> MHz w Regionach 2 i 3; każda inna częstotliwość z pasmem Inne.
             </p>
             <ul>
                 <li>Podtryb (FSK441): podtryby z wyboru na dolnym pasku.</li>
@@ -6373,18 +6453,42 @@
                 wysłany, albo wcale, zamiast docierać zaszumiony jak w <span translate="no">SSTV</span>. Wybierz
                 <strong><span translate="no">HamDRM</span></strong> w sekcji OBRAZY karty HAM: używa
                 panelu obrazów <a href="#sstv-mode"><span translate="no">SSTV</span></a>, z tym samym obrazem, stylami,
-                paskiem i galerią. qFT8 pracuje ze zwykłym sygnałem <span translate="no">HamDRM</span>: tryb odporności A,
-                szerokość 2,5 kHz, na <span translate="no">USB</span> radia.</p>
+                paskiem i galerią. qFT8 pracuje ze zwykłym sygnałem <span translate="no">HamDRM</span>: tryb odporności A, B, E,
+                szerokość 2,5 / 2,3 kHz, na <span translate="no">USB</span> radia.</p>
             <ul>
                 <li><strong>Odbiór</strong>: obszar komunikatów pokazuje "szukanie", potem stosunek sygnału do szumu i ile
                     segmentów obrazu dotarło (oraz znak nadawcy). Obraz jest pokazywany i zachowywany na
                     pasku, gdy dotrze cały plik; dzięki zwykłej ochronie Reed-Solomon utracone segmenty są odtwarzane.
                     Obrazy JPEG i JPEG 2000 są pokazywane; o pliku innego rodzaju qFT8 informuje, ale go nie pokazuje.</li>
                 <li><strong>Wysyłanie</strong>: wczytaj obraz i naciśnij WYŚLIJ jak w <span translate="no">SSTV</span>. Wybór
-                    emisji na dolnym pasku oferuje <span translate="no">HamDRM QAM4</span> (najodporniejszą i
+                    emisji na dolnym pasku oferuje <span translate="no">HamDRM B QAM4</span> (najodporniejszą i
                     najwolniejszą), <span translate="no">QAM16</span> i <span translate="no">QAM64</span> (najszybszą, wymaga dobrego
                     sygnału), każdą z liczbą sekund. Obraz wychodzi jako JPEG 320 x 240 nazwany twoim znakiem,
                     z ochroną Reed-Solomon, w ramach <a href="#tx-limit">limitu ciągłego nadawania</a>.</li>
+            </ul>
+        </section>
+
+        <section id="nds500-mode">
+            <h2><span translate="no">NDS-500</span> (obrazy cyfrowe w 500 Hz, eksperymentalna)</h2>
+            <p><span translate="no">NDS-500</span> wysyła mały obraz jako plik w sygnale o szerokości zaledwie 500 Hz,
+                trwającym jedną lub dwie minuty, który radzi sobie ze słabym sygnałem i zanikami. To nowa emisja, której
+                autorem jest <span translate="no">HG0MV</span>, wciąż w wersji roboczej: qFT8 stosuje wersję roboczą 0.2
+                jej opisu, a późniejsza może zmienić sygnał, więc obie stacje potrzebują programów zgodnych z tą samą
+                wersją. Gdy usłyszany zostanie obraz w innej wersji, obszar komunikatów o tym informuje.</p>
+            <ul>
+                <li><strong>Gdzie</strong>: wybierz <strong><span translate="no">NDS-500</span></strong> w sekcji
+                    OBRAZY karty HAM: używa panelu obrazów <a href="#sstv-mode"><span translate="no">SSTV</span></a>.
+                    Pracuj na <span translate="no">USB</span>; sygnał leży wokół 1500 Hz. Sprawdź, czy Twoja licencja i
+                    plan pasma pozwalają na sygnał cyfrowy tej szerokości tam, gdzie nadajesz.</li>
+                <li><strong>Odbiór</strong>: obszar komunikatów pokazuje stosunek sygnału do szumu, ile bloków obrazu
+                    dotarło i wariant, w którym jest nadawany (<span translate="no">R, F, XR</span>). Obraz pojawia się,
+                    gdy dotrze wystarczająco dużo bloków, obojętnie których; gdy ten sam obraz jest nadawany ponownie,
+                    nowe bloki są dodawane do już odebranych.</li>
+                <li><strong>Wysyłanie</strong>: obraz wychodzi jako <span translate="no">JPEG</span> o wielkości
+                    najwyżej 3 kB, a jego nazwą jest Twój znak i godzina. Wybór emisji na dolnym pasku oferuje
+                    <span translate="no">NDS-500 R</span> (zwykłą, około dwóch minut), <span translate="no">F</span> (dwa
+                    razy szybszą, dla dobrego sygnału) i <span translate="no">XR</span> (dla słabych sygnałów, dwa razy
+                    dłuższą), w ramach <a href="#tx-limit">limitu ciągłego nadawania</a>.</li>
             </ul>
         </section>
 
@@ -6599,8 +6703,7 @@
                 <strong><span translate="no">PRACUJ</span></strong> przygotowuje łączność przez ślady meteorów: MSK144 na 6 m przy 15 s na
                 częstotliwości wywoławczej Twojego regionu (50,280 MHz w Europie, 50,260 MHz w obu Amerykach), nadawanie w pierwszym lub
                 drugim okresie według zwykłej zasady dla Twojego kierunku; pozostałe przyciski wybierają 2 m, 10 m lub jedną z emisji
-                METEOR. TX pozostaje wyłączony: naciśnij <strong><span translate="no">TX ON</span></strong>, gdy będziesz gotowy, a
-                <span translate="no">AUTO</span> poprowadzi QSO.
+                METEOR. Przycisk nigdy nie włącza TX, a wyłącza go, gdy coś zmienia (emisję, pasmo, długość okresu lub to, w którym okresie nadajesz): naciśnij <strong><span translate="no">TX ON</span></strong>, gdy będziesz gotowy, a <span translate="no">AUTO</span> poprowadzi QSO.
             </p>
             <p>
                 Obserwator nieba pokazuje radiant każdego aktywnego roju z jego kodem (wybierz jeden, aby zobaczyć kierunek,
@@ -6657,6 +6760,7 @@
                 <li>Dla satelity, do którego twoje radio nie może dostroić się bezpośrednio (QO-100), ustaw oscylatory
                     konwerterów w <strong>Ustawienia &gt; Mapa świata</strong>: konwerter odbiorczy (LNB, 9750 MHz, o
                     ile tego nie zmienisz) i konwerter nadawczy.</li>
+                <li>Transmisja, którą korekcja Dopplera przesunęłaby poza pasmo, nie jest wysyłana. Dla <span translate="no">QO-100</span> z radiem, którego qFT8 nie potrafi rozpoznać, i bez wpisanego konwertera nadawczego pyta raz dla każdego radia, czy radio samo dostraja się do 2400 MHz.</li>
                 <li>Gdy w wyborze emisji zaznaczone jest <strong>Eksperymentalna</strong>, qFT8 ustawia też ton CTCSS
                     satelity FM w IC-9700, IC-705, FT-991, TS-2000 oraz FT-817 / FT-857 / FT-897 (eksperymentalnie,
                     jeszcze niewypróbowane na prawdziwym radiu) i wyłącza go ponownie, gdy skończysz.</li>
@@ -6854,13 +6958,13 @@
             <p>
                 Oszacowanie to własny model qFT8, oparty na opublikowanej metodzie ITU dla KF z miesięcznymi mapami jonosfery oraz dzisiejszym
                 strumieniem słonecznym i Kp; podczas burzy geomagnetycznej drogi blisko biegunów są pokazywane o poziom niżej, a 6 m i wyżej
-                nie dostają oszacowania. <strong>ROJE METEORÓW</strong> pod siatką wymienia roje z najbliższych 60 dni (maksimum
+                nie dostają oszacowania. Zakłada zwykłą stację po obu stronach: antenę ogrodową na wysokości około 10 m i typowe zakłócenia domowe; z lepszymi antenami można więcej. Teraz i dwie następne godziny opierają się na raportach WSPR z ostatniej godziny. <strong>ROJE METEORÓW</strong> pod siatką wymienia roje z najbliższych 60 dni (maksimum
                 w UTC, ZHR i daty aktywności) i kiedy każdy radiant jest nad horyzontem w twoim miejscu; gdy powyżej wpisano znak lub
                 lokator, podaje godziny, w których radiant najsilniejszego nadchodzącego roju jest nad horyzontem na obu końcach,
                 na umówioną łączność przez odbicie od meteorów (sked), oraz w którym 15-sekundowym okresie nadajesz w <span translate="no">MSK144</span>
                 (<span translate="no">FST4</span> lub <span translate="no">Q65</span> dla długich, słabych śladów). Mapy jonosfery
                 i lista rojów (około 190 KB) są pobierane raz z serwera qFT8 i przechowywane, więc prognoza
-                działa potem bez internetu, dopóki zaznaczone jest <strong>Pobieraj dane narzędzia Prognoza (mapy jonosfery, roje meteorów)</strong> w Ustawienia &gt; <strong>Źródła danych</strong> (na początku jest); dopóki nie ma ich na
+                działa potem bez internetu, dopóki zaznaczone jest <strong>Pobieraj dane narzędzia Prognoza (mapy jonosfery, roje meteorów, raporty WSPR z ostatniej godziny)</strong> w Ustawienia &gt; <strong>Źródła danych</strong> (na początku jest); dopóki nie ma ich na
                 urządzeniu, pokazywane jest prostsze oszacowanie.
             </p>
 
@@ -7351,6 +7455,8 @@
                 Wybierz odbiornik w <strong>Ustawienia &gt; Konfiguracja radia &gt; Urządzenie</strong>. Wiersze <span translate="no">SDR</span> mają
                 własną grupę na tej liście; pod wybranym wierszem qFT8 pokazuje kilka ustawień potrzebnych temu odbiornikowi oraz
                 wiersz stanu (&ldquo;Łączenie z ...&rdquo;, &ldquo;Połączono z ... (2,4 MS/s)&rdquo; albo powód braku połączenia).
+                Gdy częstotliwość jest poza zakresem, który obejmuje odbiornik, qFT8 pozostaje połączony, a wiersz
+                stanu podaje, jaki zakres obejmuje odbiornik; odbiór wraca, gdy znów dostroisz się do tego zakresu.
             </p>
             <dl class="rows">
                 <div>
@@ -7796,7 +7902,11 @@
                     ich kodu <span translate="no">RDS</span> i nazwy. Liczą się do dyplomów
                     <span translate="no">SWL</span>; nigdy nie są wysyłane do eQSL i nie ma ich w eksporcie
                     <span translate="no">ADIF</span> (<span translate="no">CSV</span> je ma, z usłyszaną nazwą w
-                    ostatniej kolumnie).</li>
+                    ostatniej kolumnie).
+                    Lista odbiornika sygnałów jest nadal dostępna przez 24 godziny, gdy przejdziesz do innego sygnału
+                    i wrócisz; komunikaty <span translate="no">NAVTEX</span> i biuletyny pogodowe także po ponownym
+                    uruchomieniu. Listy wywołań statków (<span translate="no">DSC</span>), pagerów i danych z
+                    samolotów znikają, gdy je opuścisz.</li>
                 <li>Wysyłanie podlega jednej zasadzie: konto eQSL <span translate="no">SWL</span> zapisuje każdą usłyszaną stację pod tym kontem (konto eQSL krótkofalowca jest odrzucane); <span translate="no">PSK Reporter</span> i <span translate="no">WSPRnet</span> zgłaszają każdy spot pod twoim znakiem i pod twoim identyfikatorem <span translate="no">SWL</span>, każdym, który jest ustawiony; Ustawienia pokazują nazwy pod każdym polem.</li>
                 <li><strong>Cudzy <span translate="no">SDR</span>:</strong> gdy wybierasz odbiornik sieciowy pod
                     adresem internetowym (publiczny <span translate="no">KiwiSDR</span> lub odbiornik WWW), qFT8 pyta
@@ -8606,6 +8716,9 @@
                     Terminal informuje, że qFT8 działa bez okna, że <span translate="no">TX</span> jest wyłączony i czy strona pyta o hasło, oraz pokazuje prywatny link zdalnego sterowania przez WWW: otwórz go w przeglądarce w tej samej sieci. Część po <code>#k=</code> to klucz linku: zachowaj go dla siebie. Jest pokazywany tylko w terminalu i nigdy nie jest zapisywany w pliku dziennika qFT8. <code>Ctrl+C</code> zatrzymuje qFT8 i przywraca radio do odbioru.
                 </p>
                 <p>
+                    To samo dzieje się, gdy okno zostanie zamknięte, wylogujesz się lub komputer zostanie wyłączony. Jeśli program zostanie zakończony siłą (na przykład w Menedżerze zadań) albo zabraknie prądu, nie może już tego zrobić: wtedy nadawanie kończy tylko własny ogranicznik czasu nadawania radia (TOT), więc włącz go w menu radia, jeśli jest. Aby działał w Windows bez okna, uruchom go zadaniem Harmonogramu zadań, które wykonuje się niezależnie od tego, czy jesteś zalogowany.
+                </p>
+                <p>
                     <span translate="no">TX</span> jest zawsze wyłączony, gdy qFT8 uruchamia się w ten sposób. Włącza go tylko przycisk <span translate="no">TX</span> zdalnego sterowania przez WWW.
                 </p>
 
@@ -8639,6 +8752,40 @@ cd qFT8
                     Potem otwórz na telefonie link, który się wyświetli. Raspberry Pi 4 lub 5 dekoduje <span translate="no">FT8</span> na czas; szybszy komputer znajduje więcej najsłabszych sygnałów.
                 </p>
                 <a href="#top" class="back-to-toc">&uarr; Powrót do spisu treści</a>
+            </section>
+
+            <section id="decode-recording">
+                <h3>Dekodowanie nagrania (wiersz poleceń)</h3>
+                <p>
+                    W terminalu program na komputer może zdekodować jedno nagranie dźwiękowe i wypisać wszystko, co w nim jest:
+                </p>
+                <pre><code>qFT8 --decode ft8 --decode-file band.wav</code></pre>
+                <p>
+                    Używa dekoderów qFT8 na pełnej głębokości i bez limitu czasu. Na paśmie dekodowanie musi skończyć się na czas przed następną transmisją; tutaj trwa tyle, ile potrzeba, więc może znaleźć więcej. Nie otwiera się żadne okno, ustawienia i logi nie są używane ani zmieniane i nie jest używane żadne radio, urządzenie dźwiękowe ani sieć. Na końcu wypisuje jeden wiersz na wiadomość:
+                </p>
+                <pre><code># qFT8 3.52, FT8, band.wav, 15.00 s
+# UTC   SNR   DT Freq   Message
+000000   2 -0.1  612 ~  CQ K1ABC FN42
+000000  -9  0.0 1185 ~  W9XYZ K1XYZ -11
+000000  -3  0.1 1740 ~  CQ W1ABC EM10
+000000  -8  0.2 2233 ~  K1ABC W9ABC EN37
+# 4 messages in 1 slot</code></pre>
+                <p>
+                    Są to czas, siła sygnału w dB, przesunięcie czasowe w sekundach, częstotliwość audio w Hz i wiadomość.
+                </p>
+                <ul>
+                    <li><strong>Emisje</strong>: <code>ft8</code>, <code>ft4</code>, <code>ft2</code>, <code>lq8</code>, <code>lq4</code>, <code>lq2</code>, <code>lq16</code>, <code>cw</code>, <code>rtty</code>, <code>sstv</code></li>
+                    <li><strong>Plik</strong>: plik WAV o dowolnej typowej częstotliwości próbkowania. Z pliku stereo używany jest pierwszy kanał.</li>
+                    <li><strong>FT8, FT4, FT2 i emisje LQ</strong>: nagranie jest dzielone na szczeliny od pierwszej próbki. Jeśli wiesz, kiedy się zaczęło, dodaj na przykład <code>--start 14:30:15</code> (UTC): szczeliny trzymają się wtedy zegara. Plik o nazwie takiej jak <code>261224_143015.wav</code> nie potrzebuje <code>--start</code>. W obrębie jednego pliku qFT8 pamięta stacje usłyszane w poprzednich szczelinach, tak jak na paśmie; potem wszystko zostaje zapomniane.</li>
+                    <li><strong>CW i RTTY</strong>: odczytywana jest każda stacja w nagraniu. Aby dostroić się do jednej z nich, dodaj jej częstotliwość audio: <code>--freq 700</code>. Znak <code>?</code> przed tekstem oznacza, że to prawdopodobnie szum.</li>
+                    <li><strong>SSTV</strong>: obraz jest zapisywany obok nagrania jako plik PNG; <code>--picture picture.png</code> wybiera inne miejsce.</li>
+                </ul>
+                <p>
+                    Ten sam plik daje za każdym razem ten sam wynik, na wolnym komputerze tak samo jak na szybkim. Tylko między komputerami z różnymi rodzajami procesorów bardzo słaba wiadomość może się czasem różnić. <code>qFT8 --decode --help</code> wypisuje wszystkie opcje.
+                </p>
+                <p>
+                    W systemie Linux program wywołuje się w jego folderze jako <code>./qFT8</code>. W systemie Windows jest to <code>qFT8.exe</code>; w skrypcie napisz <code>start /wait /b qFT8.exe</code>, aby Windows zaczekał na wynik. W macOS jest to <code>/Applications/qFT8.app/Contents/MacOS/qFT8</code>.
+                </p>
             </section>
 
             <section id="bridge">
@@ -8739,6 +8886,9 @@ cd qFT8
                     Przy pierwszym uruchomieniu terminal wypisuje hasło i zachowuje je na kolejne razy. Zostaw terminal
                     otwarty: bridge działa tak długo jak on. <code>Ctrl+C</code> albo zamknięcie terminala zatrzymuje go
                     i przełącza radio z powrotem na odbiór.
+                </p>
+                <p>
+                    To samo dzieje się, gdy okno zostanie zamknięte, wylogujesz się lub komputer zostanie wyłączony. Jeśli program zostanie zakończony siłą (na przykład w Menedżerze zadań) albo zabraknie prądu, nie może już tego zrobić: wtedy nadawanie kończy tylko własny ogranicznik czasu nadawania radia (TOT), więc włącz go w menu radia, jeśli jest. Aby działał w Windows bez okna, uruchom go zadaniem Harmonogramu zadań, które wykonuje się niezależnie od tego, czy jesteś zalogowany.
                 </p>
                 <p>Przydatne opcje, dopisywane po <code>--bridge</code>:</p>
                 <ul>
@@ -10135,11 +10285,9 @@ cd qFT8
         <p>
             Copyright &copy; 2026, <a href="https://www.luisquesada.com"><span translate="no">Luis Quesada Torres</span></a> (<a href="https://www.qrz.com/db/HB9IPH">HB9IPH</a>). Wszelkie prawa zastrzeżone.
         </p>
-        <p>
-            Zawiera części następujących projektów: usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, bezpłatnie dla społeczności krótkofalowców), SatNOGS DB (CC BY-SA 4.0), CelesTrak oraz środowisko uruchomieniowe Java Eclipse Temurin / BellSoft Liberica (OpenJDK) (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Żaden z tych zewnętrznych autorów ani projektów nie firmuje qFT8 i nie jest z nim powiązany.
-        </p>
         <div class="footer-links">
-            <a href="../../pl/">Strona główna</a> - <a href="../../privacy/">Polityka prywatności</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Licencja</a>
+            <a href="../../pl/">Strona główna</a> - <a href="../../privacy/">Polityka prywatności</a>
+            <a href="../../license/" class="lic-btn">Licencja</a>
         </div>
     </div>
 

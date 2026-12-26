@@ -175,6 +175,7 @@
                 <li><a href="#mode-beacons"><span translate="no">NCDXF</span>-fyrar (<span translate="no">BCN</span>)</a></li>
                 <li><a href="#sstv-mode"><span translate="no">SSTV</span> (bilder)</a></li>
                 <li><a href="#hamdrm-mode"><span translate="no">HamDRM</span> (digitala bilder)</a></li>
+                <li><a href="#nds500-mode"><span translate="no">NDS-500</span> (digitala bilder i 500 Hz)</a></li>
                 <li><a href="#mfsk-pictures-mode">Bilder i <span translate="no">MFSK</span>, <span translate="no">THOR</span>, <span translate="no">IFKP</span> och <span translate="no">FSQ</span> (experimentellt)</a></li>
                 <li><a href="#draw-mode"><span translate="no">DRAW</span> (bilder på vattenfallet)</a></li>
                 <li><a href="#satellites">Satelliter och kartkompassen</a></li>
@@ -191,6 +192,7 @@
                         <li><a href="#tx-limit">Gräns för kontinuerlig sändning</a></li>
                         <li><a href="#remote-control">Webbserver för fjärrstyrning</a></li>
                         <li><a href="#webserver-headless">Köra qFT8 utan skärm (webbserver)</a></li>
+                        <li><a href="#decode-recording">Avkoda en inspelning (kommandorad)</a></li>
                         <li><a href="#bridge">qFT8 bridge</a></li>
                         <li><a href="#info-server">qFT8:s infoserver (endast läsning)</a></li>
                         <!-- QFT8-HIDDEN id=toc -->
@@ -234,16 +236,13 @@
             </p>
 
             <p>
-                qFT8 är en gratis app utan reklam. Licensen för källkoden bestäms när källkoden släpps (<a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">LICENSE</a>).
+                qFT8 är en gratis app utan reklam. Licensen för källkoden bestäms när källkoden släpps (<a href="../../license/">LICENSE</a>).
             </p>
 
             <p>
                 <a href="https://www.luisquesada.com" target="_blank"><span translate="no">Luis Quesada Torres</span></a> (<a href="https://www.qrz.com/db/HB9IPH" target="_blank">HB9IPH</a>) utvecklade qFT8 2026, äger upphovsrätten och förbehåller sig alla rättigheter.
             </p>
 
-            <p>
-                qFT8 innehåller delar från usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, gratis för radioamatörsamhället), SatNOGS DB (CC BY-SA 4.0), CelesTrak och Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Ingen av dessa tredjepartsupphovsmän eller -projekt står bakom qFT8 eller har någon koppling till qFT8.
-            </p>
 
 
             <h3>De viktigaste funktionerna</h3>
@@ -619,7 +618,7 @@
                 <li>Första gången du sänder eller trycker på TUNE efter att ha startat qFT8 tonar högtalarbilden och knoppen på
                     enhetsreglaget från grått till vitt och tillbaka under fem sekunder, för att påminna dig om att det är den nivå som
                     avgör hur hårt radion drivs. Om du rör det upphör det.</li>
-                <li>Medan du drar i ett reglage visas dess värde i procent bredvid.</li>
+                <li>Medan du drar i ett reglage visas dess värde i procent bredvid. De små − och + bredvid varje reglage flyttar det 3 punkter per tryck; håll intryckt för att fortsätta. Ett smalt fönster visar dem inte.</li>
                 <li><strong>qFT8 ändrar inget annat i datorns ljudinställningar.</strong> Det ändrar aldrig en ljudenhets format eller samplingsfrekvens (i Windows <em>Standardformat</em> i enhetens egenskaper), dess förbättringar eller vilken enhet som är standard, och en knapp som erbjuder en sådan ändring gör den bara när du trycker på den. Volymen du ställer in med det här reglaget ligger kvar när qFT8 stängs, precis som med systemets egen volymkontroll. Om ett annat program visar radions ljud fel efter att du använt qFT8, kontrollera vad som ändrades för hand för qFT8, även i radions egna menyer: vissa radioapparater skickar via sitt USB-ljudkort antingen vanligt ljud (för program som qFT8) eller I/Q (för SDR-program).</li>
             </ul>
 
@@ -718,7 +717,7 @@
             <ul>
                 <li><strong>Textfält</strong> tar emot alla tangenter som vanligt: skriv en anropssignal, ett meddelande eller en sökning. Enter bekräftar
                     textrutan i en dialog. Kopiera och klistra in fungerar: <strong>Ctrl</strong> på Windows och Linux, <strong>Cmd</strong>
-                    på macOS (Ctrl fungerar också där).</li>
+                    på macOS (Ctrl fungerar också där). Ett högerklick öppnar en meny: <strong>Klipp ut</strong>, <strong>Kopiera</strong>, <strong>Klistra in</strong>, <strong>Markera allt</strong>.</li>
                 <li><strong>Esc</strong> stänger en dialog, fönstret för en ruta, helskärmskartan och QSO-redigeraren eller
                     loggaren.</li>
                 <li><strong>Ctrl-S</strong> (<strong>Cmd-S</strong> på macOS) sparar i QSO-redigeraren.</li>
@@ -788,8 +787,7 @@
                 <strong>EXPORTERA INSTÄLLNINGAR</strong> och <strong>IMPORTERA INSTÄLLNINGAR</strong>, på huvudsidan för Inställningar (under <strong>Inställningsfiler</strong>, som visas när <strong>Visa avancerade inställningar</strong> är ibockat), öppnar sidorna Exportera och Importera (se <a href="#settings-profiles">Profiler</a>). Filen är <strong>densamma på Android, iPhone och datorn</strong>. Exportera på telefonen, kopiera filen till datorn (e-post, moln, kabel) och importera den där; det fungerar åt andra hållet också.
             </p>
             <ul>
-                <li>Inloggningar, lösenord och LoTW-certifikatet finns i filen bara när du bockar i <strong>Ta med
-                    inloggningar och lösenord</strong>. Filen är inte skyddad: <strong>dela aldrig filen.</strong></li>
+                <li>Inloggningar, lösenord och LoTW-certifikatet finns i filen bara när du väljer <strong>MED LÖSENORD</strong>. Filen är inte skyddad: <strong>dela aldrig filen.</strong></li>
                 <li>Den innehåller inga QSO: flytta loggen med <a href="#adif-import-export">ADIF</a>, eller låt
                     <a href="#qft8-log">qFT8:s loggservrar</a> kopiera den.</li>
                 <li>Den innehåller inte det som bara gäller den här datorn: valet av ljudenheter (det är andra enheter),
@@ -824,7 +822,7 @@
                     dem): <code>--list-devices</code> listar alla seriella portar och ljudenheter som qFT8 ser och avslutar; <code>--addresses</code> listar datorns nätverksadresser (det som <code>--bind</code> godtar: <code>all</code>, <code>localhost</code> och varje adress med sitt nätverk) och avslutar;
                     <code>--port &lt;device&gt;</code> anger standardporten (<code>COM3</code>,
                     <code>/dev/ttyACM0</code>); <code>--qft8_profile &lt;folder&gt;</code> väljer profilmappen;
-                    <code>--bridge</code> startar en bridge; <code>--webserver</code> kör qFT8 utan fönster, med webbfjärrkontrollen öppen; <code>--video-mode=&lt;mode&gt;</code> ritar fönstret på ett annat sätt för den körningen, även när qFT8 inte går att öppna tillräckligt långt för att ändra <strong>Videoläge</strong> i Inställningar (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> ritar fönstret via OpenGL (se
+                    <code>--bridge</code> startar en bridge; <code>--webserver</code> kör qFT8 utan fönster, med webbfjärrkontrollen öppen; <code>--decode</code> avkodar en <a href="#decode-recording">inspelning</a>; <code>--video-mode=&lt;mode&gt;</code> ritar fönstret på ett annat sätt för den körningen, även när qFT8 inte går att öppna tillräckligt långt för att ändra <strong>Videoläge</strong> i Inställningar (Windows: <code>default</code>, <code>d3d</code>, <code>gdi</code>; Linux: <code>default</code>, <code>xrender</code>, <code>opengl</code>, <code>x11</code>); <code>--opengl</code> ritar fönstret via OpenGL (se
                     <a href="#pc-trouble">Om något inte fungerar</a>).</li>
             </ul>
 
@@ -915,6 +913,8 @@
                 <li><a href="#bridge">qFT8 bridge</a>: en dator, en Raspberry Pi eller en Android-telefon eller surfplatta bredvid radion, med radion ansluten till den via USB. qFT8 på iPhone eller iPad styr då radion över ditt eget nätverk som om den vore ansluten, frekvens och sändning inräknade. En dator utan annan uppgift, även en server utan skärm, kan köra bridgen <a href="#bridge-headless">från kommandoraden, utan fönster</a>.</li>
             </ul>
 
+            <p id="iphone-qmx">En <span translate="no">QMX</span> på kabeln behöver dessa inställningar i sina egna menyer: <span translate="no">VOX = on, CAT timeout = off, Rise threshold = 80, Fall threshold = 60, IQ Mode = DISABLED</span>. <span translate="no">qFT8</span>: <strong>Generera ton med volym</strong> 90-100 %.</p>
+
             <a href="#top" class="back-to-toc">&uarr; Tillbaka till innehållet</a>
         </section>
 
@@ -949,7 +949,7 @@
             <div class="highlight">
                 <p><strong>Grundprincip:</strong> qFT8 arbetar på enheten. Av sig själv går det bara ut på nätet för att leta efter en nyare version, ställa klockan, hämta offentliga data, fråga vem som har hört din anropssignal och slå upp namnen på stationerna i din logg. Var och en av dessa kan stängas av, eller alla på en gång med <strong>Internetfunktioner</strong> i inställningarna. Kontakter, spots och rapporter skickas först när du ställer in en tjänst, slår på ett val eller själv skickar dem.
                 </p>
-                <p>Läs mer i qFT8:s <a href="../../privacy/">integritetspolicy</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">licens</a>.</p>
+                <p>Läs mer i qFT8:s <a href="../../privacy/">integritetspolicy</a> - <a href="../../license/">licens</a>.</p>
             </div>
 
             <h3 id="mandatory-callsign">Ange anropssignal</h3>
@@ -1105,6 +1105,14 @@
                         avkodning</a>.</li>
                     <li><strong>Anropa stationer även om de inte anropade CQ</strong> (Inställningar &gt; Automatisk
                         drift): låter AUTO även anropa stationer som har hörts men inte ropar CQ.</li>
+                    <li><strong>Visa följande band i bandväljaren i nedre fältet</strong> (Inställningar &gt;
+                        Bandval): här kan du slå på andra band, till exempel 2 m och 70 cm. Bandlistan börjar med bara de
+                        vanliga banden; kryssa för de andra som du vill ha: 2 m, 70 cm, 23 cm och 13 cm, 4 m (visas bara i
+                        ITU-region 1) och 11 m (CB). De finns sedan i bandknappens lista som vilket annat band som helst,
+                        med den vanliga frekvensen för det trafiksätt du är i, om det har en där, till exempel 144.174 och
+                        432.174 MHz för <span translate="no">FT8</span>. För en frekvens som inte finns i listan kryssar
+                        du för ett av <strong>Anpassade band</strong> (A till E) på samma sida och anger den i kHz. Din
+                        radio måste täcka bandet.</li>
                 </ul>
             </section>
 
@@ -1265,6 +1273,28 @@
                     sin helhet (i ditt CQ eller ditt anrop); rapporter kan inte utbytas med en annan anropssignal som
                     inte är standard eller med en som slutar på /P eller /R.</li>
                 </ul>
+
+            <h4 id="prefix-callsign">Exempel: en anropssignal med landsprefix</h4>
+            <p>ER1XYZ är i Rumänien och ropar CQ som <code translate="no">YO/ER1XYZ</code>; HB9IPH svarar. En anropssignal inom <code translate="no">&lt; &gt;</code> sänds som en kort kod.</p>
+            <ul>
+                <li><span translate="no">FT8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47</code><br>
+                    <code translate="no">HB9IPH &lt;YO/ER1XYZ&gt; -10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH R-12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; YO/ER1XYZ RR73</code><br>
+                    <code translate="no">YO/ER1XYZ &lt;HB9IPH&gt; 73</code></li>
+                <li><span translate="no">LQ8</span>:<br>
+                    <code translate="no">CQ YO/ER1XYZ KN34</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH JN47 -12</code><br>
+                    <code translate="no">&lt;HB9IPH&gt; &lt;YO/ER1XYZ&gt; R-10</code><br>
+                    <code translate="no">&lt;YO/ER1XYZ&gt; HB9IPH 73</code></li>
+            </ul>
+            <ul>
+                <li><span translate="no">FT8</span>: i CQ finns inte plats för lokatorn eller för en modifierare som POTA, och <code translate="no">YO/ER1XYZ</code> sänder aldrig sin lokator. En station som ännu inte har tagit emot hela anropssignalen ser <code translate="no">&lt;...&gt;</code> i stället.</li>
+                <li><span translate="no">LQ8</span>: CQ innehåller lokatorn eller en modifierare, inte båda. När <code translate="no">YO/ER1XYZ</code> svarar på en annan stations CQ sänds rapporten, men inte lokatorn. Det gäller anropssignaler på upp till 9 tecken; en på 10 till 13 kan bara ropa CQ, utan lokator och modifierare.</li>
+                <li>Om båda stationerna har en sådan anropssignal kan FT8 inte utbyta signalrapporter; det kan LQ8.</li>
+            </ul>
 
             <h4 id="special-messages">Meddelanden som du ser men aldrig sänder</h4>
             <p>
@@ -1548,6 +1578,12 @@
                       <li>Med <span translate="no">TX OFF</span> nycklas radion bara för avstämningen; <span translate="no">TX</span> förblir <span translate="no">OFF</span> efteråt.</li>
                       <li>Med <span translate="no">TX ON</span> slår <span translate="no">TUNE</span> först om till <span translate="no">TX OFF</span>, så att ingen sändning kan starta under avstämningen. Tryck på <span translate="no">TX ON</span> igen när du är klar.</li>
                       <li>Medan en sändning pågår, eller med en radio som inte kan stämmas av från qFT8, är knappen nedtonad och gör ingenting.</li>
+                      <li>Med <span translate="no">QMX</span>-firmware nyare än
+                          <span dir="ltr" translate="no">1_04_010</span> startar inte <span translate="no">TUNE</span> på
+                          en Android-telefon eller Android-surfplatta, och ett kort talar om det. Starta i stället
+                          <span translate="no">Tune SWR</span> i radions egen meny. Du kan gå tillbaka till firmware
+                          <span dir="ltr" translate="no">1_04_010</span> för att kunna göra
+                          <span translate="no">TUNE</span> från appen.</li>
                       <li>Ett tryck på <span translate="no">TX</span> under en avstämning stoppar den (<span translate="no">TX OFF</span>).</li>
                       <li>Avstämningen stoppar av sig själv vid din radios gräns för kontinuerlig sändning, som tidigare.</li>
                     </ul>
@@ -1653,8 +1689,7 @@
                         </li>
                         <li><strong>[egen]</strong> (den sista raden): stationerna du väljer på sidan <strong>Eget mål</strong>, som öppnas när du väljer den här raden (och igen när du väljer den medan den redan är vald; den finns inte i Inställningar). Överst: <strong>Ropa CQ när ingen station passar</strong> (ikryssad från början): kryssa ur den så lyssnar <span translate="no">AUTO</span> i stället för att ropa CQ när ingen av de hörda stationerna är ett mål. Under <strong>Stationer att anropa</strong> finns <strong>DXCC-entiteter</strong>, <strong>Kontinenter</strong>, <strong>CQ-zoner</strong>, <strong>ITU-zoner</strong>, <strong>Prefix eller anropssignaler (kommaseparerade)</strong> och <strong>Lokatorer (kommaseparerade)</strong>; varje lista har <strong>MARKERA ALLA</strong> och <strong>AVMARKERA ALLA</strong>. Från början är allt markerat, så varje station är ett mål; en station måste passa varje lista. <strong>Bland dem, föredra</strong> ordnar målen, och <strong>Stationer att ignorera</strong> anropas eller besvaras aldrig av <span translate="no">AUTO</span> medan den här raden är vald, inte ens när de anropar dig. Målen är markerade i lila och de andra stationerna är nedtonade under linjen. Ditt val behålls när du väljer en annan rad.</li>
                     </ul>
-                    I samtliga fall sorteras stationer som uppfyller samma kriterier efter signalstyrka. Till exempel prioriterar <span translate="no">Vem som helst</span> nya anropssignaler först, men bland dem står de starkaste signalerna överst i listan.
-                    Stationer som uppfyller målkriterierna visas alltid först; ett kort mellanrum med raden ”Stationerna nedan uppfyller inte målkriterierna” skiljer dem från resten. När ingen station uppfyller kriterierna visas raden ”Ingen av stationerna är mål – se dem nedan” överst i listan.
+                    I samtliga fall sorteras stationer som uppfyller samma kriterier efter signalstyrka. Till exempel prioriterar <span translate="no">Vem som helst</span> nya anropssignaler först, men bland dem står de starkaste signalerna överst i listan. Stationer som uppfyller målkriterierna visas alltid först; ett kort mellanrum med raden ”Stationer nedan: …” (med skälen, till exempel ”upptagna i ett QSO, redan körda”) skiljer dem från resten. När ingen station uppfyller kriterierna står den här raden överst i listan.
                 </li>
                 <li><strong>Periodicitet</strong>: Hur ofta det målet ska kontaktas:
                     <ul>
@@ -1758,7 +1793,7 @@
                 <li>Stationen som du valt med <span translate="no">CALL</span>.</li>
                 <li>Stationer i ett QSO med dig, de som kommit längst först: de som väntar på ditt 73, sedan de som skickat sin rapport till dig, sedan de som anropat dig.</li>
                 <li>Stationer på ditt band som uppfyller målkriterierna, bästa träff först. Bland likvärdiga träffar kommer den starkaste signalen först; med ett avståndsmål avgör avståndet först.</li>
-                <li>Raden ”Stationerna nedan uppfyller inte målkriterierna”, sedan de andra stationerna: först de som <span translate="no">AUTO</span> fortfarande kan anropa, sedan de upptagna och redan arbetade, varje del i samma ordning.</li>
+                <li>Raden ”Stationer nedan: …”, sedan de andra stationerna: först de som <span translate="no">AUTO</span> fortfarande kan anropa, sedan de upptagna och redan arbetade, varje del i samma ordning.</li>
                 <li>Stationer som inte längre hörs (<span translate="no">GONE</span>) och längst ner stationer vars anropssignal och din inte ryms tillsammans i ett meddelande (<span translate="no">TOO LONG</span>).</li>
             </ol>
             <p>
@@ -1933,6 +1968,10 @@
                 när den är ikryssad ställs en radio som vridits för hand tillbaka på frekvensen du valde; annars följer qFT8 radion. Den stängs när du trycker utanför den. I
                 marin <span translate="no">VHF</span>, flygbandet, rundradiomottagaren och signalmottagarna visar knappen bara mottagarens frekvens (till
                 exempel 156.8) och öppnar inte listan; välj ett amatörtrafiksätt för att byta band. I webbfjärrkontrollen visar varje band i listan samma frekvensknappar.
+                I tangentbordstrafiksätten (<span translate="no">RTTY</span>, <span translate="no">PSK</span>,
+                <span translate="no">Olivia</span>, <span translate="no">THOR</span> och de andra) sparas en frekvens
+                som du själv skriver in eller ställer in för det trafiksättet och bandet: qFT8 går tillbaka till den,
+                och listan visar den bredvid standardfrekvensen.
             </p>
             <p>
                 Byter du band medan qFT8 sänder (med bandväljaren, datorns bandruta, webbfjärrkontrollen, en frekvens inskriven på ett annat band eller ett byte av trafiksätt som ändrar frekvensen) avslutas den sändningen först: radion nycklas av och får först därefter den nya frekvensen, så att en tuner eller ett slutsteg aldrig utsätts för ett frekvensbyte under sändning. <span translate="no">TX</span> förblir <span translate="no">ON</span>, och nästa period sänder på det nya bandet.
@@ -2033,7 +2072,7 @@
                 <li><strong>Den interaktiva kartan och hur den manövreras</strong>:
                     <ul>
                         <li><strong>Navigering</strong>: Dra för att flytta kartan mjukt runt jordklotet; kartan fortsätter vågrätt över datumlinjen. Nyp med två fingrar för att zooma in och ut.</li>
-                        <li><strong>Kartteman</strong>: Växla mellan kartans färgpaletter (bland annat <em>Ljus framtid</em>, <em>Jorden</em>, <em>Midnattsblå</em> och enfärgade) i det övre verktygsfältet.</li>
+                        <li><strong>Kartteman</strong>: välj kartans utseende bland små bilder i dess inställningar: se <a href="#settings-themes">Teman</a>.</li>
                         <li><strong>Koordinater på skärmen</strong>: Visar geografiska koordinater (latitud, longitud) och Maidenhead-lokator i realtid för den punkt du rör vid.</li>
                     </ul>
                 </li>
@@ -2126,7 +2165,7 @@
                             (”Det här trafiksättet kan ännu inte sända via en nätverksradio.”). qFT8 ändrar aldrig
                             radions effekt, nycklar aldrig en server som säger att den inte kan sända, och en bruten
                             anslutning sätter <span translate="no">TX</span> till <span translate="no">OFF</span>. Den
-                            har hittills bara provats mot simulerade servrar.</li>
+                            har hittills bara provats mot simulerade servrar. Med <span translate="no">TCI</span> visar <strong>SÖK</strong> bredvid adressen de servrar som annonserar sig i ditt nätverk: tryck på en för att använda den.</li>
                         <li><strong>Riggservrar och SDR-program</strong> (experimentellt, samma rader, en annan
                             <strong>Metod</strong>): <strong><span translate="no">Rig server (rigctl
                             protocol)</span></strong> och <strong><span translate="no">FLrig (XML-RPC)</span></strong>
@@ -2304,6 +2343,8 @@
                     <span translate="no">NO HAM BAND</span>; där planen är mindre säker ser du bara meddelandet om tillståndet.</li>
                 <li>11 m (medborgarbandet, CB, kring 27 MHz) är inte ett amatörband. qFT8 sänder där bara om ditt land (efter din anropssignal eller din plats) tillåter CB i det trafiksätt du använder: tal (AM, FM, SSB) i de länder vars CB-regler qFT8 känner till (USA, Kanada, Frankrike, Tyskland, Storbritannien, Spanien, Österrike, Tjeckien, Polen, Sverige, Estland, Belgien, Nederländerna, Irland, Danmark, Finland, Norge, Slovakien, Kroatien, Schweiz, Portugal (AM och FM), Australien, Nya Zeeland); datatrafiksätt som FT8 bara på de kanaler som ett land uttryckligen öppnar för data (Tyskland och Portugal kanal 6, 7, 24, 25; Tjeckien kanal 24, 25). Överallt annars, och utanför CB-kanalerna (till exempel 27.700 MHz), visar knappen <span translate="no">NO HAM BAND</span> och ett meddelande säger varför.</li>
                 <li>Första gången du slår på <span translate="no">TX</span> på 11 m, eller flyttar till 11 m med <span translate="no">TX</span> påslaget, ber qFT8 dig en gång att godkänna att CB-kanalerna, trafiksätten, effekten och utrustningen är ditt eget ansvar (qFT8 ändrar aldrig din radios effekt). Tills du svarar skickas ingenting; godkännandet sparas och <span translate="no">TX</span> förblir på ON; avbryter du stängs <span translate="no">TX</span> av. Webbfjärrkontrollen visar samma fråga.</li>
+                <li><span translate="no">FM</span> sänds bara från 29 MHz och uppåt (FM-tal, FM-paket, <span translate="no">VardeFM</span>), utom på 11 m där ditt land tillåter det. På FM-kanalerna på 2 m och 70 cm måste hela FM-signalen, ungefär 6 kHz åt varje sida, ligga inom bandet. Ingen bandplan har tal på 30 m: i USA sänder qFT8 det inte, på andra håll säger den till en gång och sänder det.</li>
+                <li id="tx-own-off">qFT8 ställer själv <span translate="no">TX</span> på OFF, och knappen säger varför, när en annan radio än den i inställningarna är inkopplad (tills du svarar på dess kort), när du svarar på ett telefonsamtal, när telefonen har varit i viloläge längre än en cykel och när en Bluetooth- eller nätverksradio inte är ansluten i början av två sändningar i rad. Den ställer den aldrig på ON igen: tryck på <span translate="no">TX ON</span>.</li>
                 <li>Du ansvarar alltid själv för att följa ditt tillstånd och bandplanen där du sänder.</li>
             </ul>
 
@@ -2347,6 +2388,7 @@
                     ställer in den från internet, <strong>GPS-SYNK</strong> från GPS, och
                     <strong>Automatisk tidssynk (NTP)</strong> håller den rätt av sig själv (när qFT8 startar och var 30:e minut, från internet eller annars GPS). Utan både internet och GPS lyssnar
                     <strong>Nödsynkronisering från meddelanden</strong> på bandet och ställer klockan efter tidpunkten för de meddelanden den avkodar.</li>
+                <li>Nödsynkronisering fungerar bara i trafiksätt vars cykel är högst 2 minuter.</li>
                 <li><strong>Plats (Maidenhead-ruta)</strong>: din lokator, med <strong>GPS-SYNK</strong>,
                     och om den uppdateras från GPS varje gång qFT8 startar (därefter var 30:e minut).</li>
                 <li><strong>Land</strong>: det land som qFT8 använder för reglerna om vad du får ta emot och sända (se <a href="#swl-legal">Lyssning och lagen</a> och <a href="#tx-legal">Sändning och lagen</a>). I listan använder första valet, <strong>Auto</strong>, landet som qFT8 hittar (inom parentes), sedan kommer de närmaste länderna och alla länder från A till Ö. Väljer du ett annat land får du bekräfta det, och landet du väljer sparas.</li>
@@ -2389,6 +2431,19 @@
                 <li><strong>Fortsätt köra när minimerad/skärmen avstängd</strong>: när qFT8 fortsätter arbeta i bakgrunden:
                     medan den är ansluten till en radio via CAT, medan bridgen är på, medan en ljudenhet är ansluten (VOX),
                     medan <span translate="no">TX</span> är på, eller hela tiden. Med <strong>Fortsätt köra hela tiden</strong> (Android) fortsätter qFT8 också när du sveper bort den från de senaste apparna: den förblir ansluten till radion, avkodar och rapporterar spots, och webbfjärrkontrollen fungerar. <span translate="no">TX</span> ställs på <span translate="no">OFF</span>, och bara <span translate="no">TX</span>-knappen slår på det igen.</li>
+            </ul>
+
+            <h4 id="settings-themes">Teman</h4>
+            <p>
+                Tryck på <strong>Appens färgpalett</strong>, <strong>Spektrogrammets färgpalett</strong> eller <strong>Kartans färgpalett</strong>: en sida visar varje tema som en liten bild, i grupper: <strong>Till vardags</strong>, <strong>Ljusa</strong>, <strong>En färg</strong>, <strong>Lysande</strong>, <strong>Material och gamla skärmar</strong>; för spektrogrammet även <strong>Skiftande färger</strong>. Ett tryck tillämpar temat; sidan förblir öppen, så du kan prova flera.</p>
+            <p>
+                Teman med samma namn hör ihop: med <em>Blåkopia</em> eller <em>LED-panel</em> på alla tre ställena får hela appen ett utseende. Ett tema ändrar bara utseendet; varje knapp stannar där den är.</p>
+            <ul>
+                <li><em>Handkonsol, äggskal</em>, <em>Handkonsol, genomskinlig</em> och fem till: appen som höljet på en gammal handhållen spelkonsol, med listorna på dess skärm; genom de genomskinliga höljena syns elektroniken. För spektrogrammet och kartan liknar <em>Handkonsol</em> och <em>Handkonsol, grå</em> den skärmen.</li>
+                <li><em>Textläge</em>, <em>Textläge, svart</em>: bokstäver och ramar som på skärmen till en gammal dator.</li>
+                <li><em>LED-panel</em>: mörkt, med de röda, bärnstensgula och gröna ljusen från en gammal display. På kartan är bekräftade länder gröna och loggade röda.</li>
+                <li><em>Cyan konsol med färger</em>, <em>Grön konsol med färger</em>, <em>Bärnsten med färger</em>, <em>Nattröd med färger</em>: en färg, men tillstånd och varningar behåller rött, grönt och bärnstensgult.</li>
+                <li>Spektrogram: i <em>Blå, grön, röd, vit</em> ändras själva färgen med signalens styrka: bruset är mörkblått, en svag signal grön, en starkare röd, den starkaste vit. <em>ASCII</em>, <em>Textläge</em>, <em>Lampvägg</em>, <em>LED-panel</em>, <em>En bit</em>, <em>Gammal TV</em> ritar ett litet mönster som slår ihop grannfrekvenser: välj ett annat tema för att skilja stationer som ligger mycket nära varandra.</li>
             </ul>
 
             <h4 id="settings-spectrogram">SPEKTROGRAM</h4>
@@ -2520,8 +2575,7 @@
             <p>
                 <strong>EXPORTERA</strong> (även <strong>EXPORTERA INSTÄLLNINGAR</strong> under Inställningsfiler):
                 bocka i profilerna som ska sparas i en fil (profilen som används är ibockad), och om du vill
-                <strong>Enhetskonfiguration (radio och ljud)</strong> och <strong>Ta med inloggningar och
-                lösenord</strong> (båda är från början inte ibockade). Bockar du i dem finns inloggningar, lösenord och LoTW-certifikatet i filen som de är, oskyddade: dela aldrig filen.
+                <strong>Enhetskonfiguration (radio och ljud)</strong> (från början inte ibockad). qFT8 frågar: ”Ta med inloggningar och lösenord?” <strong>MED LÖSENORD</strong>: då finns inloggningar, lösenord och LoTW-certifikatet i filen som de är, oskyddade: dela aldrig filen.
                 <strong>EXPORTERA ALLA</strong> sparar varje profil och enhetskonfigurationen.
                 <span translate="no">QSO</span>- och <span translate="no">SWL</span>-loggarna finns inte i filen
                 (EXPORTERA under <span translate="no">ADIF-loggfiler</span> sparar dem).
@@ -2532,7 +2586,7 @@
 
             <h4 id="settings-files">Inställningsfiler</h4>
             <p>
-                <strong>EXPORTERA INSTÄLLNINGAR</strong> och <strong>IMPORTERA INSTÄLLNINGAR</strong> öppnar sidorna Exportera och Importera som beskrivs under <a href="#settings-profiles">Profiler</a>: profilen som används (eller flera, eller alla), enhetskonfigurationen om du bockar i den, inloggningar och lösenord bara om du bockar i dem. Avsnittet visas bara när <strong>Visa avancerade inställningar</strong> är ibockat (i slutet av huvudlistan i Inställningar); med en profil sparar och läser de bara den profilen. Äldre inställningsfiler kan fortfarande importeras (till profilen som används). Se även <a href="#pc-settings">Inställningar: var de finns, flytta från en telefon</a>.
+                <strong>EXPORTERA INSTÄLLNINGAR</strong> och <strong>IMPORTERA INSTÄLLNINGAR</strong> öppnar sidorna Exportera och Importera som beskrivs under <a href="#settings-profiles">Profiler</a>: profilen som används (eller flera, eller alla), enhetskonfigurationen om du bockar i den, inloggningar och lösenord bara om du väljer det. Avsnittet visas bara när <strong>Visa avancerade inställningar</strong> är ibockat (i slutet av huvudlistan i Inställningar); med en profil sparar och läser de bara den profilen. Äldre inställningsfiler kan fortfarande importeras (till profilen som används). Se även <a href="#pc-settings">Inställningar: var de finns, flytta från en telefon</a>.
             </p>
 
             <h3 id="raw-message-logs">Råa meddelandeloggar</h3>
@@ -2651,6 +2705,9 @@
             <h3>Så väljs målet</h3>
             <p>
                 <strong>Fliken Stationer</strong> visar en lista över aktiva stationer, sorterad så att de mest relevanta kandidaterna (enligt dina kriterier) står överst. I slutet av varje avkodningscykel tittar qFT8 på den sorterade listan och försöker anropa den första station som kommer i fråga. Finns det inget lämpligt mål börjar den automatiskt anropa <strong>CQ</strong> för att få andra att anropa. I AUTO svarar qFT8 alltid på anrop.
+                Enda undantaget är en station som den aldrig har hört förut och vars enda, mycket svaga meddelande ser
+                osannolikt ut, till exempel med en anropssignal som inget land har: qFT8 väntar då på ett andra
+                meddelande från den innan den svarar. Du kan när som helst svara den själv.
             </p>
 
             <h3>Kriterier och filter</h3>
@@ -2837,6 +2894,9 @@
             <p>
                 <strong>Pausa CQ när ingen svarar</strong> (<strong>Digitala trafiksätt</strong>): Av från början. Efter 1 till 10 <span translate="no">CQ</span> utan svar (från början 4) lyssnar <span translate="no">AUTO</span> bara i 1 till 10 cykler (från början 3) och meddelanderutan visar <em>(auto: CQ pausat)</em>; sedan ropar den <span translate="no">CQ</span> igen. <span translate="no">AUTO</span> fortsätter lyssna och svarar alla som ropar. Med ett udda antal byter appen sekvens (0 / 1) efter varje paus.
             </p>
+            <p id="auto-change">
+                <strong>Efter … egna sändningar utan framsteg:</strong> <strong>Byt sekvens (0 / 1)</strong>, <strong>Flytta TX-frekvensen till en ledig plats</strong> (<strong>Visa avancerade inställningar</strong> &gt; <strong>Automatisk drift</strong> &gt; <strong>Digitala trafiksätt</strong>): Värt att prova. När ingen svarar kan <span translate="no">qFT8</span> byta sekvens (0 / 1) eller leta efter en lugn frekvens. Fungerar i <span translate="no">AUTO</span> och när du själv upprepar <span translate="no">CQ</span>, aldrig under ett <span translate="no">QSO</span> eller när du själv ropar på en station. Om en station svarar ändras inget. Efter 7 sändningar hoppas en sändning över för att lyssna. (<em>Byter sekvens</em>, <em>Byter frekvens</em>; 1–12; <strong>Lägsta TX-frekvens</strong>, <strong>Högsta TX-frekvens</strong>: 0–3000 Hz)
+            </p>
 
             <h3>Exempel på bra inställningar</h3>
             <p>Här är några rekommenderade kombinationer av kriterier för vanliga mål:</p>
@@ -2938,6 +2998,13 @@
             <h2>Redigera och logga QSO:n för hand</h2>
             <p>
                 qFT8 loggar själv de QSO:n som den kör i de digitala trafiksätten. Det här avsnittet handlar om de tre saker du gör för hand på fliken Logg: rättar ett QSO, loggar ett QSO som du har kört på annat sätt (tal, morse, en annan radio) och arbetar med flera QSO:n samtidigt.
+            </p>
+            <p>
+                Ett QSO vars avslutande meddelande till dig (<span translate="no">RR73</span>,
+                <span translate="no">RRR</span> eller <span translate="no">73</span>) kommer fram loggas också när
+                qFT8 själv inte har sänt något i det: du körde det i ett annat program, eller qFT8 startades om mitt
+                i. Den sända rapporten är då den signalstyrka som qFT8 mätte. Hittar du ett som inte är ditt tar du
+                bort det på fliken Logg.
             </p>
 
             <h3 id="qso-editor">QSO-redigeraren</h3>
@@ -3101,7 +3168,10 @@
                     <strong>LADDA UPP NU</strong>, och en knapp <strong>ÅTERSTÄLL TILL STANDARD</strong> (den rensar aldrig
                     ett konto, en nyckel eller ett lösenord).</li>
                 <li>När en tjänst inte har gått att nå sedan den senast fungerade blir dess rad röd, och en röd rad
-                    under den säger <em>Kunde inte ansluta</em> samt datum och tid.</li>
+                    under den säger <em>Kunde inte ansluta</em> samt datum och tid.
+                    Det röda försvinner när du trycker på <strong>VALIDERA</strong> och det lyckas, eller av sig
+                    självt efter nästa uppladdning som fungerar. En tjänst som avvisar din nyckel eller ditt lösenord
+                    står kvar i listan, i rött, tills <strong>VALIDERA</strong> lyckas.</li>
             </ul>
 
             <h3>När räknas ett QSO som uppladdat?</h3>
@@ -3368,7 +3438,7 @@
             <ul>
                 <li>Under <strong>Inställningar</strong>, <strong>Datakällor</strong> fyller du i <strong>QRZ-användarnamn</strong> och <strong>QRZ-lösenord</strong> och trycker på <strong>VALIDERA</strong>. Knappen blir grön när <span translate="no">QRZ</span> godkänner inloggningen och röd när den nekas; raden bredvid visar om kontot har en <span translate="no">QRZ XML</span>-prenumeration (till vilket datum) eller är ett gratiskonto.</li>
                 <li>Kryssa sedan i <strong>Hämta namn, delstat och QTH från QRZ</strong>. Rutan kan bara kryssas i efter en lyckad <span translate="no">VALIDERA</span>. Ändrar du användarnamn eller lösenord behövs <span translate="no">VALIDERA</span> igen.</li>
-                <li>Lösenordet förvaras som de andra tjänsternas lösenord: det visas aldrig på skärmen eller i qFT8:s egna loggfiler, och en export av inställningarna tar bara med det om du kryssar i alternativet att ta med lösenord.</li>
+                <li>Lösenordet förvaras som de andra tjänsternas lösenord: det visas aldrig på skärmen eller i qFT8:s egna loggfiler, och en export av inställningarna tar bara med det om du väljer <strong>MED LÖSENORD</strong>.</li>
             </ul>
             <h3>Vad det gör</h3>
             <ul>
@@ -4505,6 +4575,12 @@
             <h3 id="ssb-memories">Röstminnen</h3>
             <p>
                 Gå till <strong>Inställningar &gt; <span translate="no">SSB</span> &gt; Röstminnen</strong> (eller tryck på <strong>Ställ in röstminnen i Inställningar</strong> i panelen) och tryck på <strong><span translate="no">SPELA IN ETT NYTT RÖSTMINNE</span></strong>. Du kan ha upp till 6 minnen på 30 sekunder vardera. Vart och ett kan du ge ett namn, spela in på nytt, ställa in volymen för eller normalisera med <strong><span translate="no">NORMALISERA</span></strong>, och du kan klippa bort tystnad i början och slutet genom att dra i de två handtagen på bilden av ljudet; <strong><span translate="no">SPELA UPP</span></strong> spelar upp den del du har behållit, och ingenting ändras förrän du sparar. Minnena ingår i exporten av inställningar, även inspelningarna. Ett röstminne spelar in din egen röst från din mikrofon, inte ljudet från radion. qFT8 spelar in en kontakt bara när du trycker på <strong>STARTA INSPELNING</strong>.
+                I stället för att spela in använder <strong>ANVÄND EN LJUDFIL (...)</strong> en färdig inspelning: en
+                <span translate="no">WAV</span>-, <span translate="no">MP3</span>- eller
+                <span translate="no">M4A</span>-fil på telefonen, iPhone och webbfjärrkontrollen, en
+                <span translate="no">WAV</span>-fil på datorn. Bara de första 30 sekunderna används. Är det längre än
+                din gräns för kontinuerlig sändning klipps det till gränsen; flytta de två handtagen för att välja en
+                annan del.
             </p>
 
             <h3 id="ssb-settings">Inställningar &gt; <span translate="no">SSB</span></h3>
@@ -4648,8 +4724,10 @@
                 samma underläge.
             </p>
             <p>
-                <span translate="no">RADE V1</span> är det första underläget i väljaren och standardläget: den digitala röst med radioautoencoder som de flesta <span translate="no">FreeDV</span>-stationer använder idag. Den överför bredbandigt tal (upp till 6 kHz i qFT8) i ungefär 1,5 kHz RF och är användbar ner till ungefär -2 dB SNR (3 kHz), med 120 ms fördröjning. Statusknappen visar <span translate="no">RADE V1 NO SYNC</span> under sökning och <span translate="no">RADE V1 SYNC 4 dB</span> (signal-brusförhållandet) när den har låst. Mottagare, sändare, talanalys och syntes är qFT8:s egna och använder de publicerade <span translate="no">RADE V1</span>-modelldata (anges i licenserna); din anropssignal (från Inställningar) skickas i slut-på-sändning-ramen i varje sändning, som RADE-stationer gör, och den andra stationens anropssignal, mottagen i slutet av dess sändning, visas på statusknappen i en minut (till exempel <span translate="no">RADE V1 NO SYNC HB9IPH</span>) och i den råa meddelandeloggen. PTT, VOX och minnena fungerar med TX ON som i övriga lägen, samma sändningsgränser gäller och båda stationerna måste använda samma underläge. Det är experimentellt, som <span translate="no">FreeDV</span>.
-                <span translate="no">RADE V2</span>, strax under, är nästa version av samma idé (smalare, ungefär 0,9 kHz, och några dB känsligare); dess publicerade vågform utvecklas fortfarande och kan ändras, så den är markerad som experimentell och kräver att den andra stationen också använder <span translate="no">RADE V2</span>.
+                <span translate="no">RADE V2</span> är det första underläget i väljaren och standardläget: digital röst med radioautoencoder, smal (ungefär 0,9 kHz) och några dB känsligare än <span translate="no">RADE V1</span>. Det nuvarande <span translate="no">FreeDV</span>-programmet använder bara <span translate="no">RADE V2</span>, och <span translate="no">RADE V1</span> och <span translate="no">RADE V2</span> kan inte höra varandra. Din anropssignal sänds under hela sändningen; den andra stationens anropssignal visas på statusknappen.
+            </p>
+            <p>
+                <span translate="no">RADE V1</span>, strax under, är den tidigare versionen, för stationer som inte har uppdaterat sitt program ännu. Den överför bredbandigt tal (upp till 6 kHz i qFT8) i ungefär 1,5 kHz RF och är användbar ner till ungefär -2 dB SNR (3 kHz), med 120 ms fördröjning. Statusknappen visar <span translate="no">RADE V1 NO SYNC</span> under sökning och <span translate="no">RADE V1 SYNC 4 dB</span> (signal-brusförhållandet) när den har låst. Mottagare, sändare, talanalys och syntes är qFT8:s egna och använder de publicerade <span translate="no">RADE V1</span>-modelldata (anges i licenserna); din anropssignal (från Inställningar) skickas i slut-på-sändning-ramen i varje sändning, som RADE-stationer gör, och den andra stationens anropssignal, mottagen i slutet av dess sändning, visas på statusknappen i en minut (till exempel <span translate="no">RADE V1 NO SYNC HB9IPH</span>) och i den råa meddelandeloggen. PTT, VOX och minnena fungerar med TX ON som i övriga lägen, samma sändningsgränser gäller och båda stationerna måste använda samma underläge. Det är experimentellt, som <span translate="no">FreeDV</span>.
             </p>
             <p class="mode-specs"><strong>Specifikationer:</strong> <span translate="no">FreeDV 700D</span>: OFDM, 17 databärvågor med
                 55,6 Hz avstånd (ljud 1000-2000 Hz), koherent QPSK med en pilotrad var 8:e symbol, symboler på 20 ms
@@ -4724,6 +4802,7 @@
                 <li><strong>Den röda raden</strong>: <span translate="no">Tryck på TX ON för att sända</span>. Så länge den visas är din nyckling övning.</li>
                 <li><strong>Avkodarraden</strong>: Den finns där meddelandeväljaren finns i FT8. Den visar texten från stationen i ditt filter i vitt och det du sänder i grönt, det nyaste till höger. Ett tryck på en anropssignal föreslår den som mål; ett tryck någon annanstans visar hela samtalet på den frekvensen i spektrogrammets ställe, det nyaste längst ned (dra för att läsa äldre text), medan avkodarraden blir ett litet vattenfall: ett kort tryck på den tar tillbaka spektrogrammet, och håller du kvar och drar åt sidan ändras frekvensen.</li>
                 <li><strong>Avkodad text i vattenfallet</strong>: Varje signal har sin text skriven längs sitt eget spår, så du läser hela bandet på en gång: stationen i ditt filter i grönt, målet i magenta, de andra i vitt och det du sänder i gult; ett ord som fortfarande läses om skrivs kursivt. Etiketten under mottagningsmarkeringen visar anropssignal och hastighet för stationen du ligger på.</li>
+                <li><strong>Grå bokstäver</strong>: En bokstav som qFT8 inte är säker på att ha läst rätt är grå, i avkodarraden och på vattenfallet. Inget sätts in i dess ställe.</li>
                 <li><strong>Avstämningsratten</strong>: Frekvensskalan. Svep längs den för att flytta den valda markeringen (och radion, när markeringen når kanten). Ett tryck eller en dragning i vattenfallet flyttar markeringen direkt.</li>
                 <li><strong>Gå till frekvens</strong>: Tryck på remsan med den vita signalstyrkelinjen för att skriva en frekvens i kHz.</li>
             </ol>
@@ -5170,7 +5249,9 @@
                 <li><strong><span translate="no">REV</span></strong>: Byter plats på de två tonerna, för en station som sänder dem tvärtom. Den är bärnstensfärgad så länge den är på.</li>
                 <li><strong><span translate="no">FILTER</span></strong> och <strong><span translate="no">NR</span></strong>: Mottagningsfiltret och brusreduceringen.</li>
                 <li><strong>Minnen</strong>: Färdiga meddelanden med samma makron som i <span translate="no">CW</span>. Ett tryck skickar ett. Ett meddelande med ett tomt fält är nedtonat: tryck på det för att se vad som saknas. <strong><span translate="no">Tangentbord</span></strong> (och <strong><span translate="no">Röst</span></strong> på telefonen och iPhone) finns i slutet av listan.</li>
-                <li><strong>Avkodarraden</strong>: Texten från stationen under mottagningsmarkeringen, i grönt; det du sänder, i rött. Tryck på den (var som helst utom på en anropssignal) för att se hela samtalet på den frekvensen i spektrogrammets ställe; tryck på det lilla spektrogrammet som ersätter raden för att gå tillbaka.</li>
+                <li><strong>Avkodarraden</strong>: Texten från stationen under mottagningsmarkeringen, i grönt; det du sänder, i rött. Tryck på den (var som helst utom på en anropssignal) för att se hela samtalet på den frekvensen i spektrogrammets ställe; tryck på det lilla spektrogrammet som ersätter raden för att gå tillbaka.
+                    Ett ögonblick efter att ett sändningspass har slutat läser qFT8 det en gång till som helhet och
+                    rättar texten, så en eller två bokstäver kan ändras.</li>
                 <li><strong>Mottagningsmarkeringen och dess märkning</strong>: Märkningen visar anropssignal, hastighet och skift för stationen under markeringen. Ett tryck nära en signal lägger markeringen mitt på den.</li>
                 <li><strong>En station med andra inställningar</strong>: När stationen under markeringen använder en annan hastighet, ett annat skift eller en annan tonordning än du, blir dess etikett bärnstensfärgad, och de knappar <span translate="no">BAUD</span>, <span translate="no">SHIFT</span> eller <span translate="no">REV</span> som skiljer sig blir bärnstensfärgade och visar <code>matcha</code> med den stationens värde. Tryck på etiketten eller på en av de knapparna så tar qFT8 alla den stationens värden, så att du kan svara den.</li>
                 <li><strong>Andra signaler</strong>: Deras text skrivs längs deras egna spår. Bara stationen under mottagningsmarkeringen visar hur den skiljer sig från dina inställningar.</li>
@@ -5404,7 +5485,7 @@
 
             <h3 id="meteor-settings">Inställningar &gt; <span translate="no">METEOR</span></h3>
             <p>
-                <span translate="no">METEOR</span> (raden <span translate="no">METEOR</span> (experimentell) i lägesväljaren) innehåller trafiksätten för meteorscatter som beskrivs under <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorscatter</a>. QSO:n loggas som <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> med <span translate="no">SUBMODE=ISCAT-A</span> eller <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> med <span translate="no">SUBMODE=FSK315</span>, och höghastighets-<span translate="no">CW</span> som <span translate="no">MODE=CW</span>; spots går till <span translate="no">PSKReporter</span> med trafiksättets eget namn. Frekvenser (USB): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> i region 1 och <span translate="no">144.140</span> i region 2 och 3 MHz; vilken annan frekvens som helst med bandet Annat.
+                <span translate="no">METEOR</span> (raden <span translate="no">METEOR</span> (experimentell) i lägesväljaren) innehåller trafiksätten för meteorscatter som beskrivs under <a href="#mode-meteor"><span translate="no">METEOR</span>: meteorscatter</a>. QSO:n loggas som <span translate="no">MODE=FSK441</span>, <span translate="no">MODE=ISCAT</span> med <span translate="no">SUBMODE=ISCAT-A</span> eller <span translate="no">ISCAT-B</span>, <span translate="no">MODE=JT6M</span>, <span translate="no">MODE=MFSK</span> med <span translate="no">SUBMODE=FSK315</span>, och höghastighets-<span translate="no">CW</span> som <span translate="no">MODE=CW</span>; deras rapporter loggas som de utväxlades (<span translate="no">27</span>, <span translate="no">39</span>), inte i dB; spots går till <span translate="no">PSKReporter</span> med trafiksättets eget namn. Frekvenser (USB): 10 m <span translate="no">28.140</span>, 6 m <span translate="no">50.270</span>, 2 m <span translate="no">144.370</span> i region 1 och <span translate="no">144.140</span> i region 2 och 3 MHz; vilken annan frekvens som helst med bandet Annat.
             </p>
             <ul>
                 <li>Underläge (FSK441): underlägena i bottenfältets väljare.</li>
@@ -6334,18 +6415,43 @@
                 sändes, eller inte alls, i stället för att komma fram brusig som i <span translate="no">SSTV</span>. Välj
                 <strong><span translate="no">HamDRM</span></strong> i avsnittet BILDER i fliken HAM: det använder
                 bildpanelen för <a href="#sstv-mode"><span translate="no">SSTV</span></a>, med samma bild, stilar,
-                remsa och galleri. qFT8 fungerar med den vanliga <span translate="no">HamDRM</span>-signalen: robusthetsläge A,
-                2,5 kHz bred, i radions <span translate="no">USB</span>.</p>
+                remsa och galleri. qFT8 fungerar med den vanliga <span translate="no">HamDRM</span>-signalen: robusthetsläge A, B, E,
+                2,5 / 2,3 kHz bred, i radions <span translate="no">USB</span>.</p>
             <ul>
                 <li><strong>Mottagning</strong>: meddelandefältet säger "söker", sedan signal-brusförhållandet och hur
                     många segment av bilden som har kommit fram (och avsändarens anropssignal). En bild visas, och sparas i
                     remsan, när hela filen har kommit; med det vanliga Reed-Solomon-skyddet återskapas förlorade segment.
                     JPEG- och JPEG 2000-bilder visas; en fil av annat slag aviseras men visas inte.</li>
                 <li><strong>Sändning</strong>: läs in en bild och tryck på SÄND som i <span translate="no">SSTV</span>.
-                    Lägesväljaren i bottenfältet erbjuder <span translate="no">HamDRM QAM4</span> (den robustaste och
+                    Lägesväljaren i bottenfältet erbjuder <span translate="no">HamDRM B QAM4</span> (den robustaste och
                     långsammaste), <span translate="no">QAM16</span> och <span translate="no">QAM64</span> (snabbast, kräver en bra
                     signal), var och en med sina sekunder. Bilden går ut som en JPEG på 320 x 240 med namn efter din anropssignal,
                     med Reed-Solomon-skydd, inom <a href="#tx-limit">gränsen för kontinuerlig sändning</a>.</li>
+            </ul>
+        </section>
+
+        <section id="nds500-mode">
+            <h2><span translate="no">NDS-500</span> (digitala bilder i 500 Hz, experimentellt)</h2>
+            <p><span translate="no">NDS-500</span> sänder en liten bild som en fil i en signal som bara är 500 Hz bred
+                och varar en eller två minuter, och som klarar svaga signaler och fädning. Det är ett nytt trafiksätt av
+                <span translate="no">HG0MV</span>, fortfarande ett utkast: qFT8 följer utkast 0.2 av beskrivningen, och
+                ett senare utkast kan ändra signalen, så båda stationerna behöver program som följer samma utkast. När en
+                bild i en annan version hörs säger meddelandefältet det.</p>
+            <ul>
+                <li><strong>Var</strong>: välj <strong><span translate="no">NDS-500</span></strong> i avsnittet BILDER
+                    i fliken HAM: det använder bildpanelen för <a href="#sstv-mode"><span translate="no">SSTV</span></a>.
+                    Använd <span translate="no">USB</span>; signalen ligger runt 1500 Hz. Kontrollera att ditt tillstånd
+                    och bandplanen tillåter en digital signal med den här bredden där du sänder.</li>
+                <li><strong>Mottagning</strong>: meddelandefältet visar signal-brusförhållandet, hur många block av
+                    bilden som har kommit fram och vilken variant den sänds i (<span translate="no">R, F, XR</span>).
+                    Bilden visas när tillräckligt många block har kommit, oavsett vilka; när samma bild sänds igen läggs
+                    nya block till dem som redan har tagits emot.</li>
+                <li><strong>Sändning</strong>: bilden går ut som en <span translate="no">JPEG</span> på högst 3 kB med
+                    din anropssignal och tiden som namn. Lägesväljaren i bottenfältet erbjuder
+                    <span translate="no">NDS-500 R</span> (den vanliga, ungefär två minuter),
+                    <span translate="no">F</span> (dubbelt så snabb, för en bra signal) och <span translate="no">XR</span>
+                    (svaga signaler, dubbelt så lång), inom <a href="#tx-limit">gränsen för kontinuerlig
+                    sändning</a>.</li>
             </ul>
         </section>
 
@@ -6593,9 +6699,7 @@
                 minuter, från sina egna MSK144- och meteorlägesavkodningar).
                 <strong><span translate="no">KÖR DEN</span></strong> ställer in meteorscatter: MSK144 på 6 m med 15 s på
                 anropsfrekvensen för din region (50,280 MHz i Europa, 50,260 MHz i Amerika), med sändning i första eller andra
-                perioden enligt den vanliga regeln för din riktning; de andra knapparna väljer 2 m, 10 m eller ett av METEOR-lägena. TX
-                förblir av: tryck på <strong><span translate="no">TX ON</span></strong> när du är redo, så kör
-                <span translate="no">AUTO</span> QSO:t.
+                perioden enligt den vanliga regeln för din riktning; de andra knapparna väljer 2 m, 10 m eller ett av METEOR-lägena. Knappen slår aldrig på TX, och slår av TX när den ändrar något (trafiksätt, band, period eller vilken period du sänder i): tryck på <strong><span translate="no">TX ON</span></strong> när du är redo, så kör <span translate="no">AUTO</span> QSO:t.
             </p>
             <p>
                 Himmelsbetraktaren visar radianten för varje aktiv svärm med dess kod (välj en för riktning, höjd och takt) och
@@ -6649,6 +6753,7 @@
                 <li>För en satellit som din radio inte kan ställa in direkt (QO-100) anger du konvertrarnas oscillatorer
                     i <strong>Inställningar &gt; Världskarta</strong>: mottagningskonvertern (LNB, 9750 MHz om du inte
                     ändrar det) och sändningskonvertern.</li>
+                <li>En sändning som Doppler-korrigeringen skulle flytta utanför bandet skickas inte. För <span translate="no">QO-100</span> med en radio som qFT8 inte kan identifiera och utan någon angiven sändningskonverter frågar den en gång per radio om radion själv ställer in 2400 MHz.</li>
                 <li>Med <strong>Experimentellt</strong> ikryssat i lägesväljaren ställer qFT8 också in CTCSS-tonen för
                     en FM-satellit på IC-9700, IC-705, FT-991, TS-2000 och FT-817 / FT-857 / FT-897 (experimentellt,
                     ännu inte provat på en riktig radio) och stänger av den igen när du är klar.</li>
@@ -6845,13 +6950,13 @@
             <p>
                 Uppskattningen är qFT8:s egen modell, byggd på ITU:s publicerade HF-metod med månatliga jonosfärskartor och dagens
                 solflöde och Kp; under en geomagnetisk storm visas vägar nära polerna en nivå lägre, och 6 m och uppåt
-                får ingen uppskattning. <strong>METEORSVÄRMAR</strong>, under rutnätet, listar svärmarna de kommande 60 dagarna (maximum
+                får ingen uppskattning. Den räknar med en vanlig station i båda ändar: en trädgårdsantenn på ungefär 10 m höjd och bruset från ett hem; med bättre antenner är mer möjligt. Den här timmen och de två närmaste är anpassade efter WSPR-rapporterna från den senaste timmen. <strong>METEORSVÄRMAR</strong>, under rutnätet, listar svärmarna de kommande 60 dagarna (maximum
                 i UTC, ZHR och de aktiva datumen) och när varje radiant är över horisonten där du är; med en anropssignal eller en
                 lokator inskriven ovanför anger den de timmar då radianten för den starkaste kommande svärmen är över horisonten i båda ändar,
                 för en meteorscatter-sked, och vilken 15-sekundersperiod du sänder i med <span translate="no">MSK144</span>
                 (<span translate="no">FST4</span> eller <span translate="no">Q65</span> för långa, svaga spår). Jonosfärskartorna
                 och svärmlistan (ungefär 190 KB) laddas ned en gång från qFT8-servern och sparas, så att prognosen
-                fungerar offline efteråt, så länge <strong>Ladda ner data för verktyget Prognos (jonosfärskartor, meteorsvärmar)</strong> är ikryssad i Inställningar &gt; <strong>Datakällor</strong> (det är den som standard); tills de finns på
+                fungerar offline efteråt, så länge <strong>Ladda ner data för verktyget Prognos (jonosfärskartor, meteorsvärmar, WSPR-rapporter från den senaste timmen)</strong> är ikryssad i Inställningar &gt; <strong>Datakällor</strong> (det är den som standard); tills de finns på
                 enheten visas en enklare uppskattning.
             </p>
 
@@ -7325,7 +7430,10 @@
             </p>
 
             <h3 id="swl-devices">Enheter för lyssning</h3>
-            <p>Välj mottagare i <strong>Inställningar &gt; Radiokonfiguration &gt; Enhet</strong>. <span translate="no">SDR</span>-raderna har en egen grupp i listan; under raden du väljer visar qFT8 de få inställningar som mottagaren behöver och en statusrad (&ldquo;Ansluter till ...&rdquo;, &ldquo;Ansluten till ... (2.4 MS/s)&rdquo; eller varför den inte är ansluten).</p>
+            <p>Välj mottagare i <strong>Inställningar &gt; Radiokonfiguration &gt; Enhet</strong>. <span translate="no">SDR</span>-raderna har en egen grupp i listan; under raden du väljer visar qFT8 de få inställningar som mottagaren behöver och en statusrad (&ldquo;Ansluter till ...&rdquo;, &ldquo;Ansluten till ... (2.4 MS/s)&rdquo; eller varför den inte är ansluten).
+                När frekvensen ligger utanför det område som mottagaren täcker förblir qFT8 ansluten och statusraden
+                visar vilket område den täcker; mottagningen fortsätter när du ställer in en frekvens inom området
+                igen.</p>
             <dl class="rows">
                 <div>
                     <dt><span translate="no">RTL-SDR</span>-dongel (<span translate="no">RTL-SDR Blog V3, V4, V4 Lite</span> och andra donglar med <span translate="no">R820T / R820T2 / R828D</span>-tuner) ansluten via <span translate="no">USB</span></dt>
@@ -7708,7 +7816,11 @@
                     <span translate="no">FM</span>-stationer med sin <span translate="no">RDS</span>-kod och sitt
                     namn. De räknas för <span translate="no">SWL</span>-diplomen; de skickas aldrig till eQSL och
                     finns inte i <span translate="no">ADIF</span>-exporten (<span translate="no">CSV</span> har dem,
-                    med det hörda namnet i sista kolumnen).</li>
+                    med det hörda namnet i sista kolumnen).
+                    Listan i en signalmottagare finns kvar när du tittar på en annan signal och kommer tillbaka, i 24
+                    timmar; <span translate="no">NAVTEX</span>-meddelanden och väderrapporter även efter en omstart.
+                    Listorna över fartygsanrop (<span translate="no">DSC</span>), personsökare och flygplansdata
+                    försvinner när du lämnar dem.</li>
                 <li>Uppladdningar följer en regel: eQSL-<span translate="no">SWL</span>-kontot arkiverar varje hörd station under det kontot (ett eQSL-konto för sändaramatörer avvisas); <span translate="no">PSK Reporter</span> och <span translate="no">WSPRnet</span> rapporterar varje spot under din anropssignal och under ditt <span translate="no">SWL</span>-id, vart och ett som är satt; Inställningar visar namnen under varje ruta.</li>
                 <li><strong>Någon annans <span translate="no">SDR</span>:</strong> när du väljer en nätverksmottagare
                     på en internetadress (en offentlig <span translate="no">KiwiSDR</span> eller webbmottagare) frågar
@@ -8497,6 +8609,9 @@
                     Terminalen säger att qFT8 körs utan fönster, att <span translate="no">TX</span> är av och om sidan frågar efter lösenord, och visar webbfjärrkontrollens privata länk: öppna den i en webbläsare på samma nätverk. Delen efter <code>#k=</code> är länkens nyckel: håll den privat. Den visas bara i terminalen och skrivs aldrig in i qFT8:s loggfil. <code>Ctrl+C</code> stoppar qFT8 och sätter radion tillbaka på mottagning.
                 </p>
                 <p>
+                    Samma sak händer när fönstret stängs, du loggar ut eller datorn stängs av. Om programmet avslutas med våld (till exempel i Aktivitetshanteraren) eller strömmen går kan det inte göra det längre: då är det bara radions egen sändningstidsbegränsare (TOT) som avslutar sändningen, så slå på den i radions meny om den har en. För att köra det i Windows utan fönster startar du det med en aktivitet i Schemaläggaren som körs oavsett om du är inloggad eller inte.
+                </p>
+                <p>
                     <span translate="no">TX</span> är alltid av när qFT8 startar så här. Bara <span translate="no">TX</span>-knappen i webbfjärrkontrollen slår på det.
                 </p>
 
@@ -8530,6 +8645,40 @@ cd qFT8
                     Öppna sedan länken den visar på din telefon. En Raspberry Pi 4 eller 5 avkodar <span translate="no">FT8</span> i tid; en snabbare dator hittar fler av de svagaste signalerna.
                 </p>
                 <a href="#top" class="back-to-toc">&uarr; Tillbaka till innehållet</a>
+            </section>
+
+            <section id="decode-recording">
+                <h3>Avkoda en inspelning (kommandorad)</h3>
+                <p>
+                    I en terminal kan datorprogrammet avkoda en ljudinspelning och visa allt som finns i den:
+                </p>
+                <pre><code>qFT8 --decode ft8 --decode-file band.wav</code></pre>
+                <p>
+                    Det använder qFT8:s avkodare på fullt djup och utan tidsgräns. I luften måste avkodningen bli klar i tid till nästa sändning; här tar den den tid den behöver och kan därför hitta mer. Inget fönster öppnas, dina inställningar och loggar används eller ändras inte, och ingen radio, ljudenhet eller nätverk används. Till slut visar det en rad per meddelande:
+                </p>
+                <pre><code># qFT8 3.52, FT8, band.wav, 15.00 s
+# UTC   SNR   DT Freq   Message
+000000   2 -0.1  612 ~  CQ K1ABC FN42
+000000  -9  0.0 1185 ~  W9XYZ K1XYZ -11
+000000  -3  0.1 1740 ~  CQ W1ABC EM10
+000000  -8  0.2 2233 ~  K1ABC W9ABC EN37
+# 4 messages in 1 slot</code></pre>
+                <p>
+                    Det är tiden, signalstyrkan i dB, tidsförskjutningen i sekunder, ljudfrekvensen i Hz och meddelandet.
+                </p>
+                <ul>
+                    <li><strong>Trafiksätt</strong>: <code>ft8</code>, <code>ft4</code>, <code>ft2</code>, <code>lq8</code>, <code>lq4</code>, <code>lq2</code>, <code>lq16</code>, <code>cw</code>, <code>rtty</code>, <code>sstv</code></li>
+                    <li><strong>Filen</strong>: en WAV-fil med valfri vanlig samplingsfrekvens. Av en stereofil används den första kanalen.</li>
+                    <li><strong>FT8, FT4, FT2 och LQ-trafiksätten</strong>: inspelningen delas in i perioder från den första samplingen. Om du vet när den började, lägg till till exempel <code>--start 14:30:15</code> (UTC): då följer perioderna klockan. En fil med ett namn som <code>261224_143015.wav</code> behöver inte <code>--start</code>. Inom en fil minns qFT8 stationerna som det hörde i tidigare perioder, som i luften; efter den är allt glömt.</li>
+                    <li><strong>CW och RTTY</strong>: varje station i inspelningen läses. För att ställa in en av dem lägger du till dess ljudfrekvens: <code>--freq 700</code>. Ett <code>?</code> före en text betyder att den troligen är brus.</li>
+                    <li><strong>SSTV</strong>: bilden sparas bredvid inspelningen som en PNG-fil; <code>--picture picture.png</code> väljer en annan plats.</li>
+                </ul>
+                <p>
+                    Samma fil ger samma resultat varje gång, på en långsam dator som på en snabb. Bara mellan datorer med olika slags processorer kan ett mycket svagt meddelande någon gång skilja sig. <code>qFT8 --decode --help</code> visar alla alternativ.
+                </p>
+                <p>
+                    I Linux anropas programmet som <code>./qFT8</code> i sin mapp. I Windows är det <code>qFT8.exe</code>; i ett skript skriver du <code>start /wait /b qFT8.exe</code>, så att Windows väntar på resultatet. I macOS är det <code>/Applications/qFT8.app/Contents/MacOS/qFT8</code>.
+                </p>
             </section>
 
             <section id="bridge">
@@ -8631,6 +8780,9 @@ cd qFT8
                     Terminalen visar lösenordet vid första starten och behåller det till de följande. Låt terminalen
                     vara öppen: bridgen körs så länge terminalen gör det. <code>Ctrl+C</code>, eller att stänga
                     terminalen, stoppar den och sätter radion tillbaka i mottagning.
+                </p>
+                <p>
+                    Samma sak händer när fönstret stängs, du loggar ut eller datorn stängs av. Om programmet avslutas med våld (till exempel i Aktivitetshanteraren) eller strömmen går kan det inte göra det längre: då är det bara radions egen sändningstidsbegränsare (TOT) som avslutar sändningen, så slå på den i radions meny om den har en. För att köra det i Windows utan fönster startar du det med en aktivitet i Schemaläggaren som körs oavsett om du är inloggad eller inte.
                 </p>
                 <p>Alternativ du kan vilja använda, skrivna efter <code>--bridge</code>:</p>
                 <ul>
@@ -10029,11 +10181,9 @@ cd qFT8
         <p>
             Copyright &copy; 2026, <a href="https://www.luisquesada.com"><span translate="no">Luis Quesada Torres</span></a> (<a href="https://www.qrz.com/db/HB9IPH">HB9IPH</a>). Alla rättigheter förbehållna.
         </p>
-        <p>
-            Innehåller delar från usb-serial-for-android (Copyright &copy; 2011-2020 Google Inc., Mike Wakerly, Andreas Butti, Kai Morich, BSD-3-Clause), Roboto (Copyright &copy; 2015 Google Inc. / Christian Robertson, Apache-2.0), Roboto Mono (Copyright &copy; 2015 Google / The Roboto Mono Project Authors, Apache-2.0), Natural Earth (Public Domain), hamradio-zones-geojson (Copyright &copy; 2024 HB9HIL, HA8TKS, MIT license), RADE V1 and V2 speech-codec model weights (Copyright &copy; 2024, drowe67, BSD-2-Clause), FARGAN vocoder and pitch estimator model weights (Copyright &copy; 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon, BSD-3-Clause), Big CTY (Copyright &copy; Jim Reisert AD1C, gratis för radioamatörsamhället), SatNOGS DB (CC BY-SA 4.0), CelesTrak och Eclipse Temurin / BellSoft Liberica (OpenJDK) Java Runtime (Copyright &copy; Oracle and/or its affiliates and other contributors, GPLv2 with the Classpath Exception). Ingen av dessa tredjepartsupphovsmän eller -projekt står bakom qFT8 eller har någon koppling till qFT8.
-        </p>
         <div class="footer-links">
-            <a href="../../sv/">Startsida</a> - <a href="../../privacy/">Integritetspolicy</a> - <a href="https://github.com/lquesada/qFT8/blob/main/LICENSE">Licens</a>
+            <a href="../../sv/">Startsida</a> - <a href="../../privacy/">Integritetspolicy</a>
+            <a href="../../license/" class="lic-btn">Licens</a>
         </div>
     </div>
 
