@@ -37,7 +37,7 @@ function initPageMetadata() {
     if (sizeEl && sizeEl.textContent !== LATEST_SIZE) sizeEl.textContent = LATEST_SIZE;
 
     const linkEl = document.getElementById('latest-download-link');
-    const targetHref = `https://github.com/lquesada/qFT8/releases/download/main/qFT8-v${LATEST_VERSION}.apk`;
+    const targetHref = `https://github.com/lquesada/qFT8/releases/download/v${LATEST_VERSION}/qFT8-v${LATEST_VERSION}.apk`;
     if (linkEl && linkEl.href !== targetHref) linkEl.href = targetHref;
 
     const filenameEl = document.getElementById('latest-download-filename');
