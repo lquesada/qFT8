@@ -2022,6 +2022,9 @@ margin-bottom: 4px;
 font-size: 0.82rem;
 color: var(--text-muted);
 }
+.highlights-box .hl-meta time {
+white-space: nowrap;
+}
 .highlights-box .hl-name {
 margin-bottom: 6px;
 font-size: 1rem;
@@ -2227,6 +2230,76 @@ padding: 12px;
 .highlights-box .hl-text {
 font-size: 0.88rem;
 line-height: 1.45;
+}
+}
+.highlights-box .hl-head {
+display: grid;
+grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+align-items: center;
+column-gap: 10px;
+margin-bottom: 24px;
+}
+.highlights-box .hl-head h2 {
+grid-column: 2;
+margin: 0;
+}
+.highlights-box .hl-all {
+grid-column: 3;
+justify-self: end;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+box-sizing: border-box;
+min-height: 36px;
+padding: 6px 14px;
+background: rgba(56, 189, 248, 0.10);
+border: 1px solid rgba(56, 189, 248, 0.28);
+border-radius: 999px;
+color: var(--text-secondary);
+font-size: 0.9rem;
+font-weight: 600;
+line-height: 1.3;
+text-decoration: none;
+}
+.highlights-box .hl-all:hover {
+background: rgba(56, 189, 248, 0.2);
+color: #ffffff;
+}
+.highlights-box .hl-all:focus-visible {
+outline: 2px solid var(--accent-color);
+outline-offset: 2px;
+}
+.highlights-box .hl-all svg {
+flex: none;
+width: 17px;
+height: 17px;
+fill: none;
+stroke: var(--accent-color);
+stroke-width: 2.2;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+[dir="rtl"] .highlights-box .hl-all svg {
+transform: scaleX(-1);
+}
+@media (max-width: 760px) {
+.highlights-box .hl-head {
+margin-inline: -8px;
+}
+.highlights-box .hl-all {
+position: relative;
+width: 44px;
+height: 44px;
+padding: 0;
+}
+.highlights-box .hl-all span {
+position: absolute;
+width: 1px;
+height: 1px;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
 }
 }
     </style>
@@ -2835,16 +2908,24 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
 
 
         <!-- WEB-HIGHLIGHTS-1223 (user 2026-12-23): where qFT8 was featured, milestones and the research paper, one card per row,
-             NEWEST ON TOP; one exception (user 2026-12-28, his yes): the two reels by doodlecomms stand first although they are of
-             November (16 and 20), because of their views (151K and 147K, read by the user on that day; fixed, no tool renews them). One card = one <li class="hl-item"> whose <a> holds the picture and the title, so both (and the text)
+             NEWEST ON TOP, every card (user 2026-12-29): the generator sorts them by their day, whatever their order here (same day:
+             the order here; a card with a month only counts as its 15th; a PSK Reporter card by the day it was read). The views of
+             the two reels by doodlecomms (151K and 147K) were read by the user on 2026-12-28; fixed, no tool renews them. One card = one <li class="hl-item"> whose <a> holds the picture and the title, so both (and the text)
              open the page, with one stop for the keyboard; the pictures are local webp files (400x225) and decorative (alt=""),
              because the title and text say what they show. Video titles stay as published (<bdi>: left to right also on an
              Arabic page). The PSK Reporter numbers and date (PSKR marks) come from tools/web/highlights_pskr.json, the
              videos' views and channel handles (YT_VIEWS, YT_HANDLE marks) from tools/web/highlights_views.json; only a video with more
-             than 1,000 views gets a card (user 2026-12-24). The LQ paper's card keeps the
+             than 1,000 views gets a card (user 2026-12-24). WEB-HIGHLIGHTS-DATES-1228 (user 2026-12-28): each card
+             shows its day, year-month-day, the same in every language: the day it was published, as the source itself says; for PSK
+             Reporter the day it was read. Only the three Google Play cards keep their month: their day is not known. The LQ paper's card keeps the
              anchor #research of the former "qFT8 Research" section. The music project stands below the thanks. -->
         <div class="features highlights-box" id="highlights">
-            <h2 id="hl-title" data-i18n="HL_TITLE">Zajímavosti</h2>
+            <!-- WEB-HIGHLIGHTS-PAGE-1228 (user 2026-12-28): the button opens all of them on a page of their own, which
+                 tools/web/highlights_page.py makes from the very cards below. On a phone only its icon shows. -->
+            <div class="hl-head">
+                <h2 id="hl-title" data-i18n="HL_TITLE">Zajímavosti</h2>
+                <a class="hl-all" href="highlights.html" target="_blank" rel="noopener" aria-labelledby="hl-all-t hl-title"><span id="hl-all-t" data-i18n="HL_ALL">Zobrazit vše</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+            </div>
             <!-- WEB-HIGHLIGHTS-BOX-1224 (user 2026-12-24: "a scrollable div, so it doesn't take an infinite amount of space ... fit
                  like 4 or 5 highlights, and it should be very clear that it's scrollable"): the cards stand in a box of a fixed
                  height that scrolls: a scroll bar, a fade over the cut card, and below it an arrow with "1-4 / 19". The script
@@ -2855,30 +2936,10 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
             <div class="hl-scroll" tabindex="0" role="region" aria-labelledby="hl-title">
             <ul class="hl-list">
                 <li class="hl-item">
-                    <a class="hl-card" href="https://www.instagram.com/doodlecomms/reel/Df0VwxcO2tU/" target="_blank" rel="noopener">
-                        <span class="hl-pic"><img src="../media/hl_doodle_118.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
-                        <span class="hl-body">
-                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <span data-i18n="HL_DATE_2026_11">listopad 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span><span data-i18n="HL_DOODLE_118_VIEWS">151 000 zhlédnutí</span></span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">Instagram @doodlecomms</bdi></span></span>
-                            <span class="hl-name" translate="no"><bdi>“Ghostnet offgrid for $118”</bdi></span>
-                            <span class="hl-text" data-i18n="HL_DOODLE_118_TEXT">Přijímač RTL-SDR připojený k telefonu s Androidem, venku: qFT8 přijímá zprávy rádiem, internet není potřeba.</span>
-                        </span>
-                    </a>
-                </li>
-                <li class="hl-item">
-                    <a class="hl-card" href="https://www.instagram.com/reels/Df8dk9nOg7d/" target="_blank" rel="noopener">
-                        <span class="hl-pic"><img src="../media/hl_doodle_grid.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
-                        <span class="hl-body">
-                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <span data-i18n="HL_DATE_2026_11">listopad 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span><span data-i18n="HL_DOODLE_GRID_VIEWS">147 000 zhlédnutí</span></span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">Instagram @doodlecomms</bdi></span></span>
-                            <span class="hl-name" translate="no"><bdi>“How would you get information if the grid went down?”</bdi></span>
-                            <span class="hl-text" data-i18n="HL_DOODLE_GRID_TEXT">qFT8 na telefonu s Androidem a přijímačem RTL-SDR: chat JS8 ukazuje dlouhou zprávu pro skupinu Ghostnet, přijatou na 40 metrech.</span>
-                        </span>
-                    </a>
-                </li>
-                <li class="hl-item">
                     <a class="hl-card" href="https://www.youtube.com/watch?v=7Ssnh983Mic&amp;t=2043s" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_hamchurch.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>1 500 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @FEPLabsRadio</bdi></span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <time datetime="2026-12-29" dir="ltr">2026-12-29</time><span class="hl-views"><span class="hl-dot"> &middot; </span>1 500 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @FEPLabsRadio</bdi></span></span>
                             <span class="hl-name" data-i18n="HL_HAMCHURCH_T">LQ8 a qFT8 v pořadu Ham Church</span>
                             <span class="hl-text" data-i18n="HL_HAMCHURCH_TEXT">WT1W a KD5FMU představují LQ8 ve svém živém pořadu, od 34. minuty: úplné spojení za 60 sekund. qFT8 je podle nich zdarma a pochází od vývojáře protokolu.</span>
                         </span>
@@ -2888,9 +2949,29 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://appleamateurradio.substack.com/p/aar-bulletin-15-29-december-2026" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_aarb15.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_NEWSLETTER">Zpravodaj</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_NEWSLETTER">Zpravodaj</span> &middot; <time datetime="2026-12-29" dir="ltr">2026-12-29</time></span>
                             <span class="hl-name" translate="no"><bdi>AAR Bulletin #15 - 29 December 2026</bdi></span>
                             <span class="hl-text" data-i18n="HL_AARB15_TEXT">Bulletin Apple Amateur Radio, který píše Andrew Woodward, VK2AWN, uvádí qFT8 mezi programy pro Mac a cituje RTL-SDR Blog.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.youtube.com/watch?v=vwZaSI52mxA" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_yt_hamradiolive.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
+                        <span class="hl-body">
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <time datetime="2026-12-28" dir="ltr">2026-12-28</time><span class="hl-views"><span class="hl-dot"> &middot; </span>250 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @HamRadioLiveShow</bdi></span></span>
+                            <span class="hl-name" data-i18n="HL_HRL_T">qFT8 v pořadu Ham Radio Live!</span>
+                            <span class="hl-text" data-i18n="HL_HRL_TEXT">Larry, K7HN, představuje qFT8 ve svém živém pořadu pod titulkem „QFT8! Digital Modes From Your Handheld Phone!“.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://pskreporter.info/" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_pskreporter.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
+                        <span class="hl-body">
+                            <span class="hl-meta"><span data-i18n="HL_KIND_MILESTONE">Milník</span> &middot; <time datetime="2026-12-28" dir="ltr">2026-12-28</time></span>
+                            <span class="hl-name" data-i18n="HL_PSKR_T">Před Decodiem a FT8TW na PSK Reporteru</span>
+                            <span class="hl-text" data-i18n="HL_PSKR_TEXT">Seznam programů použitých za sedm dní na PSK Reporteru napočítal 1428 pro qFT8, 643 pro Decodium a 439 pro FT8TW (28. prosince 2026; stanice se počítá jednou za každou verzi programu).</span>
                         </span>
                     </a>
                 </li>
@@ -2898,7 +2979,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://x.com/1001SWL/status/2136834412155449374" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_1001swl.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span translate="no">X</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span></span>
+                            <span class="hl-meta"><span translate="no">X</span> &middot; <time datetime="2026-12-26" dir="ltr">2026-12-26</time></span>
                             <span class="hl-name" translate="no"><bdi>1001SWL on X: “Meet LQ8: a new weak-signal mode”</bdi></span>
                             <span class="hl-text" data-i18n="HL_1001SWL_TEXT">Celé spojení ve 4 relacích a za 60 sekund.</span>
                         </span>
@@ -2908,7 +2989,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://x.com/7K1BIB/status/2136289326241812576" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_7k1bib.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span translate="no">X</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span></span>
+                            <span class="hl-meta"><span translate="no">X</span> &middot; <time datetime="2026-12-25" dir="ltr">2026-12-25</time></span>
                             <span class="hl-name" data-i18n="HL_7K1BIB_T">7K1BIB (JARL) on qFT8: “An amazingly packed app”</span>
                             <span class="hl-text" data-i18n="HL_7K1BIB_TEXT">Takahiro Yamauchi z Japonské radioamatérské ligy (JARL): nejen FT8 a další digitální módy, ale i satelity, POTA a příjem s RTL-SDR, na počítačích i chytrých telefonech.</span>
                         </span>
@@ -2918,7 +2999,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.facebook.com/photo/?fbid=1820682703398424&amp;set=a.488681039931937" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_moonraker.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span translate="no">Facebook</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span></span>
+                            <span class="hl-meta"><span translate="no">Facebook</span> &middot; <time datetime="2026-12-25" dir="ltr">2026-12-25</time></span>
                             <span class="hl-name" data-i18n="HL_MOONRAKER_T">Představeno obchodem Moonraker</span>
                             <span class="hl-text" data-i18n="HL_MOONRAKER_TEXT">Moonraker, britský obchod pro radioamatéry, představuje qFT8 jako „FT8 na každé obrazovce“: zdarma, na pěti platformách, s vestavěnou podporou RTL-SDR.</span>
                         </span>
@@ -2928,7 +3009,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.youtube.com/watch?v=vOGbNQD67N4" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_hamradiofreq.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>4 300 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @hamradiofrequencies</bdi></span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <time datetime="2026-12-23" dir="ltr">2026-12-23</time><span class="hl-views"><span class="hl-dot"> &middot; </span>4 300 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @hamradiofrequencies</bdi></span></span>
                             <span class="hl-name" translate="no"><bdi>QFT8 Multi-Mode digital software</bdi></span>
                             <span class="hl-text" data-i18n="HL_HRF_TEXT">HAM RADIO FREQUENCIES ukazuje qFT8 na počítači s Windows a píše, že funguje výjimečně dobře pro „více než tucet digitálních módů“.</span>
                         </span>
@@ -2938,7 +3019,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.dxzone.com/lq8-digital-mode-vs-ft8/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_dxzone.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <time datetime="2026-12-23" dir="ltr">2026-12-23</time></span>
                             <span class="hl-name" translate="no"><bdi>New LQ8 Digital Mode: How It Compares with FT8</bdi></span>
                             <span class="hl-text" data-i18n="HL_DXZONE_TEXT">Austin Garlip na The DXZone porovnává LQ8 s FT8: co přináší, co ne, který mód se k čemu hodí a jak jej vyzkoušet.</span>
                         </span>
@@ -2948,7 +3029,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.rtl-sdr.com/qft8-a-free-multi-platform-ft8-app-with-built-in-rtl-sdr-support-and-experimental-ads-b-ais-dab-and-radiosonde-decoders/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_rtlsdr.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_WEBSITE">Web</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span><span data-i18n="HL_RTLSDR_VIEWS">5 292 zobrazení na X</span></span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_WEBSITE">Web</span> &middot; <time datetime="2026-12-23" dir="ltr">2026-12-23</time><span class="hl-views"><span class="hl-dot"> &middot; </span><span data-i18n="HL_RTLSDR_VIEWS">5 292 zobrazení na X</span></span></span>
                             <span class="hl-name" data-i18n="HL_RTLSDR_T">qFT8 na RTL-SDR.com</span>
                             <span class="hl-text" data-i18n="HL_RTLSDR_TEXT">Zpravodajský web RTL-SDR představuje qFT8: bezplatnou aplikaci pro Android, iPhone, Windows, macOS a Linux, která poslouchá i s přijímačem RTL-SDR, značka není potřeba.</span>
                         </span>
@@ -2958,7 +3039,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://wasieloski.de/was-ist-lq8/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_dk6pw_lq8.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <time datetime="2026-12-23" dir="ltr">2026-12-23</time></span>
                             <span class="hl-name" translate="no" lang="de"><bdi>Was ist LQ8?</bdi></span>
                             <span class="hl-text" data-i18n="HL_DK6PW_LQ8_TEXT">Peter Wasieloski, DK6PW, vysvětluje, jak LQ8 dokončí spojení ve čtyřech relacích, a uvádí kmitočty. V němčině.</span>
                         </span>
@@ -2968,19 +3049,9 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.dxzone.com/dx37400/qft8.html" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_dxzone_qft8.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_WEBSITE">Web</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_WEBSITE">Web</span> &middot; <time datetime="2026-12-23" dir="ltr">2026-12-23</time></span>
                             <span class="hl-name" data-i18n="HL_DXZLIST_T">qFT8 na DXZone.com</span>
                             <span class="hl-text" data-i18n="HL_DXZLIST_TEXT">The DXZone, katalog radioamatérských odkazů, uvádí qFT8 mezi programy pro slabé signály: platformy, módy, rádia, SDR a deník.</span>
-                        </span>
-                    </a>
-                </li>
-                <li class="hl-item">
-                    <a class="hl-card" href="https://pskreporter.info/" target="_blank" rel="noopener">
-                        <span class="hl-pic"><img src="../media/hl_pskreporter.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
-                        <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_MILESTONE">Milník</span> &middot; <span>prosinec 2026</span></span>
-                            <span class="hl-name" data-i18n="HL_PSKR_T">Před Decodiem a FT8TW na PSK Reporteru</span>
-                            <span class="hl-text" data-i18n="HL_PSKR_TEXT">Seznam programů použitých za sedm dní na PSK Reporteru napočítal 1428 pro qFT8, 643 pro Decodium a 439 pro FT8TW (28. prosince 2026; stanice se počítá jednou za každou verzi programu).</span>
                         </span>
                     </a>
                 </li>
@@ -2998,7 +3069,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://hamradio.my/qft8-all-in-one-amateur-radio-app-android-ios-windows-linux/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_hamradiomy.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_REVIEW">Recenze</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_REVIEW">Recenze</span> &middot; <time datetime="2026-12-15" dir="ltr">2026-12-15</time></span>
                             <span class="hl-name" translate="no"><bdi>qFT8: The Free All-in-One Amateur Radio App for Android, iOS, Windows, macOS and Linux</bdi></span>
                             <span class="hl-text" data-i18n="HL_HAMRADIOMY_TEXT">9M2PJU na hamradio.my podrobně recenzuje verzi 3.47: platformy, rádia, módy, deník a SDR i její omezení.</span>
                         </span>
@@ -3008,7 +3079,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://hamradio.my/qft8-rtl-sdr-listening-ft8-wspr-swl/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_hamradiomy_sdr.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <time datetime="2026-12-15" dir="ltr">2026-12-15</time></span>
                             <span class="hl-name" translate="no"><bdi>qFT8 RTL-SDR Listening: Free FT8, WSPR and SWL Decoder for Android, Linux and Windows</bdi></span>
                             <span class="hl-text" data-i18n="HL_HAMRADIOMY_SDR_TEXT">9M2PJU na hamradio.my vysvětluje, jak poslouchat s qFT8 a přijímačem RTL-SDR: nastavení, módy a deník toho, co slyšíte. Licence není potřeba.</span>
                         </span>
@@ -3018,7 +3089,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://machamradio.com/blog/2026/12/14/introducing-qft8-a-free-digital-mode-station-with-281-modes-for-mac-iphone-and-ipad/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_machamradio.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <span data-i18n="HL_DATE_2026_12">prosinec 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <time datetime="2026-12-14" dir="ltr">2026-12-14</time></span>
                             <span class="hl-name" translate="no"><bdi>Introducing qFT8: a free digital-mode station with 281 modes for Mac, iPhone and iPad</bdi></span>
                             <span class="hl-text" data-i18n="HL_MACHAM_TEXT">Mac Ham Radio představuje qFT8 pro Mac, iPhone a iPad: zdarma, bez reklam a bez účtu.</span>
                         </span>
@@ -3028,9 +3099,19 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.youtube.com/watch?v=xQmc_UAYTrc" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_ea3hsl.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <span data-i18n="HL_DATE_2026_11">listopad 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>2 700 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @EA3HSL</bdi></span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <time datetime="2026-11-28" dir="ltr">2026-11-28</time><span class="hl-views"><span class="hl-dot"> &middot; </span>2 700 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @EA3HSL</bdi></span></span>
                             <span class="hl-name" translate="no" lang="ca"><bdi>qFT8 Aquesta app gratuïta transforma la teva emissora</bdi></span>
                             <span class="hl-text" data-i18n="HL_EA3HSL_TEXT">EA3HSL RADIOAFICIONAT připojuje qFT8 k Icomu IC-706MKIIG, zkouší SSTV a morseovku na pásmu a provází aplikací. V katalánštině.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.instagram.com/reels/Df8dk9nOg7d/" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_doodle_grid.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
+                        <span class="hl-body">
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <time datetime="2026-11-20" dir="ltr">2026-11-20</time><span class="hl-views"><span class="hl-dot"> &middot; </span><span data-i18n="HL_DOODLE_GRID_VIEWS">147 000 zhlédnutí</span></span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">Instagram @doodlecomms</bdi></span></span>
+                            <span class="hl-name" translate="no"><bdi>“How would you get information if the grid went down?”</bdi></span>
+                            <span class="hl-text" data-i18n="HL_DOODLE_GRID_TEXT">qFT8 na telefonu s Androidem a přijímačem RTL-SDR: chat JS8 ukazuje dlouhou zprávu pro skupinu Ghostnet, přijatou na 40 metrech.</span>
                         </span>
                     </a>
                 </li>
@@ -3038,9 +3119,19 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://cq.sk/qft8-z-telefonu-kompletna-digitalna-stanica-pre-ft8-ft4-a-lq8" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_cqsk.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <span data-i18n="HL_DATE_2026_11">listopad 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <time datetime="2026-11-20" dir="ltr">2026-11-20</time></span>
                             <span class="hl-name" translate="no" lang="sk"><bdi>qFT8: z telefónu kompletná digitálna stanica pre FT8, FT4 a LQ8</bdi></span>
                             <span class="hl-text" data-i18n="HL_CQSK_TEXT">OM0AAO na slovenském radioamatérském portálu CQ.sk vysvětluje připojení rádia, AUTO, mapu, deník a LQ8. Ve slovenštině.</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="hl-item">
+                    <a class="hl-card" href="https://www.instagram.com/doodlecomms/reel/Df0VwxcO2tU/" target="_blank" rel="noopener">
+                        <span class="hl-pic"><img src="../media/hl_doodle_118.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
+                        <span class="hl-body">
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <time datetime="2026-11-16" dir="ltr">2026-11-16</time><span class="hl-views"><span class="hl-dot"> &middot; </span><span data-i18n="HL_DOODLE_118_VIEWS">151 000 zhlédnutí</span></span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">Instagram @doodlecomms</bdi></span></span>
+                            <span class="hl-name" translate="no"><bdi>“Ghostnet offgrid for $118”</bdi></span>
+                            <span class="hl-text" data-i18n="HL_DOODLE_118_TEXT">Přijímač RTL-SDR připojený k telefonu s Androidem, venku: qFT8 přijímá zprávy rádiem, internet není potřeba.</span>
                         </span>
                     </a>
                 </li>
@@ -3048,7 +3139,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.galanto.com/en/qft8-lq8-digital-amateur-radio-hb9iph/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_galanto.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <span data-i18n="HL_DATE_2026_11">listopad 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <time datetime="2026-11-16" dir="ltr">2026-11-16</time></span>
                             <span class="hl-name" translate="no"><bdi>qFT8 and LQ8: How one person and two vibrant communities are changing the rules of the game in digital amateur radio communications</bdi></span>
                             <span class="hl-text" data-i18n="HL_GALANTO_TEXT">LZ3AI na galanto.com představuje qFT8 jako kompletní digitální stanici do kapsy a vysvětluje, jak LQ8 zkracuje spojení. V bulharštině a angličtině.</span>
                         </span>
@@ -3058,7 +3149,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.youtube.com/watch?v=VASt0ohkRfM" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_vk3ye.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <span data-i18n="HL_DATE_2026_11">listopad 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>9 300 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @vk3ye</bdi></span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <time datetime="2026-11-15" dir="ltr">2026-11-15</time><span class="hl-views"><span class="hl-dot"> &middot; </span>9 300 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @vk3ye</bdi></span></span>
                             <span class="hl-name" translate="no"><bdi>Trying qFT8: The app that does almost all modes</bdi></span>
                             <span class="hl-text" data-i18n="HL_VK3YE_TEXT">Peter Parker, VK3YE, připojuje telefon ke svému QMX a zkouší několik módů: „snadné použití (zapojit a jede)“.</span>
                         </span>
@@ -3068,7 +3159,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.youtube.com/watch?v=qWEyMDbLxug" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_aa3k.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <span data-i18n="HL_DATE_2026_11">listopad 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>2 300 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @aa3konthego</bdi></span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <time datetime="2026-11-14" dir="ltr">2026-11-14</time><span class="hl-views"><span class="hl-dot"> &middot; </span>2 300 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @aa3konthego</bdi></span></span>
                             <span class="hl-name" translate="no"><bdi>How to Run FT8 on Your Phone with QMX &amp; qFT8</bdi></span>
                             <span class="hl-text" data-i18n="HL_AA3K_TEXT">AA3K On The Go krok za krokem ukazuje, jak připojit telefon nebo tablet s Androidem ke QMX a dělat spojení FT8 bez notebooku.</span>
                         </span>
@@ -3078,7 +3169,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://wasieloski.de/qft8/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_dk6pw_qft8.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <span data-i18n="HL_DATE_2026_11">listopad 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <time datetime="2026-11-13" dir="ltr">2026-11-13</time></span>
                             <span class="hl-name" translate="no" lang="de"><bdi>qFT8</bdi></span>
                             <span class="hl-text" data-i18n="HL_DK6PW_QFT8_TEXT">Peter Wasieloski, DK6PW, představuje qFT8: platformy, módy, rádia, mapa a deník. V němčině.</span>
                         </span>
@@ -3088,7 +3179,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.youtube.com/watch?v=BU81UQSP4_w" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_nbrew.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <span data-i18n="HL_DATE_2026_11">listopad 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>1 600 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @Nbrew875</bdi></span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <time datetime="2026-11-11" dir="ltr">2026-11-11</time><span class="hl-views"><span class="hl-dot"> &middot; </span>1 600 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @Nbrew875</bdi></span></span>
                             <span class="hl-name" translate="no"><bdi>Quick Field test that turned in to a POTA activation with the qFT8 app and the (tr)uSDX</bdi></span>
                             <span class="hl-text" data-i18n="HL_NBREW_TEXT">Nick Brewer zkouší qFT8 s (tr)uSDX v přírodě a ze zkoušky se stane aktivace POTA.</span>
                         </span>
@@ -3108,7 +3199,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://hb9lu.ch/die-amateurfunk-app-fuer-das-smartphone-qft8/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_hb9lu.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <span data-i18n="HL_DATE_2026_10">říjen 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <time datetime="2026-10-10" dir="ltr">2026-10-10</time></span>
                             <span class="hl-name" translate="no" lang="de"><bdi>Die Amateurfunk-App für das Smartphone – qFT8</bdi></span>
                             <span class="hl-text" data-i18n="HL_HB9LU_TEXT">HB9THJ na webu švýcarského radioklubu HB9LU představuje qFT8 jako kompletní digitální stanici pro SOTA a POTA, bez notebooku. V němčině.</span>
                         </span>
@@ -3118,7 +3209,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.youtube.com/watch?v=cI8gM3cFjYM" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_radiorover.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <span data-i18n="HL_DATE_2026_10">říjen 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>31 300 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @theradiorover</bdi></span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <time datetime="2026-10-06" dir="ltr">2026-10-06</time><span class="hl-views"><span class="hl-dot"> &middot; </span>31 300 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @theradiorover</bdi></span></span>
                             <span class="hl-name" translate="no"><bdi>The Ham Radio Phone App - qFT8 - that does everything!</bdi></span>
                             <span class="hl-text" data-i18n="HL_ROVER_TEXT">The Radio Rover představuje qFT8 jako „nejvšestrannější radioamatérskou aplikaci pro telefon“, s QMX a telefonem Samsung.</span>
                         </span>
@@ -3128,7 +3219,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.f5kee.fr/numerique/apres-le-ft8-voici-le-lq8-que-change-ce-nouveau-mode/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_f5kee.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <span data-i18n="HL_DATE_2026_09">září 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_ARTICLE">Článek</span> &middot; <time datetime="2026-09-21" dir="ltr">2026-09-21</time></span>
                             <span class="hl-name" translate="no" lang="fr"><bdi>Après le FT8, voici le LQ8&nbsp;: que change ce nouveau mode&nbsp;?</bdi></span>
                             <span class="hl-text" data-i18n="HL_F5KEE_TEXT">ON6FS na webu radioklubu F5KEE vysvětluje, jak LQ8 dokončí spojení ve čtyřech relacích. Ve francouzštině.</span>
                         </span>
@@ -3138,7 +3229,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://arxiv.org/abs/2609.06427" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_lq_paper.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_PAPER">Vědecký článek</span> &middot; <span data-i18n="HL_DATE_2026_09">září 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_PAPER">Vědecký článek</span> &middot; <time datetime="2026-09-06" dir="ltr">2026-09-06</time></span>
                             <span class="hl-name" data-i18n="HL_LQ_T">Článek o LQ8</span>
                             <span class="hl-text" data-i18n="RESEARCH_LQ_SUM">Jak LQ8 dokončí celé spojení s lokátory a raporty signálu ve čtyřech přenosech místo šesti, a provozy LQ16, LQ4 a LQ2 postavené na stejném návrhu.</span>
                         </span>
@@ -3148,7 +3239,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://radio-hobbyist.com/qft8-review-ft8-ft4-android-app/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_review.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_REVIEW">Recenze</span> &middot; <span data-i18n="HL_DATE_2026_08">srpen 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span><span data-i18n="HL_UPDATED_2026_12">aktualizováno v prosinci</span></span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_REVIEW">Recenze</span> &middot; <time datetime="2026-08-19" dir="ltr">2026-08-19</time><span class="hl-views"><span class="hl-dot"> &middot; </span><span data-i18n="HL_UPDATED_2026_12">aktualizováno v prosinci</span></span></span>
                             <span class="hl-name" data-i18n="HL_REVIEW_T">Recenze na radio-hobbyist.com</span>
                             <span class="hl-text" data-i18n="HL_REVIEW_TEXT">Rick Blythe, VE3CNU, recenzuje verzi 2.20: „Velmi doporučuji pro přenosný provoz FT8 s Androidem.“</span>
                         </span>
@@ -3158,7 +3249,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.youtube.com/watch?v=8nhHQ7cLD5A" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_yt_m0fxb.webp" alt="" width="400" height="225" loading="lazy" decoding="async"><svg class="hl-play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.5 7.5v9l7.5-4.5z"/></svg></span>
                         <span class="hl-body">
-                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <span data-i18n="HL_DATE_2026_08">srpen 2026</span><span class="hl-views"><span class="hl-dot"> &middot; </span>4 800 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @m0fxbhamtech</bdi></span></span>
+                            <span class="hl-meta hl-video"><span data-i18n="HL_KIND_VIDEO">Video</span> &middot; <time datetime="2026-08-17" dir="ltr">2026-08-17</time><span class="hl-views"><span class="hl-dot"> &middot; </span>4 800 zhlédnutí</span><span class="hl-views hl-handle"><span class="hl-dot"> &middot; </span><bdi dir="ltr" translate="no">YouTube @m0fxbhamtech</bdi></span></span>
                             <span class="hl-name" translate="no"><bdi>qFT8 App &amp; QMX Plus</bdi></span>
                             <span class="hl-text" data-i18n="HL_M0FXB_TEXT">HamTech - M0FXB v krátkém videu ukazuje aplikaci s QMX+.</span>
                         </span>
@@ -3168,7 +3259,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://www.funkamateur.de/tl_files/heftdaten/2026-8/Inhalt_FA2608_Vorschau_FA2609.pdf" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_funkamateur.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_MAGAZINE">Časopis</span> &middot; <span data-i18n="HL_DATE_2026_08">srpen 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_MAGAZINE">Časopis</span> &middot; <time datetime="2026-07-30" dir="ltr">2026-07-30</time></span>
                             <span class="hl-name" data-i18n="HL_FUNKAMATEUR_T">V časopise FUNKAMATEUR</span>
                             <span class="hl-text" data-i18n="HL_FUNKAMATEUR_TEXT">Německý rádiový časopis má článek o qFT8 na Androidu s radiostanicemi QMX a QDX: číslo 8/2026, strana 626. Odkaz otevře obsah.</span>
                         </span>
@@ -3188,7 +3279,7 @@ module.exports = { pickDownloads, iosPadPick, isOldWindows, STORE_MIN_WIN_API };
                     <a class="hl-card" href="https://hamweekly.com/archive/amateur-radio-weekly-issue-417/" target="_blank" rel="noopener">
                         <span class="hl-pic"><img src="../media/hl_arw417.webp" alt="" width="400" height="225" loading="lazy" decoding="async"></span>
                         <span class="hl-body">
-                            <span class="hl-meta"><span data-i18n="HL_KIND_NEWSLETTER">Zpravodaj</span> &middot; <span data-i18n="HL_DATE_2026_04">duben 2026</span></span>
+                            <span class="hl-meta"><span data-i18n="HL_KIND_NEWSLETTER">Zpravodaj</span> &middot; <time datetime="2026-04-18" dir="ltr">2026-04-18</time></span>
                             <span class="hl-name" translate="no"><bdi>qFT8: Portable FT8 for Android and QMX</bdi></span>
                             <span class="hl-text" data-i18n="HL_ARW_TEXT">Zpravodaj Amateur Radio Weekly, který vydává Cale, K4HCK, představuje v čísle 417 qFT8 s QMX.</span>
                         </span>
