@@ -559,7 +559,7 @@
 
             <h4>システム別</h4>
             <ul>
-                <li><strong>Windows</strong>: qFT8 は Windows 自身のオーディオエンジン（WASAPI）を通して無線機の音を聞きます。従来の方式より安定したストリームが得られます。無線機は COM ポート（<code>COM3</code>、...）と、「USB Audio CODEC」などのサウンドデバイスとして現れます。Windows では COM ポートを使えるプログラムは 1 つだけです。アクセスが拒否されたと qFT8 が表示したら、もう一方のプログラム（ロガー、デジタルモードのプログラム、無線機付属のソフトウェア）を閉じて、<strong>再試行</strong>を押してください。</li>
+                <li><strong>Windows</strong>: qFT8 は Windows 自身のオーディオエンジン（WASAPI）を通して無線機の音を聞きます。従来の方式より安定したストリームが得られます。無線機は COM ポート（<code>COM3</code>、...）と、「USB Audio CODEC」などのサウンドデバイスとして現れます。Windows では COM ポートを使えるプログラムは 1 つだけです。アクセスが拒否されたと qFT8 が表示したら、もう一方のプログラム（ロガー、デジタルモードのプログラム、無線機付属のソフトウェア）を閉じて、<strong>再試行</strong>を押してください。qFT8 はどのポートが使用中かを表示し、数秒ごとに確認して、ポートが空くと自動で接続します。</li>
                 <li><strong>macOS</strong>: 無線機のポートは <code>/dev/cu.usbmodem...</code>（<span translate="no">QMX</span>）または <code>/dev/cu.SLAB_USBtoUART</code>（IC-7300）のように見えます。macOS ではポートにグループや許可は不要で、上で述べたマイクの許可だけが必要です。ポートが拒否された場合は、別のプログラムがそれを開いています。</li>
                 <li><strong>Linux</strong>: ポートは <code>/dev/ttyACM0</code> や <code>/dev/ttyUSB0</code> のように見え、上で述べたグループが必要です。サウンドデバイスはサウンドサーバー（PulseAudio または PipeWire）のものなので、無線機のスピーカー、ヘッドホン、マイクをそれぞれ別のデバイスにできます。qFT8 は、パッケージ <code>pulseaudio-utils</code> の <code>pactl</code> と <code>parec</code> を通してサウンドデバイス（とデバイス音量スライダー）を使います（PipeWire でも動作します）。このパッケージをインストールしてください。ないと qFT8 はどのサウンドカードも聞けないことがよくあります。</li>
             </ul>
@@ -580,6 +580,11 @@
                 <li><strong>テキスト欄</strong>では、すべてのキーがいつもどおり使えます。コールサイン、メッセージ、検索語を入力できます。Enter はダイアログのテキストボックスの内容を確定します。コピーと貼り付けも使えます。Windows と Linux では <strong>Ctrl</strong>、macOS では <strong>Cmd</strong>（macOS では Ctrl も使えます）です。 右クリックでメニューが開きます： <strong>切り取り</strong>, <strong>コピー</strong>, <strong>貼り付け</strong>, <strong>すべて選択</strong>.</li>
                 <li><strong>Esc</strong> は、ダイアログ、ペインウィンドウ、全画面の地図、QSO エディターやロガーを閉じます。</li>
                 <li><strong>Ctrl-S</strong>（macOS では <strong>Cmd-S</strong>）は、QSO エディターで保存します。</li>
+                <li><strong>スクリーンリーダー</strong>:
+                    <span translate="no">NVDA</span>、<span translate="no">JAWS</span>、<span translate="no">Orca</span>
+                    のいずれかが動作中は、Tab、スペース、矢印キーで操作でき、<strong>Ctrl+T</strong> は <span translate="no">TX OFF</span> です。Linux
+                    では、パッケージ <code>libatk-wrapper-java</code>（Debian、Ubuntu）または
+                    <code>java-atk-wrapper</code>（Fedora）をインストールしてください。</li>
                 <li><strong>CW</strong>: キーボードをキーまたはパドルにできます（<strong>設定 &gt; CW</strong>）。そのキー（Space と Tab も含む）は、CW の画面がアクティブなウィンドウである間に働きます（<a href="#cw-mode">CW</a>をご覧ください）。</li>
                 <li><strong>SSB</strong>: <strong>Space</strong> は、押している間、SSB のペインにフォーカスがあればプッシュツートークになります（<a href="#ssb-mode">SSB</a>をご覧ください）。</li>
             </ul>
@@ -888,7 +893,7 @@
                         にすると、ふだんは無線機の音声で切り落とされるバンドの下端が見え、聞こえるようになります。CAT
                         が必要です。目的と適切な値については<a href="#tune-offset-values">スペクトログラムのチューニングオフセット</a>を参照してください。</li>
                     <li><strong>無線機使用時にデバイスの音量を [X] に設定</strong>（設定 &gt; 無線機の設定）:
-                        無線機を使っている間の、スマートフォンまたはコンピューターの音量を設定します。音声が小さすぎる、または大きすぎるときは、まずこの値を試してください。</li>
+                        無線機を使っている間の、スマートフォンまたはコンピューターの音量を設定します。音声が小さすぎる、または大きすぎるときは、まずこの値を試してください。Android で送信中に音量を変えたときは、カードの <strong>この音量を保存</strong> を押すと、その音量が今後の送信音量になります。</li>
                     <li><strong>連続送信時間の上限</strong>（設定 &gt; 無線機の設定）: qFT8
                         が無線機を一度に送信状態にしておく最長の時間で、小型の無線機を守る安全設定です。<a href="#tx-limit">連続送信時間の上限</a>を参照してください。</li>
                     <li><strong>時刻の自動同期 (NTP)</strong>（設定 &gt; 時刻と位置情報）: インターネットの時刻サーバーで時計を正確に保ちます。デコードには正確な時刻が欠かせません。</li>
@@ -1364,7 +1369,7 @@
                           ファームウェアでは、Android のスマートフォンやタブレットで <span translate="no">TUNE</span>
                           は始まらず、そのことを知らせるカードが表示されます。代わりに、無線機本体のメニューで <span translate="no">Tune SWR</span> を始めてください。ファームウェア
                           <span dir="ltr" translate="no">1_04_010</span> に戻すと、アプリから <span translate="no">TUNE</span>
-                          を行えます。</li>
+                          を行えます。コンピューターと iPhone では、先にカードで確認します。その場合の <span translate="no">TUNE</span> はフルパワーでトーンを送信するためです。</li>
                       <li>チューニング中に <span translate="no">TX</span> を押すとチューニングが止まります（<span translate="no">TX OFF</span>）。</li>
                       <li>チューニングは、これまでどおり無線機の連続送信時間の上限で自動的に止まります。</li>
                     </ul>
@@ -1649,7 +1654,7 @@
                 下部バーのモード名のボタンでモードセレクターが開きます。上部には <strong>HAM</strong> と <strong>SWL</strong> の2つのタブがあり、一覧をスクロールしても動かず、その右に <strong>PROBE</strong> ボタンがあります（下記参照）。セレクターは最後に使ったタブで開き、タブを切り替えても大きさは変わらず（背の高いタブは中でスクロール）、外側をタップすると閉じます。Ham 機能だけがオンのときはタブの行はありません（<strong>HAM</strong> のみ）。<span translate="no">SWL</span> 機能がオンのときは両方のタブが表示され、Ham 機能がオフのときも <strong>HAM</strong> タブは受信専用として残ります。
             </p>
             <ul>
-                <li><strong>HAM</strong>：番号付きのセクションに同じ大きさのボタンが並び、画面の幅と文字の大きさに合わせて配置されます：微弱信号、ビーコン、キーボードとチャット、クラシック無線、画像、デジタル音声とパケット。最もよく使うモード（<span translate="no">FT8, LQ8, FT4, FT2, WSPR, JS8, RTTY, JTTY, SSB, CW, SSTV</span> と <span translate="no">Packet (APRS)</span>）は少し明るい枠に太字の名前で表示され、使用中のモードは独自の見た目のままです。実験的なモードには、2行目に小さな赤字で <strong>実験的</strong> と表示されます。<strong>すべて表示</strong> の隣にある <strong>実験的</strong> チェックボックス（初期はオフ。最初の起動で SWLのみ を選んだ場合はオン。設定に保存されます）は、これらを一覧に出すかどうかを決めます。オフのときは、実験的なモード、空のセクション、中身がないときの SWL タブ、PROBE は表示されません。オンのときはすべて表示されます。使用中のモードは、離れるまで一覧に残ります。実験的なものには、SSB I/Q、AM I/Q、FM I/Q、航空音声、海上VHF、FreeDV、M17 音声、DMR・D-STAR・Fusion・M17・NXDN・dPMR のデータ、そしてすべての SWL 受信機が含まれます。</li>
+                <li><strong>HAM</strong>：番号付きのセクションに同じ大きさのボタンが並び、画面の幅と文字の大きさに合わせて配置されます：微弱信号、ビーコン、キーボードとチャット、クラシック無線、画像、デジタル音声とパケット。最もよく使うモード（<span translate="no">FT8, LQ8, FT4, FT2, WSPR, JS8, RTTY, JTTY, SSB, CW, SSTV</span> と <span translate="no">Packet (APRS)</span>）は少し明るい枠に太字の名前で表示され、使用中のモードは独自の見た目のままです。実験的なモードには、2行目に小さな赤字で <strong>実験的</strong> と表示されます。<strong>すべて表示</strong> の隣にある <strong>実験的</strong> チェックボックス（設定に保存されます）は、これらを一覧に出すかどうかを決めます。オフのときは、実験的なモード、空のセクション、中身がないときの SWL タブ、PROBE は表示されません。オンのときはすべて表示されます。使用中のモードは、離れるまで一覧に残ります。実験的なものには、SSB I/Q、AM I/Q、FM I/Q、航空音声、海上VHF、FreeDV、M17 音声、DMR・D-STAR・Fusion・M17・NXDN・dPMR のデータ、そしてすべての SWL 受信機が含まれます。</li>
                 <li><strong>SWL</strong>：受信機が1つずつボタンになっており、名前の下に何をデコードするかが書かれています：放送、HF ユーティリティと時報、航空と海上、気象、気球と衛星、IoT とメッシュ。詳しくは<a href="#swl">qFT8</a> でSWL（受信専門）を楽しむで説明しています。</li>
                 <li>同じ系統のモードは、<strong>1
                     つのボタン</strong>にまとまっています。<strong>PSK</strong>（PSK31、PSK63、PSK125、PSK250、QPSK31、QPSK63、PSK500、QPSK125、QPSK250、続いて
@@ -1836,7 +1841,7 @@
                         <li><strong><span translate="no">MSGs</span></strong>: 自局が直接やり取りしたメッセージの経路とマーカーの表示を切り替えます。受信したメッセージ（自局あて）は<span style="color: #ff9800; font-weight: bold;">オレンジ</span>、送信したメッセージ（自局から）は<span style="color: #ffff00; font-weight: bold;">黄色</span>で表示されます。矢印の中央をタップすると、メッセージの本文が表示されます。</li>
                         <li><strong><span translate="no">QSOs</span></strong>: 今回のセッションで最近交信した局のマーカーの表示を切り替えます（<span style="color: #f59e0b; font-weight: bold;">アンバー</span>は記録済み、<span style="color: #10b981; font-weight: bold;">エメラルド</span>は確認済み）。 <span translate="no">MSGs</span> と <span translate="no">SPOT</span> の両方がオフのときは、自局から地図上の各 <span translate="no">QSO</span> 局へ細い線（矢印なし）が引かれ、交信先がひと目でわかります。共有した地図の画像にもこの線が入ります。</li>
                         <li><strong><span translate="no">SPOT</span></strong>: 自局がバンドで受信してデコードした局のスポット（RX / CQ は<span style="color: #00ffff; font-weight: bold;">シアン</span>）と、自局の信号を PSKReporter / WSPRnet に報告した受信局（<span style="color: #ff5252; font-weight: bold;">赤いひし形</span>）の表示を切り替えます。</li>
-                        <li><strong><span translate="no">EVENTS</span></strong>: すべてのプログラムのアクティベーターをまとめて表示または非表示にします。Summits On The Air の山頂（⛰️）、Parks On The Air の公園（🌲）、そのほかのプログラム、LQ8 の CQ です。</li>
+                        <li><strong><span translate="no">EVENTS</span></strong>: すべてのプログラムのアクティベーターをまとめて表示または非表示にします。Summits On The Air の山頂（⛰️）、Parks On The Air の公園（🌲）、そのほかのプログラム、LQ8 の CQ です。公園、山頂、または運用中の局をタップすると、ロケーター、距離、方位が載ったカードが開きます。</li>
                         <li><strong><span translate="no">SPACE</span></strong>: 衛星と活動中の流星群を地図に表示または非表示にします（既定ではオン）。</li>
                         <li><strong><span translate="no">BAND</span></strong>: オンラインのレポートから得たバンドの伝搬状況と、自局の周囲の不感地帯を表示します。インターネットに接続していれば、バンドを切り替えるとリアルタイムで更新されます。</li>
                     </ul>
@@ -1876,7 +1881,7 @@
 
             <ul>
                 <li><strong><span translate="no">コールサイン</span></strong>: 自局のアマチュア無線コールサイン（送信には必須）。免許の内容に合っている必要があります。</li>
-                <li><strong><span translate="no">CQ修飾子</span></strong>: <span translate="no">CQ</span> の呼び出しに付け加える任意のテキスト（例: 「<span translate="no">SOTA</span>」）。</li>
+                <li><strong><span translate="no">CQ修飾子</span></strong>: <span translate="no">CQ</span> の呼び出しに付け加える任意のテキスト（例: 「<span translate="no">SOTA</span>」）。使えるのは英字 1～4 文字か数字 3 桁です。<span translate="no">JT65, JT9, JT4</span> と <span translate="no">QRA64</span> では、英字 2 文字か数字 3 桁だけです。</li>
                 <li><strong>位置</strong>と<strong>時刻</strong>: Maidenhead ロケーターと時計のオフセットです。それぞれに <strong>同期</strong> ボタンがあり、横の歯車で<strong>時刻と位置情報</strong>が開きます（<a href="#settings-pages">下記</a>）。</li>
                 <li><strong>無線機</strong> / <strong>アンテナ</strong>: 運用に使う無線機とアンテナです。記録する各 QSO にこれらが保存され（ADIF <code>MY_RIG</code> / <code>MY_ANTENNA</code>）、<span translate="no">PSKReporter</span> にもスポットと一緒に送られます。無線機が空のときは、接続中の無線機の名前が使われます。</li>
                 <li><strong>SWL ID</strong>（SWL 機能がオンのとき）: SWL ログに書き込まれる、あなたのリスナー ID です。空欄なら「SWL」になります。受信した内容は、ログの SWL
@@ -1926,7 +1931,7 @@
                             で <strong>サウンドカード</strong>
                             を選びます。<span translate="no">rigctld</span>、<span translate="no">FLrig</span>、<span translate="no">SDR++</span>
                             で動作します。実際の <span translate="no">FLrig</span> と <span translate="no">SDR++</span>
-                            のプログラムで試しましたが、実際の無線機ではまだ試していません。</li>
+                            のプログラムで試しましたが、実際の無線機ではまだ試していません。コンピューターでは、起動時にまだ無線機が使えず、そのコンピューターで <span translate="no">FLrig</span> または <span translate="no">rigctld</span> がすでに無線機を制御していると、qFT8 はそのプログラムを見つけ、それを通して無線機を使うかどうかを一度だけ尋ねます。<span translate="no">TX</span> は <span translate="no">OFF</span> のままです。次回以降の起動時にそのプログラムが動いていなければ、qFT8 はそのことを知らせて確認を続け、起動するとすぐに自動で接続します。多くの Yaesu と Kenwood の無線機では、<span translate="no">FLrig</span> は無線機に設定されている送信出力も知らせます。qFT8 はそれを <span translate="no">TX</span> ボタンに <span translate="no">set 25W</span> のように表示し、ログに記録します。これは設定値であり、測定した出力ではありません。qFT8 がこの設定を変えることはありません。</li>
                         <li><strong>そのほかのネットワーク無線機</strong>（実験的、同じ行で別の <strong>方式</strong> を選びます）:
                             <strong><span translate="no">Icom LAN / Wi-Fi</span></strong>（<span translate="no">IC-705,
                             IC-9700, IC-7610, IC-7300 MKII, IC-R8600, IC-905, IC-7851</span> と、オープンなファームウェアを入れた
@@ -2006,7 +2011,7 @@
                     つの黄色いつまみをドラッグして指定した部分を、元の録音の情報を付けた新しい録音として保存します。元の録音は残ります。<strong>録音ショートカット</strong>
                     を入れると、ウォーターフォールの右下に小さな <span translate="no">REC</span> ボタンも表示します。<span translate="no">.qft8</span>
                     ファイル（またはそのリンク）を開くと、このチェックボックスに関係なく再生されます。ウォーターフォールの下端の細いバーに、再生、位置、時間（現在の位置と全体の長さ。常に表示）、<strong>?</strong>（録音自身の説明）、終了する×があります。録音の再生中は何も送信されません（<span translate="no">TX</span>
-                    ボタンは消えます）。</li>
+                    ボタンは消えます）。小さな <span translate="no">REC</span> ボタンを長押しするか（コンピューターとWeb リモートでは右クリック）、設定の <strong>最近の録音</strong> を押すと、最近の録音が表示されます。タップすると再生します。録音中のものはそのまま続きます。</li>
                 <li><strong>起動時に新しいバージョンを確認する</strong>と<strong>匿名の日次パフォーマンス概要を送信する</strong>（<a href="#reports-updates">バグ報告と新しいバージョン</a>を参照）。</li>
                 <li><strong>言語</strong>: qFT8の言語。リストの最後の線の下にあります。</li>
                 <li>一番下: バージョン、このマニュアルとプライバシーポリシーへのリンク、権限、接続中の USB デバイス、そして <strong><span translate="no">バグを報告</span></strong>（<a href="#report-bug">問題を報告する</a>を参照）。</li>
@@ -2177,7 +2182,7 @@
             <ul>
                 <li>地図に、現在のバンド以外のバンドや、ほかのモードの QSO、メッセージ、スポットを表示するかどうか。</li>
                 <li><strong>地図にコンパスを表示</strong>（<a href="#map-compass">地図のコンパス</a>を参照）。</li>
-                <li>QSO、スポット、メッセージを地図に残す時間（それぞれ別々に設定）。</li>
+                <li>QSO、スポット、メッセージを地図に残す時間（それぞれ別々に設定）。表示する QSO は、過去 1 週間、1 か月、1 年、またはすべてから選べます。それが何局になるかは、地図の左下の枠に表示されます。見えている局が 400 を超えると小さな点になります。拡大するとコールサインが見えます。</li>
                 <li><strong>地図の国境と旗</strong>:
                     係争中の国境の描き方です。<strong>自動（…）</strong>（既定。かっこの中は使用中の見方です）は、端末の地域の公式地図と同じように表示します（使うのは地域の設定で、言語では決してありません）。<strong>既定</strong>
                     は現地の実際の線を描きます。国を選ぶ <strong>…から見た国境</strong> は、その国の公式地図と同じように描きます。<strong>国境なし</strong>
@@ -2564,7 +2569,7 @@
                 <strong>応答がないときは CQ を休止</strong> (<strong>デジタルモード</strong>): 最初はオフです。応答のない <span translate="no">CQ</span> が 1～10 回 (最初は 4 回) 続くと、<span translate="no">AUTO</span> は 1～10 サイクル (最初は 3 サイクル) の間は受信だけを行い、メッセージ欄に <em>(自動: CQ 休止中)</em> と表示します。その後、再び <span translate="no">CQ</span> を送信します。 <span translate="no">AUTO</span> は受信を続け、呼んできた局には応答します。 奇数にすると、休止のたびにアプリがシーケンス (0 / 1) を切り替えます。
             </p>
             <p id="auto-change">
-                <strong>自局の送信 … 回で進展がないとき:</strong> <strong>シーケンスを切り替える (0 / 1)</strong>, <strong>TX 周波数を空いている場所に移す</strong> (<strong>詳細設定を表示</strong> &gt; <strong>自動運用</strong> &gt; <strong>デジタルモード</strong>): 試してみる価値があります。応答がないとき、<span translate="no">qFT8</span> はシーケンス (0 / 1) を切り替えたり、静かな周波数を探したりできます。<span translate="no">AUTO</span> のとき、または自分で <span translate="no">CQ</span> を繰り返しているときに働きます。<span translate="no">QSO</span> 中や自分で局を呼んでいるときは働きません。応答があれば何も変わりません。7 回送信すると、受信のために送信を 1 回休みます。 (<em>シーケンス切り替え中</em>, <em>周波数変更中</em>; 1–12; <strong>TX 周波数の下限</strong>, <strong>TX 周波数の上限</strong>: 0–3000 Hz)
+                <strong>自局の送信 … 回で進展がないとき:</strong> <strong>シーケンスを切り替える (0 / 1)</strong>, <strong>TX 周波数を空いている場所に移す</strong> (<strong>詳細設定を表示</strong> &gt; <strong>自動運用</strong> &gt; <strong>デジタルモード</strong>): 試してみる価値があります。応答がないとき、<span translate="no">qFT8</span> はシーケンス (0 / 1) を切り替えたり、静かな周波数を探したりできます。<span translate="no">AUTO</span> のとき、または自分で <span translate="no">CQ</span> を繰り返しているときに働きます。<span translate="no">QSO</span> 中や自分で局を呼んでいるときは働きません。応答があれば何も変わりません。7 回送信すると、受信のために送信を 1 回休みます。 (<em>シーケンス切り替え中</em>, <em>周波数変更中</em>; 1–12; <strong>TX 周波数の下限</strong>, <strong>TX 周波数の上限</strong>: 0–3000 Hz)TX 周波数は必ず別の場所に移ります。空いている場所、バンドが埋まっているときは最も静かな場所です。変更の前に、スペクトログラムが残り秒数をカウントダウンします。場所が狭いときは、2 つの矢印と秒数を表示します。入る場合は、その間に <em>周波数 / SEQ</em> も表示します。
             </p>
 
             <h3>おすすめの設定例</h3>
@@ -2677,7 +2682,7 @@
 
             <h3 id="qso-editor">QSO エディター</h3>
             <p>
-                「ログ」タブで QSO をタップすると、タブがその QSO のエディターになります。保存されているすべての項目が並びます。自局のコールサインとグリッドロケーター、相手局のコールサインとグリッドロケーター、モード、バンド、周波数、日付と時刻、出力、レポート、<span translate="no">POTA</span> と <span translate="no">SOTA</span> のリファレンス、コメントです。
+                「ログ」タブで QSO をタップすると、タブがその QSO のエディターになります。保存されているすべての項目が並びます。自局のコールサインとグリッドロケーター、相手局のコールサインとグリッドロケーター、モード、バンド、周波数、日付と時刻、出力、レポート、<span translate="no">POTA</span> と <span translate="no">SOTA</span> のリファレンス、コメントです。項目は <strong>相手局</strong>、<strong>自局</strong>、<strong>QSO</strong> の 3 つの見出しに分かれています。コールサインの横の <strong><span translate="no">QRZ</span></strong> は、確認のあと、その局の <span translate="no">QRZ.com</span> のページをブラウザーで開きます。国、CQ ゾーン、ITU ゾーンはコールサインから決まります。タップすると別のものを選べます。ゾーンは国に合わせて変わり、変更されるのはこの QSO だけです。選んだ内容はログを同期しても残ります。
             </p>
 
             <div class="phone-mockup">
@@ -3649,6 +3654,7 @@
                 <li><em>バンド</em> と <em>モード</em>：それぞれ 1 つ以上にチェックを入れます。qFT8 が使用中のバンドとモードは最初からチェックされています。qFT8 は、選んだ公園・バンド・モードの組み合わせごとに告知を 1 件送り、<em><span translate="no">告知する</span></em> を押す前にその件数を表示します。</li>
                 <li>プログラムの一覧にないモードは <span translate="no">DATA</span> として告知され、実際のモードは告知のコメントに入ります。通常の周波数がないバンドとモードの組み合わせ（60 m の <span translate="no">RTTY</span>）は除外され、ダイアログでそのことが示されます。</li>
                 <li>周波数は、使用中のバンドとモードについては無線機の現在の周波数、それ以外については通常のコール周波数です。</li>
+                <li>選んだバンドごとに周波数の欄があります。実際の周波数が違うときは直してください。無線機の周波数を変えるまで、その周波数でアクティベーションが再告知されます。</li>
             </ul>
             <p>
                 その後、アクティベーションが開いていて qFT8 が動作している間（画面上、または最小化してバックグラウンドで qFT8 を動かし無線機を接続したままの状態）、qFT8 は 30 分ごとにアクティベーションを再告知します（告知は約 1 時間後に一覧から消えます。<span translate="no">POTAアクティベーション</span> の横の歯車で、<strong>再告知の間隔</strong>（20 分から 60 分）と<strong>失敗した告知の再試行までの時間</strong>（5 分または 10 分）を設定できます）。アクティベーションを終了すると止まり、qFT8 が閉じていたときは自動では告知しません。次回の起動時、アクティベーションを続けると選んだ後に <em>もう一度告知しますか?</em> と尋ねます。
@@ -3661,7 +3667,9 @@
             </p>
 
             <p>
-                モードの下にある<em>コメント</em>欄は、すべての告知に載る内容です。最初は qFT8 自身の文面（<span translate="no">DATA</span>として告知されるモードでは実際のモード）が入っており、変更できます（例えば <code translate="no">QRP 5 W</code> を追加するなど）。アクティベーションを告知した後は、モードに <em><span translate="no">QRT</span></em> も表示されます。終了するときに QRT にチェックを入れて <em><span translate="no">告知する</span></em> を押すと、<span translate="no">QRT</span> になったことを伝える最後の告知を、コメント（例えばお礼の言葉）付きで送信します。バンドはグレー表示になり、再告知は停止し、送信は一度だけです。告知済みのアクティベーションを終了するときは、<span translate="no">QRT</span> になったことをプログラムに伝えるかどうかも確認されます。
+                モードの下にある<em>コメント</em>欄は、すべての告知に載る内容です。最初は qFT8 自身の文面（<span translate="no">DATA</span>として告知されるモードでは実際のモード）が入っており、変更できます（例えば <code translate="no">QRP 5 W</code> を追加するなど）。終了するときに <em>アクティベーションを終了 (QRT)</em> にチェックを入れて <em><span translate="no">告知する</span></em>
+                を押すと、<span translate="no">QRT</span> になったことを伝える最後の告知を、コメント（例えばお礼の言葉）付きで送信します。それまで qFT8
+                が何も告知していなくても送信します。バンドはグレー表示になり、再告知は停止し、送信は一度だけです。告知済みのアクティベーションを終了するときは、<span translate="no">QRT</span> になったことをプログラムに伝えるかどうかも確認されます。
             </p>
 
             <h3 id="activation-chip">開いている間: 青いマーカー</h3>
@@ -4579,7 +4587,7 @@
                 <span translate="no">&lt;DO&gt;</span> と <span translate="no">&lt;SN&gt;</span> の間に入れて送られ（自動で
                 付加されます）、受信もその間だけ和文として読み取ります。濁音・半濁音のかなは、かなと濁点（半濁点）としてキーイングされます。韓国語は
                 字母（ジャモ）ごとに 1 符号でキーイングされ、表示されます。各国のアルファベットでは、すべての信号を
-                従来型のデコーダーで読み取ります。ニューラル読み取りはラテン文字しか知らないためです。
+                従来型のデコーダーで読み取ります。ニューラル読み取りはラテン文字しか知らないためです。ラテン文字には、ドイツ語と北欧語の文字（<span translate="no">Ä Ö Ü Å</span>）、フランス語の文字（<span translate="no">É È À Ç</span>）、またはスペイン語の <span translate="no">Ñ</span> を加えることもできます。この場合もすべての信号を従来型のデコーダーが読み取り、コールサイン、レポート、Q 符号は通常のラテン文字のままです。
             </p>
 
             <h3 id="cw-sidetone">サイドトーン</h3>
@@ -6116,6 +6124,12 @@
                 <li>CAT がない場合、CAT のない bridge 経由の場合、または iPhone では、qFT8 は補正後の周波数を表示するだけで、無線機は手で合わせます。衛星のバンドに合わせられない無線機も、周波数は変更されません。</li>
                 <li>無線機が直接合わせられない衛星（QO-100）では、<strong>設定 &gt; 世界地図</strong> でコンバーターの局部発振周波数を設定します。受信コンバーター（LNB、変更しなければ 9750 MHz）と送信コンバーターです。</li>
                 <li>ドップラー補正によってバンド外に出てしまう送信は行われません。<span translate="no">QO-100</span> で、qFT8 が識別できない無線機を使い、送信コンバーターが入力されていない場合は、無線機ごとに一度、その無線機が自分で 2400 MHz に合わせるかどうかを尋ねます。</li>
+                <li>衛星で運用している間は、どの交信も自動で衛星交信としてログに記録されます。衛星の名前、交信のバンドと周波数としてアップリンク、受信周波数としてダウンリンクが入り、コンバーターを使う場合（QO-100）も同じです。終わったら
+                    <strong><span translate="no">完了</span></strong> を押してください。それまでは新しい交信が衛星付きで記録されます。QSO エディターでは
+                    <strong>衛星</strong>
+                    の行に表示され、別の衛星や「なし」を選べます。<span translate="no">LoTW</span>、<span translate="no">ADIF</span>
+                    ファイル、オンラインログにも、<span translate="no">LoTW</span> で使われる名前で衛星が入ります（宇宙ステーションは
+                    <span translate="no">ARISS</span>）。</li>
                 <li>モードセレクターで <strong>実験的</strong> にチェックを入れると、qFT8 は IC-9700、IC-705、FT-991、TS-2000、FT-817 / FT-857 / FT-897 で FM 衛星の CTCSS トーンも設定し（実験的、実機ではまだ試していません）、終了すると再びオフにします。</li>
                 <li>送信する相手のいない衛星（ビーコン、テレメトリー）は受信専用です。運用中は <span translate="no">TX</span> はオフのままで、終了後に自分で <span translate="no">TX ON</span> を押します。</li>
                 <li>コンパスのないコンピューターでは、同じウィンドウに数値が表示されます。それに従ってアンテナを向けてください。</li>
@@ -6879,9 +6893,8 @@
                 <strong>どのドングルでも、インストールは不要です。</strong>qFT8 にはドングル用の独自ドライバーがアプリに組み込まれています。
                 <span translate="no">RTL-SDR Blog V4</span>を認識し、内蔵の
                 <span translate="no">HF</span>アップコンバーターと入力切り替えを使うので、V4 では<span translate="no">HF</span>が
-                設定なしで動作します。<span translate="no">V3</span>（またはアップコンバーターのない他のドングル）では、
-                <strong>コンバーターなしの HF (ダイレクトサンプリング)</strong>にチェックを入れると、
-                <span translate="no">HF</span>入力で 24 MHz 以下を受信できます。qFT8 がドングルのバイアスティー（アンテナ給電）をオンにすることは決してありません。
+                設定なしで動作します。<span translate="no">V3</span>（またはアップコンバーターのない他のドングル）では、24 MHz 以下はすべて、qFT8 が自動でドングルの
+                <span translate="no">HF</span>入力から受信します。qFT8 がドングルのバイアスティー（アンテナ給電）をオンにすることは決してありません。
             </p>
             <p id="rtl-stock-dongle">
                 <strong>普通のドングルは書き換え不要です。</strong>店で買ったままのドングルが動作します。何も書き込まず、qFT8 がそのメモリ (EEPROM)
@@ -6936,8 +6949,7 @@
                     ドングルは見つかっても、そのチューナーの配線とアップコンバーターを認識しないため、周波数が
                     ずれるか何も受信できず、<span translate="no">HF</span>は動作しません。</li>
                 <li><strong><span translate="no">RTL-SDR Blog V3</span></strong>と汎用の<span translate="no">R820T / R820T2</span>
-                    ドングル：どのドライバーのバージョンでも動作します。<span translate="no">HF</span>では
-                    <strong>コンバーターなしの HF (ダイレクトサンプリング)</strong>にチェックを入れてください。qFT8 がサーバーに、ドングルを
+                    ドングル：どのドライバーのバージョンでも動作します。<span translate="no">HF</span>のための設定は不要です。qFT8 がサーバーに、ドングルを
                     <span translate="no">HF</span>入力に切り替えるよう要求します。</li>
                 <li><strong>Linux</strong>：システムがドングル用に TV ドライバーを読み込むため、ネットワークサーバーが
                     ドングルを開けません。新しいドライバーパッケージは自動で解除します。そうでない場合は、そのモジュール
@@ -6949,9 +6961,8 @@
             </ul>
             <p>
                 ネットワークの行の設定: <strong>アドレス</strong>、<strong>ポート</strong>、<strong>サンプルレート</strong>（既定は 2.4
-                MS/s。ステータス行に「データがまとまって届く」と表示されたら、その行をタップすると最高のレートになります）、<strong>ゲイン</strong>、<strong>周波数補正
-                (ppm)</strong>、<strong>コンバーターなしの HF (ダイレクトサンプリング)</strong>。サーバーが切り替えに対応していれば <strong>バイアスティー
-                (アンテナ入力への給電; RTL-SDR Blog V3/V4)</strong> も設定できます。同じ <span translate="no">RTL-SDR</span>
+                MS/s。ステータス行に「データがまとまって届く」と表示されたら、その行をタップすると最高のレートになります）、<strong>ゲイン</strong>、<strong>周波数補正 (ppm)</strong>。サーバーが切り替えに対応していれば <strong>バイアスティー (アンテナ入力への給電; RTL-SDR Blog
+                V3/V4)</strong> も設定できます。短波のための設定は不要です。qFT8 が受信機の情報をもとに、ダイレクトサンプリングかチューナーかを選びます。同じ <span translate="no">RTL-SDR</span>
                 ネットワークプロトコルを使うサーバーなら、ほかの <span translate="no">SDR</span> 用に作られたものも含めて使えます。
             </p>
 
@@ -7187,15 +7198,10 @@
 
             <h3 id="swl-only">コールサインなしで始める</h3>
             <p>
-                最初の起動で出るコールサインのカードには、<strong>SWLのみ</strong> ボタンと、「コールサインがない場合はSWLのみを押すと受信できます。」という行があります。押すと、省略できる
-                <span translate="no">SWL</span> ID を尋ね（ボタンは <strong>続ける</strong> の 1
-                つだけで、空欄なら「SWL」になります）、コールサインもロケーターも設定されていないときは警告します（「設定」 &gt; <strong>時刻と位置情報</strong> でも同じ警告が出て、パソコンでは
-                <strong>PICK ON MAP</strong>
-                で世界地図からロケーターを選べます）。続くようこそ画面には「コールサインが入力されていませんが、qFT8のSWL機能をご案内します。」と出て、<strong>チュートリアルを開始</strong> で短い
-                <span translate="no">SWL</span> チュートリアルが始まります。コールサインがない間は、<span translate="no">SWL</span>
-                機能だけがオンで、<span translate="no">TX</span> ボタンには <span translate="no">NO CALLSIGN</span>
-                と出ます。送信するには、このボタンを押してから <strong>設定する</strong>
-                を押します。コールサインのカードで初めて「SWLのみ」を選ぶと、受信機がすぐ一覧に出るように、モードセレクターの実験的のチェックボックスもオンになります。最初にコールサインを入れて始めた場合は、オフのままです。
+                <strong>コールサインなしで開始</strong>：すべて受信できます。いつでも追加できます。<strong>開始</strong>：あなたのコールサイン。
+                「コールサイン、ロケーター、または位置を設定してください(おおよそで構いませんが、正確な方が良いです)。受信の保護の一部は所在地によって決まります。」（「設定」 &gt; <strong>時刻と位置情報</strong> でも同じ警告が出て、パソコンでは <strong>PICK ON MAP</strong> で世界地図からロケーターを選べます）。
+                続くようこそ画面には「コールサインが入力されていませんが、qFT8のSWL機能をご案内します。」と出て、<strong>チュートリアルを開始</strong> で短い <span translate="no">SWL</span> チュートリアルが始まります。
+                <strong>スポット(受信した局)をアップロード</strong>：コールサインなしでスポットをアップロードするには SWL ID が必要です。<span translate="no">NO CALLSIGN</span>：送信にはコールサインが必要です。
             </p>
                 <h3 id="swl-wefax">気象ファックス</h3>
             <p>
@@ -7877,7 +7883,7 @@ cd qFT8
                     <strong>どこからの接続も許可する（インターネット、VPN）</strong>は新しい bridge ではオフです。オフの間、bridge はローカルネットワーク上の機器（Wi-Fi、ネットワークケーブル、端末自身、プライベートアドレスを使う VPN）だけを受け付け、それ以外は拒否し、もう一方の端末には理由が伝えられます。インターネットや VPN サービス経由で外から bridge に接続する場合だけオンにし、その際は長いパスワードか自動生成のパスワードを使ってください。この設定が追加される前に設定済みだった bridge ではオンになっているため、これまでどおり動作します。bridge を自宅でしか使わない場合は、オフにしてください。
                 </p>
                 <p>
-                    bridge として動いている間、その端末の qFT8 はほかに何もしません。<span translate="no">TX</span>はオフになり、その端末自身による無線機の使用は止まり、画面には<strong>qFT8 は bridge モードで動作中</strong>と、もう一方の端末に入力する<strong>アドレス</strong>と<strong>パスワード</strong>、そして無線機を使っている相手（<strong>誰も接続していません</strong>、または端末の名前）だけが表示されます。Android では画面がオフでも bridge は動き続け、通知でそれがわかります。スマートフォンやタブレットは充電器につないだままにしてください。
+                    bridge として動いている間、その端末の qFT8 はほかに何もしません。<span translate="no">TX</span>はオフになり、その端末自身による無線機の使用は止まり、画面には<strong>qFT8 は bridge モードで動作中</strong>と、もう一方の端末に入力する<strong>アドレス</strong>と<strong>パスワード</strong>、そして無線機を使っている相手（<strong>誰も接続していません</strong>、または端末の名前）だけが表示されます。Android では画面がオフでも bridge は動き続け、通知でそれがわかります。スマートフォンやタブレットは充電器につないだままにしてください。同じ画面に、もう一方の端末で行う 4 つの手順も表示されます。<code>qFT8 --bridge</code> では手順がターミナルに表示されます。
                 </p>
                 <div class="phone-mockup"
                     style="max-width: 360px; margin: 20px auto 30px auto; border-width: 12px; border-radius: 25px;">
@@ -7932,8 +7938,8 @@ cd qFT8
                 <ul>
                     <li><strong>方式</strong>：<strong>qFT8 bridge</strong>。</li>
                     <li><strong>Bridge</strong>：qFT8 がネットワーク上で見つけた bridge の一覧を開きます。自分の
-                        bridge を選んでください。<strong>もう一度検索</strong>でもう一度探します。一覧にない場合は<strong>アドレスを入力</strong>を選び、bridge に表示されているアドレスを入力します。</li>
-                    <li><strong>パスワード</strong>：bridge に表示されているパスワードです。</li>
+                        bridge を選んでください。<strong>もう一度検索</strong>でもう一度探します。一覧にない場合は<strong>アドレスを入力</strong>を選び、bridge に表示されているアドレスを入力します。各 bridge は、応答があり次第表示されます。</li>
+                    <li><strong>パスワード</strong>：bridge に表示されているパスワードです。qFT8 は bridge ごとにパスワードを覚えています。</li>
                     <li><strong>接続</strong>：横の枠が緑色になり、bridge の名前のあとに「<strong>に接続しました</strong>」と表示されます。</li>
                     <li><strong>bridge 側の無線機ポート</strong>、<strong>bridge 側のサウンドデバイス（受信）</strong>、<strong>bridge 側のサウンドデバイス（送信）</strong>：bridge 側で無線機がつながっている先です。<strong>AUTO</strong> で自動的に見つかります。bridge に複数ある場合だけ手動で選んでください。bridge のコンピューター上の専用プログラム経由で使う無線機（仮想シリアルポートと仮想オーディオケーブル）は、AUTO が認識できないポートを使います。ポートを手動で選び、2 つのサウンドデバイスがどちらもそのケーブルのものであることを確認してください。</li>
                 </ul>
@@ -7951,6 +7957,14 @@ cd qFT8
                     ここから先は、USB でつないだ無線機とすべて同じです。qFT8 は無線機を認識し、周波数を読み取り、受信し、送信します。qFT8
                     は bridge とそのパスワードを覚えていて、設定をエクスポートすると、ほかの端末にも引き継がれます。この接続を選んでいる間、操作に使う端末につないだ無線機は使われません。その無線機に戻すには、<strong>無線機の接続</strong>
                     で <strong>直接 (USB / ケーブル)</strong> を選びます。再起動は必要ありません。
+                </p>
+                <p>
+                    <strong>複数の無線機に bridge を 1 台ずつ使う場合：</strong> bridge
+                    にそれぞれ別の名前を付け、<strong>Bridge</strong>の一覧で切り替えます。使ったことのある bridge
+                    は一覧に残り、使用中のものには印が付きます。名前のあとに<strong>(現在応答なし)</strong>と表示されている bridge は、今は応答していません。別の bridge
+                    を選ぶと、<span translate="no">TX</span> がオフになり、その bridge のパスワードで接続し、その bridge
+                    用に選んだポートとサウンドデバイスを使います。まだ使ったことのない bridge
+                    の場合は、最後に使ったパスワードが入力された状態でパスワードの画面が開きます。同じパスワードなら<strong>OK</strong>を押してください。bridge を一覧から削除するには、長押し（パソコンでは右クリック）して<strong>削除</strong>を押します。その bridge のパスワードも消去されます。7 日間使っていない bridge は自動的に一覧から消えますが、選択中の bridge が消えることはありません。
                 </p>
                 <p>スマートフォンやタブレットが Wi-Fi ネットワークにつながっていないときは、状態欄に<strong>Wi-Fi がありません。この端末を bridge と同じネットワークに接続してください。</strong>と表示されます。bridge はそのネットワーク内でしか探しません。
                 </p>

@@ -556,7 +556,7 @@
 
             <h4>Sistemlere göre</h4>
             <ul>
-                <li><strong>Windows</strong>: qFT8 telsizi Windows'un kendi ses motoru (WASAPI) üzerinden duyar; bu, eski yönteme göre daha dengeli bir akış verir. Telsiz bir COM portu (<code>COM3</code>, ...) ve "USB Audio CODEC" ya da benzeri bir ses cihazı olarak görünür. Windows bir COM portunu yalnızca tek programın kullanmasına izin verir: qFT8 erişimin reddedildiğini söylerse diğer programı (bir günlük programı, bir dijital mod programı, telsizin kendi yazılımı) kapatın ve <strong>YENİDEN DENE</strong> düğmesine basın.</li>
+                <li><strong>Windows</strong>: qFT8 telsizi Windows'un kendi ses motoru (WASAPI) üzerinden duyar; bu, eski yönteme göre daha dengeli bir akış verir. Telsiz bir COM portu (<code>COM3</code>, ...) ve "USB Audio CODEC" ya da benzeri bir ses cihazı olarak görünür. Windows bir COM portunu yalnızca tek programın kullanmasına izin verir: qFT8 erişimin reddedildiğini söylerse diğer programı (bir günlük programı, bir dijital mod programı, telsizin kendi yazılımı) kapatın ve <strong>YENİDEN DENE</strong> düğmesine basın. qFT8 hangi portun kullanımda olduğunu söyler, birkaç saniyede bir yeniden bakar ve port boşalınca kendiliğinden bağlanır.</li>
                 <li><strong>macOS</strong>: telsizin portu <code>/dev/cu.usbmodem...</code> (bir <span translate="no">QMX</span>) ya da <code>/dev/cu.SLAB_USBtoUART</code> (bir IC-7300) gibi görünür. macOS port için grup ya da izin gerektirmez, yalnızca yukarıdaki mikrofon izni gerekir. Bir port reddedilirse onu başka bir program açmıştır.</li>
                 <li><strong>Linux</strong>: port <code>/dev/ttyACM0</code> ya da <code>/dev/ttyUSB0</code> gibi görünür ve yukarıdaki grubu gerektirir. Ses cihazları ses sunucusunun (PulseAudio veya PipeWire) cihazlarıdır, bu yüzden telsizin hoparlörü, kulaklığınız ve mikrofonunuz ayrı ayrı farklı birer cihaz olabilir. qFT8 ses cihazlarına (ve cihaz ses düzeyi kaydırıcısına) <code>pulseaudio-utils</code> paketindeki <code>pactl</code> ve <code>parec</code> ile ulaşır (PipeWire ile de çalışırlar): bu paketi kurun, yoksa qFT8 çoğu zaman hiçbir ses kartını duymaz.</li>
             </ul>
@@ -573,6 +573,11 @@
                 <li><strong>Metin alanları</strong> her tuşu her zamanki gibi alır: bir çağrı işareti, bir mesaj ya da bir arama yazın. Enter bir iletişim kutusunun metin kutusunu onaylar. Kopyala ve yapıştır çalışır: Windows ve Linux'ta <strong>Ctrl</strong>, macOS'ta <strong>Cmd</strong> (orada Ctrl de çalışır). Sağ tık bir menü açar: <strong>Kes</strong>, <strong>Kopyala</strong>, <strong>Yapıştır</strong>, <strong>Tümünü seç</strong>.</li>
                 <li><strong>Esc</strong> bir iletişim kutusunu, bir bölme penceresini, tam ekran haritayı ve QSO düzenleyicisini ya da kaydediciyi kapatır.</li>
                 <li><strong>Ctrl-S</strong> (macOS'ta <strong>Cmd-S</strong>) QSO düzenleyicisinde kaydeder.</li>
+                <li><strong>Ekran okuyucular</strong>: <span translate="no">NVDA</span>,
+                    <span translate="no">JAWS</span> veya <span translate="no">Orca</span> çalışırken Tab, Boşluk ve ok
+                    tuşları çalışır, <strong>Ctrl+T</strong> ise <span translate="no">TX OFF</span> demektir. Linux'ta
+                    <code>libatk-wrapper-java</code> (Debian, Ubuntu) veya <code>java-atk-wrapper</code> (Fedora) paketini
+                    kurun.</li>
                 <li><strong>CW</strong>: klavyeniz maniple ya da paddle olabilir (<strong>Ayarlar &gt; CW</strong>); Boşluk ve Tab dahil bu tuşlar, CW ekranı etkin pencereyken çalışır (bkz. <a href="#cw-mode">CW (Mors)</a>).</li>
                 <li><strong>SSB</strong>: <strong>Boşluk</strong>, basılı tutulduğu ve SSB bölmesi odaktayken bas-konuş işlevi görür (bkz. <a href="#ssb-mode">SSB (ses)</a>).</li>
             </ul>
@@ -867,7 +872,9 @@
                         <a href="#tune-offset-values">Spektrogram ayar kayması</a>.</li>
                     <li><strong>Telsiz kullanırken cihaz sesini [X] yap</strong> (Ayarlar &gt; Telsiz Yapılandırması):
                         telsiz kullanılırken telefonun veya bilgisayarın ses düzeyini ayarlar. Ses çok düşük veya çok
-                        yüksekse ilk denenecek değer budur.</li>
+                        yüksekse ilk denenecek değer budur.
+                        Android'de gönderim sırasında sesi değiştirirseniz, karttaki <strong>BU SESİ KORU</strong>
+                        düğmesi onu bundan sonraki gönderim sesi yapar.</li>
                     <li><strong>Sürekli gönderim sınırı</strong> (Ayarlar &gt; Telsiz Yapılandırması): qFT8'in
                         telsizinizi tek seferde gönderimde tuttuğu en uzun süre; küçük telsizler için bir güvenlik
                         ayarı. Bkz. <a href="#tx-limit">Sürekli gönderim sınırı</a>.</li>
@@ -1359,7 +1366,9 @@
                           telefonda veya tablette başlamaz ve bunu bir kart bildirir. Bunun yerine
                           <span translate="no">Tune SWR</span>'yi telsizin kendi menüsünden başlatın. Uygulamadan
                           <span translate="no">TUNE</span> yapabilmek için <span dir="ltr" translate="no">1_04_010</span>
-                          bellenimine geri dönebilirsiniz.</li>
+                          bellenimine geri dönebilirsiniz.
+                          Bilgisayarda ve iPhone'da önce bir kart sorar, çünkü <span translate="no">TUNE</span> o
+                          zaman tam güçle bir ton gönderir.</li>
                       <li>Ayar sırasında <span translate="no">TX</span>'e basmak ayarı durdurur (<span translate="no">TX OFF</span>).</li>
                       <li>Ayar, eskiden olduğu gibi telsizinizin sürekli gönderim sınırında kendiliğinden durur.</li>
                     </ul>
@@ -1662,7 +1671,7 @@
                 Alt bardaki mod adını taşıyan düğme mod seçiciyi açar. Üstte iki sekme vardır, <strong>HAM</strong> ve <strong>SWL</strong>; liste kayarken yerlerinde kalırlar, sağlarında <strong>PROBE</strong> düğmesi bulunur (aşağıya bakın). Seçici en son kullandığınız sekmede açılır, sekme değiştirirken boyutunu korur (daha uzun sekme kendi içinde kayar) ve dışına dokunulunca kapanır. Yalnızca Amatör telsiz özellikleri açıkken sekme satırı yoktur (yalnızca <strong>HAM</strong>); <span translate="no">SWL</span> özellikleri açıkken iki sekme de görünür, Amatör telsiz özellikleri kapalıyken <strong>HAM</strong> sekmesi yalnızca dinleme için kalır.
             </p>
             <ul>
-                <li><strong>HAM</strong>: ekran genişliğine ve metin boyutuna uyum sağlayan, eşit düğmelerden oluşan numaralı bölümler: zayıf sinyal, beaconları, klavye ve sohbet, klasik radyo, resimler, sayısal ses ve paket. En çok kullanılan modlar (<span translate="no">FT8, LQ8, FT4, FT2, WSPR, JS8, RTTY, JTTY, SSB, CW, SSTV</span> ve <span translate="no">Packet (APRS)</span>) biraz daha parlak bir kutuda, kalın adla yer alır; kullanımdaki mod kendi görünümünü korur. Deneysel modlar bunu ikinci küçük satırda, kırmızı <strong>deneysel</strong> sözcüğüyle belirtir. <strong>Tümünü göster</strong> yanındaki <strong>Deneysel</strong> onay kutusu (ilk açılışta YALNIZ SWL seçilmediyse başlangıçta kapalı; ayarlarda saklanır) bunların hiç listelenip listelenmeyeceğine karar verir: kapalıyken deneysel mod yok, boş bölüm yok, içinde hiçbir şey yokken SWL sekmesi yok ve PROBE yok; açıkken hepsi görünür. Kullandığınız bir mod, ondan çıkana kadar listede kalır. Deneysel olanlar arasında SSB I/Q, AM I/Q, FM I/Q, havacılık bandı, deniz VHF, FreeDV, M17 ses, DMR, D-STAR, Fusion, M17, NXDN ve dPMR verisi ile her SWL alıcısı vardır.</li>
+                <li><strong>HAM</strong>: ekran genişliğine ve metin boyutuna uyum sağlayan, eşit düğmelerden oluşan numaralı bölümler: zayıf sinyal, beaconları, klavye ve sohbet, klasik radyo, resimler, sayısal ses ve paket. En çok kullanılan modlar (<span translate="no">FT8, LQ8, FT4, FT2, WSPR, JS8, RTTY, JTTY, SSB, CW, SSTV</span> ve <span translate="no">Packet (APRS)</span>) biraz daha parlak bir kutuda, kalın adla yer alır; kullanımdaki mod kendi görünümünü korur. Deneysel modlar bunu ikinci küçük satırda, kırmızı <strong>deneysel</strong> sözcüğüyle belirtir. <strong>Tümünü göster</strong> yanındaki <strong>Deneysel</strong> onay kutusu (ayarlarda saklanır) bunların hiç listelenip listelenmeyeceğine karar verir: kapalıyken deneysel mod yok, boş bölüm yok, içinde hiçbir şey yokken SWL sekmesi yok ve PROBE yok; açıkken hepsi görünür. Kullandığınız bir mod, ondan çıkana kadar listede kalır. Deneysel olanlar arasında SSB I/Q, AM I/Q, FM I/Q, havacılık bandı, deniz VHF, FreeDV, M17 ses, DMR, D-STAR, Fusion, M17, NXDN ve dPMR verisi ile her SWL alıcısı vardır.</li>
                 <li><strong>SWL</strong>: alıcılar, her biri için bir düğme, adın altında çözdükleri ile birlikte: yayıncılık, HF hizmet ve zaman sinyalleri, hava ve deniz, hava durumu, balonlar ve uydular, IoT ve mesh. Bunlar <a href="#swl">SWL için qFT8 kullanımı</a> bölümünde anlatılır.</li>
                 <li>Mod ailelerinin <strong>tek bir düğmesi</strong> vardır: <strong>PSK</strong> (PSK31, PSK63,
                     PSK125, PSK250, QPSK31, QPSK63, PSK500, QPSK125, QPSK250, sonra PSK-R, hata düzeltmeli ve
@@ -1874,7 +1883,7 @@
                         <li><strong><span translate="no">MSGs</span></strong>: doğrudan mesaj rotası katmanlarını ve işaretlerini açıp kapatır: alınan (istasyonunuza yönelik) mesajlar <span style="color: #ff9800; font-weight: bold;">turuncu</span>, gönderilen (istasyonunuzdan çıkan) mesajlar <span style="color: #ffff00; font-weight: bold;">sarı</span> gösterilir. Okun orta noktasına dokunmak mesaj metnini açar.</li>
                         <li><strong><span translate="no">QSOs</span></strong>: bu oturumdaki son bağlantılarınızın işaretlerini açıp kapatır (kaydedilenler <span style="color: #f59e0b; font-weight: bold;">kehribar</span>, onaylananlar <span style="color: #10b981; font-weight: bold;">zümrüt</span> renginde). <span translate="no">MSGs</span> ve <span translate="no">SPOT</span> ikisi de kapalıyken, haritada istasyonunuzdan her <span translate="no">QSO</span> istasyonuna ince bir çizgi (oksuz) çekilir; böylece görüşmelerinizin nereye ulaştığını bir bakışta görürsünüz. Paylaşılan harita resmi de bu çizgileri gösterir.</li>
                         <li><strong><span translate="no">SPOT</span></strong>: istasyonunuzun bantta duyduğu, çözülmüş canlı trafik spotlarını (RX/CQ için <span style="color: #00ffff; font-weight: bold;">camgöbeği</span>) ve sinyalinizi PSKReporter / WSPRnet'e bildiren istasyonları (<span style="color: #ff5252; font-weight: bold;">kırmızı baklavalar</span>) açıp kapatır.</li>
-                        <li><strong><span translate="no">EVENTS</span></strong>: tüm programların aktivatörlerini tek seferde gösterir veya gizler: Summits On The Air zirveleri (⛰️), Parks On The Air parkları (🌲), diğer programlar ve LQ8 CQ'ları.</li>
+                        <li><strong><span translate="no">EVENTS</span></strong>: tüm programların aktivatörlerini tek seferde gösterir veya gizler: Summits On The Air zirveleri (⛰️), Parks On The Air parkları (🌲), diğer programlar ve LQ8 CQ'ları. Bir parka, zirveye veya şu anda yayında olan bir istasyona dokunmak, lokatör, uzaklık ve yön bilgisiyle kartını açar.</li>
                         <li><strong><span translate="no">SPACE</span></strong>: haritadaki uyduları ve etkin meteor yağmurlarını gösterir veya gizler (varsayılan olarak açık).</li>
                         <li><strong><span translate="no">BAND</span></strong>: çevrimiçi raporlara göre bant propagasyonunu ve kullanıcının çevresindeki kör bölgeyi gösterir. İnternet bağlantısı varsa bant değiştirildiğinde gerçek zamanlı güncellenir.</li>
                     </ul>
@@ -1914,7 +1923,7 @@
 
             <ul>
                 <li><strong><span translate="no">Çağrı işareti</span></strong>: amatör telsiz çağrı işaretiniz (göndermek için zorunlu). Lisansınıza uygun olmalıdır.</li>
-                <li><strong><span translate="no">CQ değiştirici</span></strong>: <span translate="no">CQ</span> çağrılarınıza eklenen isteğe bağlı metin (ör. "<span translate="no">SOTA</span>").</li>
+                <li><strong><span translate="no">CQ değiştirici</span></strong>: <span translate="no">CQ</span> çağrılarınıza eklenen isteğe bağlı metin (ör. "<span translate="no">SOTA</span>"). Sözcük 1-4 harf veya 3 rakamdan oluşur; <span translate="no">JT65, JT9, JT4</span> ve <span translate="no">QRA64</span> modlarında yalnızca 2 harf veya 3 rakam için yer vardır.</li>
                 <li><strong>Konum</strong> ve <strong>Zaman</strong>: Maidenhead lokatörünüz ve saat sapması; her birinin yanında bir <strong>SENK</strong> düğmesi vardır; yanlarındaki dişli <strong>ZAMAN VE KONUM</strong> sayfasını açar (<a href="#settings-pages">aşağıda</a>).</li>
                 <li><strong>Telsiz</strong> / <strong>Anten</strong>: çalıştığınız telsiz ve anten. Kaydettiğiniz her QSO bunları saklar (ADIF <code>MY_RIG</code> / <code>MY_ANTENNA</code>) ve <span translate="no">PSKReporter</span> bunları spotlarınızla birlikte alır. Telsiz boşsa bağlı telsizin adı kullanılır.</li>
                 <li><strong>SWL kimliği</strong> (SWL özellikleri açıkken): SWL günlüğüne yazılan dinleyici
@@ -1977,7 +1986,17 @@
                             <span translate="no">rigctld</span>, <span translate="no">FLrig</span> ve
                             <span translate="no">SDR++</span> ile çalışır; gerçek <span translate="no">FLrig</span> ve
                             <span translate="no">SDR++</span> programlarıyla denenmiştir, henüz gerçek bir telsizle
-                            denenmemiştir.</li>
+                            denenmemiştir.
+                            Bilgisayarda, başlangıçta henüz çalışan bir telsiz yoksa ve
+                            <span translate="no">FLrig</span> veya <span translate="no">rigctld</span> orada zaten bir
+                            telsizi kontrol ediyorsa, qFT8 bu programı bulur ve telsizinizi onun üzerinden kullanıp
+                            kullanmayacağını bir kez sorar; <span translate="no">TX</span>,
+                            <span translate="no">OFF</span> kalır. Program daha sonraki bir başlangıçta çalışmıyorsa
+                            qFT8 bunu söyler, aramayı sürdürür ve siz onu başlatır başlatmaz kendiliğinden bağlanır.
+                            Birçok Yaesu ve Kenwood telsizinde <span translate="no">FLrig</span>, telsizin ayarlı
+                            olduğu gücü de bildirir: qFT8 bunu <span translate="no">TX</span> düğmesinde
+                            <span translate="no">set 25W</span> olarak gösterir ve günlüğe kaydeder. Bu, ölçülen güç
+                            değil, ayar değeridir ve qFT8 onu asla değiştirmez.</li>
                         <li><strong>Diğer ağ telsizleri</strong> (deneysel, aynı satırlar, başka bir
                             <strong>Yöntem</strong>): <strong><span translate="no">Icom LAN / Wi-Fi</span></strong>
                             (<span translate="no">IC-705, IC-9700, IC-7610, IC-7300 MKII, IC-R8600, IC-905,
@@ -2076,7 +2095,10 @@
                     (veya ona giden bir bağlantıyı) açmak, bu kutu ne durumda olursa olsun onu oynatır: şelalenin alt
                     kenarı boyunca ince bir çubukta oynatma düğmesi, konum, süre (neresinde olduğu / ne kadar sürdüğü,
                     her zaman gösterilir), <strong>?</strong> (kaydın kendi metni) ve çıkmak için bir çarpı bulunur;
-                    kayıt oynatılırken hiçbir şey gönderilmez (<span translate="no">TX</span> düğmesi görünmez).</li>
+                    kayıt oynatılırken hiçbir şey gönderilmez (<span translate="no">TX</span> düğmesi görünmez).
+                    En yeni kayıtları görmek için küçük <span translate="no">REC</span> düğmesini basılı tutun
+                    (bilgisayarda ve web uzaktan kumandada sağ tıklayın) ya da Ayarlar'da <strong>SON
+                    KAYITLAR</strong> düğmesine basın; dokunduğunuz kayıt oynatılır. Yapılmakta olan kayıt sürer.</li>
                 <li><strong>Başlangıçta yeni sürümleri denetle</strong> ve <strong>Anonim günlük performans özeti gönder</strong> (bkz. <a href="#reports-updates">Hata raporları ve yeni sürümler</a>).</li>
                 <li><strong>Dil</strong>: qFT8'in dili, listenin sonunda bir çizginin altında.</li>
                 <li>En altta: sürüm, bu kılavuza ve gizlilik politikasına bağlantılar, izinler ve bağlı USB cihazı ile <strong><span translate="no">HATA BİLDİR</span></strong> (bkz. <a href="#report-bug">Sorun bildirme</a>).</li>
@@ -2270,7 +2292,7 @@
             <ul>
                 <li>Haritanın diğer modların ve geçerli banttan başka bantların QSO'larını, mesajlarını ve spotlarını gösterip göstermeyeceği.</li>
                 <li><strong>Haritada pusula</strong> (bkz. <a href="#map-compass">Harita pusulası</a>).</li>
-                <li>QSO'ların, spotların ve mesajların haritada ne kadar kaldığı; her birinin kendi süresi vardır.</li>
+                <li>QSO'ların, spotların ve mesajların haritada ne kadar kaldığı; her birinin kendi süresi vardır. QSO'lar son haftanın, ayın veya yılın QSO'ları ya da hepsi olabilir; haritanın sol altındaki kutu bunun kaç istasyon olduğunu söyler. Görünürde 400'den fazla istasyon varsa küçük noktalar olarak çizilirler: çağrı işaretlerini görmek için yakınlaştırın.</li>
                 <li><strong>Harita sınırları ve bayraklar</strong>: ihtilaflı sınırların nasıl çizileceği. <strong>Otomatik
                     (…)</strong> (varsayılan; parantez içinde kullanılan bakış açısı yazar) sınırları cihazınızın
                     bölgesindeki resmî haritaların gösterdiği gibi gösterir (bölge ayarına göre, asla diline göre
@@ -2683,6 +2705,9 @@
             </p>
             <p id="auto-change">
                 <strong>Kendi gönderimlerinizden … tanesi ilerleme getirmezse:</strong> <strong>Sırayı değiştir (0 / 1)</strong>, <strong>TX frekansını boş bir yere taşı</strong> (<strong>Gelişmiş ayarları göster</strong> &gt; <strong>Otomatik Çalışma</strong> &gt; <strong>Dijital modlar</strong>): Denemeye değer. Kimse yanıt vermezse <span translate="no">qFT8</span> sırayı (0 / 1) değiştirebilir veya sessiz bir frekans arayabilir. <span translate="no">AUTO</span>'da ve <span translate="no">CQ</span>'yu kendiniz yinelerken çalışır, <span translate="no">QSO</span> sırasında veya bir istasyonu kendiniz çağırırken asla. Bir istasyon yanıt verirse hiçbir şey değişmez. 7 gönderimden sonra dinlemek için bir gönderim atlanır. (<em>Sıra değişiyor</em>, <em>Frekans değişiyor</em>; 1–12; <strong>En düşük TX frekansı</strong>, <strong>En yüksek TX frekansı</strong>: 0–3000 Hz)
+                Frekans her zaman başka bir yere geçer: boş bir yere ya da bant doluysa en sessiz yere.
+                Bir değişiklikten önce spektrogram saniyeleri geri sayar; yer darsa iki ok ile saniyeleri gösterir,
+                sığarsa aralarında <em>Frek. / Sıra</em> ile.
             </p>
 
             <h3>Örnek en uygun ayarlar</h3>
@@ -2797,6 +2822,11 @@
             <h3 id="qso-editor">QSO düzenleyici</h3>
             <p>
                 Günlük sekmesinde bir QSO'ya dokunun; sekme onun düzenleyicisine dönüşür. Saklanan her alan oradadır: sizin çağrı işaretiniz ve lokatörünüz, karşı tarafınki, mod, bant, frekanslar, tarih ve saatler, güç, raporlar, <span translate="no">POTA</span> ve <span translate="no">SOTA</span> referansları ve yorum.
+                Alanlar üç başlık altındadır: <strong>Karşı istasyon</strong>, <strong>Siz</strong> ve
+                <strong>QSO</strong>. Çağrı işaretinin yanındaki <strong><span translate="no">QRZ</span></strong>,
+                size sorduktan sonra istasyonun <span translate="no">QRZ.com</span> sayfasını tarayıcıda açar. Ülke,
+                CQ bölgesi ve ITU bölgesi çağrı işaretine göre belirlenir; başka birini seçmek için üzerine dokunun.
+                Bölgeler ülkeye uyar, yalnızca bu QSO değişir ve günlük eşitlendiğinde seçiminiz korunur.
             </p>
 
             <div class="phone-mockup">
@@ -3817,6 +3847,8 @@
                 <li><em>Bantlar</em> ve <em>Modlar</em>: her birinden bir veya daha fazlasını işaretleyin. qFT8'in üzerinde bulunduğu bant ve mod zaten işaretlidir. qFT8, seçtiğiniz her park, bant ve mod için bir duyuru gönderir ve <em><span translate="no">DUYUR</span></em> düğmesine basmadan önce kaç tane olduğunu söyler.</li>
                 <li>Programın listelemediği modlar <span translate="no">DATA</span> olarak duyurulur, gerçek mod duyurunun yorumunda yer alır. Olağan frekansı olmayan bir bant ve mod (60 m'de <span translate="no">RTTY</span>) dışarıda bırakılır ve pencere bunu söyler.</li>
                 <li>Frekans, içinde bulunduğunuz bant ve mod için telsizinizin olduğu frekanstır; diğerleri için olağan çağrı frekansıdır.</li>
+                <li>Seçilen her bandın, frekansını gösteren bir kutusu vardır. Başka bir yerdeyseniz onu düzeltin: siz
+                    telsizi başka bir frekansa ayarlayana kadar aktivasyon sizin frekansınızla yeniden duyurulur.</li>
                 </ul>
             <p>
                 Ardından qFT8, aktivasyon açık ve qFT8 çalışıyor olduğu sürece aktivasyonu her 30 dakikada bir yeniden duyurur (duyurular yaklaşık bir saat sonra listeden kaybolur; <span translate="no">POTA AKTİVASYONU</span> yanındaki dişli <strong>Yeniden duyurma aralığı</strong> değerini 20 ile 60 dakika arasında ve <strong>Başarısız duyuruyu şu süre sonra yeniden dene</strong> değerini 5 veya 10 dakika olarak ayarlar): ekranda ya da simge durumuna küçültülmüş, qFT8 arka planda çalışır ve telsiz bağlıyken. Aktivasyonu bitirdiğinizde durur ve qFT8 kapalıyken kendi kendine asla duyurmaz: bir sonraki açılışta, aktivasyona devam etmeyi seçtiğinizde sorar: <em>Tekrar duyurulsun mu?</em>
@@ -3829,7 +3861,10 @@
             </p>
 
             <p>
-                Modların altındaki <em>Yorum</em> kutusu, her duyurunun söylediği şeydir. qFT8'in kendi metniyle başlar (<span translate="no">DATA</span> olarak duyurulan bir mod için gerçek mod) ve onu değiştirebilirsiniz, örneğin <code translate="no">QRP 5 W</code> eklemek için. Aktivasyon duyurulduktan sonra modlar <em><span translate="no">QRT</span></em> seçeneğini de sunar: durduğunuzda işaretleyin, <em><span translate="no">DUYUR</span></em> da <span translate="no">QRT</span> olduğunuzu söyleyen son bir duyuruyu yorumla (örneğin teşekkürünüzle) birlikte gönderir. Bantlar grileşir, yeniden duyuru durur ve bu son duyuru yalnızca bir kez gönderilir. Duyurulmuş bir aktivasyonu bitirmek, programa <span translate="no">QRT</span> olduğunuzu bildirip bildirmeyeceğinizi de sorar.
+                Modların altındaki <em>Yorum</em> kutusu, her duyurunun söylediği şeydir. qFT8'in kendi metniyle başlar (<span translate="no">DATA</span> olarak duyurulan bir mod için gerçek mod) ve onu değiştirebilirsiniz, örneğin <code translate="no">QRP 5 W</code> eklemek için. Durduğunuzda <em>Aktivasyonu bitir (QRT)</em> kutusunu işaretleyin,
+                <em><span translate="no">DUYUR</span></em> da <span translate="no">QRT</span> olduğunuzu söyleyen son
+                bir duyuruyu yorumla (örneğin teşekkürünüzle) birlikte gönderir; qFT8 daha önce hiçbir şey duyurmamış
+                olsa bile. Bantlar grileşir, yeniden duyuru durur ve bu son duyuru yalnızca bir kez gönderilir. Duyurulmuş bir aktivasyonu bitirmek, programa <span translate="no">QRT</span> olduğunuzu bildirip bildirmeyeceğinizi de sorar.
             </p>
 
             <h3 id="activation-chip">Açıkken: mavi işaret</h3>
@@ -4787,6 +4822,10 @@
                 gönderilir ve yalnızca bunların arasında okunur; ötümlü kanalar, kana ve onun dakuten'i olarak gönderilir. Korece
                 kendi harfleriyle (jamo), kod başına bir tane olarak gönderilir ve gösterilir. Ulusal bir alfabeyle her sinyali
                 klasik kod çözücü okur; çünkü sinir ağı okuyucusu yalnızca Latin harflerini bilir.
+                Latin alfabesine Alman ve İskandinav harfleri (<span translate="no">Ä Ö Ü Å</span>), Fransız harfleri
+                (<span translate="no">É È À Ç</span>) veya İspanyol harfi <span translate="no">Ñ</span> de
+                eklenebilir. Bu seçeneklerde de her sinyali klasik kod çözücü okur; çağrı işaretleri, raporlar ve Q
+                kodları ise özel harf içermeden kalır.
             </p>
 
             <h3 id="cw-sidetone">Yan ton</h3>
@@ -6529,6 +6568,15 @@
                     <strong>Ayarlar &gt; Dünya haritası</strong> bölümünde ayarlayın: alış dönüştürücüsü (LNB,
                     değiştirmezseniz 9750 MHz) ve gönderim dönüştürücüsü.</li>
                 <li>Doppler düzeltmesinin bandın dışına taşıyacağı bir gönderim yapılmaz. <span translate="no">QO-100</span> için, qFT8'in tanıyamadığı bir telsizle ve gönderim dönüştürücüsü girilmemişken, telsizin 2400 MHz'e kendisinin ayarlanıp ayarlanmadığını telsiz başına bir kez sorar.</li>
+                <li>Bir uydu üzerinden çalışırken her QSO kendiliğinden uydu QSO'su olarak kaydedilir: uydunun adı,
+                    QSO'nun bandı ve frekansı olarak çıkış hattı (uplink), alış frekansı olarak iniş hattı (downlink); bir
+                    dönüştürücünün arkasında da (QO-100). Bitirdiğinizde
+                    <strong><span translate="no">BİTTİ</span></strong> düğmesine basın: o zamana kadar yeni QSO'lar
+                    uyduyla kaydedilir. QSO düzenleyicisinde <strong>Uydu</strong> satırı onu gösterir; orada başka bir
+                    uydu seçebilir veya hiçbirini seçmeyebilirsiniz. Uydu <span translate="no">LoTW</span>,
+                    <span translate="no">ADIF</span> dosyaları ve çevrimiçi günlüklere de <span translate="no">LoTW</span>
+                    tarafından kullanılan adlarla gider (uzay istasyonu <span translate="no">ARISS</span> olarak
+                    geçer).</li>
                 <li>Mod seçicide <strong>Deneysel</strong> işaretliyken qFT8, IC-9700, IC-705, FT-991, TS-2000 ve
                     FT-817 / FT-857 / FT-897 telsizlerinde bir FM uydusunun CTCSS tonunu da ayarlar (deneysel, henüz
                     gerçek bir telsizde denenmedi) ve bitirdiğinizde yeniden kapatır.</li>
@@ -7419,8 +7467,9 @@
                 <strong>Ayarlar &gt; Telsiz yapılandırması &gt; Cihaz</strong> değeri <code>AUTO</code> iken ve takılı telsiz yokken qFT8 dongle'ı kendiliğinden kullanır (&ldquo;<span translate="no">AUTO - SDR: RTL-SDR (USB)</span>&rdquo;); aynı anda takılı bir telsiz varsa o önceliklidir. Dongle'ı çıkarıp yeniden takmak onu tekrar devreye alır. Dongle gücünü telefondan çeker: kısa bir kablo ve dolu bir pil yardımcı olur.
             </p>
             <p>
-                <strong>Hiçbir dongle için bir şey kurmanız gerekmez.</strong> qFT8'in dongle için kendi sürücüsü vardır, uygulamanın içine yerleşiktir: <span translate="no">RTL-SDR Blog V4</span>'ü tanır ve onun yerleşik <span translate="no">HF</span> yükseltici dönüştürücüsünü ve giriş anahtarlamasını kullanır; böylece <span translate="no">HF</span> V4'te hiçbir ayar yapmadan çalışır. Bir <span translate="no">V3</span>'te (veya yükseltici dönüştürücüsü olmayan başka bir dongle'da) <span translate="no">HF</span> girişinde 24 MHz'in altını almak için şunu işaretleyin:
-                <strong>Dönüştürücüsüz HF (doğrudan örnekleme)</strong>. qFT8 dongle'ın bias tee'sini (anten gücü) asla açmaz.
+                <strong>Hiçbir dongle için bir şey kurmanız gerekmez.</strong> qFT8'in dongle için kendi sürücüsü vardır, uygulamanın içine yerleşiktir: <span translate="no">RTL-SDR Blog V4</span>'ü tanır ve onun yerleşik <span translate="no">HF</span> yükseltici dönüştürücüsünü ve giriş anahtarlamasını kullanır; böylece <span translate="no">HF</span> V4'te hiçbir ayar yapmadan çalışır. Bir <span translate="no">V3</span> ile (veya yükseltici dönüştürücüsü olmayan başka bir dongle ile)
+                qFT8, 24 MHz'in altındaki her şeyi kendiliğinden dongle'ın <span translate="no">HF</span> girişinden
+                alır. qFT8 dongle'ın bias tee'sini (anten gücü) asla açmaz.
             </p>
             <p id="rtl-stock-dongle">
                 <strong>Standart bir dongle'ın yeniden programlanması gerekmez.</strong> Dükkândan geldiği haliyle bir
@@ -7476,8 +7525,8 @@
             </p>
             <ul>
                 <li><strong><span translate="no">RTL-SDR Blog V4</span></strong>: V4'ü tanıyan bir sürücü gerekir. Dongle üreticisinin yayımladığı sürücü sürümünü kurun (<span translate="no">RTL-SDR Blog</span>, V4 hızlı başlangıç kılavuzuna bakın); V4 ile bizim kullandığımız odur. Bazı Linux dağıtımlarının ve eski Windows indirmelerinin hâlâ sunduğu eski bir sürücü dongle'ı bulur ama ayarlayıcı bağlantısını ve yükseltici dönüştürücüyü bilmez: frekanslar yanlış olur veya hiçbir şey alınmaz ve <span translate="no">HF</span> çalışmaz.</li>
-                <li><strong><span translate="no">RTL-SDR Blog V3</span></strong> ve genel <span translate="no">R820T / R820T2</span> dongle'ları: her sürücü sürümü çalışır. <span translate="no">HF</span> için şunu işaretleyin:
-                    <strong>Dönüştürücüsüz HF (doğrudan örnekleme)</strong>; qFT8 sunucudan dongle'ı <span translate="no">HF</span> girişine geçirmesini ister.</li>
+                <li><strong><span translate="no">RTL-SDR Blog V3</span></strong> ve genel <span translate="no">R820T / R820T2</span> dongle'ları: her sürücü sürümü çalışır. <span translate="no">HF</span> için ayarlanacak bir şey yoktur: qFT8 sunucudan dongle'ı
+                    <span translate="no">HF</span> girişine geçirmesini ister.</li>
                 <li><strong>Linux</strong>: sistem dongle için bir TV sürücüsü yükler ve bu, ağ sunucusunun onu açmasını engeller. Yeni sürücü paketleri onu kendileri kaldırır; aksi hâlde engelleyin (modül
                     <code>dvb_usb_rtl28xxu</code>) ve dongle'ı yeniden takın. İzin kuralı yukarıdakiyle aynıdır.</li>
                 <li><strong>Windows</strong>: dongle, Windows'un kurduğu TV sürücüsü yerine genel <span translate="no">WinUSB</span> sürücüsünü kullanmalıdır; dongle üreticisinin hızlı başlangıç kılavuzu bunun nasıl yapılacağını gösterir.</li>
@@ -7486,9 +7535,9 @@
             <p>
                 Ağ satırının ayarları: <strong>Adres</strong>, <strong>Port</strong>, <strong>Örnekleme hızı</strong>
                 (varsayılan 2,4 MS/s; durum satırı verilerin parça parça geldiğini söylüyorsa en yüksek hızı kullanmak
-                için o satıra dokunun), <strong>Kazanç</strong>, <strong>Frekans düzeltmesi (ppm)</strong> ve
-                <strong>Dönüştürücüsüz HF (doğrudan örnekleme)</strong>; bunu açıp kapatabilen bir sunucuda ayrıca
-                <strong>Bias tee (anten girişine besleme; RTL-SDR Blog V3/V4)</strong>. Aynı
+                için o satıra dokunun), <strong>Kazanç</strong>ve <strong>Frekans düzeltmesi (ppm)</strong>; bunu açıp kapatabilen bir sunucuda ayrıca <strong>Bias
+                tee (anten girişine besleme; RTL-SDR Blog V3/V4)</strong>. Kısa dalga için ayar gerekmez: qFT8,
+                alıcının bildirdiğine göre doğrudan örneklemeyi veya ayarlayıcıyı seçer. Aynı
                 <span translate="no">RTL-SDR</span> ağ protokolünü kullanan başka herhangi bir sunucu da çalışır;
                 diğer <span translate="no">SDR</span>'ler için yapılmış olanlar da buna dahildir.
             </p>
@@ -7728,19 +7777,10 @@
 
             <h3 id="swl-only">Çağrı işareti olmadan başlamak</h3>
             <p>
-                İlk açılıştaki çağrı işareti kartında <strong>YALNIZ SWL</strong> düğmesi ve &ldquo;Çağrı işaretiniz
-                yok mu? Almak için YALNIZ SWL düğmesine basın.&rdquo; satırı bulunur. Bu düğme, isteğe bağlı bir
-                <span translate="no">SWL</span> kimliği sorar (tek düğme, <strong>DEVAM</strong>; boş kutu
-                &ldquo;SWL&rdquo; demektir) ve ne çağrı işareti ne de lokatör ayarlıysa uyarır (Ayarlar &gt;
-                <strong>Zaman ve Konum</strong> da aynı uyarıyı verir ve bilgisayarda <strong>PICK ON MAP</strong>
-                lokatörünüzü bir dünya haritasında seçer). Karşılama ekranı sonra &ldquo;Çağrı işareti girmediniz,
-                ancak size qFT8'in SWL özelliklerinde rehberlik edebilirim.&rdquo; der ve <strong>ÖĞRETİCİYİ
-                BAŞLAT</strong> kısa bir <span translate="no">SWL</span> öğreticisi başlatır. Çağrı işareti olmadan
-                yalnızca <span translate="no">SWL</span> özellikleri açıktır ve <span translate="no">TX</span>
-                düğmesinde <span translate="no">NO CALLSIGN</span> yazar; gönderim yapmak için ona, sonra
-                <strong>AYARLA</strong> düğmesine basın. Çağrı işareti kartı ilk kez YALNIZ SWL ile yanıtlandığında
-                mod seçicinin deneysel onay kutusu da açılır, böylece alıcılar hemen listelenir; çağrı işaretiyle
-                yapılan ilk açılıştan sonra kapalı kalır.
+                <strong>ÇAĞRI İŞARETİ OLMADAN BAŞLAT</strong>: Her şeyi alın. İstediğiniz zaman ekleyin. <strong>BAŞLAT</strong>: Çağrı işaretiniz.
+                &ldquo;Çağrı işaretinizi, lokatörünüzü veya konumunuzu ayarlayın (yaklaşık yeterli, kesin daha iyi). Bazı alım korumaları nerede olduğunuza bağlıdır.&rdquo; (Ayarlar &gt; <strong>Zaman ve Konum</strong> da aynı uyarıyı verir ve bilgisayarda <strong>PICK ON MAP</strong> lokatörünüzü bir dünya haritasında seçer).
+                Karşılama ekranı sonra &ldquo;Çağrı işareti girmediniz, ancak size qFT8'in SWL özelliklerinde rehberlik edebilirim.&rdquo; der ve <strong>ÖĞRETİCİYİ BAŞLAT</strong> kısa bir <span translate="no">SWL</span> öğreticisi başlatır.
+                <strong>Spotları yükle (duyduğunuz istasyonlar)</strong>: Çağrı işareti olmadan spot yüklemek için SWL kimliği gerekir. <span translate="no">NO CALLSIGN</span>: Yayın için çağrı işareti gerekir.
             </p>
                 <h3 id="swl-wefax">Hava durumu faksı</h3>
             <p>
@@ -8543,6 +8583,8 @@ cd qFT8
                     (<strong>Kimse bağlı değil</strong> ya da cihazın adı) da gösterilir. Android'de bridge ekran
                     kapalıyken de çalışmaya devam eder ve bunu bir bildirim gösterir; telefonu veya tableti şarjda
                     tutun.
+                    Aynı ekran, diğer cihazda yapılacak dört adımı da sıralar; <code>qFT8 --bridge</code> bunları
+                    terminale yazar.
                 </p>
                 <div class="phone-mockup"
                     style="max-width: 360px; margin: 20px auto 30px auto; border-width: 12px; border-radius: 25px;">
@@ -8620,8 +8662,9 @@ cd qFT8
                     <li><strong>Yöntem</strong>: <strong>qFT8 bridge</strong>.</li>
                     <li><strong>Bridge</strong>: qFT8'in ağınızda bulduğu bridge'lerin listesini açar. Kendinizinkini
                         seçin. <strong>Yeniden ara</strong> bir kez daha arar. Sizinki listede yoksa
-                        <strong>Adresi yaz</strong> seçeneğini seçin ve bridge'in gösterdiği adresi girin.</li>
-                    <li><strong>Parola</strong>: bridge'in gösterdiği parola.</li>
+                        <strong>Adresi yaz</strong> seçeneğini seçin ve bridge'in gösterdiği adresi girin.
+                        Her bridge, yanıt verir vermez gösterilir.</li>
+                    <li><strong>Parola</strong>: bridge'in gösterdiği parola. qFT8 bunu her bridge için hatırlar.</li>
                     <li><strong>BAĞLAN</strong>: yanındaki kutu yeşile döner ve bridge'in adıyla birlikte "...
                         <strong>ile bağlantı kuruldu</strong>" yazar.</li>
                     <li><strong>Bridge üzerindeki telsiz portu</strong>, <strong>Bridge üzerindeki ses aygıtı
@@ -8645,6 +8688,19 @@ cd qFT8
                     cihazlarınıza taşır. Bu bağlantı seçiliyken, çalıştığınız cihaza takılı bir telsiz kullanılmaz. Ona
                     geri dönmek için <strong>Telsiz bağlantısı</strong> içinde <strong>Doğrudan (USB / kablo)</strong>
                     seçin; yeniden başlatmak gerekmez.
+                </p>
+                <p>
+                    <strong>Birden fazla telsiz, her birine bir bridge:</strong> her bridge'e ayrı bir ad verin ve
+                    <strong>Bridge</strong> listesinden aralarında geçiş yapın. Kullandığınız bridge'ler listede
+                    kalır, kullanımda olan işaretlidir; bir bridge'in yanındaki <strong>(şu an yanıt
+                    vermiyor)</strong>, onun şu anda yanıt vermediği anlamına gelir. Başka bir bridge seçtiğinizde
+                    qFT8 <span translate="no">TX</span>'i kapatır, o bridge'in kendi parolasıyla bağlanır ve onun için
+                    seçtiğiniz portu ve ses aygıtlarını kullanır. Daha önce kullanmadığınız bir bridge için qFT8, son
+                    kullandığınız parola yazılı olarak parola penceresini açar: parola aynıysa <strong>Tamam</strong>
+                    düğmesine basın.
+Bir bridge'i listeden kaldırmak için basılı tutun (bilgisayarda: sağ tıklayın) ve <strong>Kaldır</strong> düğmesine
+basın; parolası da unutulur. 7 gün boyunca kullanmadığınız bir bridge listeden kendiliğinden çıkar, seçtiğiniz bridge
+ise asla çıkmaz.
                 </p>
                 <p>
                     Telefon veya tablet bir Wi-Fi ağında değilken durum kutusunda <strong>Wi-Fi yok. Bu cihazı
