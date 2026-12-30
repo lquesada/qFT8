@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W da KD5FMU sun gabatar da LQ8 a shirinsu na kai tsaye, daga minti na 34: cikakkiyar hulɗa a cikin daƙiƙa 60. Sun ce qFT8 kyauta ne kuma ya fito ne daga wanda ya ƙirƙiri ƙa’idar.",
     "HL_HRL_T": "qFT8 a shirin Ham Radio Live!",
     "HL_HRL_TEXT": "Larry, K7HN, ya gabatar da qFT8 a shirinsa na kai tsaye a ƙarƙashin taken “QFT8! Digital Modes From Your Handheld Phone!”.",
+    "HL_SWISSARTG_TEXT": "HB9IPH, wanda ya ƙirƙiri LQ8, ya bayyana a shafin ƙungiyar rediyo ta Switzerland SWISS-ARTG yadda LQ8 ke kammala sadarwa a watsawa huɗu. Da harshen Jamusanci.",
     "HL_AARB15_TEXT": "Mujallar Apple Amateur Radio ta Andrew Woodward, VK2AWN, ta lissafa qFT8 cikin shirye-shiryen Mac kuma ta kawo kalaman RTL-SDR Blog.",
     "HL_MACHAM_TEXT": "Mac Ham Radio ta gabatar da qFT8 don Mac, iPhone da iPad: kyauta, ba talla, ba buƙatar asusu.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, ya bayyana yadda LQ8 ke kammala sadarwa a watsawa huɗu kuma ya jera mitocin. Da harshen Jamusanci.",

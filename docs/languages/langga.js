@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "Cuireann WT1W agus KD5FMU LQ8 i láthair ina gclár beo, ón 34ú nóiméad: teagmháil iomlán i 60 soicind. Tá qFT8 saor in aisce, a deir siad, agus is ó fhorbróir an phrótacail é.",
     "HL_HRL_T": "qFT8 sa chlár Ham Radio Live!",
     "HL_HRL_TEXT": "Cuireann Larry, K7HN, qFT8 i láthair ina chlár beo faoin gceannteideal “QFT8! Digital Modes From Your Handheld Phone!”.",
+    "HL_SWISSARTG_TEXT": "Míníonn HB9IPH, údar LQ8, ar shuíomh an chlub raidió Eilvéisigh SWISS-ARTG, conas a chríochnaíonn LQ8 teagmháil i gceithre tharchur. I nGearmáinis.",
     "HL_AARB15_TEXT": "Luann an feasachán Apple Amateur Radio le Andrew Woodward, VK2AWN, qFT8 i measc na gclár do Mac agus luann sé focail RTL-SDR Blog.",
     "HL_MACHAM_TEXT": "Cuireann Mac Ham Radio qFT8 i láthair do Mac, iPhone agus iPad: saor in aisce, gan fógraí agus gan chuntas.",
     "HL_DK6PW_LQ8_TEXT": "Míníonn Peter Wasieloski, DK6PW, conas a chríochnaíonn LQ8 teagmháil i gceithre tharchur agus liostaíonn sé na minicíochtaí. I nGearmáinis.",

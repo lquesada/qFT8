@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W와 KD5FMU가 생방송 34분부터 LQ8을 소개합니다. 60초 만에 교신이 끝납니다. qFT8은 무료이고 프로토콜 개발자가 만들었다고 말합니다.",
     "HL_HRL_T": "Ham Radio Live! 방송에 나온 qFT8",
     "HL_HRL_TEXT": "Larry(K7HN)가 라이브 방송에서 “QFT8! Digital Modes From Your Handheld Phone!”라는 제목으로 qFT8을 소개합니다.",
+    "HL_SWISSARTG_TEXT": "LQ8을 만든 HB9IPH가 스위스 무선 클럽 SWISS-ARTG 사이트에서 LQ8이 네 번의 송신으로 교신을 마치는 방법을 설명합니다. 독일어.",
     "HL_AARB15_TEXT": "Andrew Woodward(VK2AWN)의 Apple Amateur Radio 소식지가 Mac용 프로그램 중 하나로 qFT8을 싣고 RTL-SDR Blog를 인용했습니다.",
     "HL_MACHAM_TEXT": "Mac Ham Radio가 Mac, iPhone, iPad용 qFT8을 소개합니다: 무료, 광고 없음, 계정 불필요.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski(DK6PW)가 LQ8이 네 번의 송신으로 교신을 마치는 방법을 설명하고 주파수 목록을 보여 줍니다. 독일어.",

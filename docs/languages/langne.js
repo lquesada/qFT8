@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W र KD5FMU ले आफ्नो प्रत्यक्ष कार्यक्रमको 34 औँ मिनेटदेखि LQ8 को परिचय दिन्छन्: 60 सेकेन्डमा पूरा सम्पर्क। उनीहरू भन्छन्, qFT8 निःशुल्क छ र प्रोटोकलकै विकासकर्ताले बनाएका हुन्।",
     "HL_HRL_T": "Ham Radio Live! कार्यक्रममा qFT8",
     "HL_HRL_TEXT": "Larry, K7HN, ले आफ्नो प्रत्यक्ष कार्यक्रममा “QFT8! Digital Modes From Your Handheld Phone!” शीर्षकमा qFT8 प्रस्तुत गर्छन्।",
+    "HL_SWISSARTG_TEXT": "LQ8 का निर्माता HB9IPH स्विस रेडियो क्लब SWISS-ARTG को साइटमा LQ8 ले चार प्रसारणमा सम्पर्क कसरी पूरा गर्छ भनेर बुझाउँछन्। जर्मन भाषामा।",
     "HL_AARB15_TEXT": "Andrew Woodward, VK2AWN, को Apple Amateur Radio बुलेटिनले Mac का प्रोग्रामहरूमा qFT8 को नाम दिएको छ र RTL-SDR Blog लाई उद्धृत गरेको छ।",
     "HL_MACHAM_TEXT": "Mac Ham Radio ले Mac, iPhone र iPad का लागि qFT8 को परिचय दिएको छ: निःशुल्क, विज्ञापन र खाता बिना।",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, LQ8 ले चार प्रसारणमा सम्पर्क कसरी पूरा गर्छ भनेर बुझाउँछन् र फ्रिक्वेन्सीहरूको सूची दिन्छन्। जर्मन भाषामा।",

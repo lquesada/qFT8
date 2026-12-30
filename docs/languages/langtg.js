@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W ва KD5FMU дар барномаи мустақими худ, аз дақиқаи 34, LQ8-ро муаррифӣ мекунанд: алоқаи пурра дар 60 сония. Мегӯянд, ки qFT8 ройгон аст ва аз таҳиягари протокол аст.",
     "HL_HRL_T": "qFT8 дар барномаи Ham Radio Live!",
     "HL_HRL_TEXT": "Larry, K7HN, дар барномаи мустақими худ qFT8-ро зери сарлавҳаи «QFT8! Digital Modes From Your Handheld Phone!» муаррифӣ мекунад.",
+    "HL_SWISSARTG_TEXT": "HB9IPH, муаллифи LQ8, дар сомонаи клуби радиоии Швейтсария SWISS-ARTG мефаҳмонад, ки LQ8 чӣ тавр алоқаро дар чор интиқол анҷом медиҳад. Бо забони олмонӣ.",
     "HL_AARB15_TEXT": "Бюллетени Apple Amateur Radio-и Andrew Woodward, VK2AWN, qFT8-ро дар қатори барномаҳои Mac ном мебарад ва аз RTL-SDR Blog иқтибос меорад.",
     "HL_MACHAM_TEXT": "Mac Ham Radio qFT8-ро барои Mac, iPhone ва iPad муаррифӣ мекунад: ройгон, бе реклама ва бе ҳисоб.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, мефаҳмонад, ки LQ8 чӣ тавр алоқаро дар чор интиқол анҷом медиҳад, ва басомадҳоро номбар мекунад. Бо забони олмонӣ.",

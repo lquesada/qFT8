@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W ja KD5FMU esittelevät LQ8:n suorassa ohjelmassaan minuutista 34 alkaen: täydellinen yhteys 60 sekunnissa. qFT8 on heidän mukaansa ilmainen ja protokollan kehittäjän tekemä.",
     "HL_HRL_T": "qFT8 Ham Radio Live! -ohjelmassa",
     "HL_HRL_TEXT": "Larry, K7HN, esittelee qFT8:n suorassa lähetyksessään otsikolla ”QFT8! Digital Modes From Your Handheld Phone!”.",
+    "HL_SWISSARTG_TEXT": "LQ8:n tekijä HB9IPH kertoo sveitsiläisen radiokerhon SWISS-ARTG:n sivustolla, miten LQ8 saa yhteyden valmiiksi neljällä lähetyksellä. Saksaksi.",
     "HL_AARB15_TEXT": "Andrew Woodwardin (VK2AWN) Apple Amateur Radio -tiedote mainitsee qFT8:n Mac-ohjelmien joukossa ja lainaa RTL-SDR Blogia.",
     "HL_MACHAM_TEXT": "Mac Ham Radio esittelee qFT8:n Macille, iPhonelle ja iPadille: ilmainen, ei mainoksia eikä tiliä.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, kertoo, miten LQ8 saa yhteyden valmiiksi neljällä lähetyksellä, ja luettelee taajuudet. Saksaksi.",

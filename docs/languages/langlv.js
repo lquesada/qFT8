@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W un KD5FMU savā tiešraidē no 34. minūtes iepazīstina ar LQ8: pilns sakars 60 sekundēs. qFT8, viņi saka, ir bez maksas un nāk no protokola izstrādātāja.",
     "HL_HRL_T": "qFT8 raidījumā Ham Radio Live!",
     "HL_HRL_TEXT": "Larry, K7HN, savā tiešraides raidījumā iepazīstina ar qFT8 zem virsraksta “QFT8! Digital Modes From Your Handheld Phone!”.",
+    "HL_SWISSARTG_TEXT": "LQ8 autors HB9IPH Šveices radiokluba SWISS-ARTG vietnē skaidro, kā LQ8 pabeidz sakarus četrās pārraidēs. Vācu valodā.",
     "HL_AARB15_TEXT": "Andrew Woodward, VK2AWN, biļetens Apple Amateur Radio min qFT8 starp Mac programmām un citē RTL-SDR Blog.",
     "HL_MACHAM_TEXT": "Mac Ham Radio iepazīstina ar qFT8 ierīcēm Mac, iPhone un iPad: bez maksas, bez reklāmām un bez konta.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, skaidro, kā LQ8 pabeidz sakarus četrās pārraidēs, un uzskaita frekvences. Vācu valodā.",

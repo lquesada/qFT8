@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W 与 KD5FMU 在直播节目中从第 34 分钟起介绍 LQ8：60 秒完成一次完整通联。他们说，qFT8 是免费的，由该协议的开发者制作。",
     "HL_HRL_T": "Ham Radio Live! 节目介绍 qFT8",
     "HL_HRL_TEXT": "Larry（K7HN）在他的直播节目中以“QFT8! Digital Modes From Your Handheld Phone!”为题介绍 qFT8。",
+    "HL_SWISSARTG_TEXT": "LQ8 的作者 HB9IPH 在瑞士无线电俱乐部 SWISS-ARTG 的网站上讲解 LQ8 如何用四次发射完成一次通联。德语。",
     "HL_AARB15_TEXT": "Andrew Woodward（VK2AWN）的 Apple Amateur Radio 通讯在 Mac 软件中列出 qFT8，并引用了 RTL-SDR Blog 的介绍。",
     "HL_MACHAM_TEXT": "Mac Ham Radio 介绍 Mac、iPhone 和 iPad 版 qFT8：免费、无广告、无需账号。",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski（DK6PW）讲解 LQ8 如何用四次发射完成一次通联，并列出频率。德语。",

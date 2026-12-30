@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W менен KD5FMU түз эфиринде 34-мүнөттөн баштап LQ8 тууралуу айтып беришет: 60 секундда толук байланыш. Алардын айтымында, qFT8 акысыз жана аны протоколдун автору жасаган.",
     "HL_HRL_T": "qFT8 Ham Radio Live! берүүсүндө",
     "HL_HRL_TEXT": "Larry, K7HN, түз эфирдеги берүүсүндө qFT8’ди «QFT8! Digital Modes From Your Handheld Phone!» деген аталыш менен тааныштырат.",
+    "HL_SWISSARTG_TEXT": "LQ8’дин автору HB9IPH Швейцариянын SWISS-ARTG радио клубунун сайтында LQ8 байланышты төрт берүүдө кантип аяктаарын түшүндүрөт. Немис тилинде.",
     "HL_AARB15_TEXT": "Andrew Woodward (VK2AWN) чыгарган Apple Amateur Radio бюллетени qFT8ди Mac программаларынын катарында атап, RTL-SDR Blog’дон цитата келтирет.",
     "HL_MACHAM_TEXT": "Mac Ham Radio Mac, iPhone жана iPad үчүн qFT8ди тааныштырат: акысыз, жарнамасыз жана каттоо эсебисиз.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, LQ8 байланышты төрт берүүдө кантип аяктаарын түшүндүрөт жана жыштыктарды санап берет. Немис тилинде.",

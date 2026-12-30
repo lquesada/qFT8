@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W i KD5FMU presenten LQ8 al seu programa en directe, a partir del minut 34: un contacte complet en 60 segons. qFT8, diuen, és gratuïta i és del desenvolupador del protocol.",
     "HL_HRL_T": "qFT8 al programa Ham Radio Live!",
     "HL_HRL_TEXT": "Larry, K7HN, presenta qFT8 al seu programa en directe sota el títol «QFT8! Digital Modes From Your Handheld Phone!».",
+    "HL_SWISSARTG_TEXT": "HB9IPH, l’autor de LQ8, explica al web del radioclub suís SWISS-ARTG com LQ8 completa un contacte en quatre transmissions. En alemany.",
     "HL_AARB15_TEXT": "El butlletí Apple Amateur Radio d’Andrew Woodward, VK2AWN, inclou qFT8 entre els programes per a Mac i cita RTL-SDR Blog.",
     "HL_MACHAM_TEXT": "Mac Ham Radio presenta qFT8 per a Mac, iPhone i iPad: gratuït, sense anuncis i sense compte.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, explica com LQ8 completa un contacte en quatre transmissions i en dona les freqüències. En alemany.",

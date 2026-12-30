@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W ja KD5FMU tutvustavad LQ8-t oma otsesaates alates 34. minutist: täielik side 60 sekundiga. qFT8 on nende sõnul tasuta ja pärineb protokolli arendajalt.",
     "HL_HRL_T": "qFT8 saates Ham Radio Live!",
     "HL_HRL_TEXT": "Larry, K7HN, tutvustab qFT8 oma otsesaates pealkirja „QFT8! Digital Modes From Your Handheld Phone!“ all.",
+    "HL_SWISSARTG_TEXT": "LQ8 autor HB9IPH selgitab Šveitsi raadioklubi SWISS-ARTG veebilehel, kuidas LQ8 lõpetab side nelja saatega. Saksa keeles.",
     "HL_AARB15_TEXT": "Andrew Woodwardi (VK2AWN) uudiskiri Apple Amateur Radio nimetab qFT8 Maci programmide seas ja tsiteerib RTL-SDR Blogi.",
     "HL_MACHAM_TEXT": "Mac Ham Radio tutvustab qFT8-t Macile, iPhone’ile ja iPadile: tasuta, reklaamideta ja kontota.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, selgitab, kuidas LQ8 lõpetab side nelja saatega, ja loetleb sagedused. Saksa keeles.",

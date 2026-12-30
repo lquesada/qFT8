@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W va KD5FMU jonli dasturida 34-daqiqadan boshlab LQ8 ni tanishtiradi: 60 soniyada to‘liq aloqa. Ularning aytishicha, qFT8 bepul va uni protokol muallifi yozgan.",
     "HL_HRL_T": "qFT8 Ham Radio Live! dasturida",
     "HL_HRL_TEXT": "Larry, K7HN, jonli dasturida qFT8’ni “QFT8! Digital Modes From Your Handheld Phone!” sarlavhasi ostida taqdim etadi.",
+    "HL_SWISSARTG_TEXT": "LQ8 muallifi HB9IPH Shveysariyaning SWISS-ARTG radioklubi saytida LQ8 aloqani to‘rtta uzatishda qanday yakunlashini tushuntiradi. Nemis tilida.",
     "HL_AARB15_TEXT": "Andrew Woodward (VK2AWN) tayyorlaydigan Apple Amateur Radio byulleteni qFT8 ni Mac dasturlari qatorida keltiradi va RTL-SDR Blog’dan iqtibos oladi.",
     "HL_MACHAM_TEXT": "Mac Ham Radio Mac, iPhone va iPad uchun qFT8 ni tanishtiradi: bepul, reklamasiz va hisobsiz.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, LQ8 aloqani to‘rtta uzatishda qanday yakunlashini tushuntiradi va chastotalarni sanab beradi. Nemis tilida.",

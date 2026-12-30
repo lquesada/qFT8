@@ -296,6 +296,7 @@ const langData = {
     "HL_HAMCHURCH_TEXT": "WT1W na KD5FMU wanaitambulisha LQ8 katika kipindi chao cha moja kwa moja, kuanzia dakika ya 34: mawasiliano kamili kwa sekunde 60. Wanasema qFT8 ni bure na inatoka kwa mtengenezaji wa itifaki.",
     "HL_HRL_T": "qFT8 katika kipindi cha Ham Radio Live!",
     "HL_HRL_TEXT": "Larry, K7HN, anatambulisha qFT8 katika kipindi chake cha moja kwa moja chini ya kichwa “QFT8! Digital Modes From Your Handheld Phone!”.",
+    "HL_SWISSARTG_TEXT": "HB9IPH, mwandishi wa LQ8, anaeleza kwenye tovuti ya klabu ya redio ya Uswisi SWISS-ARTG jinsi LQ8 inavyokamilisha mawasiliano kwa matangazo manne. Kwa Kijerumani.",
     "HL_AARB15_TEXT": "Jarida la Apple Amateur Radio la Andrew Woodward, VK2AWN, linaorodhesha qFT8 kati ya programu za Mac na kunukuu RTL-SDR Blog.",
     "HL_MACHAM_TEXT": "Mac Ham Radio inatambulisha qFT8 kwa Mac, iPhone na iPad: bila malipo, bila matangazo na bila akaunti.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, anaeleza jinsi LQ8 inavyokamilisha mawasiliano kwa matangazo manne na kuorodhesha masafa. Kwa Kijerumani.",
