@@ -297,6 +297,7 @@ const langData = {
     "HL_HRL_T": "qFT8 w programie Ham Radio Live!",
     "HL_HRL_TEXT": "Larry, K7HN, przedstawia qFT8 w swoim programie na żywo pod nagłówkiem „QFT8! Digital Modes From Your Handheld Phone!”.",
     "HL_SWISSARTG_TEXT": "HB9IPH, autor LQ8, na stronie szwajcarskiego radioklubu SWISS-ARTG wyjaśnia, jak LQ8 kończy łączność w czterech transmisjach. Po niemiecku.",
+    "HL_ARDAILY_TEXT": "W serwisie informacyjnym Amateur Radio Daily HB9IPH, twórca qFT8, przedstawia aplikację: platformy, emisje, radia, mapa i log.",
     "HL_AARB15_TEXT": "Biuletyn Apple Amateur Radio, który pisze Andrew Woodward, VK2AWN, wymienia qFT8 wśród programów na Maca i cytuje RTL-SDR Blog.",
     "HL_MACHAM_TEXT": "Mac Ham Radio przedstawia qFT8 na Maca, iPhone’a i iPada: za darmo, bez reklam i bez konta.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, wyjaśnia, jak LQ8 kończy łączność w czterech transmisjach, i podaje częstotliwości. Po niemiecku.",

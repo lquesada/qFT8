@@ -297,6 +297,7 @@ const langData = {
     "HL_HRL_T": "‏qFT8 בתוכנית ⁦Ham Radio Live!⁩",
     "HL_HRL_TEXT": "‏Larry‏ (K7HN) מציג את qFT8 בתוכנית החיה שלו תחת הכותרת ”⁦QFT8! Digital Modes From Your Handheld Phone!⁩“.",
     "HL_SWISSARTG_TEXT": "HB9IPH, יוצר LQ8, מסביר באתר מועדון הרדיו השווייצרי SWISS-ARTG איך LQ8 משלים קשר בארבעה שידורים. בגרמנית.",
+    "HL_ARDAILY_TEXT": "באתר החדשות Amateur Radio Daily מציג HB9IPH, מפתח qFT8, את האפליקציה: פלטפורמות, אופנים, מכשירי קשר, מפה ויומן.",
     "HL_AARB15_TEXT": "הידיעון Apple Amateur Radio מאת Andrew Woodward‏, VK2AWN, מונה את qFT8 בין התוכנות ל-Mac ומצטט את RTL-SDR Blog.",
     "HL_MACHAM_TEXT": "‏Mac Ham Radio מציג את qFT8 ל-Mac, ל-iPhone ול-iPad: חינם, ללא פרסומות וללא חשבון.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, מסביר איך LQ8 משלים קשר בארבעה שידורים ומפרט את התדרים. בגרמנית.",

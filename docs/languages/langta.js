@@ -297,6 +297,7 @@ const langData = {
     "HL_HRL_T": "Ham Radio Live! நிகழ்ச்சியில் qFT8",
     "HL_HRL_TEXT": "Larry, K7HN, தமது நேரலை நிகழ்ச்சியில் “QFT8! Digital Modes From Your Handheld Phone!” என்ற தலைப்பில் qFT8-ஐ அறிமுகப்படுத்துகிறார்.",
     "HL_SWISSARTG_TEXT": "LQ8-ஐ உருவாக்கிய HB9IPH, சுவிஸ் ரேடியோ கிளப் SWISS-ARTG தளத்தில், LQ8 நான்கு ஒலிபரப்புகளில் ஒரு தொடர்பை எப்படி முடிக்கிறது என்று விளக்குகிறார். ஜெர்மன் மொழியில்.",
+    "HL_ARDAILY_TEXT": "Amateur Radio Daily செய்தித் தளத்தில், qFT8-ஐ உருவாக்கிய HB9IPH செயலியை அறிமுகப்படுத்துகிறார்: தளங்கள், முறைகள், ரேடியோக்கள், வரைபடம், பதிவேடு.",
     "HL_AARB15_TEXT": "Andrew Woodward, VK2AWN, எழுதும் Apple Amateur Radio செய்திமடல் Mac நிரல்களில் qFT8-ஐக் குறிப்பிட்டு, RTL-SDR Blog-ஐ மேற்கோள் காட்டுகிறது.",
     "HL_MACHAM_TEXT": "Mac, iPhone, iPad-க்கான qFT8-ஐ Mac Ham Radio அறிமுகப்படுத்துகிறது: இலவசம், விளம்பரங்கள் இல்லை, கணக்கு தேவையில்லை.",
     "HL_DK6PW_LQ8_TEXT": "Peter Wasieloski, DK6PW, LQ8 நான்கு ஒலிபரப்புகளில் ஒரு தொடர்பை எப்படி முடிக்கிறது என்று விளக்கி, அதிர்வெண்களைப் பட்டியலிடுகிறார். ஜெர்மன் மொழியில்.",
